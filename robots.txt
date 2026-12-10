@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cykx-ok.github.io/sitemap.xml

@@ -1,323 +1,426 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>菜鱼菜鱼菜的网站😄🙂😊</title>
-<link rel="preconnect" href="https://cdn.bootcdn.net">
-<link rel="preconnect" href="https://registry.npmmirror.com">
-<link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/KaTeX/0.16.9/katex.min.css">
-<script src="https://cdn.bootcdn.net/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="https://registry.npmmirror.com/mermaid/10.9.1/files/dist/mermaid.min.js"></script>
-<script src="https://registry.npmmirror.com/lucide/0.363.0/files/dist/umd/lucide.min.js"></script>
-<script src="https://cdn.bootcdn.net/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
-<link rel="stylesheet" href="css/01-base.css">
-<link rel="stylesheet" href="css/02-components.css">
-<link rel="stylesheet" href="css/03-layout.css">
-<link rel="stylesheet" href="css/04-content.css">
-<link rel="stylesheet" href="css/05-lab.css">
-<link rel="stylesheet" href="css/06-editor.css">
-<link rel="stylesheet" href="css/07-overlays.css">
-</head>
-<body>
-
-<div id="wheel-menu">
-  <div class="wheel-container">
-    <div class="wheel-center">⚙️</div>
-  </div>
-</div>
-
-<div id="update-bar">🎉 博客已更新！<button onclick="location.reload(true)">立即刷新</button><button onclick="this.parentElement.classList.remove('show')">稍后</button></div>
-<div id="progress"></div>
-<div id="toast-stack"></div>
-<button id="btt" aria-label="返回顶部" data-tip="返回顶部" data-tip-left><i data-lucide="arrow-up"></i></button>
-<button id="immersive-exit" onclick="exitImmersive()"><i data-lucide="minimize-2" class="icon-sm"></i>退出沉浸模式 <span class="kbd">F</span></button>
-
-<div id="lightbox" onclick="closeLightbox()">
-  <button class="lb-close" onclick="event.stopPropagation();closeLightbox()"><i data-lucide="x"></i></button>
-  <img id="lb-img" src="">
-</div>
-
-<div id="cmd-palette" onclick="if(event.target===this)closeCmd()">
-  <div class="cmd-box">
-    <div class="cmd-input-wrap">
-      <i data-lucide="search"></i>
-      <input id="cmd-input" class="cmd-input" placeholder="搜索文章、执行命令…" onkeydown="handleCmdKey(event)">
-      <span class="kbd">Esc</span>
-    </div>
-    <div class="cmd-results" id="cmd-results"></div>
-    <div class="cmd-footer">
-      <span><span class="kbd">↑</span><span class="kbd">↓</span> 选择</span>
-      <span><span class="kbd">⏎</span> 执行</span>
-      <span><span class="kbd">Esc</span> 关闭</span>
-    </div>
-  </div>
-</div>
-
-<div id="slash-menu" class="block-add-menu"></div>
-
-<div id="series-modal" class="modal" style="display:none">
-  <div class="modal-box" onclick="event.stopPropagation()">
-    <div class="modal-title"><i data-lucide="layers" class="icon-sm"></i>管理系列</div>
-    <div id="series-mgr-list"></div>
-    <div class="series-add-row">
-      <input type="text" id="new-series-name" placeholder="系列名称" class="series-input">
-      <input type="text" id="new-series-desc" placeholder="简介（可选）" class="series-input">
-      <button type="button" class="btn btn-primary" id="add-series-btn" style="white-space:nowrap">添加</button>
-    </div>
-    <div class="modal-foot"><button type="button" class="btn btn-ghost" onclick="closeSeriesModal()">完成</button></div>
-  </div>
-</div>
-
-<div id="draft-modal" class="modal" style="display:none" onclick="if(event.target===this)closeDraftModal()">
-  <div class="modal-box" style="width:600px">
-    <div class="modal-title"><i data-lucide="file-text" class="icon-sm"></i>草稿仓库</div>
-    <div id="draft-list-modal"></div>
-    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeDraftModal()">关闭</button></div>
-  </div>
-</div>
-
-<div id="series-post-modal" class="modal" style="display:none" onclick="if(event.target===this)closeSeriesPostModal()">
-  <div class="modal-box" style="width:560px" onclick="event.stopPropagation()">
-    <div class="modal-title"><i data-lucide="settings-2" class="icon-sm"></i><span id="sp-modal-title">管理系列</span></div>
-    <input type="hidden" id="sp-series-id">
-    <div id="sp-list"></div>
-    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeSeriesPostModal()">完成</button></div>
-  </div>
-</div>
-
-<div id="preview-modal" class="modal preview-dlg" style="display:none" onclick="if(event.target===this)closePreview()">
-  <div class="modal-box" style="width:720px">
-    <div class="modal-title"><i data-lucide="eye" class="icon-sm"></i>发布前预览</div>
-    <div id="preview-content" class="mb"></div>
-    <div class="modal-foot">
-      <button class="btn btn-ghost" onclick="closePreview()">返回修改</button>
-      <button class="btn btn-ghost" onclick="closePreview();savePost(true)"><i data-lucide="save" class="icon-sm"></i>存草稿</button>
-      <button class="btn btn-primary" onclick="closePreview();doPublish()"><i data-lucide="send" class="icon-sm"></i>确认发布</button>
-    </div>
-  </div>
-</div>
-
-<div id="ci-detail-modal" class="modal ci-detail-modal" style="display:none" onclick="if(event.target===this)closeCheckinDetail()">
-  <div class="modal-box" style="width:640px;max-width:95%" onclick="event.stopPropagation()">
-    <div class="modal-title"><i data-lucide="coffee" class="icon-sm"></i>生活动态</div>
-    <div id="ci-detail-body"></div>
-    <div class="modal-foot"><button class="btn btn-ghost" onclick="closeCheckinDetail()">关闭</button></div>
-  </div>
-</div>
-
-<div id="login-modal" class="modal" style="display:none" onclick="if(event.target===this)closeLogin()">
-  <div class="modal-box" style="width:360px;max-width:92vw" onclick="event.stopPropagation()">
-    <div class="modal-title"><i data-lucide="lock" class="icon-sm"></i>博主登录</div>
-    <div class="login-box">
-      <input type="password" id="login-pwd" placeholder="请输入博主密码" onkeydown="if(event.key==='Enter')doLogin()">
-      <div class="login-hint">仅限博主本人访问 · 密码错误将保持访客模式</div>
-    </div>
-    <div class="modal-foot">
-      <button class="btn btn-ghost" onclick="closeLogin()">取消</button>
-      <button class="btn btn-primary" onclick="doLogin()">登录</button>
-    </div>
-  </div>
-</div>
-
-<input type="file" id="img-input" accept="image/*" style="display:none">
-<input type="file" id="ci-img-input" accept="image/*" style="display:none" onchange="handleCiImg(event)">
-<input type="file" id="import-input" accept=".json" style="display:none" onchange="importData(event)">
-
-<nav><div class="ni">
-  <div class="logo"><span class="logo-dot"></span>cycyc</div>
-  <div class="nl">
-    <button class="on" onclick="goNav('home',this)" data-tip="技术文章"><i data-lucide="file-text" class="icon-sm"></i>技术</button>
-    <button onclick="goNav('life',this)" data-tip="生活打卡"><i data-lucide="coffee" class="icon-sm"></i>生活</button>
-    <button onclick="goNav('tags',this)" data-tip="按标签浏览"><i data-lucide="hash" class="icon-sm"></i>分类</button>
-    <button onclick="goNav('series',this)" data-tip="系列专栏"><i data-lucide="layers" class="icon-sm"></i>系列</button>
-    <button onclick="goNav('lab',this)" data-tip="实验性功能"><i data-lucide="flask-conical" class="icon-sm"></i>实验室</button>
-    <button onclick="goNav('about',this)" data-tip="关于博主"><i data-lucide="user" class="icon-sm"></i>关于</button>
-  </div>
-  <div class="nav-r">
-    <button class="icon-btn refresh-btn" id="refresh-btn" onclick="forceRefresh()" data-tip="刷新获取最新版本 / 文章 / 评论"><i data-lucide="refresh-cw" class="icon-sm"></i></button>
-    <button class="cmd-btn" onclick="openCmd()" data-tip="搜索 & 命令面板"><i data-lucide="search" class="icon-sm"></i>搜索<span class="kbd" id="cmd-kbd">⌘K</span></button>
-    <button class="cta-btn admin-only" onclick="goNav('write')" data-tip="开始写作"><i data-lucide="pencil" class="icon-sm"></i>写作<span class="kbd" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.8)">N</span></button>
-    <button class="icon-btn admin-only" id="draft-btn" onclick="openDraftModal()" data-tip="草稿仓库" style="display:none"><i data-lucide="file-text" class="icon-sm"></i><span id="draft-badge" style="position:absolute;top:-4px;right:-4px;background:#ef4444;color:#fff;font-size:9px;padding:1px 5px;border-radius:99px;font-weight:600"></span></button>
-    <button class="icon-btn admin-only" id="logout-btn" onclick="logout()" data-tip="退出登录" data-tip-left><i data-lucide="log-out" class="icon-sm"></i></button>
-    <button class="icon-btn visitor-only" id="login-btn" onclick="openLogin()" data-tip="博主登录" data-tip-left><i data-lucide="log-in" class="icon-sm"></i></button>
-    <button class="icon-btn" id="dark-btn" onclick="toggleDark()" data-tip="切换深色模式" data-tip-left><i data-lucide="moon" class="icon-sm"></i></button>
-  </div>
-</div></nav>
-
-<div class="wrap">
-<div id="pg-home" class="pg on">
-  <div id="onboard-slot"></div>
-  <div class="page-hd">
-    <div><div class="page-title">技术笔记</div><div class="page-sub">记录开发、算法与工程思考</div></div>
-    <select class="sort-sel" id="sort-sel" onchange="refreshHome()">
-      <option value="date">📅 最新</option><option value="date-asc">最早</option>
-      <option value="words">字数 ↓</option><option value="words-asc">字数 ↑</option>
-    </select>
-  </div>
-  <div class="list-bar"><div id="tagbar" class="tag-bar"></div></div>
-  <div id="sr-info"></div>
-  <div id="plist"></div>
-</div>
-
-<div id="pg-life" class="pg">
-  <div class="page-hd">
-    <div><div class="page-title">生活碎片</div><div class="page-sub">旅行、阅读与日常的即时记录</div></div>
-    <button class="btn btn-primary" onclick="toggleCiForm()"><i data-lucide="plus" class="icon-sm"></i><span id="ci-btn-text">打卡</span></button>
-  </div>
-  <div id="ci-form-wrap" style="display:none">
-    <div class="checkin-form">
-      <div class="cf-row">
-        <select id="cf-type"><option value="travel">🗺️ 旅行</option><option value="book">📖 读书</option><option value="mood">💭 心情</option></select>
-        <input id="cf-tags" placeholder="标签（逗号分隔）">
-      </div>
-      <textarea class="cf-textarea" id="cf-content" placeholder="记录这一刻…"></textarea>
-      <div class="cf-img-area" id="ci-drop" onclick="document.getElementById('ci-img-input').click()">
-        <img class="cf-img-preview" id="cf-img-preview">
-        <i data-lucide="image" class="icon-sm"></i><span id="cf-img-hint">点击或拖入图片（可选）</span>
-      </div>
-      <div class="mood-row">
-        <span class="mood-label">心情：</span>
-        <button class="mood-opt sel" onclick="pickMood('😊',this)">😊</button>
-        <button class="mood-opt" onclick="pickMood('🥰',this)">🥰</button>
-        <button class="mood-opt" onclick="pickMood('😌',this)">😌</button>
-        <button class="mood-opt" onclick="pickMood('🤔',this)">🤔</button>
-        <button class="mood-opt" onclick="pickMood('😴',this)">😴</button>
-        <button class="mood-opt" onclick="pickMood('😤',this)">😤</button>
-        <button class="mood-opt" onclick="pickMood('🥲',this)">🥲</button>
-      </div>
-      <div class="cf-footer">
-        <button class="btn btn-ghost" onclick="toggleCiForm()">取消</button>
-        <button class="btn btn-primary" onclick="submitCheckin()" id="ci-submit-btn">发布 ✓</button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>菜鱼菜鱼菜 · 技术笔记与生活碎片</title>
+    <meta name="description" content="记录 C++、Python、Go、Linux 与工程实践的技术笔记，以及旅行、读书和日常的生活碎片。" />
+    <meta name="author" content="cycyc" />
+    <meta name="theme-color" content="#5b5bd6" />
+    <link rel="canonical" href="https://cykx-ok.github.io/" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/json" title="站点内容" href="content/site.json" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="菜鱼菜鱼菜" />
+    <meta property="og:title" content="菜鱼菜鱼菜 · 技术笔记与生活碎片" />
+    <meta property="og:description" content="记录 C++、Python、Go、Linux 与工程实践的技术笔记，以及旅行、读书和日常的生活碎片。" />
+    <meta property="og:url" content="https://cykx-ok.github.io/" />
+    <meta property="og:image" content="https://cykx-ok.github.io/og-cover.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="菜鱼菜鱼菜 · 技术笔记与生活碎片" />
+    <meta name="twitter:description" content="记录 C++、Python、Go、Linux 与工程实践的技术笔记，以及旅行、读书和日常的生活碎片。" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": "菜鱼菜鱼菜",
+        "url": "https://cykx-ok.github.io/",
+        "description": "记录 C++、Python、Go、Linux 与工程实践的技术笔记，以及旅行、读书和日常的生活碎片。",
+        "author": { "@type": "Person", "name": "cycyc" }
+      }
+    </script>
+    <link rel="stylesheet" href="css/01-base.css" />
+    <link rel="stylesheet" href="css/02-components.css" />
+    <link rel="stylesheet" href="css/03-layout.css" />
+    <link rel="stylesheet" href="css/04-content.css" />
+    <link rel="stylesheet" href="css/05-lab.css" />
+    <link rel="stylesheet" href="css/06-editor.css" />
+    <link rel="stylesheet" href="css/07-overlays.css" />
+  </head>
+  <body>
+    <div id="wheel-menu">
+      <div class="wheel-container">
+        <div class="wheel-center">⚙️</div>
       </div>
     </div>
-  </div>
-  <div class="checkin-grid" id="checkin-grid"></div>
-</div>
 
-<div id="pg-tags" class="pg">
-  <div class="page-hd"><div><div class="page-title">分类</div><div class="page-sub">按主题浏览文章</div></div></div>
-  <div class="tags-grid" id="tags-grid"></div>
-</div>
+    <div id="update-bar">🎉 博客已更新！<button onclick="location.reload(true)">立即刷新</button><button onclick="this.parentElement.classList.remove('show')">稍后</button></div>
+    <div id="progress"></div>
+    <div id="toast-stack"></div>
+    <button id="btt" aria-label="返回顶部" data-tip="返回顶部" data-tip-left><i data-lucide="arrow-up"></i></button>
+    <button id="immersive-exit" onclick="exitImmersive()"><i data-lucide="minimize-2" class="icon-sm"></i>退出沉浸模式 <span class="kbd">F</span></button>
 
-<div id="pg-lab" class="pg">
-  <div class="lab-hero">
-    <div class="lab-hero-content">
-      <div class="lab-title">实验室</div>
-      <div class="lab-subtitle">生成艺术 · 视觉实验 · 轻量小游戏</div>
+    <div id="lightbox" onclick="closeLightbox()">
+      <button
+        class="lb-close"
+        onclick="
+          event.stopPropagation();
+          closeLightbox();
+        "
+      >
+        <i data-lucide="x"></i>
+      </button>
+      <img id="lb-img" src="" />
     </div>
-  </div>
-  <div class="lab-shell">
-    <div class="lab-list" id="lab-list"></div>
-    <div class="lab-stage" id="lab-stage">
-      <div class="lab-stage-inner" id="lab-stage-inner">
-        <div class="lab-placeholder">
-          <div class="lab-ph-icon">✦</div>
-          <div class="lab-ph-text">选择一个实验</div>
-          <div class="lab-ph-sub">悬停卡片预览，点击进入全屏体验</div>
+
+    <div id="cmd-palette" onclick="if (event.target === this) closeCmd();">
+      <div class="cmd-box">
+        <div class="cmd-input-wrap">
+          <i data-lucide="search"></i>
+          <input id="cmd-input" class="cmd-input" placeholder="搜索文章、执行命令…" onkeydown="handleCmdKey(event)" />
+          <span class="kbd">Esc</span>
+        </div>
+        <div class="cmd-results" id="cmd-results"></div>
+        <div class="cmd-footer">
+          <span><span class="kbd">↑</span><span class="kbd">↓</span> 选择</span>
+          <span><span class="kbd">⏎</span> 执行</span>
+          <span><span class="kbd">Esc</span> 关闭</span>
         </div>
       </div>
     </div>
-  </div>
-  <canvas id="lab-canvas"></canvas>
-  <button class="lab-close" onclick="stopLabEffect()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>退出</button>
-</div>
 
-<div id="pg-series" class="pg">
-  <div class="page-hd"><div><div class="page-title">系列专栏</div><div class="page-sub">成组的深度内容</div></div><button class="btn btn-primary admin-only" onclick="openSeriesModal()"><i data-lucide="plus" class="icon-sm"></i>创建系列</button></div>
-  <div class="series-list" id="slist"></div>
-</div>
+    <div id="slash-menu" class="block-add-menu"></div>
 
-<div id="pg-dash" class="pg">
-  <div class="page-hd"><div><div class="page-title">数据看板</div><div class="page-sub">博客成长轨迹</div></div></div>
-  <div class="dash-grid" id="dash-stats"></div>
-  <div class="chart-wrap">
-    <div class="chart-box"><div class="chart-title">📊 标签分布</div><div id="chart-tags"></div></div>
-    <div class="chart-box"><div class="chart-title">📅 每月发文</div><div id="chart-months"></div></div>
-  </div>
-</div>
-
-<div id="pg-write" class="pg">
-  <div class="page-hd">
-    <div><div class="page-title" id="write-title">写作</div><div class="page-sub" id="write-sub">点击空块按「/」唤起菜单 · 每个块可拖拽排序</div></div>
-  </div>
-  <div class="editor-shell">
-    <div class="editor-meta">
-      <input id="etitle" class="editor-meta-title" placeholder="无标题">
-      <div class="editor-meta-row">
-        <input type="text" id="etags" placeholder="# 标签（逗号分隔）">
-        <select id="eseries"><option value="">无系列</option></select>
-        <button class="mini-btn" onclick="openSeriesModal()" data-tip="管理系列"><i data-lucide="settings" class="icon-sm"></i></button>
-        <div class="cpick"><label>封面色</label><input type="color" id="ecolor" value="#6366f1"></div>
+    <div id="series-modal" class="modal" style="display: none">
+      <div class="modal-box" onclick="event.stopPropagation()">
+        <div class="modal-title"><i data-lucide="layers" class="icon-sm"></i>管理系列</div>
+        <div id="series-mgr-list"></div>
+        <div class="series-add-row">
+          <input type="text" id="new-series-name" placeholder="系列名称" class="series-input" />
+          <input type="text" id="new-series-desc" placeholder="简介（可选）" class="series-input" />
+          <button type="button" class="btn btn-primary" id="add-series-btn" style="white-space: nowrap">添加</button>
+        </div>
+        <div class="modal-foot"><button type="button" class="btn btn-ghost" onclick="closeSeriesModal()">完成</button></div>
       </div>
     </div>
-    <div class="blocks" id="blocks-area"></div>
-    <div class="block-add-bottom" onclick="addBlockAtEnd()">
-      <i data-lucide="plus" class="icon-sm"></i>
-      <span>添加新块</span>
-      <span class="kbd" style="margin-left:6px">/</span>
-    </div>
-    <div class="editor-footer">
-      <div class="ef-status">
-        <span id="wc">0 字</span>
-        <span class="autosave-indicator" id="autosave"><i data-lucide="check" class="icon-sm"></i>就绪</span>
-      </div>
-      <div class="ea">
-        <button class="btn btn-ghost" onclick="cancelWrite()">取消</button>
-        <button class="btn btn-ghost" onclick="savePost(true)" data-tip="保存为草稿"><i data-lucide="save" class="icon-sm"></i>草稿</button>
-        <button class="btn btn-ghost" onclick="openPreview()" data-tip="发布前预览"><i data-lucide="eye" class="icon-sm"></i>预览</button>
-        <button class="btn btn-primary" onclick="openPreview()"><i data-lucide="send" class="icon-sm"></i>发布 <span class="kbd" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.8)" id="publish-kbd">⌘⏎</span></button>
+
+    <div id="draft-modal" class="modal" style="display: none" onclick="if (event.target === this) closeDraftModal();">
+      <div class="modal-box" style="width: 600px">
+        <div class="modal-title"><i data-lucide="file-text" class="icon-sm"></i>草稿仓库</div>
+        <div id="draft-list-modal"></div>
+        <div class="modal-foot"><button class="btn btn-ghost" onclick="closeDraftModal()">关闭</button></div>
       </div>
     </div>
-  </div>
-</div>
 
-<div id="pg-about" class="pg about-wrap">
-  <div class="page-hd"><div><div class="page-title">关于</div></div></div>
-  <div class="abn"><i data-lucide="user" class="icon-lg"></i>// hello</div>
-  <div class="abb">你好！我是一名全栈开发者，热爱开源、算法与简洁的代码。这里有我的技术思考，也有生活的温度。</div>
-  <div class="sl">技术栈</div>
-  <div class="sk"><span>C++</span><span>Python</span><span>Go</span><span>Linux</span><span>Docker</span><span>PostgreSQL</span><span>Redis</span></div>
-  <div class="sl">链接</div>
-  <div class="lk">
-    <div><i data-lucide="github" class="icon-sm"></i>github.com/devlog</div>
-    <div><i data-lucide="twitter" class="icon-sm"></i>@devlog</div>
-    <div><i data-lucide="mail" class="icon-sm"></i>hello@devlog.dev</div>
-  </div>
-  <div class="sl admin-only" style="margin-top:32px">数据管理</div>
-  <div class="admin-only" style="display:flex;gap:8px;flex-wrap:wrap">
-    <button class="btn btn-ghost" onclick="exportData()" data-tip="下载 JSON 到「下载」文件夹"><i data-lucide="download" class="icon-sm"></i>导出数据</button>
-    <button class="btn btn-ghost" onclick="document.getElementById('import-input').click()" data-tip="从 JSON 恢复数据"><i data-lucide="upload" class="icon-sm"></i>导入数据</button>
-    <button class="btn btn-primary" onclick="exportPublicHTML()" data-tip="生成可上传到 GitHub Pages 的静态网站"><i data-lucide="globe" class="icon-sm"></i>导出公开版 HTML</button>
-  </div>
-  <div class="admin-only" style="margin-top:10px;font-size:12px;color:var(--text3);max-width:560px;line-height:1.6">
-    💡 <strong>导出公开版</strong>：生成一个独立 HTML 文件，包含所有已发布文章（草稿会被过滤）。访客看不到生活板块的编辑、看板的敏感数据、写作按钮。直接上传到 GitHub Pages / Vercel 就是你的公开博客。
-  </div>
-</div>
+    <div id="series-post-modal" class="modal" style="display: none" onclick="if (event.target === this) closeSeriesPostModal();">
+      <div class="modal-box" style="width: 560px" onclick="event.stopPropagation()">
+        <div class="modal-title"><i data-lucide="settings-2" class="icon-sm"></i><span id="sp-modal-title">管理系列</span></div>
+        <input type="hidden" id="sp-series-id" />
+        <div id="sp-list"></div>
+        <div class="modal-foot"><button class="btn btn-ghost" onclick="closeSeriesPostModal()">完成</button></div>
+      </div>
+    </div>
 
-<div id="pg-post" class="pg">
-  <button class="back" onclick="goBack()"><i data-lucide="arrow-left" class="icon-sm"></i>返回</button>
-  <div id="pdetail"></div>
-</div>
-</div>
+    <div id="preview-modal" class="modal preview-dlg" style="display: none" onclick="if (event.target === this) closePreview();">
+      <div class="modal-box" style="width: 720px">
+        <div class="modal-title"><i data-lucide="eye" class="icon-sm"></i>发布前预览</div>
+        <div id="preview-content" class="mb"></div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" onclick="closePreview()">返回修改</button>
+          <button
+            class="btn btn-ghost"
+            onclick="
+              closePreview();
+              savePost(true);
+            "
+          >
+            <i data-lucide="save" class="icon-sm"></i>存草稿
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="
+              closePreview();
+              doPublish();
+            "
+          >
+            <i data-lucide="send" class="icon-sm"></i>确认发布
+          </button>
+        </div>
+      </div>
+    </div>
 
-<!-- 脚本按依赖顺序加载（defer 保证执行顺序，且在所有 DOM 就绪后执行） -->
-<script defer src="js/00-compat.js"></script>
-<script defer src="js/01-data.js"></script>
-<script defer src="js/02-core.js"></script>
-<script defer src="js/03-storage.js"></script>
-<script defer src="js/04-auth.js"></script>
-<script defer src="js/05-checkins.js"></script>
-<script defer src="js/06-reader.js"></script>
-<script defer src="js/07-home.js"></script>
-<script defer src="js/08-lab.js"></script>
-<script defer src="js/09-post.js"></script>
-<script defer src="js/10-editor.js"></script>
-<script defer src="js/11-command.js"></script>
-<script defer src="js/12-export.js"></script>
-<script defer src="js/13-series.js"></script>
-<script defer src="js/14-nav.js"></script>
-<script defer src="js/15-app.js"></script>
-</body>
+    <div id="ci-detail-modal" class="modal ci-detail-modal" style="display: none" onclick="if (event.target === this) closeCheckinDetail();">
+      <div class="modal-box" style="width: 640px; max-width: 95%" onclick="event.stopPropagation()">
+        <div class="modal-title"><i data-lucide="coffee" class="icon-sm"></i>生活动态</div>
+        <div id="ci-detail-body"></div>
+        <div class="modal-foot"><button class="btn btn-ghost" onclick="closeCheckinDetail()">关闭</button></div>
+      </div>
+    </div>
+
+    <div id="login-modal" class="modal" style="display: none" onclick="if (event.target === this) closeLogin();">
+      <div class="modal-box" style="width: 360px; max-width: 92vw" onclick="event.stopPropagation()">
+        <div class="modal-title"><i data-lucide="lock" class="icon-sm"></i>博主登录</div>
+        <div class="login-box">
+          <input type="password" id="login-pwd" placeholder="请输入博主密码" onkeydown="if (event.key === 'Enter') doLogin();" />
+          <div class="login-hint">仅限博主本人访问 · 密码错误将保持访客模式</div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" onclick="closeLogin()">取消</button>
+          <button class="btn btn-primary" onclick="doLogin()">登录</button>
+        </div>
+      </div>
+    </div>
+
+    <input type="file" id="img-input" accept="image/*" style="display: none" />
+    <input type="file" id="ci-img-input" accept="image/*" style="display: none" onchange="handleCiImg(event)" />
+    <input type="file" id="import-input" accept=".json" style="display: none" onchange="importData(event)" />
+
+    <nav>
+      <div class="ni">
+        <div class="logo"><span class="logo-dot"></span>cycyc</div>
+        <div class="nl">
+          <button class="on" onclick="goNav('home', this)" data-tip="技术文章"><i data-lucide="file-text" class="icon-sm"></i>技术</button>
+          <button onclick="goNav('life', this)" data-tip="生活打卡"><i data-lucide="coffee" class="icon-sm"></i>生活</button>
+          <button onclick="goNav('tags', this)" data-tip="按标签浏览"><i data-lucide="hash" class="icon-sm"></i>分类</button>
+          <button onclick="goNav('series', this)" data-tip="系列专栏"><i data-lucide="layers" class="icon-sm"></i>系列</button>
+          <button onclick="goNav('lab', this)" data-tip="实验性功能"><i data-lucide="flask-conical" class="icon-sm"></i>实验室</button>
+          <button onclick="goNav('about', this)" data-tip="关于博主"><i data-lucide="user" class="icon-sm"></i>关于</button>
+        </div>
+        <div class="nav-r">
+          <button class="icon-btn refresh-btn" id="refresh-btn" onclick="forceRefresh()" data-tip="刷新获取最新版本 / 文章 / 评论"><i data-lucide="refresh-cw" class="icon-sm"></i></button>
+          <button class="cmd-btn" onclick="openCmd()" data-tip="搜索 & 命令面板"><i data-lucide="search" class="icon-sm"></i>搜索<span class="kbd" id="cmd-kbd">⌘K</span></button>
+          <button class="cta-btn admin-only" onclick="goNav('write')" data-tip="开始写作">
+            <i data-lucide="pencil" class="icon-sm"></i>写作<span class="kbd" style="background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.2); color: rgba(255, 255, 255, 0.8)"
+              >N</span
+            >
+          </button>
+          <button class="icon-btn admin-only" id="sync-btn" onclick="openSyncModal()" data-tip="同步到仓库"><i data-lucide="git-branch" class="icon-sm"></i></button>
+          <button class="icon-btn admin-only" id="draft-btn" onclick="openDraftModal()" data-tip="草稿仓库" style="display: none">
+            <i data-lucide="file-text" class="icon-sm"></i
+            ><span
+              id="draft-badge"
+              style="position: absolute; top: -4px; right: -4px; background: #ef4444; color: #fff; font-size: 9px; padding: 1px 5px; border-radius: 99px; font-weight: 600"
+            ></span>
+          </button>
+          <button class="icon-btn admin-only" id="logout-btn" onclick="logout()" data-tip="退出登录" data-tip-left><i data-lucide="log-out" class="icon-sm"></i></button>
+          <button class="icon-btn visitor-only" id="login-btn" onclick="openLogin()" data-tip="博主登录" data-tip-left><i data-lucide="log-in" class="icon-sm"></i></button>
+          <button class="icon-btn" id="dark-btn" onclick="toggleDark()" data-tip="切换深色模式" data-tip-left><i data-lucide="moon" class="icon-sm"></i></button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="wrap">
+      <div id="pg-home" class="pg on">
+        <div id="onboard-slot"></div>
+        <div class="page-hd">
+          <div>
+            <div class="page-title">技术笔记</div>
+            <div class="page-sub">记录开发、算法与工程思考</div>
+          </div>
+          <select class="sort-sel" id="sort-sel" onchange="refreshHome()">
+            <option value="date">📅 最新</option>
+            <option value="date-asc">最早</option>
+            <option value="words">字数 ↓</option>
+            <option value="words-asc">字数 ↑</option>
+          </select>
+        </div>
+        <div class="list-bar"><div id="tagbar" class="tag-bar"></div></div>
+        <div id="sr-info"></div>
+        <div id="plist"></div>
+      </div>
+
+      <div id="pg-life" class="pg">
+        <div class="page-hd">
+          <div>
+            <div class="page-title">生活碎片</div>
+            <div class="page-sub">旅行、阅读与日常的即时记录</div>
+          </div>
+          <button class="btn btn-primary" onclick="toggleCiForm()"><i data-lucide="plus" class="icon-sm"></i><span id="ci-btn-text">打卡</span></button>
+        </div>
+        <div id="ci-form-wrap" style="display: none">
+          <div class="checkin-form">
+            <div class="cf-row">
+              <select id="cf-type">
+                <option value="travel">🗺️ 旅行</option>
+                <option value="book">📖 读书</option>
+                <option value="mood">💭 心情</option>
+              </select>
+              <input id="cf-tags" placeholder="标签（逗号分隔）" />
+            </div>
+            <textarea class="cf-textarea" id="cf-content" placeholder="记录这一刻…"></textarea>
+            <div class="cf-img-area" id="ci-drop" onclick="document.getElementById('ci-img-input').click()">
+              <img class="cf-img-preview" id="cf-img-preview" />
+              <i data-lucide="image" class="icon-sm"></i><span id="cf-img-hint">点击或拖入图片（可选）</span>
+            </div>
+            <div class="mood-row">
+              <span class="mood-label">心情：</span>
+              <button class="mood-opt sel" onclick="pickMood('😊', this)">😊</button>
+              <button class="mood-opt" onclick="pickMood('🥰', this)">🥰</button>
+              <button class="mood-opt" onclick="pickMood('😌', this)">😌</button>
+              <button class="mood-opt" onclick="pickMood('🤔', this)">🤔</button>
+              <button class="mood-opt" onclick="pickMood('😴', this)">😴</button>
+              <button class="mood-opt" onclick="pickMood('😤', this)">😤</button>
+              <button class="mood-opt" onclick="pickMood('🥲', this)">🥲</button>
+            </div>
+            <div class="cf-footer">
+              <button class="btn btn-ghost" onclick="toggleCiForm()">取消</button>
+              <button class="btn btn-primary" onclick="submitCheckin()" id="ci-submit-btn">发布 ✓</button>
+            </div>
+          </div>
+        </div>
+        <div class="checkin-grid" id="checkin-grid"></div>
+      </div>
+
+      <div id="pg-tags" class="pg">
+        <div class="page-hd">
+          <div>
+            <div class="page-title">分类</div>
+            <div class="page-sub">按主题浏览文章</div>
+          </div>
+        </div>
+        <div class="tags-grid" id="tags-grid"></div>
+      </div>
+
+      <div id="pg-lab" class="pg">
+        <div class="lab-hero">
+          <div class="lab-hero-content">
+            <div class="lab-title">实验室</div>
+            <div class="lab-subtitle">生成艺术 · 视觉实验 · 轻量小游戏</div>
+          </div>
+        </div>
+        <div class="lab-shell">
+          <div class="lab-list" id="lab-list"></div>
+          <div class="lab-stage" id="lab-stage">
+            <div class="lab-stage-inner" id="lab-stage-inner">
+              <div class="lab-placeholder">
+                <div class="lab-ph-icon">✦</div>
+                <div class="lab-ph-text">选择一个实验</div>
+                <div class="lab-ph-sub">悬停卡片预览，点击进入全屏体验</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <canvas id="lab-canvas"></canvas>
+        <button class="lab-close" onclick="stopLabEffect()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" /></svg>退出
+        </button>
+      </div>
+
+      <div id="pg-series" class="pg">
+        <div class="page-hd">
+          <div>
+            <div class="page-title">系列专栏</div>
+            <div class="page-sub">成组的深度内容</div>
+          </div>
+          <button class="btn btn-primary admin-only" onclick="openSeriesModal()"><i data-lucide="plus" class="icon-sm"></i>创建系列</button>
+        </div>
+        <div class="series-list" id="slist"></div>
+      </div>
+
+      <div id="pg-dash" class="pg">
+        <div class="page-hd">
+          <div>
+            <div class="page-title">数据看板</div>
+            <div class="page-sub">博客成长轨迹</div>
+          </div>
+        </div>
+        <div class="dash-grid" id="dash-stats"></div>
+        <div class="chart-wrap">
+          <div class="chart-box">
+            <div class="chart-title">📊 标签分布</div>
+            <div id="chart-tags"></div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">📅 每月发文</div>
+            <div id="chart-months"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="pg-write" class="pg">
+        <div class="page-hd">
+          <div>
+            <div class="page-title" id="write-title">写作</div>
+            <div class="page-sub" id="write-sub">点击空块按「/」唤起菜单 · 每个块可拖拽排序</div>
+          </div>
+        </div>
+        <div class="editor-shell">
+          <div class="editor-meta">
+            <input id="etitle" class="editor-meta-title" placeholder="无标题" />
+            <div class="editor-meta-row">
+              <input type="text" id="etags" placeholder="# 标签（逗号分隔）" />
+              <select id="eseries">
+                <option value="">无系列</option>
+              </select>
+              <button class="mini-btn" onclick="openSeriesModal()" data-tip="管理系列"><i data-lucide="settings" class="icon-sm"></i></button>
+              <div class="cpick"><label>封面色</label><input type="color" id="ecolor" value="#6366f1" /></div>
+            </div>
+          </div>
+          <div class="blocks" id="blocks-area"></div>
+          <div class="block-add-bottom" onclick="addBlockAtEnd()">
+            <i data-lucide="plus" class="icon-sm"></i>
+            <span>添加新块</span>
+            <span class="kbd" style="margin-left: 6px">/</span>
+          </div>
+          <div class="editor-footer">
+            <div class="ef-status">
+              <span id="wc">0 字</span>
+              <span class="autosave-indicator" id="autosave"><i data-lucide="check" class="icon-sm"></i>就绪</span>
+            </div>
+            <div class="ea">
+              <button class="btn btn-ghost" onclick="cancelWrite()">取消</button>
+              <button class="btn btn-ghost" onclick="savePost(true)" data-tip="保存为草稿"><i data-lucide="save" class="icon-sm"></i>草稿</button>
+              <button class="btn btn-ghost" onclick="openPreview()" data-tip="发布前预览"><i data-lucide="eye" class="icon-sm"></i>预览</button>
+              <button class="btn btn-primary" onclick="openPreview()">
+                <i data-lucide="send" class="icon-sm"></i>发布
+                <span class="kbd" style="background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.2); color: rgba(255, 255, 255, 0.8)" id="publish-kbd">⌘⏎</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="pg-about" class="pg about-wrap">
+        <div class="page-hd">
+          <div><div class="page-title">关于</div></div>
+        </div>
+        <div class="abn"><i data-lucide="user" class="icon-lg"></i>// hello</div>
+        <div class="abb">你好！我是一名全栈开发者，热爱开源、算法与简洁的代码。这里有我的技术思考，也有生活的温度。</div>
+        <div class="sl">技术栈</div>
+        <div class="sk"><span>C++</span><span>Python</span><span>Go</span><span>Linux</span><span>Docker</span><span>PostgreSQL</span><span>Redis</span></div>
+        <div class="sl">链接</div>
+        <div class="lk">
+          <div><i data-lucide="github" class="icon-sm"></i>github.com/devlog</div>
+          <div><i data-lucide="twitter" class="icon-sm"></i>@devlog</div>
+          <div><i data-lucide="mail" class="icon-sm"></i>hello@devlog.dev</div>
+        </div>
+        <div class="sl admin-only" style="margin-top: 32px">数据管理</div>
+        <div class="admin-only" style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button class="btn btn-ghost" onclick="exportData()" data-tip="下载 JSON 到「下载」文件夹"><i data-lucide="download" class="icon-sm"></i>导出数据</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('import-input').click()" data-tip="从 JSON 恢复数据"><i data-lucide="upload" class="icon-sm"></i>导入数据</button>
+          <button class="btn btn-primary" onclick="exportPublicHTML()" data-tip="生成可上传到 GitHub Pages 的静态网站"><i data-lucide="globe" class="icon-sm"></i>导出公开版 HTML</button>
+        </div>
+        <div class="admin-only" style="margin-top: 10px; font-size: 12px; color: var(--text3); max-width: 560px; line-height: 1.6">
+          💡 <strong>导出公开版</strong>：生成一个独立 HTML 文件，包含所有已发布文章（草稿会被过滤）。访客看不到生活板块的编辑、看板的敏感数据、写作按钮。直接上传到 GitHub Pages / Vercel
+          就是你的公开博客。
+        </div>
+      </div>
+
+      <div id="pg-post" class="pg">
+        <button class="back" onclick="goBack()"><i data-lucide="arrow-left" class="icon-sm"></i>返回</button>
+        <div id="pdetail"></div>
+      </div>
+    </div>
+
+    <!-- 脚本按依赖顺序加载（defer 保证执行顺序，且在所有 DOM 就绪后执行）
+     08-lab.js 不在这里：那 51KB 的实验室代码在第一次点进「实验室」时才下载 -->
+    <script defer src="js/00-boot.js"></script>
+    <script defer src="js/00-libs.js"></script>
+    <script defer src="js/01-data.js"></script>
+    <script defer src="js/02-core.js"></script>
+    <script defer src="js/03-storage.js"></script>
+    <script defer src="js/04-auth.js"></script>
+    <script defer src="js/05-checkins.js"></script>
+    <script defer src="js/06-reader.js"></script>
+    <script defer src="js/07-home.js"></script>
+    <script defer src="js/09-post.js"></script>
+    <script defer src="js/10-editor.js"></script>
+    <script defer src="js/11-command.js"></script>
+    <script defer src="js/12-export.js"></script>
+    <script defer src="js/13-series.js"></script>
+    <script defer src="js/14-nav.js"></script>
+    <script defer src="js/15-app.js"></script>
+    <script defer src="js/16-sync.js"></script>
+  </body>
 </html>
