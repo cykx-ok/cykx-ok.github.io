@@ -1,0 +1,75 @@
+/* ═══ Login System ═══ */
+function openLogin(){
+  document.getElementById('login-modal').style.display='flex';
+  document.getElementById('login-pwd').value='';
+  setTimeout(function(){document.getElementById('login-pwd').focus();},100);
+}
+function closeLogin(){
+  document.getElementById('login-modal').style.display='none';
+}
+function doLogin(){
+  var pwd=document.getElementById('login-pwd').value;
+  if(pwd===OWNER_PASSWORD){
+    isVisitorMode=false;
+    document.body.classList.remove('visitor');
+    try{localStorage.setItem('owner_session',String(Date.now()));}catch(e){}
+    closeLogin();
+    updateLoginUI();
+    toast('👋 欢迎回来，博主！','ok');
+  }else{
+    toast('密码错误','err');
+    document.getElementById('login-pwd').value='';
+    document.getElementById('login-pwd').focus();
+  }
+}
+function logout(){
+  isVisitorMode=true;
+  document.body.classList.add('visitor');
+  try{localStorage.removeItem('owner_session');}catch(e){}
+  updateLoginUI();
+  goNav('home');
+  toast('已退出登录','ok');
+}
+function updateLoginUI(){
+  // 更新打卡按钮文本
+  var ciBtnText=document.getElementById('ci-btn-text');
+  if(ciBtnText)ciBtnText.textContent='打卡';
+  // 刷新图标
+  refreshIcons();
+}
+
+/* ═══ Visitor mode (核心新功能) ═══ */
+function toggleMode(){
+  // 点击眼睛图标 = 退出登录
+  logout();
+}
+
+/* ═══ Dark mode ═══ */
+function toggleDark(){
+  isDark=!isDark;
+  document.documentElement.className=isDark?'dark':'';
+  var i=document.getElementById('dark-btn').querySelector('[data-lucide]');
+  if(i){i.setAttribute('data-lucide',isDark?'sun':'moon');refreshIcons();}
+  savePrefs();
+}
+
+/* ═══ Img upload ═══ */
+async function processImgFile(file,callback){
+  if(!file||!file.type||!file.type.startsWith('image/')){toast('请选择图片','err');return;}
+  try{
+    toast('压缩中…');
+    var b64=await compressImg(file,1200,0.82);
+    callback(b64);
+  }catch(err){toast('处理失败','err');}
+}
+async function handleCiImg(e){
+  var f=e.target.files[0];
+  await processImgFile(f,function(b64){
+    ciImg=b64;
+    var p=document.getElementById('cf-img-preview');p.src=b64;p.style.display='block';
+    document.getElementById('cf-img-hint').style.display='none';
+    toast('图片已就绪','ok');
+  });
+  e.target.value='';
+}
+
