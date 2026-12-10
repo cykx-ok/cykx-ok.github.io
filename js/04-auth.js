@@ -22,6 +22,7 @@ async function doLogin() {
     toast('👋 欢迎回来，博主！', 'ok');
     // 如果本地有未同步的工作副本，登录后直接接管
     var work = await readWorkCopy();
+    if (!work) work = await adoptLegacyCopy(); // 老用户：浏览器里还留着整站旧数据
     if (work) {
       usingLocalCopy = true;
       applyContentBundle(work);
