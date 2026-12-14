@@ -73,7 +73,7 @@
   {
    "repo": "interview-board-mac",
    "name": "菜鱼面试小助手",
-   "description": "Caiyu Interview · 菜鱼面试小助手 — 本地优先的面试记录看板，macOS / iOS / Android 三端 | Local-first interview tracker for macOS, iOS and Android. Offline, no account.",
+   "description": "Caiyu Interview · 菜鱼面试小助手 — 本地优先的面试记录看板，macOS / iOS / Android 三端同源。1.5 手机端推倒重做：底部五页签、发丝分隔的扁平列表、极简 30dp 一行一屏 24 场。 | Local-first interview tracker for macOS, iOS and Android, sharing one HTML. 1.5 rebuilds the phone UI: five-tab bottom bar, hairline-flat list, 30dp minimal rows — 24 interviews per screen.",
    "url": "https://github.com/cykx-ok/interview-board-mac",
    "cover": "screenshots/interview-board-mac.jpg",
    "stars": 0,
