@@ -1267,3 +1267,19 @@ body.visitor #ci-form-wrap {
   margin-bottom: 22px;
   color: var(--accent);
 }
+
+/* 画廊：统一卡片媒体高度，竖版截图不再把整排撑高 */
+.mb .gal-card img {
+  height: 320px;
+  object-fit: contain;
+  background: var(--bg3);
+}
+@media (min-width: 720px) {
+  .mb .gal-card img {
+    height: 360px;
+  }
+}
+.mb .gal.tall .gal-card img {
+  height: 560px;
+  object-fit: cover;
+}
