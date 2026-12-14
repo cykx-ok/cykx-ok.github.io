@@ -7,7 +7,7 @@ const run = promisify(execFile);
 
 const output = new URL('../content/projects.json', import.meta.url);
 const sources = [
-  ['calendar_helper', '菜鱼日历小助手', 13, 'hero-three.jpg'],
+  ['calendar_helper', '菜鱼日历小助手', 9, 'hero-three.jpg'],
   ['interview-board-mac', '菜鱼面试小助手', 11, '01-看板.jpg'],
   ['photo-index', '菜鱼照片小助手', 7, 'caiyu-grid.jpg'],
   ['cykx-ok.github.io', '菜鱼博客', 8],
@@ -66,26 +66,6 @@ async function releasesFor(repo) {
   return [latest, ...previous.slice(0, 4)].map(releaseRecord);
 }
 
-async function introFor(repo) {
-  try {
-    const response = await fetch(
-      `https://raw.githubusercontent.com/cykx-ok/${repo}/main/content/intro.json`,
-      { cache: 'no-store', signal: AbortSignal.timeout(15000) },
-    );
-    if (!response.ok) return null;
-    const data = await response.json();
-    if (!data.tagline || !Array.isArray(data.bullets) || !data.bullets.length) return null;
-    return {
-      tagline: String(data.tagline),
-      bullets: data.bullets.map(item => ({ head: String(item.head ?? ''), body: String(item.body ?? '') })),
-      note: String(data.note ?? ''),
-      chips: Array.isArray(data.chips) ? data.chips.map(String) : [],
-    };
-  } catch {
-    return null;
-  }
-}
-
 async function projectFor(repo, name, postId, cover) {
   const data = await request(repo);
   if (data.full_name !== `cykx-ok/${repo}` || data.private !== false || !data.html_url ||
@@ -104,7 +84,6 @@ async function projectFor(repo, name, postId, cover) {
     license: data.license?.spdx_id ?? null,
     updatedAt: date(data.updated_at),
     postId,
-    intro: await introFor(repo),
     releases: await releasesFor(repo),
   };
 }

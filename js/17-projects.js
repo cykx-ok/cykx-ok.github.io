@@ -57,14 +57,9 @@ function articleFor(project) {
 
 // 项目的一句话介绍直接取文章首段，保证「项目介绍 = 文章介绍」只有一份
 function projectIntro(project) {
-  if (project.intro && project.intro.tagline) {
-    var lead = project.intro.tagline;
-    return escText(lead.length > 64 ? lead.slice(0, 64) + '…' : lead);
-  }
   var article = articleFor(project);
   if (article) {
-    var paras = (article.blocks || []).filter(function (block) { return block.type === 'p'; });
-    var first = paras.find(function (block) { return !/^\*\*[^*]+\*\*$/.test(block.content); }) || paras[0];
+    var first = (article.blocks || []).find(function (block) { return block.type === 'p'; });
     if (first) {
       var text = stripInline(first.content);
       return escText(text.length > 64 ? text.slice(0, 64) + '…' : text);
@@ -137,45 +132,6 @@ function notePromo(article) {
     '</span></a>';
 }
 
-function projectPosts(project) {
-  var ids = Array.isArray(project.posts) && project.posts.length ? project.posts : [project.postId];
-  return ids.map(function (id) {
-    return posts.find(function (post) { return post.id === id && !post.draft; });
-  }).filter(Boolean);
-}
-
-function projectNotes(project) {
-  var list = projectPosts(project);
-  if (!list.length) return '';
-  return '<div class="p-notes"><div class="p-notes-head"><h3>拆开看</h3>' +
-    '<span>' + list.length + ' 篇 · 图多字少</span></div><div class="p-note-track">' +
-    list.map(function (article, i) {
-      var cover = article.cover || project.cover;
-      var teaser = excerptFromBlocks(article.blocks || []).replace(/\s+/g, ' ').trim();
-      if (teaser.length > 62) teaser = teaser.slice(0, 62) + '…';
-      return '<a class="p-note" href="' + postUrl(article.id) + '" onclick="handlePostLink(event,' + article.id + ')">' +
-        '<span class="p-note-cover"><img loading="lazy" src="' + esc(cover) + '" alt="" />' +
-        (i === 0 ? '<em>先看这篇</em>' : '') + '</span>' +
-        '<span class="p-note-copy"><strong>' + escText(article.title) + '</strong>' +
-        '<span>' + escText(teaser) + '</span></span></a>';
-    }).join('') + '</div></div>';
-}
-
-function projectIntroBody(project, article) {
-  var intro = project.intro;
-  var bullets = (intro.bullets || []).map(function (item) {
-    return '<li><strong>' + escText(item.head) + '</strong>' + (item.head && item.body ? '：' : '') +
-      escText(item.body) + '</li>';
-  }).join('');
-  var chips = (intro.chips || []).map(function (chip) {
-    return '<span>' + escText(chip) + '</span>';
-  }).join('');
-  return '<p class="intro-lead">' + escText(intro.tagline) + '</p>' +
-    '<ul class="intro-list">' + bullets + '</ul>' +
-    (intro.note ? '<p class="intro-note">' + escText(intro.note) + '</p>' : '') +
-    (chips ? '<div class="intro-chips">' + chips + '</div>' : '');
-}
-
 function projectDetail(project) {
   var release = project.releases[0];
   var article = articleFor(project);
@@ -184,11 +140,9 @@ function projectDetail(project) {
         return /\.(apk|dmg|zip|ipa|pkg|exe|gz)$/i.test(asset.name);
       })
     : [];
-  var body = project.intro
-    ? projectIntroBody(project, article)
-    : article
-      ? renderBlocksHTML(article.blocks || [])
-      : '<p>' + projectIntro(project) + '</p>';
+  var body = article
+    ? renderBlocksHTML(article.blocks || [])
+    : '<p>' + projectIntro(project) + '</p>';
   return (
     '<button class="back" onclick="goNav(\'projects\')">← 全部项目</button>' +
     '<div class="project-detail"><div><h1 class="page-title">' + escText(project.name) + '</h1>' +
@@ -202,7 +156,6 @@ function projectDetail(project) {
       return '<span>#' + escText(topic) + '</span>';
     }).join('') + '</div>' +
     '<div class="mb project-article">' + body + '</div>' +
-    (project.intro ? projectNotes(project) : '') +
     (downloads.length
       ? '<div class="project-downloads"><h3>下载 ' + escText(release.tag) + '</h3>' +
         downloads.map(function (asset) {

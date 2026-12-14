@@ -2,7 +2,7 @@
 <html lang="zh-CN" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="blog-build" content="405fca7bedd8" />
+    <meta name="blog-build" content="48bc733129e8" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
@@ -21,7 +21,7 @@
       } catch {}
     </script>
     <link rel="canonical" href="https://cykx-ok.github.io/posts/9/" />
-    <link rel="icon" href="favicon.svg?v=405fca7bedd8" type="image/svg+xml" />
+    <link rel="icon" href="favicon.svg?v=48bc733129e8" type="image/svg+xml" />
     <link rel="alternate" type="application/json" title="站点内容" href="content/site.json" />
     <link rel="alternate" type="application/rss+xml" title="菜鱼博客 · 最新文章" href="feed.xml" />
     <meta property="og:type" content="article" />
@@ -34,16 +34,16 @@
     <meta name="twitter:title" content="三端一起发：菜鱼日历小助手 v3.0" />
     <meta name="twitter:description" content="上一篇写日历小帮手的时候，版本号还是 2.5，只有 Mac 和 Android 两个安装包。发完那天我自己用了一整天，发现两件小事：卡片终于能选「总在最前 / 总在最后」了，但这个选项只在桌面电脑上有意义；出门之后，这件事就断了——iPhone 上没有这个 app。" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"三端一起发：菜鱼日历小助手 v3.0","url":"https://cykx-ok.github.io/posts/9/","mainEntityOfPage":"https://cykx-ok.github.io/posts/9/","description":"上一篇写日历小帮手的时候，版本号还是 2.5，只有 Mac 和 Android 两个安装包。发完那天我自己用了一整天，发现两件小事：卡片终于能选「总在最前 / 总在最后」了，但这个选项只在桌面电脑上有意义；出门之后，这件事就断了——iPhone 上没有这个 app。","datePublished":"2026-12-14","dateModified":"2026-12-14T20:55:00+08:00","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["开源项目","iOS","Swift","macOS"]}</script>
-    <link rel="stylesheet" href="css/01-base.css?v=405fca7bedd8" />
-    <link rel="stylesheet" href="css/02-components.css?v=405fca7bedd8" />
-    <link rel="stylesheet" href="css/03-layout.css?v=405fca7bedd8" />
-    <link rel="stylesheet" href="css/04-content.css?v=405fca7bedd8" />
-    <link rel="stylesheet" href="css/05-lab.css?v=405fca7bedd8" />
-    <link rel="stylesheet" href="css/06-editor.css?v=405fca7bedd8" />
-    <link rel="stylesheet" href="css/07-overlays.css?v=405fca7bedd8" />
-    <link rel="stylesheet" href="css/08-journal.css?v=405fca7bedd8" />
-    <link rel="stylesheet" href="css/09-projects.css?v=405fca7bedd8" />
-    <link rel="stylesheet" href="css/10-bilingual.css?v=405fca7bedd8" />
+    <link rel="stylesheet" href="css/01-base.css?v=48bc733129e8" />
+    <link rel="stylesheet" href="css/02-components.css?v=48bc733129e8" />
+    <link rel="stylesheet" href="css/03-layout.css?v=48bc733129e8" />
+    <link rel="stylesheet" href="css/04-content.css?v=48bc733129e8" />
+    <link rel="stylesheet" href="css/05-lab.css?v=48bc733129e8" />
+    <link rel="stylesheet" href="css/06-editor.css?v=48bc733129e8" />
+    <link rel="stylesheet" href="css/07-overlays.css?v=48bc733129e8" />
+    <link rel="stylesheet" href="css/08-journal.css?v=48bc733129e8" />
+    <link rel="stylesheet" href="css/09-projects.css?v=48bc733129e8" />
+    <link rel="stylesheet" href="css/10-bilingual.css?v=48bc733129e8" />
   </head>
   <body class="visitor">
     <div id="wheel-menu">
@@ -180,7 +180,7 @@
     <nav>
       <div class="ni">
         <button class="logo" aria-label="回到博客首页" onclick="goNav('home')">
-          <img src="favicon.svg?v=405fca7bedd8" width="30" height="30" alt="" />菜鱼博客
+          <img src="favicon.svg?v=48bc733129e8" width="30" height="30" alt="" />菜鱼博客
         </button>
         <div class="nl">
           <button class="on" data-page="home" aria-current="page" onclick="goNav('home')">首页</button>
@@ -392,38 +392,28 @@
       </div>
 
       <div id="pg-lab" class="pg">
-        <div class="lab-head">
-          <div class="lab-kicker"><span class="lab-pulse"></span>LAB · 07 EXPERIMENTS</div>
-          <h1 class="lab-title">实验室</h1>
-          <p class="lab-sub">
-            只做浏览器今年才稳定的东西：GPU 合成、弹簧物理、可变字体、滚动时间线、视图转场。零依赖，点开就能玩。
-          </p>
-          <div class="lab-chips">
-            <span>Canvas 2D</span><span>Spring Physics</span><span>Variable Fonts</span><span>scroll-timeline</span><span>View Transitions</span>
+        <div class="lab-hero">
+          <div class="lab-hero-content">
+            <div class="lab-title">实验室</div>
+            <div class="lab-subtitle">生成艺术 · 视觉实验 · 轻量小游戏</div>
           </div>
-          <p class="lab-hint">指针移到卡片上就开始跑，点开可以进全屏调参数。</p>
         </div>
-        <div class="lab-grid" id="lab-list"></div>
-        <div class="lab-overlay" id="lab-overlay" aria-hidden="true">
-          <div class="lab-ov-bar">
-            <div class="lab-ov-meta">
-              <span class="lab-ov-kind" id="lab-ov-kind">CANVAS</span>
-              <div>
-                <h2 id="lab-ov-title">实验</h2>
-                <p id="lab-ov-sub">—</p>
+        <div class="lab-shell">
+          <div class="lab-list" id="lab-list"></div>
+          <div class="lab-stage" id="lab-stage">
+            <div class="lab-stage-inner" id="lab-stage-inner">
+              <div class="lab-placeholder">
+                <div class="lab-ph-icon">✦</div>
+                <div class="lab-ph-text">选择一个实验</div>
+                <div class="lab-ph-sub">悬停卡片预览，点击进入全屏体验</div>
               </div>
             </div>
-            <div class="lab-ov-actions">
-              <button class="lab-btn" id="lab-ov-reset">重置</button>
-              <button class="lab-btn lab-btn-ghost" id="lab-ov-close">退出 · ESC</button>
-            </div>
-          </div>
-          <div class="lab-ov-stage" id="lab-ov-stage"></div>
-          <div class="lab-ov-foot">
-            <div class="lab-ov-controls" id="lab-ov-controls"></div>
-            <p class="lab-ov-tech" id="lab-ov-tech"></p>
           </div>
         </div>
+        <canvas id="lab-canvas"></canvas>
+        <button class="lab-close" onclick="stopLabEffect()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" /></svg>退出
+        </button>
       </div>
 
       <div id="pg-series" class="pg">
@@ -590,23 +580,23 @@ bash ios/build.sh</code></pre>
 
     <!-- 脚本按依赖顺序加载（defer 保证执行顺序，且在所有 DOM 就绪后执行）
      08-lab.js 不在这里：那 51KB 的实验室代码在第一次点进「实验室」时才下载 -->
-    <script defer src="js/00-boot.js?v=405fca7bedd8"></script>
-    <script defer src="js/00-libs.js?v=405fca7bedd8"></script>
-    <script defer src="js/01-data.js?v=405fca7bedd8"></script>
-    <script defer src="js/02-core.js?v=405fca7bedd8"></script>
-    <script defer src="js/03-storage.js?v=405fca7bedd8"></script>
-    <script defer src="js/04-auth.js?v=405fca7bedd8"></script>
-    <script defer src="js/05-checkins.js?v=405fca7bedd8"></script>
-    <script defer src="js/06-reader.js?v=405fca7bedd8"></script>
-    <script defer src="js/07-home.js?v=405fca7bedd8"></script>
-    <script defer src="js/09-post.js?v=405fca7bedd8"></script>
-    <script defer src="js/10-editor.js?v=405fca7bedd8"></script>
-    <script defer src="js/11-command.js?v=405fca7bedd8"></script>
-    <script defer src="js/12-export.js?v=405fca7bedd8"></script>
-    <script defer src="js/13-series.js?v=405fca7bedd8"></script>
-    <script defer src="js/14-nav.js?v=405fca7bedd8"></script>
-    <script defer src="js/17-projects.js?v=405fca7bedd8"></script>
-    <script defer src="js/15-app.js?v=405fca7bedd8"></script>
-    <script defer src="js/16-sync.js?v=405fca7bedd8"></script>
+    <script defer src="js/00-boot.js?v=48bc733129e8"></script>
+    <script defer src="js/00-libs.js?v=48bc733129e8"></script>
+    <script defer src="js/01-data.js?v=48bc733129e8"></script>
+    <script defer src="js/02-core.js?v=48bc733129e8"></script>
+    <script defer src="js/03-storage.js?v=48bc733129e8"></script>
+    <script defer src="js/04-auth.js?v=48bc733129e8"></script>
+    <script defer src="js/05-checkins.js?v=48bc733129e8"></script>
+    <script defer src="js/06-reader.js?v=48bc733129e8"></script>
+    <script defer src="js/07-home.js?v=48bc733129e8"></script>
+    <script defer src="js/09-post.js?v=48bc733129e8"></script>
+    <script defer src="js/10-editor.js?v=48bc733129e8"></script>
+    <script defer src="js/11-command.js?v=48bc733129e8"></script>
+    <script defer src="js/12-export.js?v=48bc733129e8"></script>
+    <script defer src="js/13-series.js?v=48bc733129e8"></script>
+    <script defer src="js/14-nav.js?v=48bc733129e8"></script>
+    <script defer src="js/17-projects.js?v=48bc733129e8"></script>
+    <script defer src="js/15-app.js?v=48bc733129e8"></script>
+    <script defer src="js/16-sync.js?v=48bc733129e8"></script>
   </body>
 </html>
