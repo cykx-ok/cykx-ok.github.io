@@ -81,6 +81,17 @@ function sortPosts(list) {
   }
   return arr;
 }
+function postThumb(post) {
+  if (post.cover) return '<div class="pi-thumb"><img loading="lazy" decoding="async" src="' + esc(post.cover) + '" alt=""></div>';
+  var imgs = (post.blocks || []).filter(function (b) {
+    return b.type === 'image' && b.src;
+  });
+  var pick = imgs.filter(function (b) {
+    return !/\.gif$/i.test(b.src);
+  })[0] || imgs[0];
+  if (!pick) return '';
+  return '<div class="pi-thumb"><img loading="lazy" decoding="async" src="' + esc(pick.src) + '" alt=""></div>';
+}
 function renderHome(list, searchQ) {
   updateCollectionCounts();
   // 更新草稿按钮显示
@@ -127,6 +138,7 @@ function renderHome(list, searchQ) {
         ')">' +
         '<time class="issue-date" datetime="' + p.date + '"><strong>' + p.date.slice(5).replace('-', '.') +
         '</strong>' + p.date.slice(0, 4) + '</time>' +
+        postThumb(p) +
         '<div class="pi-body">' +
         '<div class="pm">' +
         (p.pinned && document.body.classList.contains('articles-only') ? '<span class="pin-i">置顶</span>' : '') +

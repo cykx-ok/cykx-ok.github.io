@@ -19,11 +19,15 @@ function inline(text) {
     });
 }
 
-function renderBlock({ type, content, rows, src, alt }, index, blocks) {
+function renderBlock({ type, content, rows, src, alt, caption, wide, portrait }, index, blocks) {
   const text = escapeText(content);
   switch (type) {
     case 'hr': return '<hr>';
-    case 'image': return `<img src="${escapeText(src)}" alt="${escapeText(alt)}">`;
+    case 'image': {
+      const fig = `<img loading="lazy" decoding="async" src="${escapeText(src)}" alt="${escapeText(alt)}">` +
+        (caption ? `<figcaption>${inline(caption)}</figcaption>` : '');
+      return `<figure class="fig${wide ? ' fig-wide' : ''}${portrait ? ' fig-portrait' : ''}">${fig}</figure>`;
+    }
     case 'quote': return `<blockquote>${inline(content)}</blockquote>`;
     case 'p': return `<p>${inline(content)}</p>`;
     case 'ul':

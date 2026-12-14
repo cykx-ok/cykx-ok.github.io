@@ -188,7 +188,17 @@ function renderBlocksHTML(blocks) {
         escText(b.content) +
         '</div></div>';
     } else if (b.type === 'image') {
-      html += '<img src="' + b.src + '" alt="" onclick="openLightbox(this.src)">';
+      html +=
+        '<figure class="fig' +
+        (b.wide ? ' fig-wide' : '') +
+        (b.portrait ? ' fig-portrait' : '') +
+        '"><img loading="lazy" decoding="async" src="' +
+        escText(b.src || '') +
+        '" alt="' +
+        escText(b.alt || '') +
+        '" onclick="openLightbox(this.src)">' +
+        (b.caption ? '<figcaption>' + inlineMd(b.caption) + '</figcaption>' : '') +
+        '</figure>';
     } else if (b.type === 'table') {
       html += '<div class="table-scroll"><table>';
       (b.rows || []).forEach(function (row, i) {

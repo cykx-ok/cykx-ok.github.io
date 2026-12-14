@@ -91,9 +91,16 @@ export function markdownToBlocks(md) {
       continue;
     }
 
-    // 图片
-    const img = line.match(/^!\[[^\]]*\]\(([^)]+)\)\s*$/);
-    if (img) { push({ type: 'image', src: img[1] }); i++; continue; }
+    // 图片：![说明](/path/xx.jpg "图注")  图注可省略
+    const img = line.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$/);
+    if (img) {
+      const block = { type: 'image', src: img[2] };
+      if (img[1]) block.alt = img[1];
+      if (img[3]) block.caption = img[3];
+      push(block);
+      i++;
+      continue;
+    }
 
     // 无序 / 有序列表：逐条成块，和编辑器一致
     if (/^[-*]\s+/.test(line)) { push({ type: 'ul', content: line.replace(/^[-*]\s+/, '') }); i++; continue; }

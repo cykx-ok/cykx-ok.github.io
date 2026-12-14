@@ -65,6 +65,47 @@
 .mb img:hover {
   transform: scale(1.01);
 }
+.mb figure.fig {
+  margin: 26px 0;
+}
+.mb figure.fig img {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.16);
+}
+[data-theme='light'] .mb figure.fig img,
+html:not(.dark) .mb figure.fig img {
+  box-shadow: 0 8px 26px rgba(16, 40, 60, 0.1);
+}
+.mb figure.fig figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text4);
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+.mb figure.fig-wide {
+  margin-left: -24px;
+  margin-right: -24px;
+}
+.mb figure.fig-portrait {
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-width: 720px) {
+  .mb figure.fig-wide {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .mb figure.fig-portrait {
+    max-width: 100%;
+  }
+}
 .mb hr {
   border: none;
   border-top: 1px solid var(--border);

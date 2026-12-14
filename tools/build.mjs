@@ -37,6 +37,10 @@ function validate(data) {
     (p.blocks || []).forEach((b, j) => {
       if (!b || !BLOCK_TYPES.has(b.type)) problems.push(`${at} blocks[${j}] 类型不认识: ${b && b.type}`);
       if (b && b.type === 'table' && !Array.isArray(b.rows)) problems.push(`${at} blocks[${j}] table 缺少 rows`);
+      if (b && b.type === 'image') {
+        if (!b.src) problems.push(`${at} blocks[${j}] image 缺少 src`);
+        else if (b.src.startsWith('/') && !existsSync(path.join(ROOT, b.src))) problems.push(`${at} blocks[${j}] 图片不存在：${b.src}`);
+      }
     });
     if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date || '') || !Number.isFinite(Date.parse(p.date)) || new Date(p.date).toISOString().slice(0, 10) !== p.date) problems.push(`${at} 日期格式应为 YYYY-MM-DD`);
   });
