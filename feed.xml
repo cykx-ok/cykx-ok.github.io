@@ -7,6 +7,20 @@
     <description>技术笔记与生活碎片</description>
     <language>zh-CN</language>
     <item>
+      <title>菜鱼日历小助手</title>
+      <link>https://cykx-ok.github.io/posts/13/</link>
+      <guid isPermaLink="true">https://cykx-ok.github.io/posts/13/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>macOS 原生菜单栏日历 · Android 桌面小组件 · iPhone 应用</description>
+    </item>
+    <item>
+      <title>提醒、生日、组件：一张桌面卡装下所有特殊日子</title>
+      <link>https://cykx-ok.github.io/posts/14/</link>
+      <guid isPermaLink="true">https://cykx-ok.github.io/posts/14/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>菜单栏里一眼看到今天，桌面上留一张卡，生日和纪念日按「还有几天」排好。这是 3.1 的样子。</description>
+    </item>
+    <item>
       <title>给农历生日做一张桌面卡片：菜鱼日历小帮手 v2.5</title>
       <link>https://cykx-ok.github.io/posts/5/</link>
       <guid isPermaLink="true">https://cykx-ok.github.io/posts/5/</guid>
@@ -54,20 +68,6 @@
       <guid isPermaLink="true">https://cykx-ok.github.io/posts/12/</guid>
       <pubDate>Mon, 14 Dec 2026 15:20:00 GMT</pubDate>
       <description>界面只有一份（Flutter），但读相册这件事，三个系统给的答案完全不一样。所以三端各写各的壳，共用同一个索引格式。</description>
-    </item>
-    <item>
-      <title>菜鱼日历小助手</title>
-      <link>https://cykx-ok.github.io/posts/13/</link>
-      <guid isPermaLink="true">https://cykx-ok.github.io/posts/13/</guid>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-      <description>macOS 原生菜单栏日历 · Android 桌面小组件 · iPhone 应用</description>
-    </item>
-    <item>
-      <title>提醒、生日、组件：一张桌面卡装下所有特殊日子</title>
-      <link>https://cykx-ok.github.io/posts/14/</link>
-      <guid isPermaLink="true">https://cykx-ok.github.io/posts/14/</guid>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-      <description>菜单栏里一眼看到今天，桌面上留一张卡，生日和纪念日按「还有几天」排好。这是 3.1 的样子。</description>
     </item>
     <item>
       <title>一套界面，三个平台：菜鱼日历小助手为什么三端都自己做</title>

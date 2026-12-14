@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
     <meta name="blog-title" content="菜鱼博客 · 技术笔记与生活碎片" />
-    <meta property="article:published_time" content="2026-12-14" />
+    <meta property="article:published_time" content="2026-12-15" />
     <title>提醒、生日、组件：一张桌面卡装下所有特殊日子 · 菜鱼博客</title>
     <meta name="description" content="菜单栏里一眼看到今天，桌面上留一张卡，生日和纪念日按「还有几天」排好。这是 3.1 的样子。" />
     <meta name="author" content="菜鱼（cykx）" />
@@ -33,7 +33,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="提醒、生日、组件：一张桌面卡装下所有特殊日子" />
     <meta name="twitter:description" content="菜单栏里一眼看到今天，桌面上留一张卡，生日和纪念日按「还有几天」排好。这是 3.1 的样子。" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"提醒、生日、组件：一张桌面卡装下所有特殊日子","url":"https://cykx-ok.github.io/posts/14/","mainEntityOfPage":"https://cykx-ok.github.io/posts/14/","description":"菜单栏里一眼看到今天，桌面上留一张卡，生日和纪念日按「还有几天」排好。这是 3.1 的样子。","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["开源项目","macOS","Android","组件"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"提醒、生日、组件：一张桌面卡装下所有特殊日子","url":"https://cykx-ok.github.io/posts/14/","mainEntityOfPage":"https://cykx-ok.github.io/posts/14/","description":"菜单栏里一眼看到今天，桌面上留一张卡，生日和纪念日按「还有几天」排好。这是 3.1 的样子。","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["开源项目","macOS","Android","组件"]}</script>
     <link rel="stylesheet" href="css/01-base.css?v=405fca7bedd8" />
     <link rel="stylesheet" href="css/02-components.css?v=405fca7bedd8" />
     <link rel="stylesheet" href="css/03-layout.css?v=405fca7bedd8" />
@@ -529,7 +529,7 @@
         <button class="back" onclick="goBack()"><i data-lucide="arrow-left" class="icon-sm"></i>返回</button>
         <div id="pdetail"><article id="static-post">
           <a href="/">返回博客首页</a> · <a href="/#articles">全部文章</a> · <a href="/feed.xml">RSS</a>
-          <h1 class="ft">提醒、生日、组件：一张桌面卡装下所有特殊日子</h1><time datetime="2026-12-14">2026-12-14</time>
+          <h1 class="ft">提醒、生日、组件：一张桌面卡装下所有特殊日子</h1><time datetime="2026-12-15">2026-12-15</time>
           <div class="mb"><p>菜单栏里一眼看到今天，桌面上留一张卡，生日和纪念日按「还有几天」排好。这是 3.1 的样子。</p>
 <figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v31/mac-ui.gif" alt="深海周历 → 月历 → 组件面板，一路点下去"><figcaption>深海周历 → 月历 → 组件面板，一路点下去</figcaption></figure>
 <h2>点一下菜单栏，今天就在那儿</h2>
@@ -539,9 +539,15 @@
 <figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v31/card.gif" alt="宽卡：生日实心点、纪念日空心环，放不下的折成一行"><figcaption>宽卡：生日实心点、纪念日空心环，放不下的折成一行</figcaption></figure>
 <p>两者合成「特殊节点」，按距今天数升序；今天到期的排最上面。显示几个自己定：<strong>1 个 / 2 个 / 3 个 / 全部</strong>。放不下就折成「共 6 个 · 还有 4 个」，点一下进应用看全部。</p>
 <figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v31/cards-two.jpg" alt="宽卡把特殊节点和待办混排，小卡只留最近的一个"><figcaption>宽卡把特殊节点和待办混排，小卡只留最近的一个</figcaption></figure>
-<h2>小组件有四种尺寸</h2>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v31/widgets.gif" alt="小卡 → 横条 → 大卡，点 chip 就换"><figcaption>小卡 → 横条 → 大卡，点 chip 就换</figcaption></figure>
-<p>月历用三种小点区分：待办薄荷、生日朱砂、纪念日陶土，同一天可以并排打点；生日用实心点、纪念日用空心环，不用再猜。</p>
+<h2>每张卡只讲一件事</h2>
+<p>以前一张卡什么都塞：生日一多，待办直接被挤出画面。3.2 把它拆成四种内容，每个组件自己记一种，桌面上可以同时摆几张。</p>
+<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v32/cards-cycle.gif" alt=""></figure>
+<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v32/cards-four.png" alt=""></figure>
+<p>添加的时候先翻页挑内容：每页都是真卡片预览，左右滑或点两侧箭头；放上桌面后右键 →「显示内容」，随时换。</p>
+<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v32/picker.png" alt=""></figure>
+<h2>月历：三种点，一眼看出哪天有事</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v32/month.png" alt=""></figure>
+<p>待办薄荷、生日朱砂、纪念日陶土，同一天可以并排打几个点。</p>
 <h2>设置里能改的东西</h2>
 <figure class="fig fig-portrait"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v31/settings.png" alt="设置页：四种尺寸、七种配色、纯色 / 通透 / 磨砂、隐私模式、显示内容、1/2/3/全部"><figcaption>设置页：四种尺寸、七种配色、纯色 / 通透 / 磨砂、隐私模式、显示内容、1/2/3/全部</figcaption></figure>
 <p>组件和主界面可以用不同颜色；共享屏幕时打开<strong>隐私模式</strong>，姓名、标题、日程标记一起藏起来。</p>
