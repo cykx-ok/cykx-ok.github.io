@@ -515,7 +515,7 @@
           "type": "image",
           "src": "/assets/posts/photo/demo.gif",
           "alt": "桌面版：按天浏览、平铺、按文件名搜「山野」、打开大图、切换白天主题",
-          "caption": "v0.6.5 重新打包版，深海 / 白天双主题。动图用公开样片和模拟日期"
+          "caption": "v0.6.6 三端安装包，深海 / 白天双主题。动图由同一界面的几个状态合成，样片来自公开图库"
         },
         {
           "type": "h2",
@@ -559,6 +559,12 @@
           "caption": "也可以选「跟随系统」，让界面跟着系统外观走"
         },
         {
+          "type": "image",
+          "src": "/assets/posts/photo/theme.gif",
+          "alt": "深海与白天两套主题之间的切换",
+          "caption": "主题切换：深海 ↔ 白天，布局不变，只换配色；也可以跟随系统"
+        },
+        {
           "type": "h2",
           "content": "图上文字：只记得「山野」两个字"
         },
@@ -577,6 +583,12 @@
           "caption": "识别一次，之后搜索都是查本地索引"
         },
         {
+          "type": "image",
+          "src": "/assets/posts/photo/search.gif",
+          "alt": "输入关键词后网格收窄到命中的照片",
+          "caption": "输入「山野」，18 张收窄到 6 张；动图为两个状态之间的过渡"
+        },
+        {
           "type": "h2",
           "content": "人脸：从 0.83 调到 0.45 的那次事故"
         },
@@ -591,6 +603,12 @@
         {
           "type": "p",
           "content": "代价也说清楚：这是轻量层次聚类，人特别多、角度跨度特别大时，仍然可能合错。阈值在 `engine/src/api.cpp` 和 Android 的 `FaceEngine.kt` 里都能改。人物可以命名、可以隐藏，点开头像就按时间轴看这个人的照片。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/photo/people.gif",
+          "alt": "人物页：156 位人物，每人一个头像，下面标注张数",
+          "caption": "人物页：156 位人物、3,332 张照片；头像按正脸质量挑选，点进去是时间轴"
         },
         {
           "type": "h2",
@@ -617,6 +635,12 @@
           "src": "/assets/posts/photo/viewer.jpg",
           "alt": "大图预览与信息面板",
           "caption": "原图、信息面板、实况播放都在这一层"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/photo/viewer.gif",
+          "alt": "从网格点开一张照片，进入全屏预览",
+          "caption": "从网格点开大图；← → 翻页，Esc 退出，底部显示第几张"
         },
         {
           "type": "h2",
@@ -745,7 +769,7 @@
         },
         {
           "type": "ul",
-          "content": "APK 215 MB，其中 166 MB 是 ArcFace 模型——这是「本机识别人脸」的代价"
+          "content": "Android 三个 ABI 的包分别是 215 / 204 / 220 MB，其中 166 MB 是 ArcFace 模型——这是「本机识别人脸」的代价"
         },
         {
           "type": "h2",
@@ -773,10 +797,10 @@
         },
         {
           "type": "p",
-          "content": "v0.6.5 的 macOS / Android / iOS 包都在 [releases](https://github.com/cykx-ok/photo-index/releases)。源码和完整档案在 [cykx-ok/photo-index](https://github.com/cykx-ok/photo-index)，包括引擎、通道、性能基线和已知限制。"
+          "content": "v0.6.6 的 macOS / Android / iOS 包都在 [releases](https://github.com/cykx-ok/photo-index/releases)，Android 这次补齐了 armeabi-v7a、arm64-v8a、x86_64 三个架构；README 也拆成中文、English 两章。源码和完整档案在 [cykx-ok/photo-index](https://github.com/cykx-ok/photo-index)，包括引擎、通道、性能基线和已知限制。"
         }
       ],
-      "updatedAt": "2026-12-14T21:05:00+08:00",
+      "updatedAt": "2026-12-14T21:40:00+08:00",
       "cover": "/assets/posts/photo/deep-sea.jpg"
     },
     {

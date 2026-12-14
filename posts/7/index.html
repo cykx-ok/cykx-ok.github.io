@@ -33,7 +33,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="用票根上的几个字，找回去年的照片" />
     <meta name="twitter:description" content="手机 128G，相册占 90G，系统每天提醒我清理空间。删？每张都舍不得——孩子的照片、旅行的照片、随手拍的票根。" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"用票根上的几个字，找回去年的照片","url":"https://cykx-ok.github.io/posts/7/","mainEntityOfPage":"https://cykx-ok.github.io/posts/7/","description":"手机 128G，相册占 90G，系统每天提醒我清理空间。删？每张都舍不得——孩子的照片、旅行的照片、随手拍的票根。","datePublished":"2026-12-14","dateModified":"2026-12-14T21:05:00+08:00","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["开源项目","Flutter","本地 AI"]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"用票根上的几个字，找回去年的照片","url":"https://cykx-ok.github.io/posts/7/","mainEntityOfPage":"https://cykx-ok.github.io/posts/7/","description":"手机 128G，相册占 90G，系统每天提醒我清理空间。删？每张都舍不得——孩子的照片、旅行的照片、随手拍的票根。","datePublished":"2026-12-14","dateModified":"2026-12-14T21:40:00+08:00","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["开源项目","Flutter","本地 AI"]}</script>
     <link rel="stylesheet" href="css/01-base.css?v=3c0cca7ea113" />
     <link rel="stylesheet" href="css/02-components.css?v=3c0cca7ea113" />
     <link rel="stylesheet" href="css/03-layout.css?v=3c0cca7ea113" />
@@ -522,7 +522,7 @@
           <h1 class="ft">用票根上的几个字，找回去年的照片</h1><time datetime="2026-12-14">2026-12-14</time>
           <div class="mb"><p>手机 128G，相册占 90G，系统每天提醒我清理空间。删？每张都舍不得——孩子的照片、旅行的照片、随手拍的票根。</p>
 <p>真正的问题其实不是「删不删」，是「我根本找不到想留的那张」。所以这个项目做了三件事：把照片搬回电脑、把图里的字变成能搜的、把同一个人的照片聚到一起。全部在本机跑，不上传、不注册。</p>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/demo.gif" alt="桌面版：按天浏览、平铺、按文件名搜「山野」、打开大图、切换白天主题"><figcaption>v0.6.5 重新打包版，深海 / 白天双主题。动图用公开样片和模拟日期</figcaption></figure>
+<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/demo.gif" alt="桌面版：按天浏览、平铺、按文件名搜「山野」、打开大图、切换白天主题"><figcaption>v0.6.6 三端安装包，深海 / 白天双主题。动图由同一界面的几个状态合成，样片来自公开图库</figcaption></figure>
 <h2>三个功能，解决三个不同的「找不到」</h2>
 <div class="table-scroll"><table><tr><th>我遇到的情况</th><th>它的做法</th></tr>
 <tr><td>只记得票根上有「山野」两个字</td><td>离线 OCR，搜图里的文字</td></tr>
@@ -531,19 +531,23 @@
 <tr><td>换手机后实况照片不动了</td><td>识别两种实况封装并互转</td></tr></table></div>
 <figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/deep-sea.jpg" alt="深海主题的欢迎页"><figcaption>深海是小鱼、星光和水纹；侧栏的太阳或月亮切换主题</figcaption></figure>
 <figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/daylight.jpg" alt="白天主题的欢迎页"><figcaption>也可以选「跟随系统」，让界面跟着系统外观走</figcaption></figure>
+<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/theme.gif" alt="深海与白天两套主题之间的切换"><figcaption>主题切换：深海 ↔ 白天，布局不变，只换配色；也可以跟随系统</figcaption></figure>
 <h2>图上文字：只记得「山野」两个字</h2>
 <p>OCR 结果会持久化到索引里，不是每次搜索都重新识别。多词默认 AND——同时输入「山野」和「咖啡」，只会出同时命中的照片。命中片段会裁切出来并高亮，不用在大图里自己找。</p>
 <p>Mac 用 Vision，Android 用 ML Kit 中文识别，都在本机完成。</p>
 <figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/search.jpg" alt="搜索「山野」，命中片段裁切并高亮"><figcaption>识别一次，之后搜索都是查本地索引</figcaption></figure>
+<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/search.gif" alt="输入关键词后网格收窄到命中的照片"><figcaption>输入「山野」，18 张收窄到 6 张；动图为两个状态之间的过渡</figcaption></figure>
 <h2>人脸：从 0.83 调到 0.45 的那次事故</h2>
 <p>第一版有个很尴尬的 bug：<strong>人物页里所有人被并成了一个人</strong>。</p>
 <p>排查下来是聚类阈值的问题。链路是 YuNet 检测人脸 → ArcFace R50 取 512 维特征 → 平均链接聚类（UPGMA，最近邻链实现）。阈值 <code>PHOTOCORE_CLUSTER_CUT</code> 当时设成了 0.83，平均链接的特性是「链上任何一对够近就连」，结果整片人脸被串成一条。改成 0.45（也就是相似度 0.55）之后正常，实测依据写在仓库的 <code>docs/FIX-cluster-cut.md</code> 里。</p>
 <p>代价也说清楚：这是轻量层次聚类，人特别多、角度跨度特别大时，仍然可能合错。阈值在 <code>engine/src/api.cpp</code> 和 Android 的 <code>FaceEngine.kt</code> 里都能改。人物可以命名、可以隐藏，点开头像就按时间轴看这个人的照片。</p>
+<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/people.gif" alt="人物页：156 位人物，每人一个头像，下面标注张数"><figcaption>人物页：156 位人物、3,332 张照片；头像按正脸质量挑选，点进去是时间轴</figcaption></figure>
 <h2>相似照片：20 张连拍留一张</h2>
 <p>9×8 的 dHash 算出 64 位指纹，先按位分桶，再用汉明距离聚类。连拍、重复保存、截图副本会被归到一组，逐组比对清晰度和实况内容后再决定留哪张。</p>
 <figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/timeline.jpg" alt="时间轴：年 / 月 / 日分组，网格与列表两种密度"><figcaption>复用本地索引，第二次打开不用重新扫描</figcaption></figure>
 <figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/grid.jpg" alt="平铺视图：同一页里看更多缩略图"><figcaption>缩略图有缓存，滑动不重新解码原图</figcaption></figure>
 <figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/viewer.jpg" alt="大图预览与信息面板"><figcaption>原图、信息面板、实况播放都在这一层</figcaption></figure>
+<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/viewer.gif" alt="从网格点开一张照片，进入全屏预览"><figcaption>从网格点开大图；← → 翻页，Esc 退出，底部显示第几张</figcaption></figure>
 <h2>实况照片：别把「动的那几秒」弄丢</h2>
 <p>苹果的 Live Photo 和安卓的动态照片是两种封装。备份的时候如果只拷了 jpg，那几秒就永久丢了。</p>
 <p>这里两种都能识别，能播放，也能互转（<code>motion_lab.dart</code> 做的是字节级重封装，不重新编码画面）。换手机的时候，按下快门前后的那几秒还在。</p>
@@ -569,14 +573,14 @@
 <li>iOS 只能读「照片」App 的相册，不能指任意目录；IPA 未签名，需要自签</li>
 <li>移动端到电脑靠导出 + 数据线或网盘，应用本身不做局域网直传</li>
 <li>Android release 包沿用 debug 签名，只适合自用</li>
-<li>APK 215 MB，其中 166 MB 是 ArcFace 模型——这是「本机识别人脸」的代价</li></ul>
+<li>Android 三个 ABI 的包分别是 215 / 204 / 220 MB，其中 166 MB 是 ArcFace 模型——这是「本机识别人脸」的代价</li></ul>
 <h2>自己编译</h2>
 <p>模型权重和 ONNX Runtime 不打进仓库，先取模型，再按 <code>BUILD.md</code> 编引擎，最后编三端应用：</p>
 <pre><code>./scripts/fetch-models.sh</code></pre>
 <p><code>BUILD.md</code> 里记了几个坑：AGP 8 的 <code>BuildConfig</code>、macOS <code>.app</code> 要手工补引擎、Gradle journal 锁、APK 版本号公式。</p>
 <blockquote>模型许可是分开的：YuNet（MIT）、SFace（Apache-2.0）可商用；ArcFace w600k_r50 是 InsightFace 非商用许可，仅限研究和自用。代码是 MIT，模型不是，用之前看清楚。</blockquote>
 <hr>
-<p>v0.6.5 的 macOS / Android / iOS 包都在 <a href="https://github.com/cykx-ok/photo-index/releases">releases</a>。源码和完整档案在 <a href="https://github.com/cykx-ok/photo-index">cykx-ok/photo-index</a>，包括引擎、通道、性能基线和已知限制。</p></div>
+<p>v0.6.6 的 macOS / Android / iOS 包都在 <a href="https://github.com/cykx-ok/photo-index/releases">releases</a>，Android 这次补齐了 armeabi-v7a、arm64-v8a、x86_64 三个架构；README 也拆成中文、English 两章。源码和完整档案在 <a href="https://github.com/cykx-ok/photo-index">cykx-ok/photo-index</a>，包括引擎、通道、性能基线和已知限制。</p></div>
         </article></div>
       </div>
     </div>
