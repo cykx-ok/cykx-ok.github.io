@@ -1,0 +1,50 @@
+/* ═══ 双语排版 · Bilingual ═══
+   首页的中文一律保留原来的层级，只在后面补一行更小的英文：
+   作品卡「中文主名 / English」，分区标题「中文 + 小号英文」，hero 一句英文副标。
+   英文颜色沿用各卡自己的 ink 色，和 GitHub 主页那四张作品卡保持一致。 */
+
+/* ── 作品卡：中文主名 + 英文副名 ── */
+.project-pick strong em {
+  display: block;
+  margin-top: 1cqi;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.5em;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+/* ── 分区标题后缀：18px 的标题里跟一个 13px 的灰字 ── */
+.section-heading h2 .h2-en,
+.archive-heading h1 .h2-en {
+  margin-left: 8px;
+  font-family: var(--font);
+  font-size: 0.72em;
+  font-weight: 550;
+  letter-spacing: 0.03em;
+  color: var(--text3);
+  white-space: nowrap;
+}
+
+/* ── 首页 hero 的英文副标 ── */
+.home-intro p.sea-en {
+  margin-top: 0.9cqi;
+  color: var(--text3);
+  font-size: clamp(10px, 1.55cqi, 13.5px);
+  letter-spacing: 0.03em;
+  line-height: 1.5;
+}
+
+@container (max-width: 610px) {
+  .home-intro p.sea-en {
+    font-size: clamp(10px, 2.7cqi, 13px);
+  }
+}
+
+@media (max-width: 620px) {
+  .section-heading h2 .h2-en {
+    margin-left: 6px;
+    font-size: 11px;
+  }
+}
