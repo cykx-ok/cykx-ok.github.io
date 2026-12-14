@@ -150,13 +150,14 @@ function downloadBundle() {
 /* ── 丢弃本地副本，回到仓库版本 ── */
 async function discardLocalCopy() {
   if (!confirm('丢弃本地所有未同步的修改，改用仓库内容？（本地副本会被删除，建议先下载 JSON 备份）')) return;
-  await window.storage.delete(STORAGE_KEY);
-  usingLocalCopy = false;
   try {
     var repo = await fetchRepoContent();
+    await window.storage.delete(STORAGE_KEY);
+    usingLocalCopy = false;
     applyContentBundle(repo, { rememberRepo: true });
   } catch (e) {
-    applyContentBundle({ posts: DEFAULT_POSTS, checkins: DEFAULT_CHECKINS, series: DEFAULT_SERIES });
+    toast('无法切换到仓库内容，请稍后重试', 'err');
+    return;
   }
   renderTagBar();
   refreshHome();

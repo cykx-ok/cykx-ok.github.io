@@ -13,29 +13,78 @@ function hasUnsavedWork() {
   }
   return title || hasContent;
 }
+var siteTitle = document.querySelector('meta[name="blog-title"]')?.content || document.title;
+var standaloneBlog = location.protocol === 'file:' || !!window.__PUBLIC_DATA__;
+var publicRoute = /^(home|articles|projects|project-[\w.-]+|life|tags|series|about|lab)$/;
+if (!standaloneBlog && !document.querySelector('base')) {
+  var blogBase = document.createElement('base');
+  blogBase.href = '/';
+  document.head.prepend(blogBase);
+}
+function postUrl(id) {
+  return standaloneBlog ? '#post-' + id : '/posts/' + id + '/';
+}
+function pageUrl(route) {
+  return (standaloneBlog ? location.pathname : '/') + location.search + (route === 'home' ? '' : '#' + route);
+}
+function currentRoute() {
+  var page = document.querySelector('.pg.on').id.slice(3);
+  if (page === 'home' && document.body.classList.contains('articles-only')) return 'articles';
+  if (page === 'projects') return document.body.dataset.projectRoute || page;
+  return page;
+}
+function saveListState() {
+  var list = currentRoute();
+  if (!publicRoute.test(list)) return;
+  history.replaceState({ list: list, top: scrollY, tag: atag, savedOnly: savedOnly, sort: document.getElementById('sort-sel').value }, '');
+}
 function showPg(id) {
+  if (id !== 'post') {
+    document.getElementById('giscus-container')?.replaceChildren();
+    exitImmersive();
+    document.title = siteTitle;
+    if (!publicRoute.test(id) && !isVisitorMode) history.replaceState(null, '', pageUrl('home'));
+  }
+  if (id !== 'home') document.body.classList.remove('articles-only');
   document.querySelectorAll('.pg').forEach(function (p) {
     p.classList.remove('on');
   });
   document.getElementById('pg-' + id).classList.add('on');
   updateProgress();
 }
-function goNav(id, el) {
+function goNav(id, el, replace) {
   if (hasUnsavedWork() && id !== 'write') {
     if (!confirm('你有未保存的内容，确认离开吗？')) return;
   }
   // 用户主动导航，清空历史栈
   navStack = [];
+  if (publicRoute.test(id)) {
+    var url = pageUrl(id);
+    if (replace || !isVisitorMode || url === location.pathname + location.search + location.hash) {
+      history.replaceState(null, '', url);
+    } else {
+      saveListState();
+      history.pushState(null, '', url);
+    }
+  }
   _nav(id, el);
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
-function _nav(id, el) {
+function _nav(route, el) {
+  var repo = route.startsWith('project-') ? route.slice(8) : undefined;
+  var id = repo ? 'projects' : route === 'articles' ? 'home' : route;
+  if (id === 'projects' && !document.getElementById('pg-projects')) return;
+  document.body.classList.toggle('articles-only', route === 'articles');
+  if (id === 'projects') document.body.dataset.projectRoute = route;
   showPg(id);
-  document.querySelectorAll('.nl button').forEach(function (b) {
-    b.classList.remove('on');
+  var active = id === 'projects' ? id : /^(tags|series)$/.test(id) ? 'articles' : route;
+  document.querySelectorAll('.nl button').forEach(function (button) {
+    var selected = button.dataset.page ? button.dataset.page === active : button === el;
+    button.classList.toggle('on', selected);
+    if (selected) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
   });
-  var map = { home: 0, life: 1, tags: 2, series: 3, lab: 4, about: 5 };
-  if (el) el.classList.add('on');
-  else if (map[id] !== undefined) document.querySelectorAll('.nl button')[map[id]].classList.add('on');
+  if (id === 'projects' && typeof renderProjects === 'function') renderProjects(repo);
   document.querySelectorAll('.pi.kb-focus').forEach(function (p) {
     p.classList.remove('kb-focus');
   });
@@ -45,11 +94,12 @@ function _nav(id, el) {
     stopLabPreview();
   }
   if (id === 'home') {
+    if (route === 'home') {
+      atag = null;
+      savedOnly = false;
+    }
     renderTagBar();
     refreshHome();
-    hintRefreshOnHome();
-  } else {
-    clearRefreshHint();
   }
   if (id === 'life') renderCheckins();
   if (id === 'tags') renderTags();
@@ -76,21 +126,19 @@ function _nav(id, el) {
   refreshIcons();
 }
 function goBack() {
+  if (isVisitorMode && document.getElementById('pg-post').classList.contains('on')) {
+    if (history.state && history.state.fromList) history.back();
+    else goNav('home', null, true);
+    return;
+  }
   // 从历史栈弹出上一个页面
   if (navStack.length > 0) {
     var prevPage = navStack.pop();
     _nav(prevPage);
-    // 更新导航按钮状态
-    var map = { home: 0, life: 1, tags: 2, series: 3, lab: 4, about: 5 };
-    document.querySelectorAll('.nl button').forEach(function (b) {
-      b.classList.remove('on');
-    });
-    if (map[prevPage] !== undefined)
-      document.querySelectorAll('.nl button')[map[prevPage]].classList.add('on');
     lastBackPress = 0; // 重置
   } else {
     // 没有历史，检查是否在主页
-    var currentPg = document.querySelector('.pg.on').id.replace('pg-', '');
+    var currentPg = currentRoute();
     if (currentPg === 'home') {
       var now = Date.now();
       if (now - lastBackPress < 2000) {
@@ -110,9 +158,34 @@ function goBack() {
     }
   }
 }
+function restoreReader(event) {
+  if (!isVisitorMode && event && !publicRoute.test(currentRoute()) && currentRoute() !== 'post') return;
+  var route = location.hash.slice(1);
+  var match = route.match(/^post-(\d+)$/) || (!publicRoute.test(route) && location.pathname.match(/^\/posts\/(\d+)(?:\/index\.html|\/)?$/));
+  if (match) {
+    if (typeof repoContentError !== 'undefined' && repoContentError && document.getElementById('static-post')) return;
+    if (!standaloneBlog && route.startsWith('post-')) history.replaceState(history.state, '', postUrl(match[1]) + location.search);
+    openPost(Number(match[1]), true);
+    return;
+  }
+  var state = history.state;
+  if (!publicRoute.test(route)) route = 'home';
+  if (location.pathname.startsWith('/posts/')) history.replaceState(state, '', pageUrl(route));
+  if (state && state.list === route) {
+    atag = state.tag;
+    savedOnly = !!state.savedOnly;
+    document.getElementById('sort-sel').value = state.sort;
+  }
+  if (!event && route === 'home' && !state && currentRoute() === 'home') return;
+  _nav(route);
+  window.scrollTo({ top: state?.top || 0, behavior: 'instant' });
+}
 function filterTag(t) {
+  if (!document.getElementById('pg-home').classList.contains('on')) savedOnly = false;
+  var keepFocus = document.getElementById('tagbar').contains(document.activeElement);
   atag = t;
-  goNav('home');
+  goNav('articles');
+  if (keepFocus) document.querySelector('#tagbar .sel')?.focus({ preventScroll: true });
 }
 function refreshHome() {
   renderHome(

@@ -109,6 +109,7 @@ nav {
 .nl button.admin-only {
   opacity: 0.8;
 }
+body.visitor #onboard-slot,
 body.visitor .admin-only {
   display: none !important;
 }
@@ -162,42 +163,19 @@ body:not(.visitor) .visitor-only {
   justify-content: center;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.refresh-btn.hint {
-  border-color: #6366f1;
-  color: #6366f1;
-  animation: refreshPulse 1.8s ease-in-out infinite;
-}
-.refresh-btn.hint::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 12px;
-  border: 2px solid #6366f1;
-  opacity: 0.5;
-  animation: refreshRing 1.8s ease-out infinite;
-  pointer-events: none;
-}
 .refresh-btn {
   position: relative;
 }
-@keyframes refreshPulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
-  }
-  50% {
-    box-shadow: 0 0 0 6px rgba(99, 102, 241, 0);
-  }
-}
-@keyframes refreshRing {
-  0% {
-    transform: scale(0.9);
-    opacity: 0.6;
-  }
-  100% {
-    transform: scale(1.35);
-    opacity: 0;
-  }
+.refresh-btn.has-update::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg);
 }
 .icon-btn:hover {
   background: var(--bg-hover);
@@ -247,11 +225,9 @@ body:not(.visitor) .visitor-only {
 @keyframes pg-in {
   from {
     opacity: 0;
-    transform: translateY(12px);
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
 
@@ -440,6 +416,8 @@ body:not(.visitor) .visitor-only {
   font-weight: 500;
 }
 .pt {
+  display: block;
+  overflow-wrap: anywhere;
   font-size: 16px;
   font-weight: 600;
   margin-bottom: 4px;
@@ -537,7 +515,7 @@ body.visitor .pi-quick-actions {
 
 .post-layout {
   display: grid;
-  grid-template-columns: 1fr 190px;
+  grid-template-columns: minmax(0, 1fr) 190px;
   gap: 48px;
   align-items: start;
 }
@@ -685,6 +663,15 @@ body.visitor .pi-quick-actions {
 }
 .giscus {
   max-width: 100%;
+}
+.comment-status {
+  color: var(--text3);
+  font-size: 14px;
+  padding-block: 12px;
+}
+.comment-status button {
+  color: var(--accent);
+  padding: 8px;
 }
 
 .toc {

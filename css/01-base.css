@@ -7,8 +7,8 @@
   --border2: #d8d7d3;
   --text: #1a1a1a;
   --text2: #555;
-  --text3: #8a8a8a;
-  --text4: #b8b8b8;
+  --text3: #636363;
+  --text4: #707070;
   --accent: #5b5bd6;
   --accent-soft: #eeedfc;
   --success: #10a37f;
@@ -37,8 +37,8 @@
   --border2: #383838;
   --text: #f0f0f0;
   --text2: #b0b0b0;
-  --text3: #707070;
-  --text4: #505050;
+  --text3: #aaa;
+  --text4: #999;
   --accent: #8b7fff;
   --accent-soft: #1f1a4a;
   --code-bg: #141414;
@@ -77,6 +77,10 @@ select {
 }
 button {
   cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 a {
   color: inherit;

@@ -33,6 +33,14 @@
 #cmd-palette.on {
   display: flex;
 }
+body:has(#cmd-palette.on) {
+  overflow: hidden;
+}
+.cmd-close {
+  color: var(--accent);
+  min-height: 36px;
+  min-width: 40px;
+}
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -74,6 +82,7 @@
   color: var(--accent);
 }
 .cmd-input {
+  min-width: 0;
   flex: 1;
   border: none;
   outline: none;
@@ -83,6 +92,7 @@
   font-weight: 500;
 }
 .cmd-results {
+  overscroll-behavior: contain;
   max-height: 52vh;
   overflow-y: auto;
   padding: 8px;
@@ -797,10 +807,17 @@ body.immersive #immersive-exit {
     border-radius: 12px;
   }
   .cmd-input {
-    font-size: 14px;
+    font-size: 16px;
+  }
+  #cmd-palette {
+    padding-top: 4dvh;
+  }
+  .cmd-footer {
+    display: none;
   }
   .cmd-input-wrap {
-    padding: 14px 16px;
+    padding: 8px 12px;
+    gap: 6px;
   }
   .cmd-item {
     padding: 10px 12px;
@@ -848,7 +865,12 @@ body.immersive #immersive-exit {
     font-size: 15px;
   }
   .pe {
-    font-size: 12px;
+    font-size: 13px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
   .fm {
     gap: 6px;
@@ -940,5 +962,91 @@ body.immersive #immersive-exit {
   }
   .page-title {
     font-size: 20px;
+  }
+}
+@media (max-width: 840px) {
+  .visitor .nl button .icon-sm {
+    display: none;
+  }
+  .visitor .ni {
+    gap: 6px;
+    padding-inline: 12px;
+  }
+  .visitor .nl button {
+    white-space: nowrap;
+    padding-inline: 6px;
+    justify-content: center;
+  }
+  .visitor .nl {
+    justify-content: space-evenly;
+  }
+  .visitor .cmd-btn .kbd {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .visitor .ni {
+    gap: 2px;
+  }
+  .visitor .nav-r {
+    margin-left: auto;
+  }
+  .visitor .nav-r .icon-btn,
+  .visitor .cmd-btn,
+  .visitor .logo,
+  .visitor .back,
+  .visitor .sort-sel {
+    min-height: 38px;
+    min-width: 38px;
+    font-size: 13px;
+  }
+  .visitor .nav-r .icon-btn svg.icon-sm {
+    width: 16px;
+    height: 16px;
+  }
+  .visitor .nl {
+    grid-template-columns: repeat(4, 1fr) 1.3fr 1fr;
+    padding: 0;
+    gap: 1px;
+  }
+  .visitor .nl button {
+    font-size: 13px;
+    min-height: 38px;
+    padding: 0;
+  }
+  .wrap {
+    padding-inline: 16px;
+  }
+  .page-hd {
+    gap: 8px;
+  }
+  .tag-bar {
+    min-width: 0;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-block: 4px;
+    gap: 6px;
+  }
+  .tag-bar .tag {
+    white-space: nowrap;
+    min-height: 34px;
+    font-size: 12px;
+  }
+  .list-bar {
+    margin-bottom: 12px;
+  }
+  .mb :is(h1, h2, h3) {
+    scroll-margin-top: 104px;
+  }
+  .mb table :is(th, td) {
+    padding: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

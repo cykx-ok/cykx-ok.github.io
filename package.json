@@ -2,9 +2,11 @@
   "name": "cykx-ok.github.io",
   "version": "2.0.0",
   "private": true,
-  "description": "个人站点：技术笔记 + 生活碎片 + 实验室",
+  "description": "菜鱼博客 · 技术笔记、开源项目与生活片段。原生 HTML、CSS 和 JavaScript，部署在 GitHub Pages。",
   "type": "module",
   "scripts": {
+    "sync:projects": "node tools/sync-projects.mjs",
+    "pages": "npm run check && node tools/package-pages.mjs",
     "build": "node tools/build.mjs",
     "serve": "python3 -m http.server 8000",
     "post": "node tools/md-to-blocks.mjs",

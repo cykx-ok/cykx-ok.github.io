@@ -1,29 +1,30 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>页面走丢了 · 菜鱼菜鱼菜</title>
+    <title>页面走丢了 · 菜鱼博客</title>
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      try {
+        if (JSON.parse(localStorage.getItem('devblog_v12_prefs'))?.dark === false) document.documentElement.classList.remove('dark');
+      } catch {}
+    </script>
     <style>
       :root {
         --bg: #fff;
         --text: #1a1a1a;
         --text3: #8a8a8a;
         --border: #e8e7e3;
-        --accent: #5b5bd6;
+        --accent: #086879;
         --accent-soft: #eeedfc;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #0a0a0a;
-          --text: #f0f0f0;
-          --text3: #707070;
-          --border: #262626;
-          --accent: #8b7fff;
-          --accent-soft: #1f1a4a;
-        }
+      .dark {
+        --bg: #0e1529;
+        --text: #f6f7ff;
+        --text3: #c0cbe0;
+        --accent: #83e8d0;
       }
       * {
         margin: 0;
@@ -78,7 +79,7 @@
         padding: 11px 24px;
         border-radius: 10px;
         background: var(--accent);
-        color: #fff;
+        color: var(--bg);
         text-decoration: none;
         font-size: 14px;
         font-weight: 600;
@@ -104,9 +105,9 @@
   <body>
     <div class="box">
       <div class="code">404</div>
-      <h1>这个页面不存在</h1>
+      <h1>这条鱼游远了</h1>
       <p>可能是链接写错了，或者文章已经被移动。<br />回到首页继续逛逛？</p>
-      <a href="/"><span class="dot"></span>回到首页</a>
+      <a href="/"><span class="dot"></span>回到菜鱼博客</a>
     </div>
   </body>
 </html>

@@ -77,14 +77,23 @@ function toggleMode() {
 }
 
 /* ═══ Dark mode ═══ */
+function applyTheme() {
+  document.documentElement.classList.toggle('dark', isDark);
+  document.querySelector('meta[name="theme-color"]').content = isDark ? '#0e1529' : '#ffffff';
+  var button = document.getElementById('dark-btn');
+  var label = isDark ? '切换到白天主题' : '切换到暗夜主题';
+  button.setAttribute('aria-label', label);
+  button.dataset.tip = label + ' · D';
+  syncCommentTheme();
+}
+function syncCommentTheme() {
+  document.querySelector('.giscus iframe')?.contentWindow?.postMessage(
+    { giscus: { setConfig: { theme: isDark ? 'dark' : 'light' } } }, 'https://giscus.app'
+  );
+}
 function toggleDark() {
   isDark = !isDark;
-  document.documentElement.className = isDark ? 'dark' : '';
-  var i = document.getElementById('dark-btn').querySelector('[data-lucide]');
-  if (i) {
-    i.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
-    refreshIcons();
-  }
+  applyTheme();
   savePrefs();
 }
 

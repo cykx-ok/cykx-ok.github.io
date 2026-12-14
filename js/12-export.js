@@ -8,7 +8,7 @@ async function inlineLocalAssets(clone) {
   var links = Array.prototype.slice.call(clone.querySelectorAll('link[rel="stylesheet"][href]'));
   for (var i = 0; i < links.length; i++) {
     var el = links[i];
-    var abs = new URL(el.getAttribute('href'), location.href);
+    var abs = new URL(el.getAttribute('href'), document.baseURI);
     if (abs.origin !== location.origin) continue;
     try {
       var css = await (await fetch(abs.href, { cache: 'no-cache' })).text();
@@ -22,7 +22,7 @@ async function inlineLocalAssets(clone) {
   var scripts = Array.prototype.slice.call(clone.querySelectorAll('script[src]'));
   for (var j = 0; j < scripts.length; j++) {
     var s = scripts[j];
-    var sabs = new URL(s.getAttribute('src'), location.href);
+    var sabs = new URL(s.getAttribute('src'), document.baseURI);
     if (sabs.origin !== location.origin) continue;
     try {
       var code = await (await fetch(sabs.href, { cache: 'no-cache' })).text();
@@ -50,6 +50,7 @@ async function exportPublicHTML() {
       }),
       checkins: checkins,
       seriesList: seriesList,
+      projects: projectList,
       nid: nid,
       ncid: ncid,
     };
@@ -76,6 +77,10 @@ async function exportPublicHTML() {
       '</body></html>';
     // Better: clone document, clean up, inject data
     var clone = document.documentElement.cloneNode(true);
+    clone.querySelector('base')?.remove();
+    clone.querySelectorAll('a[href="feed.xml"]').forEach(function (link) {
+      link.href = 'https://cykx-ok.github.io/feed.xml';
+    });
     // Remove onboard
     var ob = clone.querySelector('#onboard-slot');
     if (ob) ob.innerHTML = '';
@@ -107,7 +112,7 @@ async function exportPublicHTML() {
     if (labPg) labPg.remove();
     // 把 css/ 与 js/ 外部文件内联，导出结果仍是「一个文件就能跑」
     var failedCount = await inlineLocalAssets(clone);
-    var htmlOut = '<!DOCTYPE html>\n<html lang="zh">' + clone.innerHTML + '</html>';
+    var htmlOut = '<!DOCTYPE html>\n<html lang="zh-CN" class="dark">' + clone.innerHTML + '</html>';
 
     var blob = new Blob([htmlOut], { type: 'text/html' });
     var a = document.createElement('a');

@@ -1,27 +1,33 @@
 /* ═══ Post detail ═══ */
-async function openPost(id) {
+function openPost(id, restoring) {
   var currentPg = document.querySelector('.pg.on').id.replace('pg-', '');
-  // 只有当当前不在文章页时，才将当前页面压入历史栈
-  if (currentPg !== 'post') {
-    navStack.push(currentPg);
-  }
   var p = posts.find(function (x) {
     return x.id === id;
   });
-  if (!p) {
+  if (!p || (isVisitorMode && p.draft)) {
     toast('文章不存在', 'err');
+    if (restoring) goNav('home', null, true);
     return;
   }
+  if (isVisitorMode && !restoring) {
+    if (currentPg !== 'post') {
+      saveListState();
+      history.pushState({ fromList: true }, '', postUrl(id));
+    } else {
+      history.replaceState(history.state, '', postUrl(id));
+    }
+  } else if (!isVisitorMode && currentPg !== 'post') {
+    navStack.push(currentRoute());
+  }
+  document.title = p.title + ' · 菜鱼博客';
   var blocks = p.blocks || [];
-  // 公式 / 流程图按需加载后再渲染，避免依赖还在下载就渲染成源码
-  await ensureLibsForBlocks(blocks);
   var toc = buildToc(blocks),
     html = renderBlocksHTML(blocks);
   var ser = p.series ? getSeries(p.series) : null;
   var detail =
-    '<div class="ft">' +
+    '<h1 class="ft">' +
     escText(p.title) +
-    '</div>' +
+    '</h1>' +
     '<div class="fm"><span class="fm-dot" style="background:' +
     (p.color || '#ccc') +
     '"></span>' +
@@ -39,7 +45,10 @@ async function openPost(id) {
     readTimeFromBlocks(blocks) +
     '</span>' +
     '<span class="fm-r">' +
-    '<button class="edit-btn" onclick="toggleImmersive()" data-tip="沉浸阅读"><i data-lucide="maximize-2" class="icon-sm"></i></button>' +
+    (p.draft ? '' : bookmarkButton(p.id)) +
+    '<button class="edit-btn type-toggle" onclick="toggleReaderSize(this)" aria-label="放大正文字号" aria-pressed="' +
+    document.body.classList.contains('large-type') + '">Aa</button>' +
+    '<button class="edit-btn" onclick="toggleImmersive()" aria-label="沉浸阅读" data-tip="沉浸阅读"><i data-lucide="maximize-2" class="icon-sm">⛶</i></button>' +
     '<button class="edit-btn admin-only" onclick="editPost(' +
     p.id +
     ')" data-tip="编辑"><i data-lucide="edit-3" class="icon-sm"></i>编辑</button>' +
@@ -122,30 +131,77 @@ async function openPost(id) {
   showPg('post');
   document.querySelectorAll('.nl button').forEach(function (b) {
     b.classList.remove('on');
+    b.removeAttribute('aria-current');
   });
   updateProgress();
   refreshIcons();
   setupTocObserver();
-  if (document.querySelector('#pdetail .mermaid')) {
-    ensureLib('mermaid').then(function (m) {
-      if (m) {
-        try {
-          m.run({ querySelector: '#pdetail .mermaid' });
-        } catch (e) {}
-      }
-    });
-  }
+  enhanceArticle(document.querySelector('#pdetail .mb'), blocks);
   // 加载 Giscus 评论
   if (GISCUS_CONFIG.enabled && !p.draft) {
-    loadGiscus('giscus-container');
+    loadGiscus('giscus-container', 'posts/' + p.id + '/');
   }
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
+function toggleReaderSize(button) {
+  var largeType = document.body.classList.toggle('large-type');
+  button.setAttribute('aria-pressed', largeType);
+  savePrefs({ largeType: largeType });
+  updateProgress();
+}
+
+async function enhanceArticle(article, blocks) {
+  var libraries = libsForBlocks(blocks);
+  var needsMath = libraries.includes('katex') && !window.katex;
+  var diagramLibrary = libraries.includes('mermaid') ? ensureLib('mermaid') : null;
+  if (needsMath && (await ensureLib('katex')) && article.isConnected) {
+    article.innerHTML = renderBlocksHTML(blocks);
+    setupTocObserver();
+    refreshIcons();
+  }
+  var renderer = await diagramLibrary;
+  if (!renderer || !article.isConnected) return;
+  var diagrams = article.querySelectorAll('.mermaid:not([data-processed])');
+  if (!diagrams.length) return;
+  try {
+    await renderer.run({ nodes: Array.from(diagrams) });
+    updateProgress();
+  } catch (error) {
+    console.warn('流程图渲染失败', error);
+  }
+}
+
 // 加载 Giscus 评论
-function loadGiscus(containerId) {
+window.addEventListener('message', function (event) {
+  if (event.origin !== 'https://giscus.app' || !event.data?.giscus) return;
+  var frame = document.querySelector('.giscus iframe');
+  if (!frame || frame.contentWindow !== event.source || frame.dataset.themeReady) return;
+  frame.dataset.themeReady = 'true';
+  syncCommentTheme();
+});
+function loadGiscus(containerId, term) {
   var container = document.getElementById(containerId);
-  if (!container || !GISCUS_CONFIG.repo) return;
+  if (!container || !GISCUS_CONFIG.enabled || !GISCUS_CONFIG.repo) return;
+  document.querySelectorAll('#giscus-container, #ci-giscus').forEach(function (host) {
+    host.replaceChildren();
+  });
+  var status = document.createElement('div');
+  status.className = 'comment-status';
+  status.setAttribute('role', 'status');
+  status.textContent = '正在加载评论…';
+  var mount = document.createElement('div');
+  mount.className = 'giscus';
+  container.append(status, mount);
+  function unavailable() {
+    if (!status.isConnected) return;
+    status.textContent = '评论暂时无法加载。';
+    var retry = document.createElement('button');
+    retry.textContent = '重试';
+    retry.onclick = function () { loadGiscus(containerId, term); };
+    status.appendChild(retry);
+  }
+  var timeout = setTimeout(unavailable, 15000);
   var theme = GISCUS_CONFIG.theme;
   if (theme === 'preferred_color_scheme') {
     theme = isDark ? 'dark' : 'light';
@@ -157,6 +213,7 @@ function loadGiscus(containerId) {
   script.setAttribute('data-category', GISCUS_CONFIG.category);
   script.setAttribute('data-category-id', GISCUS_CONFIG.categoryId);
   script.setAttribute('data-mapping', GISCUS_CONFIG.mapping);
+  script.setAttribute('data-term', term);
   script.setAttribute('data-strict', '0');
   script.setAttribute('data-reactions-enabled', '1');
   script.setAttribute('data-emit-metadata', '0');
@@ -165,7 +222,19 @@ function loadGiscus(containerId) {
   script.setAttribute('data-lang', 'zh-CN');
   script.setAttribute('crossorigin', 'anonymous');
   script.async = true;
-  container.innerHTML = '';
+  script.onerror = function () {
+    clearTimeout(timeout);
+    unavailable();
+  };
+  script.onload = function () {
+    var frame = mount.querySelector('iframe');
+    if (!frame) return;
+    frame.addEventListener('load', function () {
+      clearTimeout(timeout);
+      status.remove();
+      syncCommentTheme();
+    }, { once: true });
+  };
   container.appendChild(script);
 }
 

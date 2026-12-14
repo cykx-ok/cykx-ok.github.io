@@ -462,32 +462,9 @@ function openCheckinDetail(id) {
   document.getElementById('ci-detail-modal').style.display = 'flex';
   refreshIcons();
   // 加载 Giscus 评论
-  loadCiGiscus(target.id);
+  loadGiscus('ci-giscus', 'checkin-' + target.id);
 }
 function closeCheckinDetail() {
   document.getElementById('ci-detail-modal').style.display = 'none';
-  document.getElementById('ci-giscus').innerHTML = '';
-}
-function loadCiGiscus(id) {
-  if (!GISCUS_CONFIG.enabled) return;
-  var container = document.getElementById('ci-giscus');
-  var theme = isDark ? 'dark' : 'light';
-  var script = document.createElement('script');
-  script.src = 'https://giscus.app/client.js';
-  script.setAttribute('data-repo', GISCUS_CONFIG.repo);
-  script.setAttribute('data-repo-id', GISCUS_CONFIG.repoId);
-  script.setAttribute('data-category', GISCUS_CONFIG.category);
-  script.setAttribute('data-category-id', GISCUS_CONFIG.categoryId);
-  script.setAttribute('data-mapping', 'specific');
-  script.setAttribute('data-term', 'checkin-' + id);
-  script.setAttribute('data-strict', '0');
-  script.setAttribute('data-reactions-enabled', '1');
-  script.setAttribute('data-emit-metadata', '0');
-  script.setAttribute('data-input-position', 'top');
-  script.setAttribute('data-theme', theme);
-  script.setAttribute('data-lang', 'zh-CN');
-  script.setAttribute('crossorigin', 'anonymous');
-  script.async = true;
-  container.innerHTML = '';
-  container.appendChild(script);
+  document.getElementById('ci-giscus')?.replaceChildren();
 }

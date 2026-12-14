@@ -12,6 +12,7 @@ var PREFS_KEY = 'devblog_v12_prefs';
 var usingLocalCopy = false; // 当前展示的是本地工作副本
 var repoContent = null; // 仓库内容原始对象 {updatedAt, posts, ...}
 var repoContentError = null;
+var loadedContent = null;
 
 /* ── 旧版文章的 body(markdown) → blocks 迁移 ── */
 function migrateOldPost(p) {
@@ -114,7 +115,11 @@ function applyContentBundle(d, opts) {
   }, 0);
   nid = d.nid || maxPid + 1;
   ncid = d.ncid || maxCid + 1;
-  if (opts.rememberRepo) repoContent = d;
+  if (opts.rememberRepo) {
+    repoContentError = null;
+    repoContent = d;
+    loadedContent = JSON.stringify(d);
+  }
 }
 
 function bundleFromState() {
@@ -199,18 +204,14 @@ async function loadStorage() {
       applyContentBundle(repo, { rememberRepo: true });
     } catch (e) {
       repoContentError = e;
-      console.warn('[content] 读取 content/site.json 失败，回退到内置示例数据：', e.message);
-      applyContentBundle({ posts: DEFAULT_POSTS, checkins: DEFAULT_CHECKINS, series: DEFAULT_SERIES });
-      if (location.protocol === 'file:') {
-        toast('本地直接打开时读不到 content/site.json，已用内置示例数据', 'info', { duration: 5000 });
-      }
+      console.warn('[content] 读取 content/site.json 失败：', e.message);
     }
   }
 
   await loadPrefs();
   await loadGuestCheckins();
 
-  if (isVisitorMode) document.body.classList.add('visitor');
+  document.body.classList.toggle('visitor', isVisitorMode);
   updateLoginUI();
   refreshSyncHint();
 }
@@ -239,16 +240,12 @@ async function loadPrefs() {
     if (p && p.value) {
       var pf = JSON.parse(p.value);
       recentCmds = pf.recentCmds || [];
+      if (Array.isArray(pf.savedPosts)) savedPosts = new Set(pf.savedPosts);
+      document.body.classList.toggle('large-type', !!pf.largeType);
       ciReactions = pf.ciReactions || {};
       postReactions = pf.postReactions || {};
       if (pf.onboardSeen) renderOnboard(false);
       else renderOnboard(true);
-      if (pf.dark) {
-        isDark = true;
-        document.documentElement.className = 'dark';
-        var i = document.getElementById('dark-btn').querySelector('[data-lucide]');
-        if (i) i.setAttribute('data-lucide', 'sun');
-      }
     } else renderOnboard(true);
   } catch (e) {
     renderOnboard(true);

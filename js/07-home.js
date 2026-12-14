@@ -1,7 +1,39 @@
 /* ═══ List / Home ═══ */
+var savedPosts = new Set();
+var savedOnly = false;
+
+function showCollection(onlySaved) {
+  savedOnly = onlySaved;
+  filterTag(null);
+}
+function bookmarkButton(id) {
+  var saved = savedPosts.has(id);
+  return '<button class="bookmark" aria-label="收藏文章" aria-pressed="' + saved +
+    '" onclick="event.stopPropagation();toggleBookmark(' + id + ', this)">' +
+    '<svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z"/></svg></button>';
+}
+function toggleBookmark(id, button) {
+  if (savedPosts.has(id)) savedPosts.delete(id);
+  else savedPosts.add(id);
+  button.setAttribute('aria-pressed', savedPosts.has(id));
+  savePrefs({ savedPosts: Array.from(savedPosts) });
+  if (savedOnly && document.getElementById('pg-home').classList.contains('on')) refreshHome();
+  else updateCollectionCounts();
+  toast(savedPosts.has(id) ? '已收藏到此浏览器' : '已取消收藏', 'ok');
+}
+function updateCollectionCounts() {
+  var published = posts.filter(function (post) { return !post.draft; });
+  document.getElementById('post-count').textContent = published.length;
+  document.getElementById('saved-count').textContent = published.filter(function (post) {
+    return savedPosts.has(post.id);
+  }).length;
+  document.getElementById('all-posts').setAttribute('aria-pressed', !savedOnly);
+  document.getElementById('saved-posts').setAttribute('aria-pressed', savedOnly);
+}
 function renderTagBar() {
   var m = tagMap();
-  var h = '<button class="tag' + (atag ? '' : ' sel') + '" onclick="filterTag(null)">全部</button>';
+  var h = '<button class="tag' + (atag ? '' : ' sel') + '" onclick="filterTag(null)">全部主题</button>';
   Object.keys(m).forEach(function (t) {
     h +=
       '<button class="tag' +
@@ -10,14 +42,21 @@ function renderTagBar() {
       t +
       '\')">' +
       escText(t) +
-      ' · ' +
-      m[t] +
       '</button>';
   });
-  document.getElementById('tagbar').innerHTML = h;
+  var bar = document.getElementById('tagbar');
+  bar.innerHTML = h;
+  bar.querySelectorAll('button').forEach(function (button) {
+    button.setAttribute('aria-pressed', button.classList.contains('sel'));
+  });
+  var selected = bar.querySelector('.sel');
+  if (selected && bar.scrollWidth > bar.clientWidth) {
+    bar.scrollLeft += selected.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - selected.offsetWidth) / 2;
+  }
 }
 function sortPosts(list) {
-  var sv = document.getElementById('sort-sel').value,
+  var articlesOnly = document.body.classList.contains('articles-only');
+  var sv = articlesOnly ? document.getElementById('sort-sel').value : 'date',
     arr = list.slice();
   if (sv === 'date')
     arr.sort(function (a, b) {
@@ -35,12 +74,15 @@ function sortPosts(list) {
     arr.sort(function (a, b) {
       return wcFromBlocks(a.blocks || []) - wcFromBlocks(b.blocks || []);
     });
-  arr.sort(function (a, b) {
-    return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
-  });
+  if (articlesOnly) {
+    arr.sort(function (a, b) {
+      return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+    });
+  }
   return arr;
 }
 function renderHome(list, searchQ) {
+  updateCollectionCounts();
   // 更新草稿按钮显示
   var drafts = posts.filter(function (p) {
     return p.draft;
@@ -61,11 +103,17 @@ function renderHome(list, searchQ) {
     ? '<div class="sr-label">🔍 搜索"' + escText(searchQ) + '" · ' + list.length + ' 篇</div>'
     : '';
   var filtered = list.filter(function (p) {
-    return !p.draft;
+    return !p.draft && (!savedOnly || savedPosts.has(p.id));
   });
   var sorted = sortPosts(filtered);
   if (!sorted.length) {
-    document.getElementById('plist').innerHTML = '<div class="no-results">📭 没有文章</div>';
+    if (repoContentError && !posts.length) {
+      document.getElementById('plist').innerHTML = '<div class="no-results">文章暂时无法加载。<button onclick="forceRefresh()">重新加载</button></div>';
+      return;
+    }
+    var message = savedOnly && !atag ? '还没有收藏。点击文章旁的书签，即可保存在此浏览器。' : '当前主题下没有文章。';
+    document.getElementById('plist').innerHTML = '<div class="no-results">' + message +
+      '<button onclick="showCollection(false)">浏览全部文章 →</button></div>';
     return;
   }
   document.getElementById('plist').innerHTML = sorted
@@ -77,12 +125,11 @@ function renderHome(list, searchQ) {
         '" onclick="openPost(' +
         p.id +
         ')">' +
-        '<div class="pi-accent" style="background:' +
-        (p.color || '#ccc') +
-        '"></div>' +
+        '<time class="issue-date" datetime="' + p.date + '"><strong>' + p.date.slice(5).replace('-', '.') +
+        '</strong>' + p.date.slice(0, 4) + '</time>' +
         '<div class="pi-body">' +
         '<div class="pm">' +
-        (p.pinned ? '<span class="pin-i"><i data-lucide="pin" class="icon-sm"></i></span>' : '') +
+        (p.pinned && document.body.classList.contains('articles-only') ? '<span class="pin-i">置顶</span>' : '') +
         '<span class="pdate">' +
         p.date +
         '</span>' +
@@ -101,15 +148,16 @@ function renderHome(list, searchQ) {
         '<span class="read-time"><i data-lucide="clock" class="icon-sm"></i>' +
         readTimeFromBlocks(p.blocks || []) +
         '</span></div>' +
-        '<div class="pt">' +
+        '<a class="pt" href="' + postUrl(p.id) + '" onclick="handlePostLink(event,' + p.id + ')">' +
         (searchQ ? highlightMatch(p.title, searchQ) : escText(p.title)) +
-        '</div>' +
+        '</a>' +
         '<div class="pe">' +
         (searchQ
           ? highlightMatch(excerptFromBlocks(p.blocks || []), searchQ)
           : escText(excerptFromBlocks(p.blocks || []))) +
         '</div>' +
         '</div>' +
+        bookmarkButton(p.id) +
         '<div class="pi-quick-actions">' +
         '<button class="pi-qa-btn ' +
         (p.pinned ? 'pinned' : '') +
@@ -127,6 +175,12 @@ function renderHome(list, searchQ) {
     })
     .join('');
   refreshIcons();
+}
+function handlePostLink(event, id) {
+  event.stopPropagation();
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openPost(id);
 }
 function openDraftModal() {
   var drafts = posts.filter(function (p) {

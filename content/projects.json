@@ -1,0 +1,150 @@
+{
+  "projects": [
+    {
+      "repo": "calendar_helper",
+      "name": "日历小帮手",
+      "description": "只存本地的待办 + 农历生日 + 纪念日小工具：安卓桌面卡片、通知一键开关、Mac 桌面卡片，同一份数据同一套 UI。 · Local-first todos, lunar birthdays & anniversaries for Android and macOS — desktop cards, one shared UI, nothing leaves your device.",
+      "url": "https://github.com/cykx-ok/calendar_helper",
+      "cover": "screenshots/calendar_helper.jpg",
+      "stars": 0,
+      "forks": 0,
+      "language": "Kotlin",
+      "topics": [
+        "android",
+        "desktop-widget",
+        "kotlin",
+        "local-first",
+        "lunar-calendar",
+        "macos",
+        "swift",
+        "todo",
+        "wallpaper",
+        "webview"
+      ],
+      "license": "MIT",
+      "updatedAt": "2026-12-14T07:41:17Z",
+      "postId": 5,
+      "releases": [
+        {
+          "tag": "v2.5",
+          "url": "https://github.com/cykx-ok/calendar_helper/releases/tag/v2.5",
+          "date": "2026-12-14T07:41:37Z",
+          "notes": "**中文**\n\n2.5 加了一个一直在要的东西：**卡片放哪一层，你自己选**。安卓装 apk 覆盖安装即可，数据不丢。\n\n### 卡片三个位置\n\n- **浮窗卡片 · 总在最前** —— 原来那样，卡片浮在所有应用上面。\n- **浮窗卡片 · 总在最后** —— **只在桌面出现**。一打开微信、浏览器、系统设置，卡片自动收起，回桌面又出来。它不挡任何东西，看着就像长在桌面上。第一次选它会引导授权一次「使用情况访问」，系统只允许有这个权限的应用知道「现在前台是谁」。\n- **桌面壁纸卡片（可选）** —— 2.4 那套动态壁纸画卡，仍然在设置里；会接管壁纸渲染，不想用就别开。\n\n### 其他\n\n- 常驻通知上继续挂着「浮窗卡片 / 收起卡片」一键开关；通知上的「完成 / 推迟 10 分钟 / 推迟 1 小时」不变。\n- macOS 菜单同样拆成 **卡片总在最前 / 卡片总在最后**，后者贴着桌面、被窗口压住，按 F11 或「显示桌面」就看见。\n- 修了一个误判：查桌面时把系统设置里的 `FallbackHome` 也算成 launcher，导致打开设置后卡片不收起；改用 `resolveActivity` 后正常。\n- `versionCode` 从 1 升到 25，以后覆盖安装不会再被系统拒绝降级。\n\n验证：模拟器（Android 14 · 1080×2400）回桌面 1 秒内出现、打开设置自动收起、再回桌面又出现；真机 realme RMX3800（Android 16）在本轮中途掉线，浮窗与通知开关的真机复测待补。\n\n**English**\n\n2.5 makes the card's layer your choice: **always on top**, **desktop only** (auto-hides the moment another app comes forward, needs Usage Access once), or the optional **live-wallpaper** variant that paints the card into the wallpaper itself. macOS gets the same two menu options (`always on top` / `desktop only`). Notification bar keeps the one-tap card toggle; notification actions stay *Complete / +10 min / +1 h*. `versionCode` is now 25 so future updates install over older builds.\n\n- Android 8.0+, install the apk directly.\n- macOS 14+ (Apple Silicon): unzip, drag into Applications, right-click → Open the first time (unsigned, ad-hoc).\n",
+          "assets": [
+            {
+              "name": "calendar-helper-android-v2.5.apk",
+              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v2.5/calendar-helper-android-v2.5.apk",
+              "downloads": 3
+            },
+            {
+              "name": "calendar-helper-macos-v2.5.zip",
+              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v2.5/calendar-helper-macos-v2.5.zip",
+              "downloads": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "interview-board-mac",
+      "name": "面试记录小助手",
+      "description": "面试记录小助手 — 原生 macOS 面试进度看板（Swift + WKWebView），支持多轮连线编辑、日夜主题、CSV 导入导出",
+      "url": "https://github.com/cykx-ok/interview-board-mac",
+      "cover": "screenshots/interview-board-mac.jpg",
+      "stars": 0,
+      "forks": 0,
+      "language": "HTML",
+      "topics": [],
+      "license": "MIT",
+      "updatedAt": "2026-12-14T07:24:06Z",
+      "postId": 6,
+      "releases": []
+    },
+    {
+      "repo": "photo-index",
+      "name": "相册小帮手",
+      "description": "本地优先的多端相册：人脸聚类 / 图中文字搜索 / 相似去重 / 实况照片互转，全部本机运行。 · Local-first photo library for macOS, Android & iOS — face clustering, OCR text search, duplicate cleanup, Live Photos. No server, no account, no upload.",
+      "url": "https://github.com/cykx-ok/photo-index",
+      "cover": "screenshots/photo-index.jpg",
+      "stars": 0,
+      "forks": 0,
+      "language": "Dart",
+      "topics": [
+        "android",
+        "cpp",
+        "dart",
+        "face-recognition",
+        "flutter",
+        "ios",
+        "local-first",
+        "macos",
+        "ocr",
+        "onnxruntime",
+        "photo-gallery"
+      ],
+      "license": "MIT",
+      "updatedAt": "2026-12-10T12:31:53Z",
+      "postId": 7,
+      "releases": [
+        {
+          "tag": "v0.6.5",
+          "url": "https://github.com/cykx-ok/photo-index/releases/tag/v0.6.5",
+          "date": "2026-12-10T08:33:53Z",
+          "notes": "> **2026-12-10 追加更新**\n>\n> - macOS 的 `dmg` / `zip` 重新打包（216 MB / 211 MB）：修掉桌面端人脸聚类阈值写错（0.83 → 0.45，等价于「相似度 0.17 就合并」）导致「所有人在人物页被并成一个人」；顺带把 512 维的 ArcFace R50 打进包里。复测 30 张演示相册 → 4 位人物 / 27 张脸 / <60 ms。细节见 [docs/FIX-cluster-cut.md](https://github.com/cykx-ok/photo-index/blob/main/docs/FIX-cluster-cut.md)。\n> - 新增 `photo-index-demo-macos-v0.6.5.mp4`：19 秒演示（照片时间轴 → 人物聚类 → 文字搜索 → 导出压缩）。\n\n# 0.6.5\n\n图中文字搜索这一版修的是「搜得到，但候选只剩几条」，同时把三端的调试代码全部收进 Debug 开关。\n\n## 修了什么\n\n找到的是三个叠在一起的根因，只修其中一个都还会复现：\n\n1. **识别结果只存在内存里** —— 移动端重开就要重跑 OCR，跑到一半时能被搜的只有已认完的那几张。现在结果落盘（kv 键 `ocr.index.v1`，每 8 张落一次、结束再落一次），启动时读回，识别改成「只补没认的」，按钮文案改成「识别剩余」，副标题显示 `已认 x / y 张`。\n2. **Mac 冷启动落在文字页时不触发识别** —— 恢复分区走的是直接赋值，绕过了 `goTo`，`ensureOcr()` 从来没被调用。恢复分区后补一次 `ensureOcr()`。\n3. **Mac 文字页渲染用错了列表** —— 页面用未过滤的 `state.files`、顶栏计数用 `visible`，文字匹配还挂在一个默认关闭的开关上。现在统一用 `visible`，文字分区恒搜 OCR 文本；有搜索词时网格换成「缩略图 + 命中片段」列表，片段裁到命中词前后 ±16 字并高亮。\n\n顺带：搜索支持空格分词 AND。\n\n## 顺手清掉的调试痕迹\n\n- iOS 18 处 `NSLog` 收敛到 `piLog()`，只在 `#if DEBUG` 输出。\n- Android 打开 `buildConfig = true`，`MainActivity`、`FaceEngine` 的日志用 `BuildConfig.DEBUG` 门禁。\n- macOS 窗口尺寸调试块包进 `#if DEBUG`。\n- `PHOTO_HOME`、`START_TAB`、`AUTORUN`、`AUTO_OPEN`、`START_QUERY` 在 release 包里全部失效。\n- 清掉 Gradle 脚本里的两处模板 TODO。\n\n## 实测\n\n| 端 | 结果 |\n|---|---|\n| Android（AVD px34 / API 34） | 38 张认完 37 张；搜 `2026` → 找到 2 张，片段 `…预计2026年8月完工` 高亮；`am force-stop` 重开仍 37 张；正式包覆盖安装后仍 37 张，`AUTORUN` 无效 |\n| iOS（iPhone 16 Pro 模拟器 / iOS 27.2） | 35 张 → `已认 28 / 35`；重开立刻 28 张，后台补 7 张（进度 6/7） |\n| macOS | 冷启动直接进文字页显示 13,182 张（修复前 0 张） |\n\n## 安装\n\n- `photo-index-macos-v0.6.5.dmg` —— 打开后拖进「应用程序」，首次启动右键 → 打开（推荐）\n- `photo-index-macos-v0.6.5.zip` —— 解压后拖进「应用程序」，同上（备用）\n- `photo-index-android-arm64-v0.6.5.apk` —— arm64-v8a，覆盖旧版用 `adb install -r -d`（版本号 2011）\n- `photo-index-ios-v0.6.5-unsigned.ipa` —— 未签名，需自签或 Xcode 侧载\n- `photo-index-demo-macos-v0.6.5.mp4` —— 19 秒演示视频（0.7 MB）\n\n## 已知问题\n\n- macOS 包只支持 Apple Silicon；`.app` 内的 `core/` 是手工补进去的引擎与模型。\n- 移动端 OCR 与安装包体积主要来自 166 MB 的 ArcFace 模型；不想用可删掉回退到 128 维 SFace。\n- 人脸聚类要求同一人出现 ≥3 次，照片少时人物页为空属正常。\n\n完整源码与编译说明见本仓库 README / BUILD.md。\n",
+          "assets": [
+            {
+              "name": "photo-index-android-arm64-v0.6.5.apk",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.5/photo-index-android-arm64-v0.6.5.apk",
+              "downloads": 2
+            },
+            {
+              "name": "photo-index-demo-macos-v0.6.5.mp4",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.5/photo-index-demo-macos-v0.6.5.mp4",
+              "downloads": 5
+            },
+            {
+              "name": "photo-index-ios-v0.6.5-unsigned.ipa",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.5/photo-index-ios-v0.6.5-unsigned.ipa",
+              "downloads": 9
+            },
+            {
+              "name": "photo-index-macos-v0.6.5.dmg",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.5/photo-index-macos-v0.6.5.dmg",
+              "downloads": 1
+            },
+            {
+              "name": "photo-index-macos-v0.6.5.zip",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.5/photo-index-macos-v0.6.5.zip",
+              "downloads": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "cykx-ok.github.io",
+      "name": "菜鱼博客",
+      "description": "菜鱼博客 🐟 · 写代码，做工具，记录生活。开源项目故事、版本动态与 RSS，原生 HTML / CSS / JavaScript，支持昼夜主题。",
+      "url": "https://github.com/cykx-ok/cykx-ok.github.io",
+      "cover": "screenshots/01-home.jpg",
+      "stars": 0,
+      "forks": 0,
+      "language": "JavaScript",
+      "topics": [
+        "blog",
+        "chinese",
+        "dark-mode",
+        "github-pages",
+        "markdown",
+        "no-build",
+        "personal-website",
+        "static-site",
+        "vanilla-js"
+      ],
+      "license": "MIT",
+      "updatedAt": "2026-12-14T09:46:43Z",
+      "postId": 8,
+      "releases": []
+    }
+  ]
+}

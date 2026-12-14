@@ -1,0 +1,484 @@
+:root {
+  color-scheme: light;
+  --panel: #edf6fa;
+  --photo-sun: #ca761d;
+  --folder: #b6d9ff;
+  --bg: #fff;
+  --bg2: #f8f9fc;
+  --bg3: #f1f3f8;
+  --bg-hover: #f7f8fc;
+  --border: #e6e8ef;
+  --border2: #d3d7e2;
+  --text: #181b25;
+  --text2: #404655;
+  --text3: #585f70;
+  --text4: #687083;
+  --accent: #086879;
+  --accent-soft: #def5f4;
+  --font: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.dark {
+  color-scheme: dark;
+  --bg: #0e1529;
+  --bg2: #151c2b;
+  --bg3: #1d2840;
+  --bg-hover: #182133;
+  --border: #293654;
+  --border2: #41506c;
+  --text: #f6f7ff;
+  --text2: #d3daeb;
+  --text3: #c0cbe0;
+  --text4: #9baac6;
+  --accent: #83e8d0;
+  --accent-soft: #19394a;
+  --code-bg: #151d31;
+  --code-border: #2b3851;
+  --panel: #172039;
+  --photo-sun: #ffcb8d;
+  --folder: #345883;
+}
+.dark .moon-icon, :root:not(.dark) .sun-icon {
+  display: none;
+}
+#dark-btn {
+  color: var(--accent);
+}
+.dark #dark-btn {
+  color: #ffbe90;
+}
+.dark #progress {
+  background: linear-gradient(90deg, #83e8d0, #8dcaff, #c1adff);
+}
+.dark .mb a, .dark .toc a.active {
+  color: #83e8d0;
+}
+.dark .mb blockquote {
+  border-color: #c1adff;
+  background: var(--panel);
+}
+.dark .mb code:not(pre code) {
+  color: #ffbe90;
+}
+.dark .badge-series, .dark .pm .badge-series {
+  color: #c1adff;
+}
+.dark .nav-r .cmd-btn {
+  background: var(--panel);
+}
+nav, .dark nav {
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+}
+.ni, .wrap {
+  max-width: 984px;
+}
+.logo {
+  font: 700 18px/1 var(--font);
+  letter-spacing: .02em;
+}
+.nl {
+  justify-content: center;
+}
+.nl button, .nav-r .cmd-btn, .nav-r .icon-btn {
+  transition-property: color, background-color, border-color;
+}
+.nl button.on::before, .nl button[data-tip]::after {
+  display: none;
+}
+.nl button.on, .tag.sel, .badge-series, .type-toggle[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+  box-shadow: none;
+}
+.nav-r .icon-btn, .nav-r .cmd-btn {
+  border: 0;
+  background: transparent;
+  min-height: 36px;
+}
+.nav-r .cmd-btn, .nav-r .icon-btn:hover {
+  background: var(--bg3);
+}
+.visitor .nl button {
+  font-size: 14px;
+}
+.visitor .nl .icon-sm {
+  display: none;
+}
+.visitor .nav-r .icon-btn {
+  min-width: 36px;
+}
+.visitor .nav-r .icon-sm {
+  width: 17px;
+  height: 17px;
+}
+.blog-heading {
+  padding-top: 10px;
+}
+.blog-heading h1, .page-title, .ft {
+  font-weight: 700;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.blog-heading h1 {
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.3;
+}
+.blog-heading p {
+  margin-top: 8px;
+  color: var(--text3);
+  font-size: 15px;
+}
+.journal-tools {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin: 18px 0 12px;
+  border-bottom: 1px solid var(--border);
+}
+.journal-tools button {
+  min-height: 52px;
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--text3);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.journal-tools button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.journal-tools span {
+  font: 12px var(--mono);
+  margin-left: 3px;
+}
+.journal-tools select {
+  margin-left: auto;
+  padding: 6px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+}
+#pg-home .list-bar {
+  margin-bottom: 4px;
+}
+.tag-bar .tag {
+  font-size: 13px;
+  padding: 6px 13px;
+  background: transparent;
+  color: var(--text3);
+  border-radius: 8px;
+}
+.tag-bar .tag:hover, .tag-bar .sel {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: transparent;
+}
+#plist .pi {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  margin: 0;
+  padding: 22px 8px;
+  gap: 26px;
+  background: transparent;
+  transform: none;
+  box-shadow: none;
+  align-items: start;
+}
+#plist .pi:is(:hover, .kb-focus, :focus-within) {
+  background: var(--bg-hover);
+  border-radius: 12px;
+}
+.issue-date {
+  width: 78px;
+  display: grid;
+  gap: 5px;
+  color: var(--text4);
+  font: 12px var(--mono);
+  letter-spacing: .06em;
+}
+.issue-date strong {
+  font: 550 19px/1.5 var(--font);
+  font-variant-numeric: tabular-nums;
+  color: var(--text2);
+  letter-spacing: -.015em;
+}
+#plist .pi-body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#plist .pt {
+  font-size: 21px;
+  letter-spacing: -.02em;
+  margin: 0;
+}
+.pi:hover .pt, .pt:focus-visible {
+  color: var(--accent);
+}
+#plist .pe {
+  font-size: 14px;
+  line-height: 1.75;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+#plist .pm {
+  order: 1;
+  margin: 0;
+  gap: 12px;
+}
+.pm .pdate, .fm-dot {
+  display: none;
+}
+.pm .tag, .pm .read-time, .pm .badge-series, .pin-i {
+  padding: 0;
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: var(--text4);
+}
+.pm .read-time {
+  margin-left: 0;
+}
+.pm .tag::before {
+  content: '#';
+  margin-right: 2px;
+}
+.pm .tag:hover, .pm .badge-series, .pin-i {
+  color: var(--accent);
+}
+.bookmark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--text4);
+  fill: none;
+  flex-shrink: 0;
+}
+.bookmark:hover, .bookmark[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.bookmark[aria-pressed="true"] {
+  fill: currentColor;
+}
+.pi-quick-actions {
+  top: auto;
+  bottom: 12px;
+}
+.no-results button {
+  display: block;
+  margin: 12px auto;
+  color: var(--accent);
+}
+#pg-post .ft {
+  font-size: clamp(28px, 3.4vw, 42px);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.fm-r {
+  align-items: center;
+}
+.fm-r .edit-btn {
+  min-height: 36px;
+}
+.type-toggle {
+  font: 600 17px var(--font);
+}
+#pdetail .mb {
+  font-size: 17px;
+  line-height: 1.9;
+}
+#pdetail > .mb {
+  max-width: 740px;
+}
+.large-type #pdetail .mb {
+  font-size: 20px;
+}
+#pdetail .mb h2 {
+  font-size: 1.35em;
+  margin-block: 1.8em .7em;
+}
+#pdetail .mb > :first-child {
+  margin-top: 0;
+}
+.toc {
+  top: 94px;
+}
+.toc-title, .toc a {
+  font-size: 13px;
+}
+#progress {
+  background: var(--accent);
+  box-shadow: none;
+}
+body.immersive .toc {
+  display: none;
+}
+.toc a {
+  padding-block: 8px;
+}
+.cmd-box {
+  box-shadow: 0 20px 90px rgb(18 22 44 / 24%);
+}
+.cmd-item.focus .cmd-icon {
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: none;
+}
+.cmd-item.focus, .cmd-item:hover {
+  background: var(--accent-soft);
+}
+.lk a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (min-width: 841px) {
+  .visitor nav {
+    padding-block: 15px;
+  }
+  .visitor .nl {
+    gap: clamp(2px, 1vw, 14px);
+  }
+  .visitor .nl button {
+    padding: 8px 12px;
+    white-space: nowrap;
+  }
+  .visitor .nav-r .cmd-btn {
+    width: clamp(106px, 12vw, 150px);
+    border-radius: 10px;
+  }
+  .cmd-btn .kbd {
+    margin-left: auto;
+  }
+  .visitor .pg:not(#pg-home) {
+    padding-top: 48px;
+  }
+  .visitor .page-title {
+    font-size: 38px;
+  }
+}
+@media (max-width: 900px) {
+  .post-layout {
+    grid-template-columns: minmax(0, 1fr) 165px;
+    gap: 26px;
+  }
+  .issue-date {
+    width: 60px;
+  }
+  #plist .pi {
+    gap: 16px;
+  }
+}
+@media (max-width: 740px) {
+  #pg-home {
+    padding-top: 12px;
+  }
+  #pdetail .post-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .toc {
+    display: none;
+  }
+  .issue-date, .pm .badge-series {
+    display: none;
+  }
+  .pm .pdate {
+    display: inline;
+    font-size: 11px;
+  }
+  .visitor .logo {
+    font-size: 16px;
+  }
+  .logo img {
+    width: 27px;
+    height: 27px;
+  }
+  .visitor .nl button {
+    font-size: 13px;
+  }
+  .blog-heading p {
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  .journal-tools {
+    margin: 6px 0 2px;
+    gap: 16px;
+  }
+  .journal-tools button {
+    font-size: 13px;
+    min-height: 44px;
+  }
+  .journal-tools span {
+    margin-left: 0;
+    font-size: 11px;
+  }
+  .visitor .journal-tools select {
+    padding: 0;
+    font-size: 12px;
+  }
+  .tag-bar .tag {
+    font-size: 12px;
+    padding-inline: 10px;
+  }
+  .tag-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    min-width: 0;
+    scrollbar-width: none;
+  }
+  .tag-bar .tag {
+    white-space: nowrap;
+    min-height: 34px;
+  }
+  #plist .pi {
+    padding: 18px 0;
+    gap: 0;
+  }
+  #plist .bookmark {
+    position: absolute;
+    right: 0;
+    top: 12px;
+  }
+  #plist .pt {
+    font-size: 17px;
+    padding-right: 40px;
+    line-height: 1.55;
+  }
+  #plist .pe {
+    font-size: 13px;
+  }
+  #plist .pm {
+    gap: 4px 9px;
+  }
+  .pm .tag {
+    min-height: 28px;
+  }
+  .pm .read-time {
+    font-size: 11px;
+  }
+  .fm-r {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  #pdetail .mb {
+    font-size: 16px;
+  }
+  .large-type #pdetail .mb {
+    font-size: 18px;
+  }
+}
+@media (max-width: 360px) {
+  .journal-tools {
+    gap: 10px;
+  }
+  .journal-tools span {
+    display: none;
+  }
+}

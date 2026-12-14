@@ -1,26 +1,41 @@
 /* ═══ Command Palette ═══ */
+var cmdTrigger;
 function openCmd() {
+  if (document.getElementById('cmd-palette').classList.contains('on')) return;
+  cmdTrigger = document.activeElement;
   document.getElementById('cmd-palette').classList.add('on');
   document.getElementById('cmd-input').value = '';
   cmdFocus = 0;
   renderCmdResults();
-  setTimeout(function () {
-    document.getElementById('cmd-input').focus();
-  }, 50);
+  document.getElementById('cmd-input').focus();
 }
 function closeCmd() {
   document.getElementById('cmd-palette').classList.remove('on');
+  if (cmdTrigger) cmdTrigger.focus({ preventScroll: true });
+  cmdTrigger = null;
 }
 function getCmdActions() {
   var actions = [
     {
       id: 'nav-home',
       group: '导航',
-      label: '前往技术首页',
+      label: '博客首页',
       icon: 'home',
       action: function () {
         goNav('home');
       },
+    },
+    {
+      id: 'nav-articles',
+      label: '全部文章',
+      icon: 'file-text',
+      action: function () { goNav('articles'); },
+    },
+    {
+      id: 'nav-projects',
+      label: '开源项目',
+      icon: 'folder',
+      action: function () { goNav('projects'); },
     },
     {
       id: 'nav-tags',
@@ -55,15 +70,15 @@ function getCmdActions() {
       },
     },
   ];
+  actions.push({
+    id: 'nav-life',
+    label: '动态与生活碎片',
+    icon: 'coffee',
+    action: function () {
+      goNav('life');
+    },
+  });
   if (!isVisitorMode) {
-    actions.push({
-      id: 'nav-life',
-      label: '生活板块',
-      icon: 'coffee',
-      action: function () {
-        goNav('life');
-      },
-    });
     actions.push({
       id: 'nav-dash',
       label: '数据看板',
@@ -114,22 +129,22 @@ function getCmdActions() {
   actions.push({
     id: 'act-dark',
     group: '偏好',
-    label: '切换深色模式',
+    label: isDark ? '切换到白天主题' : '切换到暗夜主题',
     desc: 'D',
     icon: isDark ? 'sun' : 'moon',
     action: function () {
       toggleDark();
     },
   });
-  actions.push({
+  if (!isVisitorMode) actions.push({
     id: 'act-visitor',
-    label: isVisitorMode ? '返回作者模式' : '切换访客预览',
+    label: '退出登录',
     icon: 'eye',
     action: function () {
       toggleMode();
     },
   });
-  actions.push({
+  if (document.getElementById('pg-post').classList.contains('on')) actions.push({
     id: 'act-immersive',
     label: '沉浸阅读（文章页）',
     desc: 'F',
@@ -182,17 +197,29 @@ function renderCmdResults() {
     html += cmdItemHtml(a, idx);
     idx++;
   });
-  var pMatches = posts
+  if (q) projectList.forEach(function (project) {
+    var keywords = [project.repo, project.name, project.language, project.topics.join(' '), projectPlatforms[project.repo]];
+    if (!keywords.join(' ').toLowerCase().includes(q)) return;
+    var result = {
+      label: project.name,
+      desc: '项目 · ' + project.repo,
+      icon: 'folder',
+      action: function () { goNav('project-' + project.repo); },
+    };
+    cmdResults.push(result);
+    html += cmdItemHtml(result, idx++);
+  });
+  var pMatches = !q ? [] : posts
     .filter(function (p) {
       if (isVisitorMode && p.draft) return false;
+      var series = getSeries(p.series);
       var body = (p.blocks || [])
         .map(function (b) {
-          return b.content || '';
+          return b.rows ? b.rows.flat().join(' ') : b.content || '';
         })
         .join(' ');
-      return p.title.toLowerCase().indexOf(q) > -1 || (q && body.toLowerCase().indexOf(q) > -1);
-    })
-    .slice(0, 8);
+      return [p.title, p.tags.join(' '), series && series.name, body].join(' ').toLowerCase().includes(q);
+    });
   if (pMatches.length && q) {
     html += '<div class="cmd-group">📝 文章</div>';
     pMatches.forEach(function (p) {
@@ -214,13 +241,13 @@ function renderCmdResults() {
         '</div><div class="cmd-desc">' +
         p.date +
         ' · ' +
-        p.tags.map(escText).join('、') +
+        highlightMatch(p.tags.join('、'), q) +
         '</div></div></div>';
       idx++;
     });
   }
   if (cmdFocus >= cmdResults.length) cmdFocus = 0;
-  if (!cmdResults.length) html = '<div class="cmd-empty">🔍 没找到相关内容</div>';
+  if (!cmdResults.length) html = '<div class="cmd-empty">没有匹配的内容，试试更短的关键词或标签</div>';
   document.getElementById('cmd-results').innerHTML = html;
   refreshIcons();
 }
@@ -261,20 +288,20 @@ function handleCmdKey(e) {
   if (e.isComposing || e.keyCode === 229) return;
   if (e.key === 'Escape') {
     e.preventDefault();
+    e.stopPropagation();
     closeCmd();
     return;
   }
   if (e.key === 'ArrowDown') {
     e.preventDefault();
+    if (!cmdResults.length) return;
     cmdFocus = Math.min(cmdFocus + 1, cmdResults.length - 1);
-    renderCmdResults();
     scrollCmdFocus();
     return;
   }
   if (e.key === 'ArrowUp') {
     e.preventDefault();
     cmdFocus = Math.max(0, cmdFocus - 1);
-    renderCmdResults();
     scrollCmdFocus();
     return;
   }
@@ -285,6 +312,9 @@ function handleCmdKey(e) {
   }
 }
 function scrollCmdFocus() {
+  document.querySelectorAll('.cmd-item').forEach(function (item, index) {
+    item.classList.toggle('focus', index === cmdFocus);
+  });
   var f = document.querySelector('.cmd-item.focus');
   if (f) f.scrollIntoView({ block: 'nearest' });
 }
@@ -300,17 +330,21 @@ function handleGlobalKey(e) {
     openCmd();
     return;
   }
+  if (document.getElementById('cmd-palette').classList.contains('on')) {
+    if (e.key === 'Escape') closeCmd();
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      document.querySelector(document.activeElement.id === 'cmd-input' ? '.cmd-close' : '#cmd-input').focus();
+    }
+    return;
+  }
   if (e.key === 'Escape') {
-    if (labCanvas && labCanvas.classList.contains('on')) {
+    if (window.labCanvas && labCanvas.classList.contains('on')) {
       stopLabEffect();
       return;
     }
     if (document.getElementById('lightbox').classList.contains('on')) {
       closeLightbox();
-      return;
-    }
-    if (document.getElementById('cmd-palette').classList.contains('on')) {
-      closeCmd();
       return;
     }
     if (document.body.classList.contains('immersive')) {
@@ -330,7 +364,7 @@ function handleGlobalKey(e) {
       return;
     }
   }
-  if (inInput) return;
+  if (inInput || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === '/') {
     e.preventDefault();
     openCmd();
@@ -367,11 +401,7 @@ function handleGlobalKey(e) {
     else idx = Math.max(0, idx - 1);
     if (idx === -1) idx = 0;
     items[idx].classList.add('kb-focus');
-    items[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-  if (e.key === 'Enter' && document.querySelector('.pi.kb-focus')) {
-    var f = document.querySelector('.pi.kb-focus');
-    var pid = parseInt(f.getAttribute('data-pid'));
-    if (pid) openPost(pid);
+    items[idx].querySelector('.pt').focus({ preventScroll: true });
+    items[idx].scrollIntoView({ block: 'center' });
   }
 }

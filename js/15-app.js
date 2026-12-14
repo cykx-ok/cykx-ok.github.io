@@ -4,6 +4,7 @@
    实验室（js/08-lab.js）是按需加载的，它的函数在脚本加载时自动成为全局。 */
 
 /* ═══ Init ═══ */
+applyTheme();
 window.addEventListener('beforeunload', function (e) {
   if (hasUnsavedWork()) {
     e.preventDefault();
@@ -42,17 +43,19 @@ window.addEventListener('load', async function () {
   ensureLib('lucide');
 
   await loadStorage();
+  loadProjects();
   updateSeriesSelect();
   renderTagBar();
   refreshHome();
-  setTimeout(hintRefreshOnHome, 800);
+  window.addEventListener('popstate', restoreReader);
+  restoreReader();
   document.getElementById('cmd-input').addEventListener('input', function () {
     cmdFocus = 0;
     renderCmdResults();
   });
   setupDragDrop();
   // 版本检测
-  checkVersion();
+  watchForUpdates();
   refreshSyncHint();
 });
 
@@ -63,7 +66,7 @@ function ensureLabModule() {
   if (_labPromise) return _labPromise;
   _labPromise = new Promise(function (resolve) {
     var s = document.createElement('script');
-    s.src = 'js/08-lab.js';
+    s.src = 'js/08-lab.js?v=' + blogBuild;
     s.onload = function () {
       window.__LAB_LOADED__ = true;
       resolve(true);
@@ -78,113 +81,55 @@ function ensureLabModule() {
   return _labPromise;
 }
 
-// ═══ 版本检测 ═══
-function checkVersion() {
-  try {
-    var savedVer = localStorage.getItem('app_version');
-    if (savedVer && savedVer !== APP_VERSION) {
-      // 版本不同，显示更新提示
-      document.getElementById('update-bar').classList.add('show');
-    }
-    // 保存当前版本
-    localStorage.setItem('app_version', APP_VERSION);
-  } catch (e) {}
+var blogBuild = document.querySelector('meta[name="blog-build"]').content;
+var lastUpdateCheck = 0;
+var updatePending = false;
+var checkingUpdates = false;
+
+function watchForUpdates() {
+  if (window.__PUBLIC_DATA__ || !/^https?:$/.test(location.protocol)) return;
+  document.addEventListener('visibilitychange', checkForUpdates);
+  window.addEventListener('online', checkForUpdates);
+  window.addEventListener('pageshow', checkForUpdates);
+  setInterval(checkForUpdates, 5 * 60 * 1000);
+  checkForUpdates();
 }
-// ========== 缓存清理 & 强制刷新 ==========
-function clearAppCache() {
-  var cleared = [];
 
-  // 1. 清除 localStorage 中的博客数据（保留用户偏好设置）
+async function checkForUpdates() {
+  if (document.hidden || !navigator.onLine || updatePending || checkingUpdates) return;
+  if (Date.now() - lastUpdateCheck < 60000) return;
+  var firstCheck = lastUpdateCheck === 0;
+  checkingUpdates = true;
+  lastUpdateCheck = Date.now();
   try {
-    // 备份当前深色模式状态
-    var isDarkNow = isDark;
-
-    // 清除主要数据存储
-    localStorage.removeItem('devblog_v12');
-    localStorage.removeItem('devblog_v11');
-    localStorage.removeItem('devblog_v10');
-    localStorage.removeItem('devblog_v9');
-    localStorage.removeItem('devblog_v12_draft');
-
-    cleared.push('localStorage 博客数据');
-  } catch (e) {
-    console.warn(e);
-  }
-
-  // 2. 清除 sessionStorage
-  try {
-    sessionStorage.clear();
-    cleared.push('sessionStorage');
-  } catch (e) {}
-
-  // 3. 清除 IndexedDB（如果存在）
-  if (window.indexedDB && window.indexedDB.databases) {
-    try {
-      // 尝试删除常见的数据库
-      var dbNames = ['devblog', 'devblog_v12', 'posts-store', 'checkins-store'];
-      dbNames.forEach(function (name) {
-        try {
-          window.indexedDB.deleteDatabase(name);
-        } catch (e) {}
-      });
-      cleared.push('IndexedDB');
-    } catch (e) {}
-  }
-
-  // 4. 清除 Service Worker 缓存（如果存在）
-  if (navigator.serviceWorker && navigator.serviceWorker.controller) {
-    if ('caches' in window) {
-      caches
-        .keys()
-        .then(function (names) {
-          names.forEach(function (name) {
-            if (name.includes('devblog') || name.includes('blog')) {
-              caches.delete(name);
-            }
-          });
-        })
-        .catch(function () {});
-      cleared.push('Service Worker 缓存');
+    var response = await fetch('index.html?check=' + lastUpdateCheck, { cache: 'no-store' });
+    if (!response.ok) return;
+    var html = await response.text();
+    var marker = html.match(/<meta name="blog-build" content="([\w-]+)"/);
+    if (!marker) return;
+    var changed = marker[1] !== blogBuild;
+    if (!changed && (firstCheck || !isVisitorMode || usingLocalCopy)) return;
+    if (!changed && JSON.stringify(await fetchRepoContent()) === loadedContent) {
+      var projects = await fetchProjects();
+      if (JSON.stringify(projects) === JSON.stringify(projectList)) return;
     }
+    updatePending = true;
+    document.getElementById('update-message').textContent = changed ? '博客有新版本' : '博客内容有更新';
+    document.getElementById('update-bar').classList.add('show');
+    document.getElementById('refresh-btn').classList.add('has-update');
+  } catch (error) {
+    lastUpdateCheck = Date.now() - 60000;
+  } finally {
+    checkingUpdates = false;
   }
-
-  toast('🗑️ 已清除: ' + cleared.join('、') + '\n页面将重新加载', 'ok', { duration: 3000 });
-
-  // 延迟 1.5 秒后强制刷新页面
-  setTimeout(function () {
-    location.reload(true); // true = 强制从服务器重新加载
-  }, 1500);
 }
 
 function forceRefresh() {
-  // 强刷：加 URL 缓存破坏参数，确保 HTML/静态资源走服务器
-  try {
-    var u = new URL(location.href);
-    u.searchParams.set('_t', Date.now());
-    location.replace(u.toString());
-  } catch (e) {
-    location.reload();
+  if (!navigator.onLine && /^https?:$/.test(location.protocol)) {
+    toast('当前离线，联网后再刷新', 'info');
+    return;
   }
+  var url = new URL(location.href);
+  url.searchParams.set('_t', Date.now());
+  location.replace(url.href);
 }
-
-// 进入首页时高亮刷新按钮并提示
-function hintRefreshOnHome() {
-  var btn = document.getElementById('refresh-btn');
-  if (!btn) return;
-  btn.classList.add('hint');
-  try {
-    toast('🔄 点这里刷新 · 获取新版本 / 新文章 / 新评论', 'info', { duration: 2600 });
-  } catch (e) {}
-  // 10 秒后自动移除高亮，避免长期晃眼
-  setTimeout(function () {
-    if (btn) btn.classList.remove('hint');
-  }, 10000);
-}
-function clearRefreshHint() {
-  var btn = document.getElementById('refresh-btn');
-  if (btn) btn.classList.remove('hint');
-}
-
-// 确保函数暴露在全局
-window.clearAppCache = clearAppCache;
-window.forceRefresh = forceRefresh;

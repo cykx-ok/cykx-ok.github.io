@@ -190,7 +190,7 @@ function renderBlocksHTML(blocks) {
     } else if (b.type === 'image') {
       html += '<img src="' + b.src + '" alt="" onclick="openLightbox(this.src)">';
     } else if (b.type === 'table') {
-      html += '<table>';
+      html += '<div class="table-scroll"><table>';
       (b.rows || []).forEach(function (row, i) {
         html +=
           '<tr>' +
@@ -202,7 +202,7 @@ function renderBlocksHTML(blocks) {
             .join('') +
           '</tr>';
       });
-      html += '</table>';
+      html += '</table></div>';
     }
   });
   return html;
@@ -281,7 +281,7 @@ function buildToc(blocks) {
   });
   if (toc.length < 2) return '';
   return (
-    '<div class="toc"><div class="toc-title">📖 目录</div>' +
+    '<div class="toc"><div class="toc-title">文章目录</div>' +
     toc
       .map(function (h) {
         return (
@@ -425,6 +425,7 @@ function hideWheelMenu() {
 }
 
 document.addEventListener('contextmenu', function (e) {
+  if (isVisitorMode) return;
   // 有文本选中时，让浏览器原生复制菜单生效
   var sel = window.getSelection && window.getSelection();
   if (sel && sel.toString().length > 0) return;
@@ -447,6 +448,7 @@ document.addEventListener('click', function (e) {
 document.addEventListener(
   'touchstart',
   function (e) {
+    if (isVisitorMode) return;
     if (
       e.target.closest(
         'input,textarea,button,a,img,video,.code-block,.block,.lab-card,.cc-img,.post-content,article'

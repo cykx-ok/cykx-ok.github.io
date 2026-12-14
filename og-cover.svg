@@ -1,20 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1240 651">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f7f6ff"/>
-      <stop offset="1" stop-color="#ece9ff"/>
+    <linearGradient id="sky" x2="1" y2="0.4">
+      <stop stop-color="#101930"/><stop offset="1" stop-color="#333368"/>
     </linearGradient>
-    <linearGradient id="dot" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5b5bd6"/>
-      <stop offset="1" stop-color="#a78bfa"/>
+    <linearGradient id="scale" x2="0.9" y2="0.5">
+      <stop stop-color="#63bbdf"/><stop offset="1" stop-color="#99f6d5"/>
     </linearGradient>
+    <clipPath id="frame"><rect width="1240" height="651"/></clipPath>
+    <path id="current" d="M295 396C555 385 611 86 866 211S1210 298 1360 104"/>
   </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <circle cx="1010" cy="140" r="180" fill="url(#dot)" opacity=".12"/>
-  <circle cx="150" cy="540" r="120" fill="url(#dot)" opacity=".1"/>
-  <circle cx="120" cy="150" r="14" fill="url(#dot)"/>
-  <text x="152" y="164" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="42" font-weight="700" fill="#1a1a1a">cycyc</text>
-  <text x="120" y="320" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="76" font-weight="800" fill="#1a1a1a">菜鱼菜鱼菜</text>
-  <text x="122" y="390" font-family="Inter, -apple-system, Segoe UI, sans-serif" font-size="30" fill="#555">技术笔记 · 生活碎片 · 实验室</text>
-  <text x="122" y="470" font-family="SF Mono, Menlo, monospace" font-size="22" fill="#8a8a8a">cykx-ok.github.io</text>
+  <g clip-path="url(#frame)">
+    <rect width="1240" height="651" fill="url(#sky)"/>
+    <g transform="translate(0 156)">
+    <circle cx="963" cy="166" r="130" fill="#484782"/>
+    <g stroke="#9594ec" fill="none" opacity=".35">
+      <circle cx="963" cy="166" r="151"/><circle cx="963" cy="166" r="180" stroke-dasharray="3 11"/>
+    </g>
+    <g fill="none" stroke="#83e8d0" stroke-width="2" opacity=".28">
+      <use xlink:href="#current" y="-42"/><use xlink:href="#current" y="-21"/><use xlink:href="#current"/>
+      <use xlink:href="#current" y="21"/><use xlink:href="#current" y="42"/><use xlink:href="#current" y="63"/>
+    </g>
+    <g transform="translate(948 173) rotate(-14)">
+      <path fill="#65bddb" d="M-84 0Q-128-48-176-62Q-138-5-176 62Q-125 45-84 0M-41-39Q-43-87 24-88L54-50Z"/>
+      <path fill="url(#scale)" d="M-91 0Q18-132 151 0Q18 132-91 0"/>
+      <path fill="#fff" opacity=".38" d="M-91 0Q18 132 151 0Q34 62-91 0"/>
+      <path stroke="#303866" stroke-width="7" fill="none" d="M48-64Q7 0 48 64"/>
+      <circle cx="94" cy="-10" r="10" fill="#151d39"/><circle cx="97" cy="-13" r="3" fill="white"/>
+      <circle cx="179" cy="-24" r="9" fill="#ffbe90"/><circle cx="209" cy="-51" r="6" fill="#ffbe90"/>
+    </g>
+    <path fill="#ffbe90" d="M711 44q0 24 24 24-24 0-24 24 0-24-24-24 24 0 24-24M1150 195q0 18 18 18-18 0-18 18 0-18-18-18 18 0 18-18"/>
+    <g font-family="Arial, sans-serif">
+      <text x="72" y="75" fill="#83e8d0" font-size="23" letter-spacing="5">CAIYU JOURNAL</text>
+      <text x="64" y="211" fill="#f6f7ff" font-size="114" font-weight="bold" letter-spacing="2">菜鱼博客<tspan fill="#ffbe90">.</tspan></text>
+      <text x="72" y="287" fill="#d4d8f2" font-size="30">写代码，做工具，记录生活。</text>
+    </g>
+    </g>
+  </g>
 </svg>

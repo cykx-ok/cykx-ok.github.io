@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>菜鱼博客</title>
+    <link>https://cykx-ok.github.io/</link>
+    <atom:link href="https://cykx-ok.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <description>技术笔记与生活碎片</description>
+    <language>zh-CN</language>
+    <item>
+      <title>日历小帮手：把农历生日和没做完的事放回桌面</title>
+      <link>https://cykx-ok.github.io/posts/5/</link>
+      <guid isPermaLink="true">https://cykx-ok.github.io/posts/5/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>家人的生日按农历过，订蛋糕却得看公历。等手机在生日当天弹出提醒，常常只够发一句祝福。我想做一张能早点看见、看完又不碍事的日历卡片。</description>
+    </item>
+    <item>
+      <title>面试记录小助手：同一家公司面了两条业务线，怎么记？</title>
+      <link>https://cykx-ok.github.io/posts/6/</link>
+      <guid isPermaLink="true">https://cykx-ok.github.io/posts/6/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>周一面了 A 公司的搜索团队，周三又面了它的推荐团队。周五收到二面邀请，打开表格却发现「A 公司」那一行只剩最后一次面试的记录。</description>
+    </item>
+    <item>
+      <title>相册小帮手：用票根上的几个字，找回去年的照片</title>
+      <link>https://cykx-ok.github.io/posts/7/</link>
+      <guid isPermaLink="true">https://cykx-ok.github.io/posts/7/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>如果只记得去年去过某座博物馆，忘了是哪一天，你会怎么找当时拍的票根？我更想直接输入馆名，让相册去读照片里的字。</description>
+    </item>
+    <item>
+      <title>这个博客是怎么写的：从浏览器里的一篇草稿到 GitHub Pages</title>
+      <link>https://cykx-ok.github.io/posts/8/</link>
+      <guid isPermaLink="true">https://cykx-ok.github.io/posts/8/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>你正在读的这篇文章，在仓库里其实是一个 JSON 对象。标题、日期、标签和正文都在里面。想知道一篇文章怎么从编辑器走到读者眼前，可以直接看这四篇项目介绍。</description>
+    </item>
+  </channel>
+</rss>

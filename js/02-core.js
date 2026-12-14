@@ -1,4 +1,3 @@
-var APP_VERSION = '2025.01.15'; // 修改这里触发更新提示
 
 var posts = [],
   checkins = [],
@@ -7,7 +6,7 @@ var posts = [],
   ncid = 10;
 var atag = null,
   editId = null,
-  isDark = false;
+  isDark = document.documentElement.classList.contains('dark');
 var selectedMood = '😊',
   lifeFilter = null;
 var ciImg = '',
@@ -42,7 +41,7 @@ var GISCUS_CONFIG = {
   repoId: 'R_kgDOSKgo-A',
   category: 'Announcements',
   categoryId: 'DIC_kwDOSKgo-M4C7kd-',
-  mapping: 'pathname',
+  mapping: 'specific',
   theme: 'preferred_color_scheme',
 };
 var navStack = []; // 导航历史栈
@@ -78,7 +77,7 @@ function excerptFromBlocks(blocks) {
   for (var i = 0; i < blocks.length; i++) {
     if (blocks[i].type === 'p' || blocks[i].type === 'quote') {
       var c = blocks[i].content.replace(/\s+/g, ' ').trim();
-      if (c.length > 10) return c.slice(0, 92) + '…';
+      if (c.length > 10) return c.length > 92 ? c.slice(0, 92) + '…' : c;
     }
   }
   return ((blocks[0] && blocks[0].content) || '...').slice(0, 92) + '…';

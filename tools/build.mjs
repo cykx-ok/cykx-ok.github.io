@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 /**
- * 内容构建：校验 content/site.json，并生成 sitemap.xml。
+ * 内容构建：校验 content/site.json，生成文章页、RSS 和站点地图。
  * 无第三方依赖，node tools/build.mjs 即可。
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
+import { publishPosts, postLink } from './publish-posts.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CONTENT = path.join(ROOT, 'content', 'site.json');
@@ -27,7 +29,7 @@ function validate(data) {
   const ids = new Set();
   (data.posts || []).forEach((p, i) => {
     const at = `posts[${i}]「${p.title || '无标题'}」`;
-    if (p.id == null) problems.push(`${at} 缺少 id`);
+    if (!Number.isSafeInteger(p.id) || p.id < 0) problems.push(`${at} id 必须是非负安全整数`);
     else if (ids.has(p.id)) problems.push(`${at} id 重复 (${p.id})`);
     else ids.add(p.id);
     if (!p.title) problems.push(`${at} 缺少标题`);
@@ -36,7 +38,7 @@ function validate(data) {
       if (!b || !BLOCK_TYPES.has(b.type)) problems.push(`${at} blocks[${j}] 类型不认识: ${b && b.type}`);
       if (b && b.type === 'table' && !Array.isArray(b.rows)) problems.push(`${at} blocks[${j}] table 缺少 rows`);
     });
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date || '')) problems.push(`${at} 日期格式应为 YYYY-MM-DD`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date || '') || !Number.isFinite(Date.parse(p.date)) || new Date(p.date).toISOString().slice(0, 10) !== p.date) problems.push(`${at} 日期格式应为 YYYY-MM-DD`);
   });
 
   const seriesIds = new Set((data.series || []).map((s) => s.id));
@@ -46,9 +48,12 @@ function validate(data) {
   return problems;
 }
 
-async function sitemap(data) {
+async function sitemap(data, published) {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [`  <url><loc>${SITE}/</loc><lastmod>${data.updatedAt || today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>`];
+  for (const post of published) {
+    urls.push(`  <url><loc>${postLink(SITE, post)}</loc><lastmod>${post.updatedAt || post.date}</lastmod></url>`);
+  }
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.join('\n')}
@@ -56,6 +61,26 @@ ${urls.join('\n')}
 `;
   await writeFile(path.join(ROOT, 'sitemap.xml'), xml, 'utf8');
   return urls.length;
+}
+
+async function versionAssets() {
+  const index = path.join(ROOT, 'index.html');
+  const original = await readFile(index, 'utf8');
+  const assets = /((?:href|src)=")(css\/[^"?]+\.css|js\/[^"?]+\.js|favicon\.svg)(?:\?v=[\w-]+)?"/g;
+  const marker = /(<meta name="blog-build" content=")[\w-]+"/;
+  if (!marker.test(original)) throw new Error('index.html 缺少 blog-build 标记');
+  const template = original.replace(marker, '$1dev"').replace(assets, '$1$2"');
+  const hash = createHash('sha256').update(template);
+  const files = Array.from(template.matchAll(assets), (match) => match[2]);
+  for (const file of [...files, 'js/08-lab.js']) {
+    hash.update(file).update(await readFile(path.join(ROOT, file)));
+  }
+  const build = hash.digest('hex').slice(0, 12);
+  const html = template.replace(marker, (_, prefix) => `${prefix}${build}"`)
+    .replace(assets, (_, prefix, file) => `${prefix}${file}?v=${build}"`);
+  if (original !== html && !process.argv.includes('--posts-only')) await writeFile(index, html);
+  console.log(`✓ 博客资源版本 ${build}`);
+  return html;
 }
 
 async function main() {
@@ -81,7 +106,10 @@ async function main() {
   const published = (data.posts || []).filter((p) => !p.draft);
   const drafts = (data.posts || []).length - published.length;
   const bytes = Buffer.byteLength(raw);
-  const n = await sitemap(data);
+  const template = await versionAssets();
+  await publishPosts(ROOT, SITE, template, published);
+  const n = await sitemap(data, published);
+  console.log(`✓ posts/ 和 feed.xml 已更新（${published.length} 篇）`);
 
   console.log(`✓ 校验通过：${published.length} 篇已发布${drafts ? `、${drafts} 篇草稿` : ''}，${(data.checkins || []).length} 条动态，${(data.series || []).length} 个系列`);
   console.log(`✓ content/site.json ${(bytes / 1024).toFixed(1)} KB`);

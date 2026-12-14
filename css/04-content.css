@@ -1,4 +1,6 @@
 .mb {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 16px;
   line-height: 1.8;
   color: var(--text2);
@@ -88,6 +90,15 @@
 .dark .katex * {
   color: var(--text) !important;
 }
+.mb .table-scroll,
+.mb .mermaid-wrap {
+  overflow-x: auto;
+}
+.mb .mermaid:not([data-processed]) {
+  white-space: pre-wrap;
+  text-align: left;
+  font: 13px/1.6 var(--mono);
+}
 .mb .mermaid-wrap {
   margin: 18px 0;
   background: var(--bg2);
@@ -107,6 +118,7 @@
 }
 .mb table th,
 .mb table td {
+  min-width: 7em;
   border-top: 1px solid var(--border);
   border-right: 1px solid var(--border);
   padding: 12px 16px;
