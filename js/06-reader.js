@@ -75,6 +75,12 @@ HL_LANGS.py = HL_LANGS.python;
 HL_LANGS.javascript = HL_LANGS.js;
 HL_LANGS.c = HL_LANGS.cpp;
 HL_LANGS['c++'] = HL_LANGS.cpp;
+HL_LANGS.json = [
+  ['fn', /"(?:[^"\\\n]|\\.)*"(?=\s*:)/y],
+  ['st', /"(?:[^"\\\n]|\\.)*"/y],
+  ['nm', /-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b/y],
+  ['kw', /\b(?:true|false|null)\b/y],
+];
 
 function highlight(code, lang) {
   var rules = HL_LANGS[(lang || '').toLowerCase()];
