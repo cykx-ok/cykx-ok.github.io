@@ -137,12 +137,8 @@ function notePromo(article) {
     '</span></a>';
 }
 
-var PROJECT_POSTS = { 'photo-index': [7, 12] };
-
 function projectPosts(project) {
-  var ids = Array.isArray(project.posts) && project.posts.length
-    ? project.posts
-    : PROJECT_POSTS[project.repo] || [project.postId];
+  var ids = Array.isArray(project.posts) && project.posts.length ? project.posts : [project.postId];
   return ids.map(function (id) {
     return posts.find(function (post) { return post.id === id && !post.draft; });
   }).filter(Boolean);
