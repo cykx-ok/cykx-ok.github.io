@@ -7,6 +7,20 @@
     <description>技术笔记与生活碎片</description>
     <language>zh-CN</language>
     <item>
+      <title>一份页面，三个外壳：菜鱼面试小助手 1.3</title>
+      <link>https://cykx-ok.github.io/posts/10/</link>
+      <guid isPermaLink="true">https://cykx-ok.github.io/posts/10/</guid>
+      <pubDate>Mon, 14 Dec 2026 13:20:00 GMT</pubDate>
+      <description>上一篇写这个看板的时候，它只在 Mac 上：一个 Swift 窗口套着 index.html，表格、抽屉、连线都在页面里。那篇的结尾我说「下一步是手机」。1.3 就是把这句话做完——但做法不是重写一遍界面，而是同一个页面换三个外壳装进去。</description>
+    </item>
+    <item>
+      <title>三端一起发：菜鱼日历小助手 v3.0</title>
+      <link>https://cykx-ok.github.io/posts/9/</link>
+      <guid isPermaLink="true">https://cykx-ok.github.io/posts/9/</guid>
+      <pubDate>Mon, 14 Dec 2026 12:55:00 GMT</pubDate>
+      <description>上一篇写日历小帮手的时候，版本号还是 2.5，只有 Mac 和 Android 两个安装包。发完那天我自己用了一整天，发现两件小事：卡片终于能选「总在最前 / 总在最后」了，但这个选项只在桌面电脑上有意义；出门之后，这件事就断了——iPhone 上没有这个 app。</description>
+    </item>
+    <item>
       <title>给农历生日做一张桌面卡片：菜鱼日历小帮手 v2.5</title>
       <link>https://cykx-ok.github.io/posts/5/</link>
       <guid isPermaLink="true">https://cykx-ok.github.io/posts/5/</guid>

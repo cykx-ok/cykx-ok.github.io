@@ -2,7 +2,7 @@
   "projects": [
     {
       "repo": "calendar_helper",
-      "name": "日历小帮手",
+      "name": "菜鱼日历小助手",
       "description": "菜鱼日历小助手：macOS 原生菜单栏日历 + Android 桌面小组件 + iPhone 应用。待办、农历生日、纪念日，全部保存在本机。 / Caiyu Calendar Helper — native macOS menu bar calendar, Android home screen widgets and an iPhone app for todos, lunar birthdays and anniversaries. No account, no cloud, everything stays on device.",
       "url": "https://github.com/cykx-ok/calendar_helper",
       "cover": "screenshots/calendar_helper.jpg",
@@ -25,7 +25,7 @@
       ],
       "license": "MIT",
       "updatedAt": "2026-12-14T12:02:16Z",
-      "postId": 5,
+      "postId": 9,
       "releases": [
         {
           "tag": "v3.0",
