@@ -2,14 +2,14 @@
 <html lang="zh-CN" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="blog-build" content="48bc733129e8" />
+    <meta name="blog-build" content="8f4ce5b21184" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
     <meta name="blog-title" content="菜鱼博客 · 技术笔记与生活碎片" />
     <meta property="article:published_time" content="2026-12-14" />
-    <title>用票根上的几个字，找回去年的照片 · 菜鱼博客</title>
-    <meta name="description" content="手机 128G，相册占 90G，系统每天提醒我清理空间。删？每张都舍不得——孩子的照片、旅行的照片、随手拍的票根。" />
+    <title>同一张脸，认成了二十个人：人脸聚类的模型与阈值 · 菜鱼博客</title>
+    <meta name="description" content="手机上找照片，最难的一句话是「孩子三岁那年那张」。文件名没有答案，时间轴也要翻很久——只有脸能接住这个问题。" />
     <meta name="author" content="菜鱼（cykx）" />
     <meta name="theme-color" content="#0e1529" />
     <script>
@@ -21,29 +21,29 @@
       } catch {}
     </script>
     <link rel="canonical" href="https://cykx-ok.github.io/posts/7/" />
-    <link rel="icon" href="favicon.svg?v=48bc733129e8" type="image/svg+xml" />
+    <link rel="icon" href="favicon.svg?v=8f4ce5b21184" type="image/svg+xml" />
     <link rel="alternate" type="application/json" title="站点内容" href="content/site.json" />
     <link rel="alternate" type="application/rss+xml" title="菜鱼博客 · 最新文章" href="feed.xml" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="菜鱼博客" />
-    <meta property="og:title" content="用票根上的几个字，找回去年的照片" />
-    <meta property="og:description" content="手机 128G，相册占 90G，系统每天提醒我清理空间。删？每张都舍不得——孩子的照片、旅行的照片、随手拍的票根。" />
+    <meta property="og:title" content="同一张脸，认成了二十个人：人脸聚类的模型与阈值" />
+    <meta property="og:description" content="手机上找照片，最难的一句话是「孩子三岁那年那张」。文件名没有答案，时间轴也要翻很久——只有脸能接住这个问题。" />
     <meta property="og:url" content="https://cykx-ok.github.io/posts/7/" />
     <meta property="og:image" content="https://cykx-ok.github.io/og-cover.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="用票根上的几个字，找回去年的照片" />
-    <meta name="twitter:description" content="手机 128G，相册占 90G，系统每天提醒我清理空间。删？每张都舍不得——孩子的照片、旅行的照片、随手拍的票根。" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"用票根上的几个字，找回去年的照片","url":"https://cykx-ok.github.io/posts/7/","mainEntityOfPage":"https://cykx-ok.github.io/posts/7/","description":"手机 128G，相册占 90G，系统每天提醒我清理空间。删？每张都舍不得——孩子的照片、旅行的照片、随手拍的票根。","datePublished":"2026-12-14","dateModified":"2026-12-14T21:40:00+08:00","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["开源项目","Flutter","本地 AI"]}</script>
-    <link rel="stylesheet" href="css/01-base.css?v=48bc733129e8" />
-    <link rel="stylesheet" href="css/02-components.css?v=48bc733129e8" />
-    <link rel="stylesheet" href="css/03-layout.css?v=48bc733129e8" />
-    <link rel="stylesheet" href="css/04-content.css?v=48bc733129e8" />
-    <link rel="stylesheet" href="css/05-lab.css?v=48bc733129e8" />
-    <link rel="stylesheet" href="css/06-editor.css?v=48bc733129e8" />
-    <link rel="stylesheet" href="css/07-overlays.css?v=48bc733129e8" />
-    <link rel="stylesheet" href="css/08-journal.css?v=48bc733129e8" />
-    <link rel="stylesheet" href="css/09-projects.css?v=48bc733129e8" />
-    <link rel="stylesheet" href="css/10-bilingual.css?v=48bc733129e8" />
+    <meta name="twitter:title" content="同一张脸，认成了二十个人：人脸聚类的模型与阈值" />
+    <meta name="twitter:description" content="手机上找照片，最难的一句话是「孩子三岁那年那张」。文件名没有答案，时间轴也要翻很久——只有脸能接住这个问题。" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"同一张脸，认成了二十个人：人脸聚类的模型与阈值","url":"https://cykx-ok.github.io/posts/7/","mainEntityOfPage":"https://cykx-ok.github.io/posts/7/","description":"手机上找照片，最难的一句话是「孩子三岁那年那张」。文件名没有答案，时间轴也要翻很久——只有脸能接住这个问题。","datePublished":"2026-12-14","dateModified":"2026-12-14T23:20:00+08:00","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["开源项目","本地 AI","人脸聚类"]}</script>
+    <link rel="stylesheet" href="css/01-base.css?v=8f4ce5b21184" />
+    <link rel="stylesheet" href="css/02-components.css?v=8f4ce5b21184" />
+    <link rel="stylesheet" href="css/03-layout.css?v=8f4ce5b21184" />
+    <link rel="stylesheet" href="css/04-content.css?v=8f4ce5b21184" />
+    <link rel="stylesheet" href="css/05-lab.css?v=8f4ce5b21184" />
+    <link rel="stylesheet" href="css/06-editor.css?v=8f4ce5b21184" />
+    <link rel="stylesheet" href="css/07-overlays.css?v=8f4ce5b21184" />
+    <link rel="stylesheet" href="css/08-journal.css?v=8f4ce5b21184" />
+    <link rel="stylesheet" href="css/09-projects.css?v=8f4ce5b21184" />
+    <link rel="stylesheet" href="css/10-bilingual.css?v=8f4ce5b21184" />
   </head>
   <body class="visitor">
     <div id="wheel-menu">
@@ -180,7 +180,7 @@
     <nav>
       <div class="ni">
         <button class="logo" aria-label="回到博客首页" onclick="goNav('home')">
-          <img src="favicon.svg?v=48bc733129e8" width="30" height="30" alt="" />菜鱼博客
+          <img src="favicon.svg?v=8f4ce5b21184" width="30" height="30" alt="" />菜鱼博客
         </button>
         <div class="nl">
           <button class="on" data-page="home" aria-current="page" onclick="goNav('home')">首页</button>
@@ -519,91 +519,48 @@
         <button class="back" onclick="goBack()"><i data-lucide="arrow-left" class="icon-sm"></i>返回</button>
         <div id="pdetail"><article id="static-post">
           <a href="/">返回博客首页</a> · <a href="/#articles">全部文章</a> · <a href="/feed.xml">RSS</a>
-          <h1 class="ft">用票根上的几个字，找回去年的照片</h1><time datetime="2026-12-14">2026-12-14</time>
-          <div class="mb"><p>手机 128G，相册占 90G，系统每天提醒我清理空间。删？每张都舍不得——孩子的照片、旅行的照片、随手拍的票根。</p>
-<p>真正的问题其实不是「删不删」，是「我根本找不到想留的那张」。所以这个项目做了三件事：把照片搬回电脑、把图里的字变成能搜的、把同一个人的照片聚到一起。全部在本机跑，不上传、不注册。</p>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/demo.gif" alt="桌面版：按天浏览、平铺、按文件名搜「山野」、打开大图、切换白天主题"><figcaption>v0.6.6 三端安装包，深海 / 白天双主题。动图由同一界面的几个状态合成，样片来自公开图库</figcaption></figure>
-<h2>三个功能，解决三个不同的「找不到」</h2>
-<div class="table-scroll"><table><tr><th>我遇到的情况</th><th>它的做法</th></tr>
-<tr><td>只记得票根上有「山野」两个字</td><td>离线 OCR，搜图里的文字</td></tr>
-<tr><td>想找孩子三岁那年的照片</td><td>人脸聚类，点开头像按时间翻</td></tr>
-<tr><td>连拍 20 张，只想留一张</td><td>9×8 dHash + 汉明距离去重</td></tr>
-<tr><td>换手机后实况照片不动了</td><td>识别两种实况封装并互转</td></tr></table></div>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/deep-sea.jpg" alt="深海主题的欢迎页"><figcaption>深海是小鱼、星光和水纹；侧栏的太阳或月亮切换主题</figcaption></figure>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/daylight.jpg" alt="白天主题的欢迎页"><figcaption>也可以选「跟随系统」，让界面跟着系统外观走</figcaption></figure>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/theme.gif" alt="深海与白天两套主题之间的切换"><figcaption>主题切换：深海 ↔ 白天，布局不变，只换配色；也可以跟随系统</figcaption></figure>
-<h2>图上文字：只记得「山野」两个字</h2>
-<p>OCR 结果会持久化到索引里，不是每次搜索都重新识别。多词默认 AND——同时输入「山野」和「咖啡」，只会出同时命中的照片。命中片段会裁切出来并高亮，不用在大图里自己找。</p>
-<p>Mac 用 Vision，Android 用 ML Kit 中文识别，都在本机完成。</p>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/search.jpg" alt="搜索「山野」，命中片段裁切并高亮"><figcaption>识别一次，之后搜索都是查本地索引</figcaption></figure>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/search.gif" alt="输入关键词后网格收窄到命中的照片"><figcaption>输入「山野」，18 张收窄到 6 张；动图为两个状态之间的过渡</figcaption></figure>
-<h2>人脸：从 0.83 调到 0.45 的那次事故</h2>
-<p>第一版有个很尴尬的 bug：<strong>人物页里所有人被并成了一个人</strong>。</p>
-<p>排查下来是聚类阈值的问题。链路是 YuNet 检测人脸 → ArcFace R50 取 512 维特征 → 平均链接聚类（UPGMA，最近邻链实现）。阈值 <code>PHOTOCORE_CLUSTER_CUT</code> 当时设成了 0.83，平均链接的特性是「链上任何一对够近就连」，结果整片人脸被串成一条。改成 0.45（也就是相似度 0.55）之后正常，实测依据写在仓库的 <code>docs/FIX-cluster-cut.md</code> 里。</p>
-<p>代价也说清楚：这是轻量层次聚类，人特别多、角度跨度特别大时，仍然可能合错。阈值在 <code>engine/src/api.cpp</code> 和 Android 的 <code>FaceEngine.kt</code> 里都能改。人物可以命名、可以隐藏，点开头像就按时间轴看这个人的照片。</p>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/people.png" alt="示意图：同一个人的照片按人脸自动聚成一组"><figcaption>示意图：卡片与头像都是占位图形。真实界面里是你自己的头像网格，只在本机生成，不上传</figcaption></figure>
-<h2>相似照片：20 张连拍留一张</h2>
-<p>9×8 的 dHash 算出 64 位指纹，先按位分桶，再用汉明距离聚类。连拍、重复保存、截图副本会被归到一组，逐组比对清晰度和实况内容后再决定留哪张。</p>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/timeline.jpg" alt="时间轴：年 / 月 / 日分组，网格与列表两种密度"><figcaption>复用本地索引，第二次打开不用重新扫描</figcaption></figure>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/grid.jpg" alt="平铺视图：同一页里看更多缩略图"><figcaption>缩略图有缓存，滑动不重新解码原图</figcaption></figure>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/viewer.jpg" alt="大图预览与信息面板"><figcaption>原图、信息面板、实况播放都在这一层</figcaption></figure>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/viewer.gif" alt="从网格点开一张照片，进入全屏预览"><figcaption>从网格点开大图；← → 翻页，Esc 退出，底部显示第几张</figcaption></figure>
-<h2>实况照片：别把「动的那几秒」弄丢</h2>
-<p>苹果的 Live Photo 和安卓的动态照片是两种封装。备份的时候如果只拷了 jpg，那几秒就永久丢了。</p>
-<p>这里两种都能识别，能播放，也能互转（<code>motion_lab.dart</code> 做的是字节级重封装，不重新编码画面）。换手机的时候，按下快门前后的那几秒还在。</p>
-<h2>三端怎么分工</h2>
-<div class="table-scroll"><table><tr><th>能力</th><th>macOS</th><th>Android</th><th>iOS</th></tr>
-<tr><td>解码 / 缩略图</td><td>C++ + ImageIO</td><td>MediaStore + Kotlin</td><td>PhotoKit</td></tr>
-<tr><td>相似哈希</td><td>引擎 <code>dhash</code></td><td>同算法</td><td>同算法</td></tr>
-<tr><td>人脸检测</td><td>YuNet (ONNX Runtime)</td><td>YuNet (onnxruntime-android)</td><td>Vision</td></tr>
-<tr><td>人脸特征</td><td>ArcFace w600k_r50 512 维</td><td>ArcFace R50 512 维</td><td>Vision（回退像素特征）</td></tr>
-<tr><td>文字识别</td><td>Vision OCR</td><td>ML Kit 中文</td><td>Vision OCR</td></tr></table></div>
-<p>界面是 Flutter 一套，桌面和移动共用的部分是 <code>lib/</code> 下那几个文件；<code>engine/</code> 是 C++ 本地引擎，暴露 <code>pc_create</code> / <code>pc_hash_many</code> / <code>pc_face_scan</code> / <code>pc_ocr_one</code> 四个 C API；<code>android/</code>、<code>ios/</code>、<code>macos/</code> 各自只做平台通道和窗口。</p>
-<figure class="fig fig-portrait"><img loading="lazy" decoding="async" src="/assets/posts/photo/mobile.jpg" alt="手机端：深海主题的旅行相册"><figcaption>移动端五个标签页，OCR 索引键 ocr.index.v1；白天主题同一套布局</figcaption></figure>
-<h2>数据放在哪</h2>
-<div class="table-scroll"><table><tr><th>内容</th><th>位置</th></tr>
-<tr><td>照片源</td><td>默认 <code>~/Pictures/相册</code>，可以改</td></tr>
-<tr><td>索引与缩略图</td><td><code>~/Library/Application Support/相册小帮手/</code>（目录名沿用旧称，改名不丢索引）</td></tr>
-<tr><td>导出副本</td><td><code>~/Pictures/相册导出/&lt;时间&gt;/</code></td></tr>
-<tr><td>人脸库</td><td>SQLite，默认 <code>~/Projects/face-arcface.db</code></td></tr>
-<tr><td>移动端</td><td>应用私有目录</td></tr></table></div>
-<p>本地识别不会上传照片或特征。但导出副本存在你自己选的位置，分享前看一眼那里有什么。</p>
-<h2>已知限制，先说清楚</h2>
-<ul><li>macOS 只支持 Apple Silicon；安装包未签名，首次启动要右键 → 打开</li>
-<li>iOS 只能读「照片」App 的相册，不能指任意目录；IPA 未签名，需要自签</li>
-<li>移动端到电脑靠导出 + 数据线或网盘，应用本身不做局域网直传</li>
-<li>Android release 包沿用 debug 签名，只适合自用</li>
-<li>Android 三个 ABI 的包分别是 215 / 204 / 220 MB，其中 166 MB 是 ArcFace 模型——这是「本机识别人脸」的代价</li></ul>
-<h2>自己编译</h2>
-<p>模型权重和 ONNX Runtime 不打进仓库，先取模型，再按 <code>BUILD.md</code> 编引擎，最后编三端应用：</p>
-<pre><code>./scripts/fetch-models.sh</code></pre>
-<p><code>BUILD.md</code> 里记了几个坑：AGP 8 的 <code>BuildConfig</code>、macOS <code>.app</code> 要手工补引擎、Gradle journal 锁、APK 版本号公式。</p>
-<blockquote>模型许可是分开的：YuNet（MIT）、SFace（Apache-2.0）可商用；ArcFace w600k_r50 是 InsightFace 非商用许可，仅限研究和自用。代码是 MIT，模型不是，用之前看清楚。</blockquote>
-<hr>
-<p>v0.6.6 的 macOS / Android / iOS 包都在 <a href="https://github.com/cykx-ok/photo-index/releases">releases</a>，Android 这次补齐了 armeabi-v7a、arm64-v8a、x86_64 三个架构；README 也拆成中文、English 两章。源码和完整档案在 <a href="https://github.com/cykx-ok/photo-index">cykx-ok/photo-index</a>，包括引擎、通道、性能基线和已知限制。</p></div>
+          <h1 class="ft">同一张脸，认成了二十个人：人脸聚类的模型与阈值</h1><time datetime="2026-12-14">2026-12-14</time>
+          <div class="mb"><p>手机上找照片，最难的一句话是「孩子三岁那年那张」。文件名没有答案，时间轴也要翻很久——只有脸能接住这个问题。</p>
+<div class="gal" data-gal><div class="gal-track"><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/photo/people.png" alt="人脸聚类示意：同一张脸的照片归成一组"><figcaption>同一个人的照片归成一组，点开头像按时间翻。<strong>图是示意图，头像为占位图形。</strong></figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/photo/theme.gif" alt="深潜与日光两套主题切换"><figcaption>深潜 / 日光两套主题，人物页同样适配。</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张">‹</button><span class="gal-count">1/2</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
+<p>整条管线都在本机跑，照片不出机器。三个环节，参数如下。</p>
+<div class="table-scroll"><table><tr><th>环节</th><th>用什么</th><th>关键参数</th></tr>
+<tr><td>人脸检测</td><td>YuNet（ONNX Runtime，CPU）</td><td>输入 320×320，最小脸边长约 40 px，单图最多 8 张</td></tr>
+<tr><td>特征提取</td><td>ArcFace R50（w600k_r50）</td><td>512 维，L2 归一化后取余弦相似度</td></tr>
+<tr><td>聚类</td><td>平均链接（UPGMA）</td><td>相似度阈值 0.55（即距离 0.45）</td></tr>
+<tr><td>落盘</td><td>SQLite + 头像缓存</td><td>只存向量和裁剪头像，不复制原图</td></tr></table></div>
+<h2>为什么不用 KMeans</h2>
+<p>KMeans 要先知道分几类，可相册里有几个人事先谁也不知道。平均链接不需要预设数量，只判断「这两张脸够不够近」。</p>
+<p>代价是阈值敏感：放得太松，聚类会顺着相似链条一路并（A 像 B、B 像 C，最后 A 到 Z 成了一家），整片人脸塌成一个「人」；收得太紧，同一个人被拆成十几个。「<strong>0.45</strong>」是实测下来漏聚和过并之间最稳的点。</p>
+<blockquote>判错的代价不对称：把陌生人并进来，比把同一个人拆开更让人不信任结果。所以阈值宁可略紧。</blockquote>
+<h2>其他功能：左右滑</h2>
+<div class="gal" data-gal><div class="gal-track"><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/photo/search.gif" alt="搜索关键词，结果跳到命中位置"><figcaption><strong>搜字</strong>：票根、菜单、聊天截图里的字都能搜，结果直接跳到那张图。</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/photo/viewer.gif" alt="从网格打开大图，方向键翻页"><figcaption><strong>大图</strong>：网格里点开，方向键连着翻，不用退回列表。</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/photo/mobile.gif" alt="手机端深色与浅色界面"><figcaption><strong>手机端</strong>：同一套索引，手机上也能翻。</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/photo/demo.gif" alt="桌面端浏览与搜索的连续演示"><figcaption><strong>桌面端</strong>：按天浏览、平铺、搜索，一镜到底。</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张">‹</button><span class="gal-count">1/4</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
+<p>连拍去重是 9×8 dHash 加汉明距离，二十张里只留最清楚那张；实况照片按封装识别，安卓和苹果之间能互转。</p>
+<h2>已知限制</h2>
+<ul><li></li></ul>
+<p>安装包在 <a href="https://github.com/cykx-ok/photo-index/releases/latest">Release</a>，README 里的参数表随版本同步。</p></div>
         </article></div>
       </div>
     </div>
 
     <!-- 脚本按依赖顺序加载（defer 保证执行顺序，且在所有 DOM 就绪后执行）
      08-lab.js 不在这里：那 51KB 的实验室代码在第一次点进「实验室」时才下载 -->
-    <script defer src="js/00-boot.js?v=48bc733129e8"></script>
-    <script defer src="js/00-libs.js?v=48bc733129e8"></script>
-    <script defer src="js/01-data.js?v=48bc733129e8"></script>
-    <script defer src="js/02-core.js?v=48bc733129e8"></script>
-    <script defer src="js/03-storage.js?v=48bc733129e8"></script>
-    <script defer src="js/04-auth.js?v=48bc733129e8"></script>
-    <script defer src="js/05-checkins.js?v=48bc733129e8"></script>
-    <script defer src="js/06-reader.js?v=48bc733129e8"></script>
-    <script defer src="js/07-home.js?v=48bc733129e8"></script>
-    <script defer src="js/09-post.js?v=48bc733129e8"></script>
-    <script defer src="js/10-editor.js?v=48bc733129e8"></script>
-    <script defer src="js/11-command.js?v=48bc733129e8"></script>
-    <script defer src="js/12-export.js?v=48bc733129e8"></script>
-    <script defer src="js/13-series.js?v=48bc733129e8"></script>
-    <script defer src="js/14-nav.js?v=48bc733129e8"></script>
-    <script defer src="js/17-projects.js?v=48bc733129e8"></script>
-    <script defer src="js/15-app.js?v=48bc733129e8"></script>
-    <script defer src="js/16-sync.js?v=48bc733129e8"></script>
+    <script defer src="js/00-boot.js?v=8f4ce5b21184"></script>
+    <script defer src="js/00-libs.js?v=8f4ce5b21184"></script>
+    <script defer src="js/01-data.js?v=8f4ce5b21184"></script>
+    <script defer src="js/02-core.js?v=8f4ce5b21184"></script>
+    <script defer src="js/03-storage.js?v=8f4ce5b21184"></script>
+    <script defer src="js/04-auth.js?v=8f4ce5b21184"></script>
+    <script defer src="js/05-checkins.js?v=8f4ce5b21184"></script>
+    <script defer src="js/06-reader.js?v=8f4ce5b21184"></script>
+    <script defer src="js/07-home.js?v=8f4ce5b21184"></script>
+    <script defer src="js/09-post.js?v=8f4ce5b21184"></script>
+    <script defer src="js/10-editor.js?v=8f4ce5b21184"></script>
+    <script defer src="js/11-command.js?v=8f4ce5b21184"></script>
+    <script defer src="js/12-export.js?v=8f4ce5b21184"></script>
+    <script defer src="js/13-series.js?v=8f4ce5b21184"></script>
+    <script defer src="js/14-nav.js?v=8f4ce5b21184"></script>
+    <script defer src="js/17-projects.js?v=8f4ce5b21184"></script>
+    <script defer src="js/15-app.js?v=8f4ce5b21184"></script>
+    <script defer src="js/16-sync.js?v=8f4ce5b21184"></script>
   </body>
 </html>

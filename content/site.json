@@ -1,1764 +1,2475 @@
 {
- "version": 1,
- "updatedAt": "2026-12-14",
- "series": [
-  {
-   "id": "s3",
-   "name": "我的开源项目",
-   "desc": "从桌面日历到个人博客，四个日常问题、四个工具，外加一条三端一起发版的记录。"
-  }
- ],
- "posts": [
-  {
-   "id": 11,
-   "date": "2026-12-15",
-   "tags": [
-    "开源项目",
-    "macOS",
-    "iOS",
-    "Android",
-    "面试"
-   ],
-   "draft": false,
-   "color": "#5b5bd6",
-   "series": "s3",
-   "seriesOrder": 7,
-   "pinned": false,
-   "title": "菜鱼面试小助手：手机端推倒重做，一屏 24 场",
-   "blocks": [
+  "version": 1,
+  "updatedAt": "2026-12-15T05:10:00+08:00",
+  "series": [
     {
-     "type": "p",
-     "content": "22 场面试之后，我把结果都记在了同一张表里。1.5 是它现在的样子：**一张看板、三种看法、三台设备**，手机端推倒重做了一遍，扁平到只剩分隔线。"
-    },
-    {
-     "type": "gallery",
-     "title": "三种看法",
-     "items": [
-      {
-       "src": "/assets/posts/interview-v15/minimal-dark.jpg",
-       "alt": "极简视图：日期星期、公司、时间、结果同处一行",
-       "caption": "极简 · 30dp 一行，一屏 24 场"
-      },
-      {
-       "src": "/assets/posts/interview-v15/overview.jpg",
-       "alt": "总览视图：公司、时间、一行摘要、结果",
-       "caption": "总览 · 两行一场，摘要收成一行"
-      },
-      {
-       "src": "/assets/posts/interview-v15/plan.jpg",
-       "alt": "待办视图：登记日期、公司、预期",
-       "caption": "待办 · 三列，退期一眼看到"
-      },
-      {
-       "src": "/assets/posts/interview-v15/minimal-light.jpg",
-       "alt": "浅色模式下的极简列表",
-       "caption": "白天 · 同一个列表，换一层皮"
-      }
-     ]
-    },
-    {
-     "type": "p",
-     "content": "极简只留日期、公司、时间和结果；总览多一行部门·轮次·摘要；明细把题目、反馈全铺开。左上角一键切，主题跟着走，切完还是停在原来的位置。"
-    },
-    {
-     "type": "h2",
-     "content": "手机端重新做了一遍"
-    },
-    {
-     "type": "p",
-     "content": "上一版是左边一条 52px 的图标栏，手机上分不清主次，也挤掉了列表宽度。1.5 把它换成**底部五个页签**：全部、待办、待进行、已通过、未通过，拇指够得着，列表也就吃满了整屏。"
-    },
-    {
-     "type": "ul",
-     "items": [
-      "**彻底扁平**：去掉卡片、阴影、胶囊底色，只剩 1px 行分隔线；结果变成一颗小圆点加两个字。",
-      "**极简 30dp**：日期和星期并排，公司、时间、结果同一行，一屏 24 场，比上一版多一半。",
-      "**搜索收起来**：右上角一个放大镜，点开才占一整行，平时把高度还给列表。",
-      "**设置变底部面板**：带拖拽把手，从下面滑上来，不再从右边抽一整块。",
-      "**长按一行**：连线、部门标红、拆分分组、安排下一轮，全在这个菜单里。"
-     ]
-    },
-    {
-     "type": "p",
-     "content": "顺手修了一个坏毛病：整页一直往右偏 52px，右边还多出一条横向滚动。原因是页面主体继承了桌面端留给侧栏的左边距，手机上侧栏早就不在了，边距还在。"
-    },
-    {
-     "type": "h2",
-     "content": "两个不肯丢的标记"
-    },
-    {
-     "type": "p",
-     "content": "**同类箭头**和**挂了横杠**是这套看板最早的两个记号，换了三种布局都没动过。"
-    },
-    {
-     "type": "gallery",
-     "items": [
-      {
-       "src": "/assets/posts/interview-v13/arrow.jpg",
-       "alt": "同一家公司的连续面试用虚线箭头串起来",
-       "caption": "同一家公司连着面几轮，虚线箭头一路串下去"
-      },
-      {
-       "src": "/assets/posts/interview-v13/strike.jpg",
-       "alt": "挂了的行划横杠，横杠停在结果胶囊之前",
-       "caption": "挂了的行划横杠，横杠在结果胶囊前收住"
-      }
-     ]
-    },
-    {
-     "type": "p",
-     "content": "箭头从上一条指向下一条，一眼看出「这家面到第几轮」；横杠只划到结果之前，不把结果和行尾菜单一起划掉。"
-    },
-    {
-     "type": "h2",
-     "content": "筛选项"
-    },
-    {
-     "type": "ul",
-     "items": [
-      "**状态**：待进行 / 已通过 / 未通过 / 谈薪 / 待更新，点一下只剩一类。",
-      "**公司**：按公司聚合，点开就是这家公司的全程。",
-      "**关键词**：搜公司、部门、记录、题目。"
-     ]
-    },
-    {
-     "type": "p",
-     "content": "三个能叠着用：先按状态收窄，再按公司定位，最后拿关键词捞题目。收起来之后还能看到生效条件。"
-    },
-    {
-     "type": "h2",
-     "content": "三个平台"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/interview-v13/mac.jpg",
-     "alt": "macOS 端的看板与连线"
-    },
-    {
-     "type": "p",
-     "content": "三端共用同一份 `index.html`：macOS 是 Swift 窗口 + WKWebView，iOS 是 WKWebView，Android 是一个 Activity。桌面端保留侧栏、箭头和逐格编辑；手机端换成底部导航，长按出菜单，其余一模一样。"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/interview-v13/shell.jpg",
-     "alt": "三个平台的原生外壳"
-    },
-    {
-     "type": "h2",
-     "content": "下载"
-    },
-    {
-     "type": "table",
-     "rows": [
-      [
-       "平台",
-       "文件",
-       "说明"
-      ],
-      [
-       "macOS",
-       "CaiyuInterview-1.5.0.dmg",
-       "拖进「应用程序」，首次右键打开"
-      ],
-      [
-       "Android",
-       "CaiyuInterview-1.5.0.apk",
-       "113 KB，允许未知来源"
-      ],
-      [
-       "iOS",
-       "CaiyuInterview-1.5.0-unsigned.ipa",
-       "未签名，需自行重签"
-      ]
-     ]
-    },
-    {
-     "type": "p",
-     "content": "[下载页](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.5.0) · [源码](https://github.com/cykx-ok/interview-board-mac) · 数据全在本机，卸载前记得导出备份。"
+      "id": "s3",
+      "name": "我的开源项目",
+      "desc": "从桌面日历到个人博客，四个日常问题、四个工具，外加一条三端一起发版的记录。"
     }
-   ],
-   "updatedAt": "2026-12-15T04:20:00+08:00",
-   "cover": "/assets/posts/interview-v15/minimal-dark.jpg"
-  },
-  {
-   "id": 10,
-   "date": "2026-12-14",
-   "title": "菜鱼小助手：把每一次敲击，喂给菜单栏里的一条鱼",
-   "tags": [
-    "开源项目",
-    "macOS",
-    "SwiftUI"
-   ],
-   "draft": false,
-   "color": "#2e9c86",
-   "series": "s3",
-   "seriesOrder": 6,
-   "pinned": false,
-   "blocks": [
+  ],
+  "posts": [
     {
-     "id": "b17972546406540",
-     "type": "p",
-     "content": "菜单栏里的工具越来越多：电池、剪贴板、桌面卡片、风扇、温度。它们都很有用，但都是「你问它才回答」。我想加一个不打扰的反馈：不用点开什么报表，只要知道今天也在认真敲键盘，就有一条小鱼慢慢长大。于是有了菜鱼小助手，以及它最新的第六页——键盘鱼塘。"
+      "id": 5,
+      "date": "2026-12-14",
+      "tags": [
+        "开源项目",
+        "macOS",
+        "Android"
+      ],
+      "draft": false,
+      "color": "#c26338",
+      "series": "s3",
+      "seriesOrder": 1,
+      "pinned": false,
+      "title": "给农历生日做一张桌面卡片：菜鱼日历小帮手 v2.5",
+      "blocks": [
+        {
+          "type": "p",
+          "content": "我妈的生日按农历过。每年到了那几天，我都得先打开日历翻农历，算还有几天、是不是已经过了。算完这件事就结束了——没有提醒，没有倒计时，全靠记性。"
+        },
+        {
+          "type": "p",
+          "content": "后来我把这件小事写成了一个 app：待办、农历生日、纪念日，做一张能钉在桌面上的卡片。这是菜鱼日历小助手，v2.5 已经打好包，Mac 和 Android 都能装。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar/demo.gif",
+          "alt": "深海主题：周历、勾选待办、展开整月、切到晴海再收回来",
+          "caption": "深海 → 展开月历 → 晴海 → 返回周历。动图用的是开发版和示例日程，v2.5 安装包还是旧界面"
+        },
+        {
+          "type": "h2",
+          "content": "先说清楚它是什么"
+        },
+        {
+          "type": "p",
+          "content": "一共三件事，都留在本机：没有账号，没有云同步，也没有「登录以继续」。"
+        },
+        {
+          "type": "ul",
+          "content": "**待办**：单次、每周、每月三种周期，没做完的会一直留在逾期列表里"
+        },
+        {
+          "type": "ul",
+          "content": "**生日**：可以按公历或农历录，显示下一次生日和还剩几天"
+        },
+        {
+          "type": "ul",
+          "content": "**纪念日**：记周年，也记第 100 天、第 520 天这种自己定的里程碑"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar/ocean.jpg",
+          "alt": "深海 · 今日安排：上面是日期和农历，下面是待办、生日倒计时",
+          "caption": "深海主题的周历。顶栏的太阳和月亮用来切换外观",
+          "portrait": true
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar/month.jpg",
+          "alt": "晴海 · 整月概览：待办、生日、纪念日各用一种颜色",
+          "caption": "点月份展开整月，点某一天只看当天待办。新建时会带入选中的日期",
+          "portrait": true
+        },
+        {
+          "type": "h2",
+          "content": "待办：关掉通知，不等于做完了"
+        },
+        {
+          "type": "p",
+          "content": "大部分待办工具把「通知」当终点。手机响了，你看一眼，划掉，任务就从视野里消失了——但快递还在门口，水费还没交。"
+        },
+        {
+          "type": "p",
+          "content": "菜鱼这里换了个默认值：**没勾选，就不算完**。任务会进入逾期列表，按设定间隔继续提醒，直到你勾掉它，或者达到提醒次数上限。"
+        },
+        {
+          "type": "quote",
+          "content": "提醒不是打扰，是「这件事还没完」的记账方式。"
+        },
+        {
+          "type": "p",
+          "content": "这也是我把待办放在桌面卡片上的原因。卡片一直在那儿，比通知更难无视；宽卡上点一下圆圈就能完成，不用打开主窗口。"
+        },
+        {
+          "type": "h2",
+          "content": "生日按农历录，倒计时自己算"
+        },
+        {
+          "type": "p",
+          "content": "录入生日时直接选「农历」，不用你每年去查对应的公历日期。农历换算用的是系统的中国历，跨闰月也不会算错。"
+        },
+        {
+          "type": "p",
+          "content": "提醒可以设两次：提前 7 天一次，当天一次。第一次用来安排寄送或者订蛋糕，第二次留给电话。卡片上永远显示「还有 N 天」，一眼能看到。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar/card-wide.jpg",
+          "alt": "晴海宽卡：日期、农历和两项可直接勾选的待办",
+          "caption": "宽卡上点圆圈就能完成待办。卡片可以放多张，分别换色或专门显示生日倒计时"
+        },
+        {
+          "type": "h2",
+          "content": "桌面卡片是原生画的，不是 WidgetKit"
+        },
+        {
+          "type": "p",
+          "content": "Mac 上的卡片不是系统小组件，是 AppKit 画的 `NSPanel`：无边框、可拖动、松手时靠近屏幕边缘会吸附，按住 `Option` 再松手可以跳过吸附。"
+        },
+        {
+          "type": "ul",
+          "content": "右键菜单里能锁定位置，或者直接移到屏幕四角"
+        },
+        {
+          "type": "ul",
+          "content": "「添加当前款式」可以再放一张卡，单独换颜色，或者专门用来显示生日、纪念日倒计时"
+        },
+        {
+          "type": "ul",
+          "content": "想让它待在最前面可以置顶，想安静写代码就贴着桌面，显示桌面时再看"
+        },
+        {
+          "type": "p",
+          "content": "它不会出现在系统的「编辑小组件」列表里，这是有意的：WidgetKit 的刷新时机不受应用控制，勾选待办这种交互做不了。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar/widget-settings.jpg",
+          "alt": "设置 → 桌面组件：七种配色、三种材质、隐私模式开关",
+          "caption": "先看预览再摆上桌面。组件和应用可以用不同颜色，纯色 / 通透 / 磨砂三种材质",
+          "portrait": true
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar/fullscreen.jpg",
+          "alt": "整屏效果：卡片贴在桌面上，旁边是正在写的代码",
+          "caption": "贴桌面模式。桌面卡片和主界面用的是同一份数据"
+        },
+        {
+          "type": "h2",
+          "content": "共享屏幕的时候，别让人看见你的日程"
+        },
+        {
+          "type": "p",
+          "content": "开「隐私模式」，卡片里的姓名、标题和日程标记会隐藏，只剩时间块。这个开关不隐藏主界面，也不隐藏系统通知——录屏前记得两边都看一眼。"
+        },
+        {
+          "type": "p",
+          "content": "也可以单独关掉农历、待办、生日或纪念日中的任意一项，只留想看的那部分。"
+        },
+        {
+          "type": "h2",
+          "content": "Android 那份：小卡、宽卡、大卡、月历"
+        },
+        {
+          "type": "p",
+          "content": "Android 走系统小组件：小卡只显示日期，宽卡带待办，大卡能看一周，还有月历组件。轻点组件上的小鱼或 `◐`，可以只给这一个组件换配色，再点会循环回全局设置。"
+        },
+        {
+          "type": "p",
+          "content": "有些手机的桌面不允许添加第三方组件，这时候可以退到浮窗，或者干脆用壁纸卡片。浮窗需要悬浮权限，「总在最后」还要额外开使用情况访问权限。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar/android.jpg",
+          "alt": "安卓窄屏：周历、快速新增待办和生日表单",
+          "caption": "Android 图是窄屏界面预览，不是真机截图；桌面卡片由原生组件绘制",
+          "portrait": true
+        },
+        {
+          "type": "h2",
+          "content": "下载"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "版本",
+              "平台",
+              "系统要求"
+            ],
+            [
+              "[macOS ZIP](https://github.com/cykx-ok/calendar_helper/releases/download/v2.5/calendar-helper-macos-v2.5.zip)",
+              "macOS 14+",
+              "Apple Silicon"
+            ],
+            [
+              "[Android APK](https://github.com/cykx-ok/calendar_helper/releases/download/v2.5/calendar-helper-android-v2.5.apk)",
+              "Android 8.0+",
+              "arm64"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "content": "首次使用记得允许通知。Android 还要检查「准时提醒」权限，部分设备会限制后台运行，需要手动加白名单。Mac 版靠菜单栏进程发提醒，**退出应用就不会提醒了**，这是我目前最不满意的一点。"
+        },
+        {
+          "type": "h2",
+          "content": "数据放在哪"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "平台",
+              "位置"
+            ],
+            [
+              "macOS",
+              "`~/Library/Application Support/日历小帮手/data.json`（改过名，目录沿用旧称）"
+            ],
+            [
+              "Android",
+              "应用私有目录 `files/data/data.json`"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "content": "两端不会自动同步。换设备时在设置里导出 JSON，到另一台导入。请注意备份文件里是明文的日程，别随手丢在共享盘里。"
+        },
+        {
+          "type": "h2",
+          "content": "自己编译"
+        },
+        {
+          "type": "p",
+          "content": "Mac 需要 Xcode 命令行工具，Android 需要 JDK 17 和 Android SDK 35。装之前先退出旧版，避免两个进程同时写数据。"
+        },
+        {
+          "type": "code",
+          "lang": "bash",
+          "content": "# macOS\nbash macos-src/standalone/build.sh\nopen ~/Applications/菜鱼日历小助手.app\n\n# Android\nbash android/build.sh"
+        },
+        {
+          "type": "p",
+          "content": "两端共用 `macos-src/standalone/` 下的 `ui.html`、`ocean.css` 和 `Fish.svg`，Android 构建脚本会把这三份资源同步过去；原生组件分别用 Swift 和 Kotlin 实现。这样改一次界面，两端一起变。"
+        },
+        {
+          "type": "h2",
+          "content": "还没做完的"
+        },
+        {
+          "type": "ul",
+          "content": "v2.5 的安装包还是旧界面，深海 / 晴海主题和月历组件目前只在 `main` 分支上，需要自己编译"
+        },
+        {
+          "type": "ul",
+          "content": "退出 Mac 应用后提醒会停，理想状态是留一个轻量的常驻进程"
+        },
+        {
+          "type": "ul",
+          "content": "iOS 版没做，代码结构上不难，但我还没时间"
+        },
+        {
+          "type": "p",
+          "content": "源码和更新记录都在 [cykx-ok/calendar_helper](https://github.com/cykx-ok/calendar_helper)，遇到问题可以直接开 issue，我会看。"
+        }
+      ],
+      "updatedAt": "2026-12-14T20:10:00+08:00",
+      "cover": "/assets/posts/calendar/ocean.jpg"
     },
     {
-     "id": "b17972546406541",
-     "type": "image",
-     "src": "assets/uploads/caiyu-demo.gif",
-     "alt": "菜鱼小助手演示：鱼塘、热力图、成就、图鉴、报告轮播，中途从日间切到深海主题"
+      "id": 6,
+      "date": "2026-12-14",
+      "tags": [
+        "开源项目",
+        "macOS",
+        "Swift"
+      ],
+      "draft": true,
+      "color": "#2f7d63",
+      "series": "s3",
+      "seriesOrder": 2,
+      "pinned": false,
+      "title": "面了 22 场之后，我把面试记录做成了看板",
+      "blocks": [
+        {
+          "type": "p",
+          "content": "秋招那阵子我同时跟进七八家公司。Excel 记到第三周就崩了：这家二面到底过没过？那家 HR 说「等通知」是哪天说的？改到最后一版，我已经不敢动任何一个格子，怕覆盖掉某次面试的反馈。"
+        },
+        {
+          "type": "p",
+          "content": "后来干脆自己写了一个：一行一场面试，同公司同部门的几轮自动连起来，能切三种视图。这是菜鱼面试小助手，Swift + WKWebView，本地存储，离线可用。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview/demo.gif",
+          "alt": "切换极简视图、筛选两家公司、展开面试记录、切白天模式并安排下一轮",
+          "caption": "动图用的是当前源码和虚构数据。旧版 1.2 安装包还叫「面试记录小助手」，界面也不是这一版"
+        },
+        {
+          "type": "h2",
+          "content": "三种看法，同一份记录"
+        },
+        {
+          "type": "p",
+          "content": "同一批数据，按当下要干什么，切三种密度："
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "视图",
+              "什么时候用",
+              "显示什么"
+            ],
+            [
+              "极简",
+              "出门前扫一眼日程",
+              "同日同时间合并，只留时间、公司、轮次、结果"
+            ],
+            [
+              "总览（默认）",
+              "对比几家公司的进度",
+              "每场一行，摘要优先展示反馈"
+            ],
+            [
+              "明细",
+              "面完立刻整理笔记",
+              "部门、业务、算法题、面试内容、反馈全展开"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "content": "我不想做「一个视图解决所有问题」的东西。找信息的时候，密度太高反而更慢。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview/minimal.jpg",
+          "alt": "极简视图：一屏装下示例里的 22 条记录",
+          "caption": "同日同时间合并显示，只留必要信息。适合面试当天早上扫一眼"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview/board.jpg",
+          "alt": "总览视图：按日期分组，每场一行",
+          "caption": "摘要优先展示反馈，点公司展开编辑。默认最早优先排序"
+        },
+        {
+          "type": "h2",
+          "content": "表格左边那几根线，是可以改的"
+        },
+        {
+          "type": "p",
+          "content": "面试不是孤立的事件，是一条流程：一面、二面、三面，中间还夹着 HR 沟通和等结果。所以我用连线把同公司同部门的轮次串起来，箭头指向较晚的那个可见轮次。"
+        },
+        {
+          "type": "p",
+          "content": "不同部门可以分开跟进——同一家公司两条业务线，本来就该分开记。分组手动也能调，线可以换颜色和线型，区分「已结束」和「还在走」。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview/lines.jpg",
+          "alt": "展开记录后，可以调整连线的颜色和线型",
+          "caption": "连线默认按公司同部门生成，手动改过的不会被自动覆盖"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview/detail.jpg",
+          "alt": "明细视图：同时看到部门、业务、题目和反馈",
+          "caption": "面完趁记忆还在，直接在这一列里补笔记"
+        },
+        {
+          "type": "h2",
+          "content": "筛选是组合条件，收起面板也看得见"
+        },
+        {
+          "type": "p",
+          "content": "`⌘F` 搜索，或者多选公司、轮次、状态、日期范围。规则是：**同组里满足任一项，不同组同时满足**。"
+        },
+        {
+          "type": "p",
+          "content": "收起面板后，生效的条件仍然显示在标题下面，不会出现「列表怎么只剩两条了」的困惑。点「清除筛选」会保留搜索词，点「全部重置」才回到完整列表。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview/filter.jpg",
+          "alt": "多选公司和轮次，限定日期范围",
+          "caption": "筛选条件会以标签形式留在列表上方"
+        },
+        {
+          "type": "h2",
+          "content": "安排下一轮，别重新填一遍"
+        },
+        {
+          "type": "p",
+          "content": "行尾 `⋯ → 安排下一轮`，会沿用公司、部门、业务，轮次自动 +1，但**不复制上次的题目和反馈**——新的一轮应该从空白开始记。"
+        },
+        {
+          "type": "p",
+          "content": "时间确定后点「下一场」，直接定位到最近的那场面试。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview/next-round.jpg",
+          "alt": "安排下一轮的表单",
+          "caption": "公司、部门、业务自动带过来，轮次递增"
+        },
+        {
+          "type": "h2",
+          "content": "「待反馈」不是「挂了」"
+        },
+        {
+          "type": "p",
+          "content": "这条是我自己踩过的坑。用 Excel 的时候，面试日期一过，那行看起来就像结束了，于是我以为自己挂了，实际上只是还没出结果。"
+        },
+        {
+          "type": "p",
+          "content": "所以这里把「待反馈」做成了一个正式状态：**日期过了也不会自动判定为失败**，只有你手动标记「未通过」才算。统计里的「已面」也只算待反馈、已通过、未通过、谈薪和 Offer 这几种，预约和放弃保留记录但不计入。"
+        },
+        {
+          "type": "p",
+          "content": "示例数据里 22 条记录：已面 12 场，涉及 16 家公司（按全部记录去重）。「通过公司全程」会和进度分类重叠，看的时候别相加。"
+        },
+        {
+          "type": "h2",
+          "content": "外观：跟随系统，也能只改密度"
+        },
+        {
+          "type": "p",
+          "content": "默认深海主题，侧栏一键切白天。同一公司的面试和待办共用底色，可选关闭、柔和或鲜明；极简视图里只保留公司色条。表格密度可调，屏幕小的时候能多塞几行。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview/settings.jpg",
+          "alt": "外观与数据设置：跟随系统、表格密度、公司底色",
+          "caption": "侧栏底部进设置。清空记录前会二次确认，删完还能撤销"
+        },
+        {
+          "type": "h2",
+          "content": "自己构建"
+        },
+        {
+          "type": "p",
+          "content": "在 Mac 上装好 Xcode Command Line Tools，然后："
+        },
+        {
+          "type": "code",
+          "lang": "bash",
+          "content": "git clone https://github.com/cykx-ok/interview-board-mac.git\ncd interview-board-mac\nbash 源码/build.sh\nopen 菜鱼面试小助手.app"
+        },
+        {
+          "type": "p",
+          "content": "构建脚本会替换仓库根目录的同名应用，用本机临时签名，不需要 npm。第一次打开带示例数据，在「设置 → 清空记录，开始使用」确认后清空。"
+        },
+        {
+          "type": "h2",
+          "content": "数据与备份"
+        },
+        {
+          "type": "ul",
+          "content": "为了兼容旧版，数据仍在 `~/Library/Application Support/面试记录小助手/data.json`，新旧应用不要同时编辑"
+        },
+        {
+          "type": "ul",
+          "content": "「数据管理」可以导出 JSON 和 CSV。CSV 导出不受筛选影响"
+        },
+        {
+          "type": "ul",
+          "content": "**导入会覆盖全部面试记录**，不影响待办；删除、导入、清空之后都能在提示消失前撤销"
+        },
+        {
+          "type": "p",
+          "content": "重要操作前先备份那个 json，比什么都可靠。"
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "p",
+          "content": "项目在 [cykx-ok/interview-board-mac](https://github.com/cykx-ok/interview-board-mac)，使用说明写在仓库的 `使用说明.md` 里。目前还没有正式安装包——如果你只想要个能用的版本，从源码构建最省事，我下一步会补签名和 dmg。"
+        }
+      ],
+      "updatedAt": "2026-12-14T20:40:00+08:00",
+      "cover": "/assets/posts/interview/board.jpg"
     },
     {
-     "id": "b17972546406542",
-     "type": "p",
-     "content": "这篇文章里的 GIF 都用模拟数据录制，不涉及真实输入。源码和安装包在 [cykx-ok/caiyu-mac](https://github.com/cykx-ok/caiyu-mac)，也可以直接[下载 v0.2.0](https://github.com/cykx-ok/caiyu-mac/releases/latest)。"
+      "id": 7,
+      "date": "2026-12-14",
+      "tags": [
+        "开源项目",
+        "本地 AI",
+        "人脸聚类"
+      ],
+      "draft": false,
+      "color": "#1f6f8b",
+      "series": "s3",
+      "seriesOrder": 3,
+      "pinned": false,
+      "title": "同一张脸，认成了二十个人：人脸聚类的模型与阈值",
+      "blocks": [
+        {
+          "type": "p",
+          "content": "手机上找照片，最难的一句话是「孩子三岁那年那张」。文件名没有答案，时间轴也要翻很久——只有脸能接住这个问题。"
+        },
+        {
+          "type": "gallery",
+          "title": "人脸聚类",
+          "items": [
+            {
+              "src": "/assets/posts/photo/people.png",
+              "alt": "人脸聚类示意：同一张脸的照片归成一组",
+              "caption": "同一个人的照片归成一组，点开头像按时间翻。**图是示意图，头像为占位图形。**"
+            },
+            {
+              "src": "/assets/posts/photo/theme.gif",
+              "alt": "深潜与日光两套主题切换",
+              "caption": "深潜 / 日光两套主题，人物页同样适配。"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "content": "整条管线都在本机跑，照片不出机器。三个环节，参数如下。"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "环节",
+              "用什么",
+              "关键参数"
+            ],
+            [
+              "人脸检测",
+              "YuNet（ONNX Runtime，CPU）",
+              "输入 320×320，最小脸边长约 40 px，单图最多 8 张"
+            ],
+            [
+              "特征提取",
+              "ArcFace R50（w600k_r50）",
+              "512 维，L2 归一化后取余弦相似度"
+            ],
+            [
+              "聚类",
+              "平均链接（UPGMA）",
+              "相似度阈值 0.55（即距离 0.45）"
+            ],
+            [
+              "落盘",
+              "SQLite + 头像缓存",
+              "只存向量和裁剪头像，不复制原图"
+            ]
+          ]
+        },
+        {
+          "type": "h2",
+          "content": "为什么不用 KMeans"
+        },
+        {
+          "type": "p",
+          "content": "KMeans 要先知道分几类，可相册里有几个人事先谁也不知道。平均链接不需要预设数量，只判断「这两张脸够不够近」。"
+        },
+        {
+          "type": "p",
+          "content": "代价是阈值敏感：放得太松，聚类会顺着相似链条一路并（A 像 B、B 像 C，最后 A 到 Z 成了一家），整片人脸塌成一个「人」；收得太紧，同一个人被拆成十几个。「**0.45**」是实测下来漏聚和过并之间最稳的点。"
+        },
+        {
+          "type": "quote",
+          "content": "判错的代价不对称：把陌生人并进来，比把同一个人拆开更让人不信任结果。所以阈值宁可略紧。"
+        },
+        {
+          "type": "h2",
+          "content": "其他功能：左右滑"
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "/assets/posts/photo/search.gif",
+              "alt": "搜索关键词，结果跳到命中位置",
+              "caption": "**搜字**：票根、菜单、聊天截图里的字都能搜，结果直接跳到那张图。"
+            },
+            {
+              "src": "/assets/posts/photo/viewer.gif",
+              "alt": "从网格打开大图，方向键翻页",
+              "caption": "**大图**：网格里点开，方向键连着翻，不用退回列表。"
+            },
+            {
+              "src": "/assets/posts/photo/mobile.gif",
+              "alt": "手机端深色与浅色界面",
+              "caption": "**手机端**：同一套索引，手机上也能翻。"
+            },
+            {
+              "src": "/assets/posts/photo/demo.gif",
+              "alt": "桌面端浏览与搜索的连续演示",
+              "caption": "**桌面端**：按天浏览、平铺、搜索，一镜到底。"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "content": "连拍去重是 9×8 dHash 加汉明距离，二十张里只留最清楚那张；实况照片按封装识别，安卓和苹果之间能互转。"
+        },
+        {
+          "type": "h2",
+          "content": "已知限制"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "侧脸、口罩、逆光容易漏检，策略是宁缺不并。",
+            "单图最多取 8 张脸，几十人的大合影会被截断。",
+            "第一次建库要跑全量，之后只算新增照片。"
+          ]
+        },
+        {
+          "type": "p",
+          "content": "安装包在 [Release](https://github.com/cykx-ok/photo-index/releases/latest)，README 里的参数表随版本同步。"
+        }
+      ],
+      "updatedAt": "2026-12-14T23:20:00+08:00",
+      "cover": "/assets/posts/photo/deep-sea.jpg"
     },
     {
-     "id": "b17972546406543",
-     "type": "h2",
-     "content": "先是一只工具箱，再是一条鱼"
+      "id": 8,
+      "date": "2026-12-14",
+      "tags": [
+        "开源项目",
+        "JavaScript",
+        "GitHub Pages"
+      ],
+      "draft": false,
+      "color": "#5b5bd6",
+      "series": "s3",
+      "seriesOrder": 5,
+      "pinned": false,
+      "title": "4470 行 HTML，拆成 28 个文件之后",
+      "blocks": [
+        {
+          "type": "p",
+          "content": "这个博客最早只有一个 `index.html`：4470 行，245 KB。改一行 CSS 要往回滚三分钟找位置，想在手机上改一篇文章更是不可能。"
+        },
+        {
+          "type": "p",
+          "content": "前几天我把它拆了：CSS 九个文件，JS 十九个文件，`index.html` 从 4470 行降到 549 行——现在里面只剩页面骨架和容器。拆完顺手把部署也换成了 GitHub Actions，还加了预渲染的文章页和 RSS。这篇记录一下怎么拆、怎么保证没拆坏，以及还有哪些没解决。"
+        },
+        {
+          "type": "image",
+          "src": "/screenshots/preview.gif",
+          "alt": "首页往下滚一段，再点右上角的月亮切到白天",
+          "caption": "这段动图是本地无头浏览器录的 16 帧，不是拼图。README 里那张演示也是它"
+        },
+        {
+          "type": "h2",
+          "content": "按「改它的频率」分，而不是按页面"
+        },
+        {
+          "type": "p",
+          "content": "拆文件最容易犯的错是按视觉区块分，结果每个文件都被所有页面引用。我按改它的频率分："
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "层",
+              "文件",
+              "什么时候动"
+            ],
+            [
+              "样式",
+              "`css/01-base` … `09-projects`",
+              "调视觉、加组件"
+            ],
+            [
+              "脚本",
+              "`js/00-boot` … `17-projects`",
+              "加交互、修渲染"
+            ],
+            [
+              "内容",
+              "`content/site.json`、`content/projects.json`",
+              "写文章、改项目介绍"
+            ],
+            [
+              "构建",
+              "`tools/build.mjs`、`package-pages.mjs`",
+              "改部署与产物"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "content": "样式里 `01-base` 是变量和重置，越往后越具体；脚本按「先加载核心、后加载交互」排列，`08-lab.js` 那 51 KB 的实验内容干脆延迟注入，首屏不下载。"
+        },
+        {
+          "type": "h2",
+          "content": "怎么证明没拆坏"
+        },
+        {
+          "type": "p",
+          "content": "拆文件最怕「看起来一样，其实少了一段」。所以验证不是靠肉眼："
+        },
+        {
+          "type": "ul",
+          "content": "按行区间切分，拼接回去和原文件**逐字节比对**"
+        },
+        {
+          "type": "ul",
+          "content": "拆的时候 16 个 JS 文件逐个 `node --check`"
+        },
+        {
+          "type": "ul",
+          "content": "无头 Chrome 抓 DOM 文本 166 行，和改造前**零差异**"
+        },
+        {
+          "type": "ul",
+          "content": "26 项交互断言（切页、搜索、收藏、字号、主题、命令面板）逐项走一遍"
+        },
+        {
+          "type": "ul",
+          "content": "移动端截图和改造前**逐字节相同**"
+        },
+        {
+          "type": "p",
+          "content": "后面这一版加了内容层、预渲染和 Actions，每次 `npm run pages` 都会重新校验一遍，产物 3.3 MB，跑完 `git status` 是干净的——构建可重现，这点比「能跑」重要。"
+        },
+        {
+          "type": "h2",
+          "content": "内容是数据，不是 HTML"
+        },
+        {
+          "type": "p",
+          "content": "现在 `content/site.json` 是唯一的内容源，浏览器里的 localStorage 只作为工作副本。站内编辑器改完点「同步到仓库」，走 GitHub Contents API 提交；插图会转成 dataURL，同步时自动落到 `assets/uploads/`，不会把 base64 塞进 JSON 里。"
+        },
+        {
+          "type": "p",
+          "content": "正文拆成 blocks，渲染器很小，预渲染也能直接复用同一套："
+        },
+        {
+          "type": "code",
+          "lang": "json",
+          "content": "{\n  \"type\": \"image\",\n  \"src\": \"/assets/posts/photo/demo.gif\",\n  \"alt\": \"桌面版演示\",\n  \"caption\": \"图注会渲染在图片下方\"\n}"
+        },
+        {
+          "type": "p",
+          "content": "`p` / `h2` / `code` / `image` / `table` / `quote` / `ul` / `mermaid` 这些块类型，写文章够用了。图注就是这次加的，之前图片是裸的 `<img>`，写教程时说不清哪张是哪步。"
+        },
+        {
+          "type": "h2",
+          "content": "代码高亮自己写，因为 CDN 太贵"
+        },
+        {
+          "type": "p",
+          "content": "引一个高亮库要几十 KB，而且样式和主题要额外对齐。最后写了 60 行的单遍词法扫描，只支持 python / js / rust / cpp / json 五种语言。"
+        },
+        {
+          "type": "p",
+          "content": "中间踩了个很隐蔽的坑：一开始用连续 `replace` 给关键字着色，结果注入的 `<span class=\"st\">` 又被后面的规则二次匹配，`#include <memory>` 渲染成了 `class=class=\"st\">\"pp\">...` 这种乱码。改成单遍扫描——每条规则只在原始代码上匹配一次——就彻底好了。"
+        },
+        {
+          "type": "h2",
+          "content": "部署换成 Actions"
+        },
+        {
+          "type": "p",
+          "content": "以前是「推送即上线」，现在是 push 触发 workflow：先抓 GitHub 仓库元数据更新项目页，再跑 `npm run pages` 生成产物，最后 `upload-pages-artifact` + `deploy-pages`。每 6 小时还会定时同步一次 star、版本号这些会变的数据。"
+        },
+        {
+          "type": "p",
+          "content": "顺手加了预渲染：每篇文章生成一个 `/posts/N/index.html`，带 canonical、OG、Twitter 卡片和 JSON-LD 的 BlogPosting；`feed.xml` 是 4 条 RSS，`sitemap.xml` 跟着文章数自动变。文章页现在是干净路径，不再是 `/#post-5`。"
+        },
+        {
+          "type": "image",
+          "src": "/screenshots/06-command.jpg",
+          "alt": "⌘K 命令面板：搜索文章、跳页面、切主题",
+          "caption": "命令面板是原生写的，没有引第三方库"
+        },
+        {
+          "type": "h2",
+          "content": "两个主题，一个还没做好的决定"
+        },
+        {
+          "type": "p",
+          "content": "默认是深海暗夜。有太阳/月亮按钮可以切白天，选择存在 `devblog_v12_prefs` 里。"
+        },
+        {
+          "type": "p",
+          "content": "诚实说一个没做好的地方：**首次访问永远是暗夜，没有跟随系统的 `prefers-color-scheme`**。想做，但还没决定默认该听系统的、还是听我的。这条留给下一版。"
+        },
+        {
+          "type": "image",
+          "src": "/screenshots/02-day.jpg",
+          "alt": "白天模式：同一页，浅色背景",
+          "caption": "白天模式的对比度调过两轮，正文没有再发灰"
+        },
+        {
+          "type": "image",
+          "src": "/screenshots/07-mobile.jpg",
+          "alt": "移动端 390 宽：六个导航项一行排开",
+          "caption": "移动端没有横向溢出，导航折叠成一行",
+          "portrait": true
+        },
+        {
+          "type": "h2",
+          "content": "还没解决的几件事"
+        },
+        {
+          "type": "ul",
+          "content": "预渲染页里现在有 4 个 `<h1>`：站名、页面标题、文章标题都在同一份 HTML 里，SEO 上属于自己稀释自己"
+        },
+        {
+          "type": "ul",
+          "content": "`/projects/`、`/articles/` 只有 `/#projects` 这种 hash 入口，直接敲路径是 404"
+        },
+        {
+          "type": "ul",
+          "content": "首页「作品与学习」四张卡是写死的，和项目页的数据源不一致，加第五个项目时得手动改"
+        },
+        {
+          "type": "ul",
+          "content": "定时同步会用 GitHub 仓库的 description 覆盖 `projects.json` 里手写的介绍"
+        },
+        {
+          "type": "p",
+          "content": "这些我记在自己的清单里，一条条改。"
+        },
+        {
+          "type": "h2",
+          "content": "想订阅的话"
+        },
+        {
+          "type": "p",
+          "content": "文章更新会进 [RSS](https://cykx-ok.github.io/feed.xml)，比刷首页靠谱。源码在 [cykx-ok/cykx-ok.github.io](https://github.com/cykx-ok/cykx-ok.github.io)，`README.md` 里写了目录结构和本地构建方式，`npm run serve` 就能在本地看。"
+        },
+        {
+          "type": "p",
+          "content": "如果你也想把自己的单文件页面拆开，欢迎直接抄这套目录——真正值钱的不是文件怎么分，是那几条「拆完怎么证明没拆坏」的验证。"
+        }
+      ],
+      "updatedAt": "2026-12-14T21:30:00+08:00",
+      "cover": "/screenshots/01-home.jpg"
     },
     {
-     "id": "b17972546406544",
-     "type": "p",
-     "content": "应用是原生 SwiftUI 写的菜单栏工具，没有 Dock 图标，点菜单栏上的剪贴板图标打开面板。前五个页面解决的是日常小事：电池在充还是在放、刚复制的那段文字去哪了、桌面上的资源卡片、风扇转速和传感器温度。"
-    },
-    {
-     "id": "b17972546406545",
-     "type": "table",
-     "rows": [
-      [
-       "页面",
-       "回答的问题",
-       "默认状态"
+      "id": 10,
+      "date": "2026-12-14",
+      "title": "菜鱼小助手：把每一次敲击，喂给菜单栏里的一条鱼",
+      "tags": [
+        "开源项目",
+        "macOS",
+        "SwiftUI"
       ],
-      [
-       "电池",
-       "现在充电还是放电，健康度还剩多少",
-       "开"
-      ],
-      [
-       "剪贴板",
-       "最近复制的 50 条文本，可搜索、置顶、回填",
-       "记录开启"
-      ],
-      [
-       "桌面",
-       "CPU、内存、磁盘、网络的一张小卡片",
-       "卡片开启"
-      ],
-      [
-       "风扇",
-       "当前转速；手动调速是实验功能",
-       "系统自动"
-      ],
-      [
-       "温度",
-       "CPU、电池、GPU、闪存现在多少度",
-       "开"
-      ],
-      [
-       "鱼塘",
-       "我今天是怎么敲键盘的",
-       "授权一次后自动续上"
+      "draft": false,
+      "color": "#2e9c86",
+      "series": "s3",
+      "seriesOrder": 7,
+      "pinned": false,
+      "blocks": [
+        {
+          "id": "b17972546406540",
+          "type": "p",
+          "content": "菜单栏里的工具越来越多：电池、剪贴板、桌面卡片、风扇、温度。它们都很有用，但都是「你问它才回答」。我想加一个不打扰的反馈：不用点开什么报表，只要知道今天也在认真敲键盘，就有一条小鱼慢慢长大。于是有了菜鱼小助手，以及它最新的第六页——键盘鱼塘。"
+        },
+        {
+          "id": "b17972546406541",
+          "type": "image",
+          "src": "assets/uploads/caiyu-demo.gif",
+          "alt": "菜鱼小助手演示：鱼塘、热力图、成就、图鉴、报告轮播，中途从日间切到深海主题"
+        },
+        {
+          "id": "b17972546406542",
+          "type": "p",
+          "content": "这篇文章里的 GIF 都用模拟数据录制，不涉及真实输入。源码和安装包在 [cykx-ok/caiyu-mac](https://github.com/cykx-ok/caiyu-mac)，也可以直接[下载 v0.2.0](https://github.com/cykx-ok/caiyu-mac/releases/latest)。"
+        },
+        {
+          "id": "b17972546406543",
+          "type": "h2",
+          "content": "先是一只工具箱，再是一条鱼"
+        },
+        {
+          "id": "b17972546406544",
+          "type": "p",
+          "content": "应用是原生 SwiftUI 写的菜单栏工具，没有 Dock 图标，点菜单栏上的剪贴板图标打开面板。前五个页面解决的是日常小事：电池在充还是在放、刚复制的那段文字去哪了、桌面上的资源卡片、风扇转速和传感器温度。"
+        },
+        {
+          "id": "b17972546406545",
+          "type": "table",
+          "rows": [
+            [
+              "页面",
+              "回答的问题",
+              "默认状态"
+            ],
+            [
+              "电池",
+              "现在充电还是放电，健康度还剩多少",
+              "开"
+            ],
+            [
+              "剪贴板",
+              "最近复制的 50 条文本，可搜索、置顶、回填",
+              "记录开启"
+            ],
+            [
+              "桌面",
+              "CPU、内存、磁盘、网络的一张小卡片",
+              "卡片开启"
+            ],
+            [
+              "风扇",
+              "当前转速；手动调速是实验功能",
+              "系统自动"
+            ],
+            [
+              "温度",
+              "CPU、电池、GPU、闪存现在多少度",
+              "开"
+            ],
+            [
+              "鱼塘",
+              "我今天是怎么敲键盘的",
+              "授权一次后自动续上"
+            ]
+          ]
+        },
+        {
+          "id": "b17972546406546",
+          "type": "p",
+          "content": "这一版把「每次都要先开一遍」的步骤去掉了：剪贴板记录和桌面鱼缸默认开启，键盘统计授权一次后，之后启动自动续上。「置顶」仍然默认关，因为它会挡住别的窗口，应该由你决定。"
+        },
+        {
+          "id": "b17972546406547",
+          "type": "h2",
+          "content": "鱼塘：等级不是目的，是回头看的刻度"
+        },
+        {
+          "id": "b17972546406548",
+          "type": "p",
+          "content": "每按一次键，喂一粒鱼粮；按住不放只算一次。累计 100、500、2,000、5,000、15,000、50,000、100,000、300,000、1,000,000 次分别进化，从泡泡鱼苗一路长到百万星海鲸。休息不会掉级，经验也不会清零。"
+        },
+        {
+          "id": "b17972546406549",
+          "type": "image",
+          "src": "assets/uploads/caiyu-pond.gif",
+          "alt": "鱼塘场景：小鱼随等级长大，水草、珊瑚、海星和常用键小鱼一起游动"
+        },
+        {
+          "id": "b179725464065410",
+          "type": "p",
+          "content": "场景跟着等级长：Lv.3 起有水草，Lv.4 有珊瑚，Lv.5 有气泡，Lv.6 有海星，Lv.7 有月亮，Lv.8 有星海。最常用的三个键会变成跟游的小鱼，所以你的鱼塘和别人的不会长得一样。等级下面是更朴素的几行字：今天敲了多少次、连续几天、最忙是几点。"
+        },
+        {
+          "id": "b179725464065411",
+          "type": "h2",
+          "content": "热力图：让习惯有形状"
+        },
+        {
+          "id": "b179725464065412",
+          "type": "p",
+          "content": "按键排行只能说明「哪个键最多」，热力图能说明「手到底放在哪」。整块键盘按次数点亮，最热的键换成杏色，按得越少越接近底色。"
+        },
+        {
+          "id": "b179725464065413",
+          "type": "image",
+          "src": "assets/uploads/caiyu-heatmap.gif",
+          "alt": "键盘热力图：按次数点亮，下方给出覆盖、左右手和前五名键位"
+        },
+        {
+          "id": "b179725464065414",
+          "type": "p",
+          "content": "外接 Windows 键盘的人也可以看：右上角切换 Mac / Windows 布局，底行在 `fn ⌃ ⌥ ⌘` 和 `Ctrl Win Alt` 之间变化，统计和报告里的键名跟着改。"
+        },
+        {
+          "id": "b179725464065415",
+          "type": "image",
+          "src": "assets/uploads/caiyu-heatmap-mac.png",
+          "alt": "Mac 键盘布局的热力图"
+        },
+        {
+          "id": "b179725464065416",
+          "type": "image",
+          "src": "assets/uploads/caiyu-heatmap-windows.png",
+          "alt": "Windows 键盘布局的热力图"
+        },
+        {
+          "id": "b179725464065417",
+          "type": "p",
+          "content": "热力图下面还放着覆盖键位数、左手 / 右手 / 共用比例、偏爱的行排和前五名键位。这里有一个诚实的限制：macOS 给左右 Command 的是同一个键位码，所以图上没法区分左右，界面里写明了。"
+        },
+        {
+          "id": "b179725464065418",
+          "type": "h2",
+          "content": "成就和图鉴：给长期记录一个理由"
+        },
+        {
+          "id": "b179725464065419",
+          "type": "p",
+          "content": "如果只有等级，记录很快就会变成一条无聊的进度条。所以加了 17 项成就和 14 种鱼：万次敲击、快捷键大师、深夜码农、七日连击、左右开弓；空格多了会引来空格鳐，0–5 点还在敲会引来夜光水母，连续七天有敲击会引来连击海豚。"
+        },
+        {
+          "id": "b179725464065420",
+          "type": "image",
+          "src": "assets/uploads/caiyu-collection.gif",
+          "alt": "成就列表和鱼种图鉴：按累计记录解锁，未解锁的显示条件和进度"
+        },
+        {
+          "id": "b179725464065421",
+          "type": "p",
+          "content": "它们都按累计记录解锁，不随七天窗口清零。没解锁的鱼只显示轮廓，点卡片能看到条件和当前进度——这比直接送一条鱼更有意思。"
+        },
+        {
+          "id": "b179725464065422",
+          "type": "h2",
+          "content": "每周一次结算：不只是敲得多"
+        },
+        {
+          "id": "b179725464065423",
+          "type": "p",
+          "content": "「报告」页是这次最花心思的地方。它不问你敲得多不多，而是回答「你是怎么敲的」：文字创作者、快捷键达人、精雕细琢型、导航探索者、数字猎手、均衡全能型。判断依据是字母、空格、回车、组合键、删除、方向键和数字键各占多少。"
+        },
+        {
+          "id": "b179725464065424",
+          "type": "image",
+          "src": "assets/uploads/caiyu-report.gif",
+          "alt": "键盘习惯报告：今日结算、习惯画像、作息与左右手偏好、敲击构成"
+        },
+        {
+          "id": "b179725464065425",
+          "type": "p",
+          "content": "报告里还有今日结算（和昨天比）、近七天汇总、连续打卡、作息类型、左右手与行排偏好、键位覆盖率和修正率。最后可以导出一张周报图片，保存到桌面或直接分享。"
+        },
+        {
+          "id": "b179725464065426",
+          "type": "image",
+          "src": "assets/uploads/caiyu-report-poster.png",
+          "alt": "可分享的键盘周报图片"
+        },
+        {
+          "id": "b179725464065427",
+          "type": "p",
+          "content": "这张图片只含汇总数字，不含任何输入内容，所以可以放心发给别人。"
+        },
+        {
+          "id": "b179725464065428",
+          "type": "h2",
+          "content": "桌面鱼缸：不看面板的时候也在"
+        },
+        {
+          "id": "b179725464065429",
+          "type": "p",
+          "content": "小鱼不应该只在弹窗里活着。打开「桌面鱼缸」，会有一个独立的小面板贴在桌面上，鱼在里面慢慢游，水草轻轻摆。可以拖到任意位置，下次启动还在那里；跟随日间 / 深海主题，系统开启「减少动态效果」时会静下来。"
+        },
+        {
+          "id": "b179725464065430",
+          "type": "image",
+          "src": "assets/uploads/caiyu-aquarium.gif",
+          "alt": "桌面鱼缸：独立浮动面板，小鱼、水草和气泡在桌面上游动"
+        },
+        {
+          "id": "b179725464065431",
+          "type": "p",
+          "content": "它默认不置顶，免得挡住工作窗口；需要一直看到时，再打开「置于其他窗口上方」。"
+        },
+        {
+          "id": "b179725464065432",
+          "type": "h2",
+          "content": "工程上怎么落地"
+        },
+        {
+          "id": "b179725464065433",
+          "type": "p",
+          "content": "整个项目没有第三方依赖，数据也不出本机。做这类工具，边界比功能更重要："
+        },
+        {
+          "id": "b179725464065434",
+          "type": "ul",
+          "content": "剪贴板只记录新复制的文本，最多 50 条，只存内存，退出即清；密码管理器标记和敏感类型跳过。"
+        },
+        {
+          "id": "b179725464065435",
+          "type": "ul",
+          "content": "鱼塘只记录键位次数、每小时总数、累计经验、活跃天数和解锁日期；不记字符、输入顺序、逐次时间戳和应用名称。"
+        },
+        {
+          "id": "b179725464065436",
+          "type": "ul",
+          "content": "每日明细保留 7 个自然日，累计计数留在本机偏好设置；系统安全输入（比如密码框）期间自动跳过。"
+        },
+        {
+          "id": "b179725464065437",
+          "type": "ul",
+          "content": "风扇和温度只读传感器；手动风扇需要管理员权限，随时可以恢复系统自动。"
+        },
+        {
+          "id": "b179725464065438",
+          "type": "p",
+          "content": "构建和自检也保持简单："
+        },
+        {
+          "id": "b179725464065439",
+          "type": "code",
+          "lang": "bash",
+          "content": "bash build.sh\nopen build/菜鱼小助手.app\n./build/菜鱼小助手.app/Contents/MacOS/Caiyu --check"
+        },
+        {
+          "id": "b179725464065440",
+          "type": "p",
+          "content": "`--check` 会跑数据模型断言，并用模拟数据渲染日间、深海两套截图，包括 Mac 和 Windows 两种键盘布局。文章的 GIF 则用 `--demo` 录屏：它把模拟数据放进一个固定位置的独立窗口，自动轮播五个子视图，再用 `tools/makegif.swift` 抽帧、裁剪、写成 GIF。这样演示既好看，也不用拿真实输入冒险。"
+        },
+        {
+          "id": "b179725464065441",
+          "type": "h2",
+          "content": "我放弃了什么"
+        },
+        {
+          "id": "b179725464065442",
+          "type": "p",
+          "content": "没有做云端排行，没有做「专注时长」这种容易误判的指标，也没有为了热闹记录每一次输入的内容。键盘统计一旦需要解释「为什么它知道这些」，就已经做错了。"
+        },
+        {
+          "id": "b179725464065443",
+          "type": "p",
+          "content": "左右 Command 不区分，是因为系统不给；风扇手动调速标成实验功能，是因为它需要管理员权限，也应该随时可以退回系统自动。工具可以小，但不能含糊。"
+        },
+        {
+          "id": "b179725464065444",
+          "type": "p",
+          "content": "如果你也想在菜单栏养一条鱼，源码、双语 README 和安装包都在 [cykx-ok/caiyu-mac](https://github.com/cykx-ok/caiyu-mac)。macOS 13+ 可以直接[下载 v0.2.0](https://github.com/cykx-ok/caiyu-mac/releases/latest)，拖进 Applications 就能用。"
+        }
       ]
-     ]
     },
     {
-     "id": "b17972546406546",
-     "type": "p",
-     "content": "这一版把「每次都要先开一遍」的步骤去掉了：剪贴板记录和桌面鱼缸默认开启，键盘统计授权一次后，之后启动自动续上。「置顶」仍然默认关，因为它会挡住别的窗口，应该由你决定。"
+      "id": 11,
+      "date": "2026-12-14",
+      "tags": [
+        "开源项目",
+        "macOS",
+        "iOS",
+        "Android",
+        "面试"
+      ],
+      "draft": false,
+      "color": "#5b5bd6",
+      "series": "s3",
+      "seriesOrder": 8,
+      "pinned": false,
+      "title": "菜鱼面试小助手：一张看板，三种看法，三个平台",
+      "blocks": [
+        {
+          "type": "p",
+          "content": "22 场面试之后，我把结果都记在了同一张表里。1.3.1 是它现在的样子：**一张看板、三种看法、三台设备**。"
+        },
+        {
+          "type": "gallery",
+          "title": "三种看法 + 日夜主题",
+          "items": [
+            {
+              "src": "/assets/posts/interview-v13/modes-minimal.jpg",
+              "alt": "极简视图：日期、时间、公司、轮次、结果",
+              "caption": "极简 · 一屏看完 22 场"
+            },
+            {
+              "src": "/assets/posts/interview-v13/modes-overview.jpg",
+              "alt": "总览视图：带同类箭头与摘要",
+              "caption": "总览 · 带箭头和一句摘要"
+            },
+            {
+              "src": "/assets/posts/interview-v13/modes-detail.jpg",
+              "alt": "明细视图：整行铺开面试记录",
+              "caption": "明细 · 每行铺开记录"
+            },
+            {
+              "src": "/assets/posts/interview-v13/light.jpg",
+              "alt": "白天模式",
+              "caption": "白天模式，一键切换"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "content": "极简只看时间和结果；总览给箭头和摘要；明细把每一行的题目、反馈都铺开。左上角一键切，主题跟着一起走。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview-v13/modes.gif",
+          "alt": "两秒循环：极简切到总览再切到明细",
+          "caption": "两秒一轮：极简 → 总览 → 明细",
+          "wide": true
+        },
+        {
+          "type": "h2",
+          "content": "两个不肯丢的标记"
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "/assets/posts/interview-v13/arrow.jpg",
+              "alt": "同一家公司的连续面试用虚线箭头串起来",
+              "caption": "同一家公司连着面几轮，虚线箭头一路串下去"
+            },
+            {
+              "src": "/assets/posts/interview-v13/strike.jpg",
+              "alt": "挂了的行划横杠，横杠停在结果胶囊之前",
+              "caption": "挂了的行划横杠，横杠在结果胶囊前收住"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "content": "箭头从上一条指向下一条，一眼看出「这家面到第几轮」；横杠只划到结果列之前，不把胶囊和行尾菜单一起划掉。"
+        },
+        {
+          "type": "h2",
+          "content": "筛选项"
+        },
+        {
+          "type": "ul",
+          "content": "**状态**：待进行 / 已通过 / 未通过 / 谈薪 / 待更新，点一下只剩一类。"
+        },
+        {
+          "type": "ul",
+          "content": "**公司**：按公司聚合，点开就是这家公司的全程。"
+        },
+        {
+          "type": "ul",
+          "content": "**关键词**：`⌘F` 搜公司、部门、记录、题目。"
+        },
+        {
+          "type": "p",
+          "content": "三个能叠着用：先按状态收窄，再按公司定位，最后拿关键词捞题目。"
+        },
+        {
+          "type": "h2",
+          "content": "三个平台"
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "/assets/posts/interview-v13/android.jpg",
+              "alt": "Android 版极简视图",
+              "caption": "Android 7.0+ · 图标栏 52px"
+            },
+            {
+              "src": "/assets/posts/interview-v13/ios.jpg",
+              "alt": "iPhone 版极简视图",
+              "caption": "iOS 15+ · 标题落在安全区内"
+            }
+          ],
+          "tall": true
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview-v13/mac.jpg",
+          "alt": "macOS 版明细视图，箭头与横杠都在",
+          "caption": "macOS 13+ · 原生窗口、快捷键、导出 JSON",
+          "wide": true
+        },
+        {
+          "type": "p",
+          "content": "三端共用同一份 `index.html`：macOS 是 Swift 窗口 + WKWebView，iOS 是 WKWebView，Android 是一个 Activity。手机端侧栏收成 52px 图标条，表格横向滑动看全列。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview-v13/shell.jpg",
+          "alt": "一份页面分出三个外壳的示意",
+          "caption": "一份页面，三个外壳；只有存盘方式不同",
+          "wide": true
+        },
+        {
+          "type": "h2",
+          "content": "下载"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "平台",
+              "文件",
+              "说明"
+            ],
+            [
+              "macOS",
+              "CaiyuInterview-1.3.1.dmg",
+              "拖进「应用程序」，首次右键打开"
+            ],
+            [
+              "Android",
+              "CaiyuInterview-1.3.1.apk",
+              "105 KB，允许未知来源"
+            ],
+            [
+              "iOS",
+              "CaiyuInterview-1.3.1-unsigned.ipa",
+              "未签名，需自行重签"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "content": "[下载页](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.3.1) · [源码](https://github.com/cykx-ok/interview-board-mac)。数据只在本机，换设备靠导出一份 JSON。"
+        }
+      ],
+      "updatedAt": "2026-12-14T21:20:00+08:00",
+      "cover": "/assets/posts/interview-v13/hero.jpg"
     },
     {
-     "id": "b17972546406547",
-     "type": "h2",
-     "content": "鱼塘：等级不是目的，是回头看的刻度"
+      "id": 12,
+      "date": "2026-12-14",
+      "tags": [
+        "开源项目",
+        "Flutter",
+        "三端"
+      ],
+      "draft": false,
+      "color": "#1f6f8b",
+      "series": "s3",
+      "seriesOrder": 4,
+      "pinned": false,
+      "title": "三个外壳，一套引擎：照片助手为什么三端都自己写",
+      "updatedAt": "2026-12-14T23:20:00+08:00",
+      "cover": "/assets/posts/photo/grid.jpg",
+      "blocks": [
+        {
+          "type": "p",
+          "content": "界面只有一份（Flutter），但读相册这件事，三个系统给的答案完全不一样。所以三端各写各的壳，共用同一个索引格式。"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "能力",
+              "macOS",
+              "Android",
+              "iOS"
+            ],
+            [
+              "读相册",
+              "C++ + ImageIO",
+              "MediaStore + Kotlin",
+              "PhotoKit"
+            ],
+            [
+              "人脸",
+              "YuNet + ArcFace（ONNX Runtime）",
+              "ML Kit 检测 + 同参数聚类",
+              "Vision"
+            ],
+            [
+              "文字",
+              "离线 OCR，中英混排",
+              "ML Kit OCR",
+              "Vision 文本识别"
+            ],
+            [
+              "实况",
+              "HEIC + MOV 解析",
+              "动态照片封装",
+              "Live Photo 资源对"
+            ]
+          ]
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "/assets/posts/photo/deep-sea.jpg",
+              "alt": "桌面端深潜主题首屏",
+              "caption": "**macOS**：C++ 直接读文件，全量建库才跑得动。"
+            },
+            {
+              "src": "/assets/posts/photo/daylight.jpg",
+              "alt": "桌面端日光主题",
+              "caption": "**同一份界面**：换主题不动布局，人物页也一样。"
+            },
+            {
+              "src": "/assets/posts/photo/mobile.gif",
+              "alt": "手机端深色与浅色界面",
+              "caption": "**Android / iOS**：列表交给系统控件，滑动才跟手。"
+            },
+            {
+              "src": "/assets/posts/photo/grid.jpg",
+              "alt": "网格视图",
+              "caption": "**索引一致**：三端存同一套 SQLite 结构，迁移不重扫。"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "content": "装哪个"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "平台",
+              "文件",
+              "体积",
+              "要求"
+            ],
+            [
+              "macOS",
+              "dmg（备用 zip）",
+              "182 / 178 MB",
+              "macOS 13+，Apple Silicon"
+            ],
+            [
+              "Android",
+              "arm64-v8a / armeabi-v7a / x86_64",
+              "215 / 204 / 220 MB",
+              "Android 8.0+，不确定选 arm64"
+            ],
+            [
+              "iOS",
+              "未签名 ipa",
+              "7.8 MB",
+              "iOS 15+，自行签名"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "content": "为什么安卓分三个包：人脸和 OCR 的模型是原生库，打进一个包接近 640 MB。拆开之后每个包只带自己架构的 so，体积砍到五分之一。"
+        },
+        {
+          "type": "p",
+          "content": "源码与下载：[cykx-ok/photo-index](https://github.com/cykx-ok/photo-index)。"
+        }
+      ]
     },
     {
-     "id": "b17972546406548",
-     "type": "p",
-     "content": "每按一次键，喂一粒鱼粮；按住不放只算一次。累计 100、500、2,000、5,000、15,000、50,000、100,000、300,000、1,000,000 次分别进化，从泡泡鱼苗一路长到百万星海鲸。休息不会掉级，经验也不会清零。"
+      "id": 13,
+      "date": "2026-12-14",
+      "tags": [
+        "开源项目",
+        "macOS",
+        "Android",
+        "iOS"
+      ],
+      "draft": false,
+      "color": "#5b5bd6",
+      "series": "s3",
+      "pinned": false,
+      "title": "菜鱼日历小助手",
+      "blocks": [
+        {
+          "type": "p",
+          "content": "**macOS 原生菜单栏日历 · Android 桌面小组件 · iPhone 应用**"
+        },
+        {
+          "type": "p",
+          "content": "待办、农历生日和纪念日，保存在本机，无需账号。"
+        },
+        {
+          "type": "h3",
+          "content": "不用打开主窗口，点一下菜单栏里的日历图标"
+        },
+        {
+          "type": "p",
+          "content": "查看今天的日期、农历和待办，点待办就能标记完成。 还可以直接显示或隐藏桌面组件、切换组件样式，或开启登录时启动。"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/mac-menubar.svg",
+          "alt": "macOS 菜单栏示意图：点顶部日历图标查看农历、待办和桌面组件菜单",
+          "wide": false,
+          "caption": "macOS 原生菜单栏 · 示意图"
+        },
+        {
+          "type": "h3",
+          "content": "从周历到月历，从深海到晴海"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/caiyu.gif",
+          "alt": "深海主题下小鱼轻游、星光闪烁，展开月历后切换至晴海，再返回周历",
+          "wide": true,
+          "caption": "深海 → 展开月历 → 晴海 → 返回周历　·　查看静态图"
+        },
+        {
+          "type": "quote",
+          "content": "当前 v3.3，三大平台一起更新：macOS 是 DMG 安装包，Android 是 APK，iPhone 是 IPA（未签名，需自签安装）。"
+        },
+        {
+          "type": "h2",
+          "content": "一眼看清今天"
+        },
+        {
+          "type": "p",
+          "content": "点月份展开整月，点某一天只看当天待办。新建时会带入选中的日期，再点一次就回到全部待办。顶栏的太阳和月亮可以切换外观；系统开启「减少动态效果」时，鱼、星光和水纹会静止。"
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/mac-ocean.png",
+              "alt": "深海周历、待办和生日倒计时",
+              "caption": "深海周历、待办和生日倒计时"
+            },
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/mac-month.png",
+              "alt": "晴海月历，不同颜色标记待办、生日和纪念日",
+              "caption": "晴海月历，不同颜色标记待办、生日和纪念日"
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "content": "**待办**：支持单次、每周、每月。没做完的事可以按间隔继续提醒，逾期事项单独列出。"
+        },
+        {
+          "type": "ul",
+          "content": "**生日**：可按公历或农历录入，查看下一次生日和剩余天数。农历换算使用系统中国历。"
+        },
+        {
+          "type": "ul",
+          "content": "**纪念日**：记周年，也记第 100 天、第 520 天，或自己指定的里程碑。"
+        },
+        {
+          "type": "h2",
+          "content": "桌面组件"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/android-cards-cycle.gif",
+          "alt": "同一个组件在汇总、待办、生日、纪念日之间切换",
+          "wide": false,
+          "caption": "卡片截图来自真实运行的 Android 端，数据是演示数据；macOS 卡片由 AppKit 原生绘制。"
+        },
+        {
+          "type": "p",
+          "content": "**一张卡只讲一件事**。每个组件自己挑内容，桌面上可以同时摆几张，各看各的："
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/android-cards-all.png",
+              "alt": "汇总卡：生日、纪念日、待办混排，今天排最上面",
+              "caption": "汇总卡：生日、纪念日、待办混排，今天排最上面"
+            },
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/android-cards-todo.png",
+              "alt": "待办卡：只有清单，逾期那行标红",
+              "caption": "待办卡：只有清单，逾期那行标红"
+            },
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/android-cards-birthday.png",
+              "alt": "生日卡：姓名、岁数、剩余天数",
+              "caption": "生日卡：姓名、岁数、剩余天数"
+            },
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/android-cards-event.png",
+              "alt": "纪念日卡：已经多少天、还有多少天",
+              "caption": "纪念日卡：已经多少天、还有多少天"
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "content": "**汇总 / 待办 / 生日 / 纪念日**　四张整卡可以直接加，不用先选内容；加完右键「显示内容」还能改。"
+        },
+        {
+          "type": "ul",
+          "content": "**一行三列**　左边标记、中间标题、右边**具体日期 + 还有几天**（「12/22 / 7 天后」「12/14 / 逾期 1 天」），跨年日期自动写成「2027/5/5」。"
+        },
+        {
+          "type": "ul",
+          "content": "**不再折成「还有 N 个」**　一页放不下就在底部翻页：`1–3 / 7 · 点这翻下一页`，翻到最后一页再点回到第一页，每一条都看得到。"
+        },
+        {
+          "type": "ul",
+          "content": "**小卡**只有两行，日期和天数合成一行（`12/15 · 今天`），不挤掉标题。"
+        },
+        {
+          "type": "p",
+          "content": "尺寸卡在添加时先翻页挑内容——每页都是真卡片预览，左右滑或点两侧箭头，挑好再摆上桌面；加完长按组件可以重新配置。四张整卡不用挑，直接加就是对的。"
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/android-cards-all.png",
+              "alt": "横条第一页：三条内容，底部写 1–3 / 5 点这翻下一页",
+              "caption": "横条第一页：三条内容，底部写 1–3 / 5 点这翻下一页"
+            },
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/android-cards-page2.png",
+              "alt": "横条第二页：剩下两条待办，底部写 4–5 / 5 点这回到第一页",
+              "caption": "横条第二页：剩下两条待办，底部写 4–5 / 5 点这回到第一页"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "content": "组件列表里现在有八张：四张内容整卡，加小卡 2×2、横条 4×2、概览 4×4、月历 4×4 四种尺寸。月历把待办、生日、纪念日画成三种颜色的小点，一眼看出这个月哪天有事。"
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/android-cards-all.png",
+              "alt": "概览卡：日期、标签、五行内容、底部统计",
+              "caption": "概览卡：日期、标签、五行内容、底部统计"
+            },
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/android-cards-month.png",
+              "alt": "月历卡：整月格子，三种颜色的小点",
+              "caption": "月历卡：整月格子，三种颜色的小点"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "content": "组件和应用可以用不同颜色；纯色、通透、磨砂三种材质可选，Android 通过透明度模拟玻璃效果。打开 **设置 → 桌面组件** 可以先看预览再摆上桌面。"
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/mac-studio.png",
+              "alt": "月历组件预览、七种配色、材质和隐私模式",
+              "caption": "月历组件预览、七种配色、材质和隐私模式"
+            },
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/android-day.png",
+              "alt": "安卓窄屏周历、快速新增待办和生日表单",
+              "caption": "安卓窄屏周历、快速新增待办和生日表单"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "content": "**macOS**　按住卡片拖动，松手时靠近屏幕边缘会吸附，按住 `Option` 松开可跳过。右键 →「显示内容」里**逐项勾选**要显示的东西：待办、生日、纪念日都勾上就是一张看全部的汇总卡，只勾一项就是只讲一件事的专用卡；勾选随时改，同一张卡还能直接「只看待办 / 只看生日 / 只看纪念日」。「新增组件」可以再放一张待办卡、生日卡、纪念日卡或月历卡，各自挑内容和配色。"
+        },
+        {
+          "type": "p",
+          "content": "宽卡一行一件事：左边标记、中间标题、右边**具体日期 + 还有多少天**，逾期的待办标红；条目超过卡片高度就用滚轮（触控板两指）往下翻，右下角会写「1–5 / 6　滚动查看」；右键「显示行数」可以一次摆 5 到 8 行，卡片跟着变高。右键某一条可以把它**固定**在最上面，左边多一道竖线，取消同样在右键里。卡片由 AppKit 绘制，不在 WidgetKit 组件库中。"
+        },
+        {
+          "type": "p",
+          "content": "**Android**　可选小卡、宽卡、大卡和月历。轻点组件上的小鱼或 `◐` 单独切换配色，循环后恢复全局设置。部分桌面不支持第三方组件，可改用浮窗或壁纸卡片。浮窗需要悬浮权限，「总在最后」还需要使用情况访问权限。"
+        },
+        {
+          "type": "p",
+          "content": "**共享屏幕时**　开启隐私模式，隐藏组件里的姓名、标题和日程标记。这个开关不隐藏主界面和系统通知。也可以单独关闭农历、待办、生日或纪念日。"
+        },
+        {
+          "type": "h2",
+          "content": "下载"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "稳定版 v3.3",
+              "系统要求",
+              "说明"
+            ],
+            [
+              "[下载 macOS DMG](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-macos-v3.3.dmg)",
+              "macOS 14+ · Apple Silicon",
+              "拖进「应用程序」即可"
+            ],
+            [
+              "[下载 Android APK](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-android-v3.3.apk)",
+              "Android 8.0+",
+              "覆盖安装不掉数据"
+            ],
+            [
+              "[下载 iOS IPA](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-ios-v3.3.ipa)",
+              "iOS 17+",
+              "未签名，需 AltStore / Sideloadly 自签"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "content": "首次使用请允许通知。Android 还需检查准时提醒权限；部分设备会限制后台运行。Mac 版依赖菜单栏进程发送提醒，退出应用后不会提醒。iOS 版把未来 45 天的提醒提前排进系统通知队列。"
+        },
+        {
+          "type": "p",
+          "content": "[全部版本](https://github.com/cykx-ok/calendar_helper/releases) · [更新记录](https://github.com/cykx-ok/calendar_helper/blob/main/docs/CHANGELOG.md) · [v2.5 界面说明](https://github.com/cykx-ok/calendar_helper/blob/v2.5/README.md)"
+        },
+        {
+          "type": "h2",
+          "content": "iPhone 端"
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/ios-home.png",
+              "alt": "iPhone 首页：深海主题的周历、待办分组和生日表单",
+              "caption": "iPhone 首页：深海主题的周历、待办分组和生日表单"
+            },
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/ios-picker.png",
+              "alt": "iPhone 底部日期滚轮，深色底、薄荷绿「完成」按钮",
+              "caption": "iPhone 底部日期滚轮，深色底、薄荷绿「完成」按钮"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "content": "iPhone 版和 Android 一样是「网页界面 + 原生外壳」，界面文件与 macOS 共用一份，所以三端的观感、文案和交互顺序一致。原生这一侧负责数据、提醒、日期时间滚轮和 JSON 导入导出。"
+        },
+        {
+          "type": "ul",
+          "content": "**提醒**：iOS 不允许常驻后台轮询，数据一变就把未来 45 天该响的时刻排进系统通知；逾期每日汇总排成重复通知。"
+        },
+        {
+          "type": "ul",
+          "content": "**日期**：点「日期」「时间」弹出系统滚轮，确认后直接填进待办。"
+        },
+        {
+          "type": "ul",
+          "content": "**数据**：存在沙盒 `Documents/data/data.json`，「文件」App 里能看到；也可以在设置里导出、导入。"
+        },
+        {
+          "type": "ul",
+          "content": "**暂缺**：首版没有主屏组件和灵动岛活动，设置里的「桌面组件」整组已隐藏，不会留下点不动的开关。"
+        },
+        {
+          "type": "h2",
+          "content": "数据放在哪"
+        },
+        {
+          "type": "p",
+          "content": "日程保存在设备上，不会自动跨设备同步。换机前在设置中导出 JSON，在另一台设备上导入；备份含有日程明文，请妥善保管。"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "平台",
+              "数据位置"
+            ],
+            [
+              "macOS",
+              "`~/Library/Application Support/日历小帮手/data.json`，更名后仍沿用旧目录"
+            ],
+            [
+              "Android",
+              "应用私有目录 `files/data/data.json`，卸载前请先导出"
+            ],
+            [
+              "iOS",
+              "沙盒 `Documents/data/data.json`，可在「文件」App 中拷贝"
+            ]
+          ]
+        },
+        {
+          "type": "h2",
+          "content": "从源码运行"
+        },
+        {
+          "type": "p",
+          "content": "Mac 需要 Xcode 命令行工具，Android 需要 JDK 17 和 Android SDK 35，iOS 需要 Xcode 16 以上。按目标平台选择命令。Mac 上请先退出旧版，避免两个进程同时写入日程。"
+        },
+        {
+          "type": "code",
+          "lang": "bash",
+          "content": "# macOS（默认装到 ~/Applications/菜鱼日历小助手.app）\nbash macos-src/standalone/build.sh\nopen ~/Applications/菜鱼日历小助手.app --args --open-window\n\n# macOS 安装包\nbash macos-src/make-dmg.sh\n\n# Android\nbash android/build.sh\n\n# iOS（模拟器 / 未签名 IPA）\nbash ios/build.sh --sim\nbash ios/build.sh"
+        },
+        {
+          "type": "p",
+          "content": "三端共享 `macos-src/standalone/` 下的 `ui.html`、`ocean.css` 和 `Fish.svg`。Android 构建脚本会把它们同步进 assets，iOS 工程直接引用同一份文件。原生部分分别是 Swift、Kotlin、Swift。"
+        },
+        {
+          "type": "p",
+          "content": "[构建与签名](https://github.com/cykx-ok/calendar_helper/blob/main/BUILD.md) · [Mac 快捷键与组件操作](https://github.com/cykx-ok/calendar_helper/blob/main/macos-src/README.md) · [iOS 端说明](https://github.com/cykx-ok/calendar_helper/blob/main/ios/README.md) · [MIT 许可](https://github.com/cykx-ok/calendar_helper/blob/main/LICENSE)"
+        },
+        {
+          "type": "p",
+          "content": "[功能速览：提醒、生日、组件](https://cykx-ok.github.io/posts/14/) · [多端说明](https://cykx-ok.github.io/posts/15/) · [博客项目页](https://cykx-ok.github.io/#project-calendar_helper)"
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "h2",
+          "content": "English"
+        },
+        {
+          "type": "p",
+          "content": "**Caiyu Calendar Helper** is a native macOS menu bar calendar, plus Android home screen widgets and an iPhone app. Todos, lunar birthdays and anniversaries stay on the device — no account, no cloud sync."
+        },
+        {
+          "type": "h3",
+          "content": "Check today without opening a window"
+        },
+        {
+          "type": "p",
+          "content": "Click the calendar icon in the menu bar to see the date, the lunar date and today's tasks; click a task to complete it. The same menu can show or hide the desktop card, switch its style, or start the app at login."
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/mac-menubar.svg",
+          "alt": "macOS menu bar: date, lunar date, tasks and desktop card menu",
+          "wide": false,
+          "caption": "Native macOS menu bar · illustration"
+        },
+        {
+          "type": "h3",
+          "content": "From week to month, from deep sea to daylight"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/caiyu.gif",
+          "alt": "Deep sea theme with a swimming fish and twinkling stars, expanding to the month view, then switching to daylight",
+          "wide": true,
+          "caption": "Deep sea → month view → daylight → back to the week　·　still image"
+        },
+        {
+          "type": "quote",
+          "content": "Since v3.0 (now v3.1) all three platforms ship together: a DMG for macOS, an APK for Android, and an IPA for iPhone (unsigned — sign it yourself)."
+        },
+        {
+          "type": "h3",
+          "content": "Today at a glance"
+        },
+        {
+          "type": "p",
+          "content": "Click the month title to expand the whole month; click a day to filter. A new task inherits the selected day, and clicking the title again returns to everything. The sun and moon in the header switch appearance; with Reduce Motion enabled, the fish, stars and waves hold still."
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/mac-ocean.png",
+              "alt": "Week view with tasks and birthday countdown",
+              "caption": "Week view with tasks and birthday countdown"
+            },
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/mac-month.png",
+              "alt": "Month view with colour-coded tasks, birthdays and anniversaries",
+              "caption": "Month view with colour-coded tasks, birthdays and anniversaries"
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "content": "**Todos** — one-off, weekly or monthly. Unfinished work can remind you again after an interval, and overdue items get their own group."
+        },
+        {
+          "type": "ul",
+          "content": "**Birthdays** — enter a solar or lunar date and see the next birthday with the days left. Lunar conversion uses the system Chinese calendar."
+        },
+        {
+          "type": "ul",
+          "content": "**Anniversaries** — yearly dates, plus day 100, day 520 or your own milestones."
+        },
+        {
+          "type": "h3",
+          "content": "Desktop widgets"
+        },
+        {
+          "type": "image",
+          "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/android-cards-cycle.gif",
+          "alt": "One widget switching between overview, todos, birthdays and anniversaries",
+          "wide": false,
+          "caption": "Card screenshots come from the real Android build running on a device, with sample data; macOS cards are drawn natively with AppKit."
+        },
+        {
+          "type": "p",
+          "content": "**One card, one job.** Each widget picks its own content, so a desktop can hold several cards side by side:"
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/android-cards-all.png",
+              "alt": "Overview card mixing birthdays, anniversaries and tasks, today first",
+              "caption": "Overview card mixing birthdays, anniversaries and tasks, today first"
+            },
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/android-cards-todo.png",
+              "alt": "Todo card: a plain list, overdue row in red",
+              "caption": "Todo card: a plain list, overdue row in red"
+            },
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/android-cards-birthday.png",
+              "alt": "Birthday card with name, age and days left",
+              "caption": "Birthday card with name, age and days left"
+            },
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/android-cards-event.png",
+              "alt": "Anniversary card showing days passed and days left",
+              "caption": "Anniversary card showing days passed and days left"
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "content": "**Overview / Todos / Birthdays / Anniversaries** — four ready-made cards you can add straight away; right-click → \"显示内容\" to change the content later."
+        },
+        {
+          "type": "ul",
+          "content": "**Three columns per row** — marker, title, and on the right the **exact date plus days left** (\"12/22 / 7 天后\", \"12/14 / 逾期 1 天\"); dates outside this year become \"2027/5/5\"."
+        },
+        {
+          "type": "ul",
+          "content": "**No more \"还有 N 个\"** — when a page is full, the footer becomes a pager: `1–3 / 7 · 点这翻下一页`. The last page loops back to the first, so every row is reachable."
+        },
+        {
+          "type": "ul",
+          "content": "**Small card** keeps two rows and joins the date and countdown into one line (`12/15 · 今天`) so titles stay readable."
+        },
+        {
+          "type": "p",
+          "content": "Size cards page through the contents while you add them — every page is a real card preview, swipe sideways or tap the arrows — then drop it on the desktop; long-press a placed widget to reconfigure it. The four ready-made cards skip this step entirely."
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/android-cards-all.png",
+              "alt": "Wide card page one: three rows and a 1–3 / 5 pager",
+              "caption": "Wide card page one: three rows and a 1–3 / 5 pager"
+            },
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/android-cards-page2.png",
+              "alt": "Wide card page two: the remaining two todos and a 4–5 / 5 pager",
+              "caption": "Wide card page two: the remaining two todos and a 4–5 / 5 pager"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "content": "Eight widgets in the picker: four content cards plus four sizes (small 2×2, wide 4×2, large 4×4, month 4×4). The month card paints tasks, birthdays and anniversaries as three dot colours, so a busy day is visible at a glance."
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/android-cards-all.png",
+              "alt": "Large card: date, label, five rows and a footer summary",
+              "caption": "Large card: date, label, five rows and a footer summary"
+            },
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/android-cards-month.png",
+              "alt": "Month card with the whole grid and three dot colours",
+              "caption": "Month card with the whole grid and three dot colours"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "content": "The card and the app can use different colours, and solid, translucent or frosted materials are all available; Android simulates glass with opacity. Open **Settings → Desktop card** to preview a card before putting it on the desktop."
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/mac-studio.png",
+              "alt": "Month widget preview, seven colour schemes, materials and privacy mode",
+              "caption": "Month widget preview, seven colour schemes, materials and privacy mode"
+            },
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/android-day.png",
+              "alt": "Android narrow layout with week strip, quick add and birthday form",
+              "caption": "Android narrow layout with week strip, quick add and birthday form"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "content": "**macOS** — drag the card to move it; release near a screen edge to snap, or hold `Option` while releasing to skip the snap. Right-click → \"显示内容\" and tick what the card should show: tick todos, birthdays and anniversaries for one overview card, or just one of them for a focused card. You can switch at any time, or jump straight to \"只看待办 / 只看生日 / 只看纪念日\". \"Add widget\" drops an extra todo, birthday, anniversary or month card, each with its own content and colour. A wide card shows one item per row with the day count on the right, overdue tasks in red — tap the circle to complete one. Cards are drawn with AppKit and do not appear in the WidgetKit gallery."
+        },
+        {
+          "type": "p",
+          "content": "**Android** — small, wide, large and month widgets. Tap the fish or `◐` on a widget to cycle its own colour scheme, then fall back to the global setting. Some launchers refuse third-party widgets; the floating card or the wallpaper card are the fallbacks. The floating card needs the overlay permission, and \"always at the back\" also needs usage access."
+        },
+        {
+          "type": "p",
+          "content": "**When sharing your screen** — turn on privacy mode to hide names, titles and schedule markers inside the widgets. It does not hide the main window or system notifications, and lunar date, todos, birthdays and anniversaries can each be turned off separately."
+        },
+        {
+          "type": "h3",
+          "content": "Downloads"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Stable v3.3",
+              "Requirements",
+              "Notes"
+            ],
+            [
+              "[macOS DMG](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-macos-v3.3.dmg)",
+              "macOS 14+ · Apple Silicon",
+              "Drag into Applications"
+            ],
+            [
+              "[Android APK](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-android-v3.3.apk)",
+              "Android 8.0+",
+              "Installs over the old build, data kept"
+            ],
+            [
+              "[iOS IPA](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-ios-v3.3.ipa)",
+              "iOS 17+",
+              "Unsigned — sign with AltStore / Sideloadly"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "content": "Allow notifications on first launch. Android also needs exact-alarm permission, and some devices limit background work. The Mac build reminds you only while the menu bar app runs. The iOS build queues the next 45 days of reminders into the system notification centre."
+        },
+        {
+          "type": "p",
+          "content": "[All releases](https://github.com/cykx-ok/calendar_helper/releases) · [Changelog](https://github.com/cykx-ok/calendar_helper/blob/main/docs/CHANGELOG.md) · [v2.5 interface notes](https://github.com/cykx-ok/calendar_helper/blob/v2.5/README.md)"
+        },
+        {
+          "type": "h3",
+          "content": "iPhone app"
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/ios-home.png",
+              "alt": "iPhone home: deep sea week view, grouped tasks and birthday form",
+              "caption": "iPhone home: deep sea week view, grouped tasks and birthday form"
+            },
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/ios-picker.png",
+              "alt": "iPhone bottom date wheel in dark navy with a mint Done button",
+              "caption": "iPhone bottom date wheel in dark navy with a mint Done button"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "content": "The iPhone build uses the same \"web UI + native shell\" approach as Android, and shares the interface files with macOS, so wording, layout order and visual language stay identical across the three platforms. The native side owns storage, reminders, the date and time wheels, and JSON import/export."
+        },
+        {
+          "type": "ul",
+          "content": "**Reminders** — iOS does not allow a background timer, so every time the data changes the next 45 days of reminder times are queued as local notifications; the overdue daily summary is a repeating notification."
+        },
+        {
+          "type": "ul",
+          "content": "**Dates** — tapping \"Date\" or \"Time\" opens the system wheel and fills the value straight into the form."
+        },
+        {
+          "type": "ul",
+          "content": "**Data** — `Documents/data/data.json` inside the app sandbox, visible in the Files app, and exportable/importable from Settings."
+        },
+        {
+          "type": "ul",
+          "content": "**Not included yet** — no home screen widget or Dynamic Island activity in the first release; the whole \"Desktop card\" group is hidden in Settings instead of showing dead switches."
+        },
+        {
+          "type": "h3",
+          "content": "Where the data lives"
+        },
+        {
+          "type": "p",
+          "content": "Schedules stay on each device and are not synced. Export JSON before switching devices and import it on the new one; backups contain plain-text schedules, so keep them safe."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Platform",
+              "Location"
+            ],
+            [
+              "macOS",
+              "`~/Library/Application Support/日历小帮手/data.json` (the old folder is kept after the rename)"
+            ],
+            [
+              "Android",
+              "App-private `files/data/data.json` — export before uninstalling"
+            ],
+            [
+              "iOS",
+              "Sandbox `Documents/data/data.json` — copy it from the Files app"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "content": "Build from source"
+        },
+        {
+          "type": "p",
+          "content": "macOS needs the Xcode command line tools, Android needs JDK 17 and Android SDK 35, iOS needs Xcode 16 or later. Quit the old Mac build first so two processes do not write the same file."
+        },
+        {
+          "type": "code",
+          "lang": "bash",
+          "content": "# macOS app (installs to ~/Applications/菜鱼日历小助手.app)\nbash macos-src/standalone/build.sh\nopen ~/Applications/菜鱼日历小助手.app --args --open-window\n\n# macOS disk image\nbash macos-src/make-dmg.sh\n\n# Android\nbash android/build.sh\n\n# iOS (simulator / unsigned IPA)\nbash ios/build.sh --sim\nbash ios/build.sh"
+        },
+        {
+          "type": "p",
+          "content": "All three platforms share `ui.html`, `ocean.css` and `Fish.svg` from `macos-src/standalone/`. The Android build copies them into assets; the iOS target references the same files directly. Native layers are Swift, Kotlin and Swift."
+        },
+        {
+          "type": "p",
+          "content": "[Build and signing](https://github.com/cykx-ok/calendar_helper/blob/main/BUILD.md) · [Mac shortcuts and card controls](https://github.com/cykx-ok/calendar_helper/blob/main/macos-src/README.md) · [iOS notes](https://github.com/cykx-ok/calendar_helper/blob/main/ios/README.md) · [MIT licence](https://github.com/cykx-ok/calendar_helper/blob/main/LICENSE)"
+        },
+        {
+          "type": "p",
+          "content": "[Blog post (Chinese): putting lunar birthdays and unfinished tasks back on the desktop](https://cykx-ok.github.io/posts/5/) · [Project page](https://cykx-ok.github.io/#projects)"
+        }
+      ],
+      "seriesOrder": 1
     },
     {
-     "id": "b17972546406549",
-     "type": "image",
-     "src": "assets/uploads/caiyu-pond.gif",
-     "alt": "鱼塘场景：小鱼随等级长大，水草、珊瑚、海星和常用键小鱼一起游动"
+      "id": 14,
+      "date": "2026-12-15",
+      "tags": [
+        "开源项目",
+        "macOS",
+        "Android",
+        "桌面组件"
+      ],
+      "color": "#3fae9c",
+      "series": "s3",
+      "seriesOrder": 10,
+      "pinned": false,
+      "title": "桌面卡片 3.3：每一行都有日期，装不下就翻页",
+      "blocks": [
+        {
+          "type": "p",
+          "content": "3.2 的卡片有个偷懒的写法：放不下就折成一行「共 6 个 · 还有 4 个」。等于承认这张卡没把事说清。3.3 把这行字删了——每一行都写日期和天数，装不下就翻页。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar-v33/android-cards-four.png",
+          "alt": "四张整卡：待办、生日、纪念日、汇总，每张只讲一件事",
+          "caption": "四张整卡：待办、生日、纪念日、汇总",
+          "wide": true
+        },
+        {
+          "type": "h2",
+          "content": "每一行，先说几号，再说还有几天"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar-v33/android-cards-all.png",
+          "alt": "横条卡第一页：左边日期，右边三条内容各带日期与「几天后」",
+          "caption": "横条第一页：左边是日期列，右边每条都有自己的日期和天数",
+          "wide": true
+        },
+        {
+          "type": "p",
+          "content": "宽卡和大卡右侧是两行：上面 `12/22`，下面 `7 天后`。小卡只有一行，就压成 `12/15 · 今天`。待办不说「还有几天」，说「今天」「明天」「逾期 2 天」——逾期的符号以前会算成负数，这版一起修了。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar-v33/android-cards-page2.png",
+          "alt": "横条卡第二页：剩下两条待办，底部写 4–5 / 5 点这回到第一页",
+          "caption": "点底部就翻页：第二页写「4–5 / 5 · 点这回到第一页」",
+          "wide": true
+        },
+        {
+          "type": "p",
+          "content": "翻页是整行翻，不裁半行。页脚同时告诉你现在在第几页、总共几条、点一下去哪一页——不用猜还有没有内容。"
+        },
+        {
+          "type": "h2",
+          "content": "八张卡，一张只讲一件事"
+        },
+        {
+          "type": "p",
+          "content": "除了小卡、横条、大卡、月历这四种尺寸，3.3 又加了四张整卡：**待办、生日、纪念日、汇总**。加卡时不用先想「我要多大的」，先想「我要看什么」。"
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "/assets/posts/calendar-v33/android-cards-todo.png",
+              "alt": "待办整卡：两条待办各有日期与 7 天后、3 天后",
+              "caption": "待办：只列事，带日期和天数"
+            },
+            {
+              "src": "/assets/posts/calendar-v33/android-cards-birthday.png",
+              "alt": "生日整卡：梅梅 12/15 今天",
+              "caption": "生日：只留最近的几个人"
+            },
+            {
+              "src": "/assets/posts/calendar-v33/android-cards-event.png",
+              "alt": "纪念日整卡：相识、在一起，各有日期与天数",
+              "caption": "纪念日：周年和第 100 天都算"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "content": "四张整卡不用挑内容，加进去就是对的；加完长按还能重配。尺寸卡则在添加时翻页挑内容——每一页都是真卡片预览，不是示意图。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar-v33/android-cards-gallery.png",
+          "alt": "添加组件时的卡片画廊：四张整卡和尺寸卡的真实预览",
+          "caption": "添加时看到的就是桌面上的样子",
+          "wide": true
+        },
+        {
+          "type": "h2",
+          "content": "月历还是三种点"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar-v33/android-cards-month.png",
+          "alt": "月历卡：整月格子里有待办、生日、纪念日三种颜色小点",
+          "caption": "待办薄荷、生日朱砂、纪念日陶土，同一天可以并排打几个点",
+          "wide": false
+        },
+        {
+          "type": "p",
+          "content": "点月份展开整月，点某一天只看当天。月历卡不参与翻页——它本来就能一眼看完一个月。"
+        },
+        {
+          "type": "h2",
+          "content": "Mac 上，卡片可以分开看，也可以固定"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar-v31/mac-ui.gif",
+          "alt": "Mac 菜单栏：点日历图标看农历、待办和组件菜单",
+          "caption": "菜单栏点一下就能看今天；卡片是桌面上另一块地方",
+          "wide": true
+        },
+        {
+          "type": "p",
+          "content": "Mac 的卡片右键 →「显示内容」，待办、生日、纪念日、汇总逐项勾选；行数 5–8 行自己定；需要它一直在，就勾「固定在最前」。滚轮在卡片上直接翻页，不会把整张卡滚走。"
+        },
+        {
+          "type": "h2",
+          "content": "设置不再是一长串"
+        },
+        {
+          "type": "p",
+          "content": "Mac 的设置分成外观、组件、提醒、数据四页，找东西不用从头翻到尾。共享屏幕时打开隐私模式，姓名、标题、日程标记一起藏起来；组件和主界面可以用不同颜色。"
+        },
+        {
+          "type": "h2",
+          "content": "提醒仍然是三端各自的强项"
+        },
+        {
+          "type": "p",
+          "content": "待办支持单次、每周、每月，没做完按间隔继续催；生日按公历或农历录入，农历换算走系统中国历；纪念日记周年，也记第 100 天、第 520 天。通知留在本机，不上传。"
+        },
+        {
+          "type": "h2",
+          "content": "装上试试"
+        },
+        {
+          "type": "p",
+          "content": "三端同为 v3.3：[macOS DMG](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-macos-v3.3.dmg) · [Android APK](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-android-v3.3.apk) · [iPhone IPA](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-ios-v3.3.ipa)。macOS 拖进「应用程序」，安卓覆盖安装不掉数据，iPhone 的 IPA 未签名需自签。"
+        }
+      ],
+      "summary": "生日、纪念日、待办，每一行都写清「几号」和「还有几天」；八张卡各管一件事，加卡时先看真卡片，放不下就翻页，不再折成「还有 N 个」。",
+      "updatedAt": "2026-12-15T05:10:00+08:00"
     },
     {
-     "id": "b179725464065410",
-     "type": "p",
-     "content": "场景跟着等级长：Lv.3 起有水草，Lv.4 有珊瑚，Lv.5 有气泡，Lv.6 有海星，Lv.7 有月亮，Lv.8 有星海。最常用的三个键会变成跟游的小鱼，所以你的鱼塘和别人的不会长得一样。等级下面是更朴素的几行字：今天敲了多少次、连续几天、最忙是几点。"
-    },
-    {
-     "id": "b179725464065411",
-     "type": "h2",
-     "content": "热力图：让习惯有形状"
-    },
-    {
-     "id": "b179725464065412",
-     "type": "p",
-     "content": "按键排行只能说明「哪个键最多」，热力图能说明「手到底放在哪」。整块键盘按次数点亮，最热的键换成杏色，按得越少越接近底色。"
-    },
-    {
-     "id": "b179725464065413",
-     "type": "image",
-     "src": "assets/uploads/caiyu-heatmap.gif",
-     "alt": "键盘热力图：按次数点亮，下方给出覆盖、左右手和前五名键位"
-    },
-    {
-     "id": "b179725464065414",
-     "type": "p",
-     "content": "外接 Windows 键盘的人也可以看：右上角切换 Mac / Windows 布局，底行在 `fn ⌃ ⌥ ⌘` 和 `Ctrl Win Alt` 之间变化，统计和报告里的键名跟着改。"
-    },
-    {
-     "id": "b179725464065415",
-     "type": "image",
-     "src": "assets/uploads/caiyu-heatmap-mac.png",
-     "alt": "Mac 键盘布局的热力图"
-    },
-    {
-     "id": "b179725464065416",
-     "type": "image",
-     "src": "assets/uploads/caiyu-heatmap-windows.png",
-     "alt": "Windows 键盘布局的热力图"
-    },
-    {
-     "id": "b179725464065417",
-     "type": "p",
-     "content": "热力图下面还放着覆盖键位数、左手 / 右手 / 共用比例、偏爱的行排和前五名键位。这里有一个诚实的限制：macOS 给左右 Command 的是同一个键位码，所以图上没法区分左右，界面里写明了。"
-    },
-    {
-     "id": "b179725464065418",
-     "type": "h2",
-     "content": "成就和图鉴：给长期记录一个理由"
-    },
-    {
-     "id": "b179725464065419",
-     "type": "p",
-     "content": "如果只有等级，记录很快就会变成一条无聊的进度条。所以加了 17 项成就和 14 种鱼：万次敲击、快捷键大师、深夜码农、七日连击、左右开弓；空格多了会引来空格鳐，0–5 点还在敲会引来夜光水母，连续七天有敲击会引来连击海豚。"
-    },
-    {
-     "id": "b179725464065420",
-     "type": "image",
-     "src": "assets/uploads/caiyu-collection.gif",
-     "alt": "成就列表和鱼种图鉴：按累计记录解锁，未解锁的显示条件和进度"
-    },
-    {
-     "id": "b179725464065421",
-     "type": "p",
-     "content": "它们都按累计记录解锁，不随七天窗口清零。没解锁的鱼只显示轮廓，点卡片能看到条件和当前进度——这比直接送一条鱼更有意思。"
-    },
-    {
-     "id": "b179725464065422",
-     "type": "h2",
-     "content": "每周一次结算：不只是敲得多"
-    },
-    {
-     "id": "b179725464065423",
-     "type": "p",
-     "content": "「报告」页是这次最花心思的地方。它不问你敲得多不多，而是回答「你是怎么敲的」：文字创作者、快捷键达人、精雕细琢型、导航探索者、数字猎手、均衡全能型。判断依据是字母、空格、回车、组合键、删除、方向键和数字键各占多少。"
-    },
-    {
-     "id": "b179725464065424",
-     "type": "image",
-     "src": "assets/uploads/caiyu-report.gif",
-     "alt": "键盘习惯报告：今日结算、习惯画像、作息与左右手偏好、敲击构成"
-    },
-    {
-     "id": "b179725464065425",
-     "type": "p",
-     "content": "报告里还有今日结算（和昨天比）、近七天汇总、连续打卡、作息类型、左右手与行排偏好、键位覆盖率和修正率。最后可以导出一张周报图片，保存到桌面或直接分享。"
-    },
-    {
-     "id": "b179725464065426",
-     "type": "image",
-     "src": "assets/uploads/caiyu-report-poster.png",
-     "alt": "可分享的键盘周报图片"
-    },
-    {
-     "id": "b179725464065427",
-     "type": "p",
-     "content": "这张图片只含汇总数字，不含任何输入内容，所以可以放心发给别人。"
-    },
-    {
-     "id": "b179725464065428",
-     "type": "h2",
-     "content": "桌面鱼缸：不看面板的时候也在"
-    },
-    {
-     "id": "b179725464065429",
-     "type": "p",
-     "content": "小鱼不应该只在弹窗里活着。打开「桌面鱼缸」，会有一个独立的小面板贴在桌面上，鱼在里面慢慢游，水草轻轻摆。可以拖到任意位置，下次启动还在那里；跟随日间 / 深海主题，系统开启「减少动态效果」时会静下来。"
-    },
-    {
-     "id": "b179725464065430",
-     "type": "image",
-     "src": "assets/uploads/caiyu-aquarium.gif",
-     "alt": "桌面鱼缸：独立浮动面板，小鱼、水草和气泡在桌面上游动"
-    },
-    {
-     "id": "b179725464065431",
-     "type": "p",
-     "content": "它默认不置顶，免得挡住工作窗口；需要一直看到时，再打开「置于其他窗口上方」。"
-    },
-    {
-     "id": "b179725464065432",
-     "type": "h2",
-     "content": "工程上怎么落地"
-    },
-    {
-     "id": "b179725464065433",
-     "type": "p",
-     "content": "整个项目没有第三方依赖，数据也不出本机。做这类工具，边界比功能更重要："
-    },
-    {
-     "id": "b179725464065434",
-     "type": "ul",
-     "content": "剪贴板只记录新复制的文本，最多 50 条，只存内存，退出即清；密码管理器标记和敏感类型跳过。"
-    },
-    {
-     "id": "b179725464065435",
-     "type": "ul",
-     "content": "鱼塘只记录键位次数、每小时总数、累计经验、活跃天数和解锁日期；不记字符、输入顺序、逐次时间戳和应用名称。"
-    },
-    {
-     "id": "b179725464065436",
-     "type": "ul",
-     "content": "每日明细保留 7 个自然日，累计计数留在本机偏好设置；系统安全输入（比如密码框）期间自动跳过。"
-    },
-    {
-     "id": "b179725464065437",
-     "type": "ul",
-     "content": "风扇和温度只读传感器；手动风扇需要管理员权限，随时可以恢复系统自动。"
-    },
-    {
-     "id": "b179725464065438",
-     "type": "p",
-     "content": "构建和自检也保持简单："
-    },
-    {
-     "id": "b179725464065439",
-     "type": "code",
-     "lang": "bash",
-     "content": "bash build.sh\nopen build/菜鱼小助手.app\n./build/菜鱼小助手.app/Contents/MacOS/Caiyu --check"
-    },
-    {
-     "id": "b179725464065440",
-     "type": "p",
-     "content": "`--check` 会跑数据模型断言，并用模拟数据渲染日间、深海两套截图，包括 Mac 和 Windows 两种键盘布局。文章的 GIF 则用 `--demo` 录屏：它把模拟数据放进一个固定位置的独立窗口，自动轮播五个子视图，再用 `tools/makegif.swift` 抽帧、裁剪、写成 GIF。这样演示既好看，也不用拿真实输入冒险。"
-    },
-    {
-     "id": "b179725464065441",
-     "type": "h2",
-     "content": "我放弃了什么"
-    },
-    {
-     "id": "b179725464065442",
-     "type": "p",
-     "content": "没有做云端排行，没有做「专注时长」这种容易误判的指标，也没有为了热闹记录每一次输入的内容。键盘统计一旦需要解释「为什么它知道这些」，就已经做错了。"
-    },
-    {
-     "id": "b179725464065443",
-     "type": "p",
-     "content": "左右 Command 不区分，是因为系统不给；风扇手动调速标成实验功能，是因为它需要管理员权限，也应该随时可以退回系统自动。工具可以小，但不能含糊。"
-    },
-    {
-     "id": "b179725464065444",
-     "type": "p",
-     "content": "如果你也想在菜单栏养一条鱼，源码、双语 README 和安装包都在 [cykx-ok/caiyu-mac](https://github.com/cykx-ok/caiyu-mac)。macOS 13+ 可以直接[下载 v0.2.0](https://github.com/cykx-ok/caiyu-mac/releases/latest)，拖进 Applications 就能用。"
+      "id": 15,
+      "date": "2026-12-14",
+      "tags": [
+        "开源项目",
+        "macOS",
+        "Android",
+        "iOS"
+      ],
+      "draft": false,
+      "color": "#5b7bd6",
+      "series": "s3",
+      "seriesOrder": 11,
+      "pinned": false,
+      "title": "一套界面，三个平台：菜鱼日历小助手为什么三端都自己做",
+      "blocks": [
+        {
+          "type": "p",
+          "content": "一台 Mac、一部安卓、一台 iPhone，界面长得一样，数据各存各的。三端不是三个 App，是**一份界面文件加三个原生外壳**。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar-v31/hero.jpg",
+          "alt": "三端同框：菜单栏、桌面组件、手机应用",
+          "caption": "三端同框：菜单栏、桌面组件、手机应用",
+          "wide": true
+        },
+        {
+          "type": "h2",
+          "content": "三端各干什么"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "平台",
+              "外壳",
+              "负责什么",
+              "和别处不一样的地方"
+            ],
+            [
+              "macOS",
+              "Swift + AppKit",
+              "菜单栏、桌面卡、提醒",
+              "卡片由 AppKit 直接画，支持多张卡、拖动吸附、四角归位"
+            ],
+            [
+              "Android",
+              "Kotlin",
+              "四种尺寸的小组件、浮窗",
+              "组件配色可以单独切；浮窗能选「总在最前 / 总在最后」"
+            ],
+            [
+              "iOS",
+              "Swift",
+              "提醒、日期滚轮、导入导出",
+              "首版没有主屏组件，设置里整组已隐藏"
+            ]
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar-v31/mac-three.jpg",
+          "alt": "macOS：周历、晴海月历、组件面板",
+          "caption": "macOS：周历、晴海月历、组件面板",
+          "wide": true
+        },
+        {
+          "type": "h2",
+          "content": "共享的是界面，不是壳"
+        },
+        {
+          "type": "p",
+          "content": "`ui.html`、`ocean.css`、`Fish.svg` 只有一份，放在 `macos-src/standalone/`。安卓构建时同步进 assets，iOS 工程直接引用同一份文件——所以三端的文案、间距、交互顺序一致，改一处三端同时变。"
+        },
+        {
+          "type": "ul",
+          "content": "**数据**：各端自己的原生存储，读写同一套 JSON 结构。"
+        },
+        {
+          "type": "ul",
+          "content": "**提醒**：Mac 靠菜单栏进程，安卓走通知栏常驻，iOS 把未来 45 天排进系统通知。"
+        },
+        {
+          "type": "ul",
+          "content": "**日期**：安卓和 iOS 用系统滚轮，Mac 用 AppKit 日期面板。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar-v31/phones-two.jpg",
+          "alt": "同一份界面落到安卓和 iPhone 上，只有外壳不同",
+          "caption": "同一份界面落到安卓和 iPhone 上，只有外壳不同",
+          "portrait": true
+        },
+        {
+          "type": "h2",
+          "content": "数据都在本机"
+        },
+        {
+          "type": "p",
+          "content": "没有账号，没有云同步。日程就是设备上的一个 `data.json`，换机前在设置里导出，另一台导入即可。"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "平台",
+              "数据位置"
+            ],
+            [
+              "macOS",
+              "`~/Library/Application Support/日历小帮手/data.json`"
+            ],
+            [
+              "Android",
+              "应用私有目录 `files/data/data.json`"
+            ],
+            [
+              "iOS",
+              "沙盒 `Documents/data/data.json`，可在「文件」App 里拷"
+            ]
+          ]
+        },
+        {
+          "type": "h2",
+          "content": "装上试试"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "平台",
+              "安装包",
+              "说明"
+            ],
+            [
+              "macOS",
+              "[DMG](https://github.com/cykx-ok/calendar_helper/releases/download/v3.1/calendar-helper-macos-v3.1.dmg)",
+              "macOS 14+ · Apple Silicon，拖进「应用程序」"
+            ],
+            [
+              "Android",
+              "[APK](https://github.com/cykx-ok/calendar_helper/releases/download/v3.1/calendar-helper-android-v3.1.apk)",
+              "Android 8.0+，覆盖安装不掉数据"
+            ],
+            [
+              "iPhone",
+              "[IPA](https://github.com/cykx-ok/calendar_helper/releases/download/v3.1/calendar-helper-ios-v3.1.ipa)",
+              "iOS 17+，未签名，AltStore / Sideloadly 自签"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "content": "三端同为 v3.1（build 31）。源码、构建步骤和三端各自的说明都在 [仓库](https://github.com/cykx-ok/calendar_helper)。"
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": 9,
-   "date": "2026-12-14",
-   "tags": [
-    "开源项目",
-    "iOS",
-    "Swift",
-    "macOS"
-   ],
-   "draft": false,
-   "color": "#2f7f78",
-   "series": "s3",
-   "seriesOrder": 5,
-   "pinned": false,
-   "title": "三端一起发：菜鱼日历小助手 v3.0",
-   "updatedAt": "2026-12-14T20:55:00+08:00",
-   "cover": "/assets/posts/calendar-v3/hero.jpg",
-   "blocks": [
+  ],
+  "checkins": [
     {
-     "type": "p",
-     "content": "上一篇写日历小帮手的时候，版本号还是 2.5，只有 Mac 和 Android 两个安装包。发完那天我自己用了一整天，发现两件小事：卡片终于能选「总在最前 / 总在最后」了，但这个选项只在桌面电脑上有意义；出门之后，这件事就断了——iPhone 上没有这个 app。"
-    },
-    {
-     "type": "p",
-     "content": "所以 3.0 要做的事很直白：**把 iPhone 端补上，然后三端一起发**。macOS 出 DMG，Android 出 APK，iOS 出 IPA。顺手把整个仓库的文档、模板和 Release 说明都改成中英双语。"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/calendar-v3/hero.jpg",
-     "alt": "三端并排：macOS 主窗口、iPhone 首页、Android 首页",
-     "caption": "同一份界面文件，三种外壳：macOS 的 AppKit 窗口、iPhone 的 WKWebView、Android 的 WebView 加桌面小组件",
-     "wide": true
-    },
-    {
-     "type": "h2",
-     "content": "三端为什么能一起发"
-    },
-    {
-     "type": "p",
-     "content": "因为界面从头到尾只有一份。`ui.html`（1803 行）、`ocean.css`、`Fish.svg` 放在 `macos-src/standalone/`：macOS 用 WebKit 加载它，Android 构建时把同一份复制进 assets，iOS 直接引用工程外的那个文件，不生成副本。"
-    },
-    {
-     "type": "p",
-     "content": "原生这一层只负责四件事：把日程存到本机、到点发提醒、系统日期时间选择器、JSON 导入导出。界面、排序、农历换算、文案、动效全在网页层，所以三端的观感必须一致——包括那条会游的小鱼。"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/calendar-v3/mac-window.jpg",
-     "alt": "macOS 主窗口：日期 14、农历十一月初六、周历条、待办生日纪念日三张空态卡",
-     "caption": "macOS：540 × 732 的主窗口，菜单栏里另有一个轻量入口",
-     "portrait": true
-    },
-    {
-     "type": "p",
-     "content": "加一个平台，等于重写这四件事，不是重写界面。iOS 端一共 7 个 Swift 文件、约 1250 行，`WebShell.swift` 里那张 bridge 表和 Android 的 `MainActivity` 几乎一一对应：`state` 字段一样，`actions` 名字一样，`data.json` 一个字段都没差。"
-    },
-    {
-     "type": "h2",
-     "content": "三端的差别在提醒"
-    },
-    {
-     "type": "p",
-     "content": "界面一样，系统和用户的期待不一样，真正分岔的是提醒："
-    },
-    {
-     "type": "ul",
-     "content": "**macOS**：菜单栏进程每 20 秒轮询一次，优先走系统通知；桌面卡片是 AppKit 的 `NSPanel`，不是 WidgetKit。"
-    },
-    {
-     "type": "ul",
-     "content": "**Android**：精确闹钟排未来 60 天，通知上挂「完成 / 推迟 10 分钟 / 推迟 1 小时」；桌面卡片有系统小组件、浮窗和壁纸三种做法。"
-    },
-    {
-     "type": "ul",
-     "content": "**iOS**：不允许后台常驻，所以改成排队——数据一变，把未来 45 天该响的时刻全塞进 `UNUserNotificationCenter`，逾期汇总用一条重复通知。"
-    },
-    {
-     "type": "quote",
-     "content": "三种平台，三种提醒机制，要解决的都是同一件事：别让人靠记性。"
-    },
-    {
-     "type": "h2",
-     "content": "iPhone 版长什么样"
-    },
-    {
-     "type": "p",
-     "content": "打开是周历、待办、生日、纪念日四块，和另外两端一样。改的是细节：日期时间换成系统滚轮——手机上点「日期」再弹一个网页里的日历控件，手感永远不对；设置页把安卓专属的整组开关藏掉，浮窗、壁纸卡片、精准闹钟、桌面组件在 iOS 上都不存在，留着就是点不动的死开关。"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/calendar-v3/ios-home.jpg",
-     "alt": "iPhone 首页：待办 4 项、逾期 2 项，已逾期与接下来分组",
-     "caption": "待办、逾期、接下来分三组；逾期项是朱砂色，一眼能看出今天欠了什么",
-     "portrait": true
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/calendar-v3/ios-picker.jpg",
-     "alt": "iPhone 底部弹出的日期滚轮，深海军蓝底，薄荷绿「完成」按钮",
-     "caption": "点「日期」弹出系统滚轮，配色和界面同一套",
-     "portrait": true
-    },
-    {
-     "type": "p",
-     "content": "数据放在沙盒的 `Documents/data/data.json`，开了「文件」App 共享，可以直接拷走，也能在设置里导出、导入 JSON。没账号，没云同步，这一点三端一致。"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/calendar-v3/android-day.jpg",
-     "alt": "Android 首页：同一套界面，下面是待办和生日表单",
-     "caption": "Android 上同一份界面，接的是系统小组件和精确闹钟",
-     "portrait": true
-    },
-    {
-     "type": "h2",
-     "content": "三个坑，值得写下来"
-    },
-    {
-     "type": "h3",
-     "content": "一、只用 AppDelegate 建窗口，iOS 26 直接崩"
-    },
-    {
-     "type": "p",
-     "content": "第一版在模拟器里启动就 `EXC_BREAKPOINT`，日志只有一句 `UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption`。iOS 13 起必须有 scene，`@main` 里手动 `UIWindow` 的老写法在新系统上等于自杀。补一个实体的 `Info.plist`（`UIApplicationSceneManifest` + `SceneDelegate`），再把 `GENERATE_INFOPLIST_FILE` 关掉，才正常起来。"
-    },
-    {
-     "type": "h3",
-     "content": "二、pbxproj 是手写的"
-    },
-    {
-     "type": "p",
-     "content": "这台机器上不开 Xcode 图形界面，`project.pbxproj` 是照模板一个 object 一个 object 敲出来的：objectVersion 56，固定 24 位十六进制 ID，files / groups / buildPhases 三处都要对得上。ID 错一处，Xcode 就静默当这个文件不存在。写完 `xcodebuild -list` 能认出 scheme，才算过关。"
-    },
-    {
-     "type": "h3",
-     "content": "三、每张截图都被通知弹窗挡住"
-    },
-    {
-     "type": "p",
-     "content": "模拟器第一次启动会弹通知授权，抓图十次有十次是半张弹窗。最后给 app 加了一个 `CAIYU_SKIP_PERMISSION=1` 环境变量，调试时跳过 `requestPermission()`。另外弹窗会残留在 springboard 上，得 `simctl shutdown` 再 `boot` 才真正清干净。"
-    },
-    {
-     "type": "h2",
-     "content": "提醒：从「轮询」改成「排队」"
-    },
-    {
-     "type": "p",
-     "content": "Android 有精确闹钟，Mac 有常驻进程，iOS 两样都没有。所以这一端把提醒预排进系统队列：每次数据变化，先撤掉旧的，再把未来 45 天所有该响的时刻重排一遍；每天的逾期汇总做成一条固定 identifier 的重复通知，重排时不会堆出第二条。"
-    },
-    {
-     "type": "p",
-     "content": "点通知进来会高亮对应那条，和另外两端一样。代价是排程有上限——系统对单个应用待处理的通知数量有限制，所以 45 天以外的不提前排，等下一次数据变化再说。"
-    },
-    {
-     "type": "h2",
-     "content": "文档也一起双语"
-    },
-    {
-     "type": "p",
-     "content": "这次三个包，README、Release 说明、仓库描述、topics 都是中英双语；补的时候顺手把 `docs/CHANGELOG.md` 里 2.5 到 1.0 七个历史版本也各补了一段英文，`BUILD.md`、两个 issue 模板、四个构建脚本的注释一起改了。"
-    },
-    {
-     "type": "p",
-     "content": "理由很实际：这个仓库能被搜到的地方，一半是英文关键词。别人点进来第一屏如果只有中文，多半就走了。"
-    },
-    {
-     "type": "h2",
-     "content": "下载"
-    },
-    {
-     "type": "table",
-     "rows": [
-      [
-       "平台",
-       "安装包",
-       "系统要求",
-       "说明"
+      "id": 1,
+      "date": "2025-04-18",
+      "type": "travel",
+      "content": "🇯🇵 在东京的最后一天，去了 1111下北泽逛二手书店。找到一本 1987 年的旧版《UNIX 编程环境》，300 日元！",
+      "tags": [
+        "东京",
+        "书"
       ],
-      [
-       "macOS",
-       "[DMG](https://github.com/cykx-ok/calendar_helper/releases/download/v3.0/calendar-helper-macos-v3.0.dmg)",
-       "macOS 14+，Apple Silicon",
-       "拖进「应用程序」，首次右键打开"
+      "mood": "🥰",
+      "img": ""
+    },
+    {
+      "id": 2,
+      "date": "2025-04-12",
+      "type": "book",
+      "content": "📖 读完《置身事内》\n\n兰小欢用非常平实的语言讲清楚了地方政府运作逻辑和土地财政的来龙去脉。",
+      "tags": [
+        "经济",
+        "中国"
       ],
-      [
-       "Android",
-       "[APK](https://github.com/cykx-ok/calendar_helper/releases/download/v3.0/calendar-helper-android-v3.0.apk)",
-       "8.0+",
-       "覆盖安装，数据不丢"
+      "mood": "😊",
+      "img": ""
+    },
+    {
+      "id": 3,
+      "date": "2025-04-08",
+      "type": "mood",
+      "content": "今天 debug 了三个小时最后发现少了一个分号。\n但功能跑通的那一刻还是很爽。",
+      "tags": [
+        "日常",
+        "编程"
       ],
-      [
-       "iPhone",
-       "[IPA](https://github.com/cykx-ok/calendar_helper/releases/download/v3.0/calendar-helper-ios-v3.0.ipa)",
-       "iOS 17+",
-       "**未签名**，需 AltStore / Sideloadly 自签"
-      ]
-     ]
+      "mood": "😌",
+      "img": ""
     },
     {
-     "type": "p",
-     "content": "iPhone 那个包是未签名的：这台机器上 `security find-identity` 是 0 个证书，签不出来。真机安装要么用自己的 Apple ID 重签，要么在 Xcode 里换成自己的 Team 直接跑。"
-    },
-    {
-     "type": "code",
-     "lang": "bash",
-     "content": "# macOS：装到 ~/Applications，并打 DMG\nbash macos-src/standalone/build.sh\nbash macos-src/make-dmg.sh\n\n# Android\nbash android/build.sh\n\n# iOS：先看模拟器，再出未签名 IPA\nbash ios/build.sh --sim\nbash ios/build.sh"
-    },
-    {
-     "type": "h2",
-     "content": "下一步"
-    },
-    {
-     "type": "ul",
-     "content": "三端各写了一遍提醒引擎，逻辑已经开始漂；想收成一份规则描述，三端各留一层薄适配。"
-    },
-    {
-     "type": "ul",
-     "content": "接系统日历（EventKit / CalendarContract）双向同步——现在导出的还只是自己的 JSON。"
-    },
-    {
-     "type": "ul",
-     "content": "iOS 的主屏组件得等一张开发者证书：WidgetKit 要 App Group 和签名能力，没证书连注册都不给。"
-    },
-    {
-     "type": "p",
-     "content": "仓库在 [cykx-ok/calendar_helper](https://github.com/cykx-ok/calendar_helper)，更新记录在 [docs/CHANGELOG.md](https://github.com/cykx-ok/calendar_helper/blob/main/docs/CHANGELOG.md)。上一篇写的是卡片怎么钉到桌面（[v2.5 那篇](/posts/5/)），这一篇写它怎么从桌面走进了手机。"
+      "id": 4,
+      "date": "2025-03-30",
+      "type": "travel",
+      "content": "🌸 京都岚山竹林，傍晚渡月桥，夕阳把整条河染成橘色。",
+      "tags": [
+        "京都",
+        "自然"
+      ],
+      "mood": "🥰",
+      "img": ""
     }
-   ]
-  },
-  {
-   "id": 5,
-   "date": "2026-12-14",
-   "tags": [
-    "开源项目",
-    "macOS",
-    "Android"
-   ],
-   "draft": false,
-   "color": "#c26338",
-   "series": "s3",
-   "seriesOrder": 1,
-   "pinned": false,
-   "title": "给农历生日做一张桌面卡片：菜鱼日历小帮手 v2.5",
-   "blocks": [
-    {
-     "type": "p",
-     "content": "我妈的生日按农历过。每年到了那几天，我都得先打开日历翻农历，算还有几天、是不是已经过了。算完这件事就结束了——没有提醒，没有倒计时，全靠记性。"
-    },
-    {
-     "type": "p",
-     "content": "后来我把这件小事写成了一个 app：待办、农历生日、纪念日，做一张能钉在桌面上的卡片。这是菜鱼日历小助手，v2.5 已经打好包，Mac 和 Android 都能装。"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/calendar/demo.gif",
-     "alt": "深海主题：周历、勾选待办、展开整月、切到晴海再收回来",
-     "caption": "深海 → 展开月历 → 晴海 → 返回周历。动图用的是开发版和示例日程，v2.5 安装包还是旧界面"
-    },
-    {
-     "type": "h2",
-     "content": "先说清楚它是什么"
-    },
-    {
-     "type": "p",
-     "content": "一共三件事，都留在本机：没有账号，没有云同步，也没有「登录以继续」。"
-    },
-    {
-     "type": "ul",
-     "content": "**待办**：单次、每周、每月三种周期，没做完的会一直留在逾期列表里"
-    },
-    {
-     "type": "ul",
-     "content": "**生日**：可以按公历或农历录，显示下一次生日和还剩几天"
-    },
-    {
-     "type": "ul",
-     "content": "**纪念日**：记周年，也记第 100 天、第 520 天这种自己定的里程碑"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/calendar/ocean.jpg",
-     "alt": "深海 · 今日安排：上面是日期和农历，下面是待办、生日倒计时",
-     "caption": "深海主题的周历。顶栏的太阳和月亮用来切换外观",
-     "portrait": true
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/calendar/month.jpg",
-     "alt": "晴海 · 整月概览：待办、生日、纪念日各用一种颜色",
-     "caption": "点月份展开整月，点某一天只看当天待办。新建时会带入选中的日期",
-     "portrait": true
-    },
-    {
-     "type": "h2",
-     "content": "待办：关掉通知，不等于做完了"
-    },
-    {
-     "type": "p",
-     "content": "大部分待办工具把「通知」当终点。手机响了，你看一眼，划掉，任务就从视野里消失了——但快递还在门口，水费还没交。"
-    },
-    {
-     "type": "p",
-     "content": "菜鱼这里换了个默认值：**没勾选，就不算完**。任务会进入逾期列表，按设定间隔继续提醒，直到你勾掉它，或者达到提醒次数上限。"
-    },
-    {
-     "type": "quote",
-     "content": "提醒不是打扰，是「这件事还没完」的记账方式。"
-    },
-    {
-     "type": "p",
-     "content": "这也是我把待办放在桌面卡片上的原因。卡片一直在那儿，比通知更难无视；宽卡上点一下圆圈就能完成，不用打开主窗口。"
-    },
-    {
-     "type": "h2",
-     "content": "生日按农历录，倒计时自己算"
-    },
-    {
-     "type": "p",
-     "content": "录入生日时直接选「农历」，不用你每年去查对应的公历日期。农历换算用的是系统的中国历，跨闰月也不会算错。"
-    },
-    {
-     "type": "p",
-     "content": "提醒可以设两次：提前 7 天一次，当天一次。第一次用来安排寄送或者订蛋糕，第二次留给电话。卡片上永远显示「还有 N 天」，一眼能看到。"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/calendar/card-wide.jpg",
-     "alt": "晴海宽卡：日期、农历和两项可直接勾选的待办",
-     "caption": "宽卡上点圆圈就能完成待办。卡片可以放多张，分别换色或专门显示生日倒计时"
-    },
-    {
-     "type": "h2",
-     "content": "桌面卡片是原生画的，不是 WidgetKit"
-    },
-    {
-     "type": "p",
-     "content": "Mac 上的卡片不是系统小组件，是 AppKit 画的 `NSPanel`：无边框、可拖动、松手时靠近屏幕边缘会吸附，按住 `Option` 再松手可以跳过吸附。"
-    },
-    {
-     "type": "ul",
-     "content": "右键菜单里能锁定位置，或者直接移到屏幕四角"
-    },
-    {
-     "type": "ul",
-     "content": "「添加当前款式」可以再放一张卡，单独换颜色，或者专门用来显示生日、纪念日倒计时"
-    },
-    {
-     "type": "ul",
-     "content": "想让它待在最前面可以置顶，想安静写代码就贴着桌面，显示桌面时再看"
-    },
-    {
-     "type": "p",
-     "content": "它不会出现在系统的「编辑小组件」列表里，这是有意的：WidgetKit 的刷新时机不受应用控制，勾选待办这种交互做不了。"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/calendar/widget-settings.jpg",
-     "alt": "设置 → 桌面组件：七种配色、三种材质、隐私模式开关",
-     "caption": "先看预览再摆上桌面。组件和应用可以用不同颜色，纯色 / 通透 / 磨砂三种材质",
-     "portrait": true
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/calendar/fullscreen.jpg",
-     "alt": "整屏效果：卡片贴在桌面上，旁边是正在写的代码",
-     "caption": "贴桌面模式。桌面卡片和主界面用的是同一份数据"
-    },
-    {
-     "type": "h2",
-     "content": "共享屏幕的时候，别让人看见你的日程"
-    },
-    {
-     "type": "p",
-     "content": "开「隐私模式」，卡片里的姓名、标题和日程标记会隐藏，只剩时间块。这个开关不隐藏主界面，也不隐藏系统通知——录屏前记得两边都看一眼。"
-    },
-    {
-     "type": "p",
-     "content": "也可以单独关掉农历、待办、生日或纪念日中的任意一项，只留想看的那部分。"
-    },
-    {
-     "type": "h2",
-     "content": "Android 那份：小卡、宽卡、大卡、月历"
-    },
-    {
-     "type": "p",
-     "content": "Android 走系统小组件：小卡只显示日期，宽卡带待办，大卡能看一周，还有月历组件。轻点组件上的小鱼或 `◐`，可以只给这一个组件换配色，再点会循环回全局设置。"
-    },
-    {
-     "type": "p",
-     "content": "有些手机的桌面不允许添加第三方组件，这时候可以退到浮窗，或者干脆用壁纸卡片。浮窗需要悬浮权限，「总在最后」还要额外开使用情况访问权限。"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/calendar/android.jpg",
-     "alt": "安卓窄屏：周历、快速新增待办和生日表单",
-     "caption": "Android 图是窄屏界面预览，不是真机截图；桌面卡片由原生组件绘制",
-     "portrait": true
-    },
-    {
-     "type": "h2",
-     "content": "下载"
-    },
-    {
-     "type": "table",
-     "rows": [
-      [
-       "版本",
-       "平台",
-       "系统要求"
-      ],
-      [
-       "[macOS ZIP](https://github.com/cykx-ok/calendar_helper/releases/download/v2.5/calendar-helper-macos-v2.5.zip)",
-       "macOS 14+",
-       "Apple Silicon"
-      ],
-      [
-       "[Android APK](https://github.com/cykx-ok/calendar_helper/releases/download/v2.5/calendar-helper-android-v2.5.apk)",
-       "Android 8.0+",
-       "arm64"
-      ]
-     ]
-    },
-    {
-     "type": "p",
-     "content": "首次使用记得允许通知。Android 还要检查「准时提醒」权限，部分设备会限制后台运行，需要手动加白名单。Mac 版靠菜单栏进程发提醒，**退出应用就不会提醒了**，这是我目前最不满意的一点。"
-    },
-    {
-     "type": "h2",
-     "content": "数据放在哪"
-    },
-    {
-     "type": "table",
-     "rows": [
-      [
-       "平台",
-       "位置"
-      ],
-      [
-       "macOS",
-       "`~/Library/Application Support/日历小帮手/data.json`（改过名，目录沿用旧称）"
-      ],
-      [
-       "Android",
-       "应用私有目录 `files/data/data.json`"
-      ]
-     ]
-    },
-    {
-     "type": "p",
-     "content": "两端不会自动同步。换设备时在设置里导出 JSON，到另一台导入。请注意备份文件里是明文的日程，别随手丢在共享盘里。"
-    },
-    {
-     "type": "h2",
-     "content": "自己编译"
-    },
-    {
-     "type": "p",
-     "content": "Mac 需要 Xcode 命令行工具，Android 需要 JDK 17 和 Android SDK 35。装之前先退出旧版，避免两个进程同时写数据。"
-    },
-    {
-     "type": "code",
-     "lang": "bash",
-     "content": "# macOS\nbash macos-src/standalone/build.sh\nopen ~/Applications/菜鱼日历小助手.app\n\n# Android\nbash android/build.sh"
-    },
-    {
-     "type": "p",
-     "content": "两端共用 `macos-src/standalone/` 下的 `ui.html`、`ocean.css` 和 `Fish.svg`，Android 构建脚本会把这三份资源同步过去；原生组件分别用 Swift 和 Kotlin 实现。这样改一次界面，两端一起变。"
-    },
-    {
-     "type": "h2",
-     "content": "还没做完的"
-    },
-    {
-     "type": "ul",
-     "content": "v2.5 的安装包还是旧界面，深海 / 晴海主题和月历组件目前只在 `main` 分支上，需要自己编译"
-    },
-    {
-     "type": "ul",
-     "content": "退出 Mac 应用后提醒会停，理想状态是留一个轻量的常驻进程"
-    },
-    {
-     "type": "ul",
-     "content": "iOS 版没做，代码结构上不难，但我还没时间"
-    },
-    {
-     "type": "p",
-     "content": "源码和更新记录都在 [cykx-ok/calendar_helper](https://github.com/cykx-ok/calendar_helper)，遇到问题可以直接开 issue，我会看。"
-    }
-   ],
-   "updatedAt": "2026-12-14T20:10:00+08:00",
-   "cover": "/assets/posts/calendar/ocean.jpg"
-  },
-  {
-   "id": 6,
-   "date": "2026-12-14",
-   "tags": [
-    "开源项目",
-    "macOS",
-    "Swift"
-   ],
-   "draft": true,
-   "color": "#2f7d63",
-   "series": "s3",
-   "seriesOrder": 2,
-   "pinned": false,
-   "title": "面了 22 场之后，我把面试记录做成了看板",
-   "blocks": [
-    {
-     "type": "p",
-     "content": "秋招那阵子我同时跟进七八家公司。Excel 记到第三周就崩了：这家二面到底过没过？那家 HR 说「等通知」是哪天说的？改到最后一版，我已经不敢动任何一个格子，怕覆盖掉某次面试的反馈。"
-    },
-    {
-     "type": "p",
-     "content": "后来干脆自己写了一个：一行一场面试，同公司同部门的几轮自动连起来，能切三种视图。这是菜鱼面试小助手，Swift + WKWebView，本地存储，离线可用。"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/interview/demo.gif",
-     "alt": "切换极简视图、筛选两家公司、展开面试记录、切白天模式并安排下一轮",
-     "caption": "动图用的是当前源码和虚构数据。旧版 1.2 安装包还叫「面试记录小助手」，界面也不是这一版"
-    },
-    {
-     "type": "h2",
-     "content": "三种看法，同一份记录"
-    },
-    {
-     "type": "p",
-     "content": "同一批数据，按当下要干什么，切三种密度："
-    },
-    {
-     "type": "table",
-     "rows": [
-      [
-       "视图",
-       "什么时候用",
-       "显示什么"
-      ],
-      [
-       "极简",
-       "出门前扫一眼日程",
-       "同日同时间合并，只留时间、公司、轮次、结果"
-      ],
-      [
-       "总览（默认）",
-       "对比几家公司的进度",
-       "每场一行，摘要优先展示反馈"
-      ],
-      [
-       "明细",
-       "面完立刻整理笔记",
-       "部门、业务、算法题、面试内容、反馈全展开"
-      ]
-     ]
-    },
-    {
-     "type": "p",
-     "content": "我不想做「一个视图解决所有问题」的东西。找信息的时候，密度太高反而更慢。"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/interview/minimal.jpg",
-     "alt": "极简视图：一屏装下示例里的 22 条记录",
-     "caption": "同日同时间合并显示，只留必要信息。适合面试当天早上扫一眼"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/interview/board.jpg",
-     "alt": "总览视图：按日期分组，每场一行",
-     "caption": "摘要优先展示反馈，点公司展开编辑。默认最早优先排序"
-    },
-    {
-     "type": "h2",
-     "content": "表格左边那几根线，是可以改的"
-    },
-    {
-     "type": "p",
-     "content": "面试不是孤立的事件，是一条流程：一面、二面、三面，中间还夹着 HR 沟通和等结果。所以我用连线把同公司同部门的轮次串起来，箭头指向较晚的那个可见轮次。"
-    },
-    {
-     "type": "p",
-     "content": "不同部门可以分开跟进——同一家公司两条业务线，本来就该分开记。分组手动也能调，线可以换颜色和线型，区分「已结束」和「还在走」。"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/interview/lines.jpg",
-     "alt": "展开记录后，可以调整连线的颜色和线型",
-     "caption": "连线默认按公司同部门生成，手动改过的不会被自动覆盖"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/interview/detail.jpg",
-     "alt": "明细视图：同时看到部门、业务、题目和反馈",
-     "caption": "面完趁记忆还在，直接在这一列里补笔记"
-    },
-    {
-     "type": "h2",
-     "content": "筛选是组合条件，收起面板也看得见"
-    },
-    {
-     "type": "p",
-     "content": "`⌘F` 搜索，或者多选公司、轮次、状态、日期范围。规则是：**同组里满足任一项，不同组同时满足**。"
-    },
-    {
-     "type": "p",
-     "content": "收起面板后，生效的条件仍然显示在标题下面，不会出现「列表怎么只剩两条了」的困惑。点「清除筛选」会保留搜索词，点「全部重置」才回到完整列表。"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/interview/filter.jpg",
-     "alt": "多选公司和轮次，限定日期范围",
-     "caption": "筛选条件会以标签形式留在列表上方"
-    },
-    {
-     "type": "h2",
-     "content": "安排下一轮，别重新填一遍"
-    },
-    {
-     "type": "p",
-     "content": "行尾 `⋯ → 安排下一轮`，会沿用公司、部门、业务，轮次自动 +1，但**不复制上次的题目和反馈**——新的一轮应该从空白开始记。"
-    },
-    {
-     "type": "p",
-     "content": "时间确定后点「下一场」，直接定位到最近的那场面试。"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/interview/next-round.jpg",
-     "alt": "安排下一轮的表单",
-     "caption": "公司、部门、业务自动带过来，轮次递增"
-    },
-    {
-     "type": "h2",
-     "content": "「待反馈」不是「挂了」"
-    },
-    {
-     "type": "p",
-     "content": "这条是我自己踩过的坑。用 Excel 的时候，面试日期一过，那行看起来就像结束了，于是我以为自己挂了，实际上只是还没出结果。"
-    },
-    {
-     "type": "p",
-     "content": "所以这里把「待反馈」做成了一个正式状态：**日期过了也不会自动判定为失败**，只有你手动标记「未通过」才算。统计里的「已面」也只算待反馈、已通过、未通过、谈薪和 Offer 这几种，预约和放弃保留记录但不计入。"
-    },
-    {
-     "type": "p",
-     "content": "示例数据里 22 条记录：已面 12 场，涉及 16 家公司（按全部记录去重）。「通过公司全程」会和进度分类重叠，看的时候别相加。"
-    },
-    {
-     "type": "h2",
-     "content": "外观：跟随系统，也能只改密度"
-    },
-    {
-     "type": "p",
-     "content": "默认深海主题，侧栏一键切白天。同一公司的面试和待办共用底色，可选关闭、柔和或鲜明；极简视图里只保留公司色条。表格密度可调，屏幕小的时候能多塞几行。"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/interview/settings.jpg",
-     "alt": "外观与数据设置：跟随系统、表格密度、公司底色",
-     "caption": "侧栏底部进设置。清空记录前会二次确认，删完还能撤销"
-    },
-    {
-     "type": "h2",
-     "content": "自己构建"
-    },
-    {
-     "type": "p",
-     "content": "在 Mac 上装好 Xcode Command Line Tools，然后："
-    },
-    {
-     "type": "code",
-     "lang": "bash",
-     "content": "git clone https://github.com/cykx-ok/interview-board-mac.git\ncd interview-board-mac\nbash 源码/build.sh\nopen 菜鱼面试小助手.app"
-    },
-    {
-     "type": "p",
-     "content": "构建脚本会替换仓库根目录的同名应用，用本机临时签名，不需要 npm。第一次打开带示例数据，在「设置 → 清空记录，开始使用」确认后清空。"
-    },
-    {
-     "type": "h2",
-     "content": "数据与备份"
-    },
-    {
-     "type": "ul",
-     "content": "为了兼容旧版，数据仍在 `~/Library/Application Support/面试记录小助手/data.json`，新旧应用不要同时编辑"
-    },
-    {
-     "type": "ul",
-     "content": "「数据管理」可以导出 JSON 和 CSV。CSV 导出不受筛选影响"
-    },
-    {
-     "type": "ul",
-     "content": "**导入会覆盖全部面试记录**，不影响待办；删除、导入、清空之后都能在提示消失前撤销"
-    },
-    {
-     "type": "p",
-     "content": "重要操作前先备份那个 json，比什么都可靠。"
-    },
-    {
-     "type": "hr"
-    },
-    {
-     "type": "p",
-     "content": "项目在 [cykx-ok/interview-board-mac](https://github.com/cykx-ok/interview-board-mac)，使用说明写在仓库的 `使用说明.md` 里。目前还没有正式安装包——如果你只想要个能用的版本，从源码构建最省事，我下一步会补签名和 dmg。"
-    }
-   ],
-   "updatedAt": "2026-12-14T20:40:00+08:00",
-   "cover": "/assets/posts/interview/board.jpg"
-  },
-  {
-   "id": 7,
-   "date": "2026-12-14",
-   "tags": [
-    "开源项目",
-    "Flutter",
-    "本地 AI"
-   ],
-   "draft": false,
-   "color": "#1f6f8b",
-   "series": "s3",
-   "seriesOrder": 3,
-   "pinned": false,
-   "title": "用票根上的几个字，找回去年的照片",
-   "blocks": [
-    {
-     "type": "p",
-     "content": "手机 128G，相册占 90G，系统每天提醒我清理空间。删？每张都舍不得——孩子的照片、旅行的照片、随手拍的票根。"
-    },
-    {
-     "type": "p",
-     "content": "真正的问题其实不是「删不删」，是「我根本找不到想留的那张」。所以这个项目做了三件事：把照片搬回电脑、把图里的字变成能搜的、把同一个人的照片聚到一起。全部在本机跑，不上传、不注册。"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/photo/demo.gif",
-     "alt": "桌面版：按天浏览、平铺、按文件名搜「山野」、打开大图、切换白天主题",
-     "caption": "v0.6.6 三端安装包，深海 / 白天双主题。动图由同一界面的几个状态合成，样片来自公开图库"
-    },
-    {
-     "type": "h2",
-     "content": "三个功能，解决三个不同的「找不到」"
-    },
-    {
-     "type": "table",
-     "rows": [
-      [
-       "我遇到的情况",
-       "它的做法"
-      ],
-      [
-       "只记得票根上有「山野」两个字",
-       "离线 OCR，搜图里的文字"
-      ],
-      [
-       "想找孩子三岁那年的照片",
-       "人脸聚类，点开头像按时间翻"
-      ],
-      [
-       "连拍 20 张，只想留一张",
-       "9×8 dHash + 汉明距离去重"
-      ],
-      [
-       "换手机后实况照片不动了",
-       "识别两种实况封装并互转"
-      ]
-     ]
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/photo/deep-sea.jpg",
-     "alt": "深海主题的欢迎页",
-     "caption": "深海是小鱼、星光和水纹；侧栏的太阳或月亮切换主题"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/photo/daylight.jpg",
-     "alt": "白天主题的欢迎页",
-     "caption": "也可以选「跟随系统」，让界面跟着系统外观走"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/photo/theme.gif",
-     "alt": "深海与白天两套主题之间的切换",
-     "caption": "主题切换：深海 ↔ 白天，布局不变，只换配色；也可以跟随系统"
-    },
-    {
-     "type": "h2",
-     "content": "图上文字：只记得「山野」两个字"
-    },
-    {
-     "type": "p",
-     "content": "OCR 结果会持久化到索引里，不是每次搜索都重新识别。多词默认 AND——同时输入「山野」和「咖啡」，只会出同时命中的照片。命中片段会裁切出来并高亮，不用在大图里自己找。"
-    },
-    {
-     "type": "p",
-     "content": "Mac 用 Vision，Android 用 ML Kit 中文识别，都在本机完成。"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/photo/search.jpg",
-     "alt": "搜索「山野」，命中片段裁切并高亮",
-     "caption": "识别一次，之后搜索都是查本地索引"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/photo/search.gif",
-     "alt": "输入关键词后网格收窄到命中的照片",
-     "caption": "输入「山野」，18 张收窄到 6 张；动图为两个状态之间的过渡"
-    },
-    {
-     "type": "h2",
-     "content": "人脸：从 0.83 调到 0.45 的那次事故"
-    },
-    {
-     "type": "p",
-     "content": "第一版有个很尴尬的 bug：**人物页里所有人被并成了一个人**。"
-    },
-    {
-     "type": "p",
-     "content": "排查下来是聚类阈值的问题。链路是 YuNet 检测人脸 → ArcFace R50 取 512 维特征 → 平均链接聚类（UPGMA，最近邻链实现）。阈值 `PHOTOCORE_CLUSTER_CUT` 当时设成了 0.83，平均链接的特性是「链上任何一对够近就连」，结果整片人脸被串成一条。改成 0.45（也就是相似度 0.55）之后正常，实测依据写在仓库的 `docs/FIX-cluster-cut.md` 里。"
-    },
-    {
-     "type": "p",
-     "content": "代价也说清楚：这是轻量层次聚类，人特别多、角度跨度特别大时，仍然可能合错。阈值在 `engine/src/api.cpp` 和 Android 的 `FaceEngine.kt` 里都能改。人物可以命名、可以隐藏，点开头像就按时间轴看这个人的照片。"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/photo/people.png",
-     "alt": "示意图：同一个人的照片按人脸自动聚成一组",
-     "caption": "示意图：卡片与头像都是占位图形。真实界面里是你自己的头像网格，只在本机生成，不上传"
-    },
-    {
-     "type": "h2",
-     "content": "相似照片：20 张连拍留一张"
-    },
-    {
-     "type": "p",
-     "content": "9×8 的 dHash 算出 64 位指纹，先按位分桶，再用汉明距离聚类。连拍、重复保存、截图副本会被归到一组，逐组比对清晰度和实况内容后再决定留哪张。"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/photo/timeline.jpg",
-     "alt": "时间轴：年 / 月 / 日分组，网格与列表两种密度",
-     "caption": "复用本地索引，第二次打开不用重新扫描"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/photo/grid.jpg",
-     "alt": "平铺视图：同一页里看更多缩略图",
-     "caption": "缩略图有缓存，滑动不重新解码原图"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/photo/viewer.jpg",
-     "alt": "大图预览与信息面板",
-     "caption": "原图、信息面板、实况播放都在这一层"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/photo/viewer.gif",
-     "alt": "从网格点开一张照片，进入全屏预览",
-     "caption": "从网格点开大图；← → 翻页，Esc 退出，底部显示第几张"
-    },
-    {
-     "type": "h2",
-     "content": "实况照片：别把「动的那几秒」弄丢"
-    },
-    {
-     "type": "p",
-     "content": "苹果的 Live Photo 和安卓的动态照片是两种封装。备份的时候如果只拷了 jpg，那几秒就永久丢了。"
-    },
-    {
-     "type": "p",
-     "content": "这里两种都能识别，能播放，也能互转（`motion_lab.dart` 做的是字节级重封装，不重新编码画面）。换手机的时候，按下快门前后的那几秒还在。"
-    },
-    {
-     "type": "h2",
-     "content": "三端怎么分工"
-    },
-    {
-     "type": "table",
-     "rows": [
-      [
-       "能力",
-       "macOS",
-       "Android",
-       "iOS"
-      ],
-      [
-       "解码 / 缩略图",
-       "C++ + ImageIO",
-       "MediaStore + Kotlin",
-       "PhotoKit"
-      ],
-      [
-       "相似哈希",
-       "引擎 `dhash`",
-       "同算法",
-       "同算法"
-      ],
-      [
-       "人脸检测",
-       "YuNet (ONNX Runtime)",
-       "YuNet (onnxruntime-android)",
-       "Vision"
-      ],
-      [
-       "人脸特征",
-       "ArcFace w600k_r50 512 维",
-       "ArcFace R50 512 维",
-       "Vision（回退像素特征）"
-      ],
-      [
-       "文字识别",
-       "Vision OCR",
-       "ML Kit 中文",
-       "Vision OCR"
-      ]
-     ]
-    },
-    {
-     "type": "p",
-     "content": "界面是 Flutter 一套，桌面和移动共用的部分是 `lib/` 下那几个文件；`engine/` 是 C++ 本地引擎，暴露 `pc_create` / `pc_hash_many` / `pc_face_scan` / `pc_ocr_one` 四个 C API；`android/`、`ios/`、`macos/` 各自只做平台通道和窗口。"
-    },
-    {
-     "type": "image",
-     "src": "/assets/posts/photo/mobile.jpg",
-     "alt": "手机端：深海主题的旅行相册",
-     "caption": "移动端五个标签页，OCR 索引键 ocr.index.v1；白天主题同一套布局",
-     "portrait": true
-    },
-    {
-     "type": "h2",
-     "content": "数据放在哪"
-    },
-    {
-     "type": "table",
-     "rows": [
-      [
-       "内容",
-       "位置"
-      ],
-      [
-       "照片源",
-       "默认 `~/Pictures/相册`，可以改"
-      ],
-      [
-       "索引与缩略图",
-       "`~/Library/Application Support/相册小帮手/`（目录名沿用旧称，改名不丢索引）"
-      ],
-      [
-       "导出副本",
-       "`~/Pictures/相册导出/<时间>/`"
-      ],
-      [
-       "人脸库",
-       "SQLite，默认 `~/Projects/face-arcface.db`"
-      ],
-      [
-       "移动端",
-       "应用私有目录"
-      ]
-     ]
-    },
-    {
-     "type": "p",
-     "content": "本地识别不会上传照片或特征。但导出副本存在你自己选的位置，分享前看一眼那里有什么。"
-    },
-    {
-     "type": "h2",
-     "content": "已知限制，先说清楚"
-    },
-    {
-     "type": "ul",
-     "content": "macOS 只支持 Apple Silicon；安装包未签名，首次启动要右键 → 打开"
-    },
-    {
-     "type": "ul",
-     "content": "iOS 只能读「照片」App 的相册，不能指任意目录；IPA 未签名，需要自签"
-    },
-    {
-     "type": "ul",
-     "content": "移动端到电脑靠导出 + 数据线或网盘，应用本身不做局域网直传"
-    },
-    {
-     "type": "ul",
-     "content": "Android release 包沿用 debug 签名，只适合自用"
-    },
-    {
-     "type": "ul",
-     "content": "Android 三个 ABI 的包分别是 215 / 204 / 220 MB，其中 166 MB 是 ArcFace 模型——这是「本机识别人脸」的代价"
-    },
-    {
-     "type": "h2",
-     "content": "自己编译"
-    },
-    {
-     "type": "p",
-     "content": "模型权重和 ONNX Runtime 不打进仓库，先取模型，再按 `BUILD.md` 编引擎，最后编三端应用："
-    },
-    {
-     "type": "code",
-     "lang": "bash",
-     "content": "./scripts/fetch-models.sh"
-    },
-    {
-     "type": "p",
-     "content": "`BUILD.md` 里记了几个坑：AGP 8 的 `BuildConfig`、macOS `.app` 要手工补引擎、Gradle journal 锁、APK 版本号公式。"
-    },
-    {
-     "type": "quote",
-     "content": "模型许可是分开的：YuNet（MIT）、SFace（Apache-2.0）可商用；ArcFace w600k_r50 是 InsightFace 非商用许可，仅限研究和自用。代码是 MIT，模型不是，用之前看清楚。"
-    },
-    {
-     "type": "hr"
-    },
-    {
-     "type": "p",
-     "content": "v0.6.6 的 macOS / Android / iOS 包都在 [releases](https://github.com/cykx-ok/photo-index/releases)，Android 这次补齐了 armeabi-v7a、arm64-v8a、x86_64 三个架构；README 也拆成中文、English 两章。源码和完整档案在 [cykx-ok/photo-index](https://github.com/cykx-ok/photo-index)，包括引擎、通道、性能基线和已知限制。"
-    }
-   ],
-   "updatedAt": "2026-12-14T21:40:00+08:00",
-   "cover": "/assets/posts/photo/deep-sea.jpg"
-  },
-  {
-   "id": 8,
-   "date": "2026-12-14",
-   "tags": [
-    "开源项目",
-    "JavaScript",
-    "GitHub Pages"
-   ],
-   "draft": false,
-   "color": "#5b5bd6",
-   "series": "s3",
-   "seriesOrder": 4,
-   "pinned": false,
-   "title": "4470 行 HTML，拆成 28 个文件之后",
-   "blocks": [
-    {
-     "type": "p",
-     "content": "这个博客最早只有一个 `index.html`：4470 行，245 KB。改一行 CSS 要往回滚三分钟找位置，想在手机上改一篇文章更是不可能。"
-    },
-    {
-     "type": "p",
-     "content": "前几天我把它拆了：CSS 九个文件，JS 十九个文件，`index.html` 从 4470 行降到 549 行——现在里面只剩页面骨架和容器。拆完顺手把部署也换成了 GitHub Actions，还加了预渲染的文章页和 RSS。这篇记录一下怎么拆、怎么保证没拆坏，以及还有哪些没解决。"
-    },
-    {
-     "type": "image",
-     "src": "/screenshots/preview.gif",
-     "alt": "首页往下滚一段，再点右上角的月亮切到白天",
-     "caption": "这段动图是本地无头浏览器录的 16 帧，不是拼图。README 里那张演示也是它"
-    },
-    {
-     "type": "h2",
-     "content": "按「改它的频率」分，而不是按页面"
-    },
-    {
-     "type": "p",
-     "content": "拆文件最容易犯的错是按视觉区块分，结果每个文件都被所有页面引用。我按改它的频率分："
-    },
-    {
-     "type": "table",
-     "rows": [
-      [
-       "层",
-       "文件",
-       "什么时候动"
-      ],
-      [
-       "样式",
-       "`css/01-base` … `09-projects`",
-       "调视觉、加组件"
-      ],
-      [
-       "脚本",
-       "`js/00-boot` … `17-projects`",
-       "加交互、修渲染"
-      ],
-      [
-       "内容",
-       "`content/site.json`、`content/projects.json`",
-       "写文章、改项目介绍"
-      ],
-      [
-       "构建",
-       "`tools/build.mjs`、`package-pages.mjs`",
-       "改部署与产物"
-      ]
-     ]
-    },
-    {
-     "type": "p",
-     "content": "样式里 `01-base` 是变量和重置，越往后越具体；脚本按「先加载核心、后加载交互」排列，`08-lab.js` 那 51 KB 的实验内容干脆延迟注入，首屏不下载。"
-    },
-    {
-     "type": "h2",
-     "content": "怎么证明没拆坏"
-    },
-    {
-     "type": "p",
-     "content": "拆文件最怕「看起来一样，其实少了一段」。所以验证不是靠肉眼："
-    },
-    {
-     "type": "ul",
-     "content": "按行区间切分，拼接回去和原文件**逐字节比对**"
-    },
-    {
-     "type": "ul",
-     "content": "拆的时候 16 个 JS 文件逐个 `node --check`"
-    },
-    {
-     "type": "ul",
-     "content": "无头 Chrome 抓 DOM 文本 166 行，和改造前**零差异**"
-    },
-    {
-     "type": "ul",
-     "content": "26 项交互断言（切页、搜索、收藏、字号、主题、命令面板）逐项走一遍"
-    },
-    {
-     "type": "ul",
-     "content": "移动端截图和改造前**逐字节相同**"
-    },
-    {
-     "type": "p",
-     "content": "后面这一版加了内容层、预渲染和 Actions，每次 `npm run pages` 都会重新校验一遍，产物 3.3 MB，跑完 `git status` 是干净的——构建可重现，这点比「能跑」重要。"
-    },
-    {
-     "type": "h2",
-     "content": "内容是数据，不是 HTML"
-    },
-    {
-     "type": "p",
-     "content": "现在 `content/site.json` 是唯一的内容源，浏览器里的 localStorage 只作为工作副本。站内编辑器改完点「同步到仓库」，走 GitHub Contents API 提交；插图会转成 dataURL，同步时自动落到 `assets/uploads/`，不会把 base64 塞进 JSON 里。"
-    },
-    {
-     "type": "p",
-     "content": "正文拆成 blocks，渲染器很小，预渲染也能直接复用同一套："
-    },
-    {
-     "type": "code",
-     "lang": "json",
-     "content": "{\n  \"type\": \"image\",\n  \"src\": \"/assets/posts/photo/demo.gif\",\n  \"alt\": \"桌面版演示\",\n  \"caption\": \"图注会渲染在图片下方\"\n}"
-    },
-    {
-     "type": "p",
-     "content": "`p` / `h2` / `code` / `image` / `table` / `quote` / `ul` / `mermaid` 这些块类型，写文章够用了。图注就是这次加的，之前图片是裸的 `<img>`，写教程时说不清哪张是哪步。"
-    },
-    {
-     "type": "h2",
-     "content": "代码高亮自己写，因为 CDN 太贵"
-    },
-    {
-     "type": "p",
-     "content": "引一个高亮库要几十 KB，而且样式和主题要额外对齐。最后写了 60 行的单遍词法扫描，只支持 python / js / rust / cpp / json 五种语言。"
-    },
-    {
-     "type": "p",
-     "content": "中间踩了个很隐蔽的坑：一开始用连续 `replace` 给关键字着色，结果注入的 `<span class=\"st\">` 又被后面的规则二次匹配，`#include <memory>` 渲染成了 `class=class=\"st\">\"pp\">...` 这种乱码。改成单遍扫描——每条规则只在原始代码上匹配一次——就彻底好了。"
-    },
-    {
-     "type": "h2",
-     "content": "部署换成 Actions"
-    },
-    {
-     "type": "p",
-     "content": "以前是「推送即上线」，现在是 push 触发 workflow：先抓 GitHub 仓库元数据更新项目页，再跑 `npm run pages` 生成产物，最后 `upload-pages-artifact` + `deploy-pages`。每 6 小时还会定时同步一次 star、版本号这些会变的数据。"
-    },
-    {
-     "type": "p",
-     "content": "顺手加了预渲染：每篇文章生成一个 `/posts/N/index.html`，带 canonical、OG、Twitter 卡片和 JSON-LD 的 BlogPosting；`feed.xml` 是 4 条 RSS，`sitemap.xml` 跟着文章数自动变。文章页现在是干净路径，不再是 `/#post-5`。"
-    },
-    {
-     "type": "image",
-     "src": "/screenshots/06-command.jpg",
-     "alt": "⌘K 命令面板：搜索文章、跳页面、切主题",
-     "caption": "命令面板是原生写的，没有引第三方库"
-    },
-    {
-     "type": "h2",
-     "content": "两个主题，一个还没做好的决定"
-    },
-    {
-     "type": "p",
-     "content": "默认是深海暗夜。有太阳/月亮按钮可以切白天，选择存在 `devblog_v12_prefs` 里。"
-    },
-    {
-     "type": "p",
-     "content": "诚实说一个没做好的地方：**首次访问永远是暗夜，没有跟随系统的 `prefers-color-scheme`**。想做，但还没决定默认该听系统的、还是听我的。这条留给下一版。"
-    },
-    {
-     "type": "image",
-     "src": "/screenshots/02-day.jpg",
-     "alt": "白天模式：同一页，浅色背景",
-     "caption": "白天模式的对比度调过两轮，正文没有再发灰"
-    },
-    {
-     "type": "image",
-     "src": "/screenshots/07-mobile.jpg",
-     "alt": "移动端 390 宽：六个导航项一行排开",
-     "caption": "移动端没有横向溢出，导航折叠成一行",
-     "portrait": true
-    },
-    {
-     "type": "h2",
-     "content": "还没解决的几件事"
-    },
-    {
-     "type": "ul",
-     "content": "预渲染页里现在有 4 个 `<h1>`：站名、页面标题、文章标题都在同一份 HTML 里，SEO 上属于自己稀释自己"
-    },
-    {
-     "type": "ul",
-     "content": "`/projects/`、`/articles/` 只有 `/#projects` 这种 hash 入口，直接敲路径是 404"
-    },
-    {
-     "type": "ul",
-     "content": "首页「作品与学习」四张卡是写死的，和项目页的数据源不一致，加第五个项目时得手动改"
-    },
-    {
-     "type": "ul",
-     "content": "定时同步会用 GitHub 仓库的 description 覆盖 `projects.json` 里手写的介绍"
-    },
-    {
-     "type": "p",
-     "content": "这些我记在自己的清单里，一条条改。"
-    },
-    {
-     "type": "h2",
-     "content": "想订阅的话"
-    },
-    {
-     "type": "p",
-     "content": "文章更新会进 [RSS](https://cykx-ok.github.io/feed.xml)，比刷首页靠谱。源码在 [cykx-ok/cykx-ok.github.io](https://github.com/cykx-ok/cykx-ok.github.io)，`README.md` 里写了目录结构和本地构建方式，`npm run serve` 就能在本地看。"
-    },
-    {
-     "type": "p",
-     "content": "如果你也想把自己的单文件页面拆开，欢迎直接抄这套目录——真正值钱的不是文件怎么分，是那几条「拆完怎么证明没拆坏」的验证。"
-    }
-   ],
-   "updatedAt": "2026-12-14T21:30:00+08:00",
-   "cover": "/screenshots/01-home.jpg"
-  }
- ],
- "checkins": [
-  {
-   "id": 1,
-   "date": "2025-04-18",
-   "type": "travel",
-   "content": "🇯🇵 在东京的最后一天，去了 1111下北泽逛二手书店。找到一本 1987 年的旧版《UNIX 编程环境》，300 日元！",
-   "tags": [
-    "东京",
-    "书"
-   ],
-   "mood": "🥰",
-   "img": ""
-  },
-  {
-   "id": 2,
-   "date": "2025-04-12",
-   "type": "book",
-   "content": "📖 读完《置身事内》\n\n兰小欢用非常平实的语言讲清楚了地方政府运作逻辑和土地财政的来龙去脉。",
-   "tags": [
-    "经济",
-    "中国"
-   ],
-   "mood": "😊",
-   "img": ""
-  },
-  {
-   "id": 3,
-   "date": "2025-04-08",
-   "type": "mood",
-   "content": "今天 debug 了三个小时最后发现少了一个分号。\n但功能跑通的那一刻还是很爽。",
-   "tags": [
-    "日常",
-    "编程"
-   ],
-   "mood": "😌",
-   "img": ""
-  },
-  {
-   "id": 4,
-   "date": "2025-03-30",
-   "type": "travel",
-   "content": "🌸 京都岚山竹林，傍晚渡月桥，夕阳把整条河染成橘色。",
-   "tags": [
-    "京都",
-    "自然"
-   ],
-   "mood": "🥰",
-   "img": ""
-  }
- ]
+  ]
 }

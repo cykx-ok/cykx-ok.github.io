@@ -2,14 +2,14 @@
 <html lang="zh-CN" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="blog-build" content="405fca7bedd8" />
+    <meta name="blog-build" content="8f4ce5b21184" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
     <meta name="blog-title" content="菜鱼博客 · 技术笔记与生活碎片" />
     <meta property="article:published_time" content="2026-12-15" />
-    <title>提醒、生日、组件：一张桌面卡装下所有特殊日子 · 菜鱼博客</title>
-    <meta name="description" content="菜单栏里一眼看到今天，桌面上留一张卡，生日和纪念日按「还有几天」排好。这是 3.1 的样子。" />
+    <title>桌面卡片 3.3：每一行都有日期，装不下就翻页 · 菜鱼博客</title>
+    <meta name="description" content="3.2 的卡片有个偷懒的写法：放不下就折成一行「共 6 个 · 还有 4 个」。等于承认这张卡没把事说清。3.3 把这行字删了——每一行都写日期和天数，装不下就翻页。" />
     <meta name="author" content="菜鱼（cykx）" />
     <meta name="theme-color" content="#0e1529" />
     <script>
@@ -21,29 +21,29 @@
       } catch {}
     </script>
     <link rel="canonical" href="https://cykx-ok.github.io/posts/14/" />
-    <link rel="icon" href="favicon.svg?v=405fca7bedd8" type="image/svg+xml" />
+    <link rel="icon" href="favicon.svg?v=8f4ce5b21184" type="image/svg+xml" />
     <link rel="alternate" type="application/json" title="站点内容" href="content/site.json" />
     <link rel="alternate" type="application/rss+xml" title="菜鱼博客 · 最新文章" href="feed.xml" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="菜鱼博客" />
-    <meta property="og:title" content="提醒、生日、组件：一张桌面卡装下所有特殊日子" />
-    <meta property="og:description" content="菜单栏里一眼看到今天，桌面上留一张卡，生日和纪念日按「还有几天」排好。这是 3.1 的样子。" />
+    <meta property="og:title" content="桌面卡片 3.3：每一行都有日期，装不下就翻页" />
+    <meta property="og:description" content="3.2 的卡片有个偷懒的写法：放不下就折成一行「共 6 个 · 还有 4 个」。等于承认这张卡没把事说清。3.3 把这行字删了——每一行都写日期和天数，装不下就翻页。" />
     <meta property="og:url" content="https://cykx-ok.github.io/posts/14/" />
     <meta property="og:image" content="https://cykx-ok.github.io/og-cover.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="提醒、生日、组件：一张桌面卡装下所有特殊日子" />
-    <meta name="twitter:description" content="菜单栏里一眼看到今天，桌面上留一张卡，生日和纪念日按「还有几天」排好。这是 3.1 的样子。" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"提醒、生日、组件：一张桌面卡装下所有特殊日子","url":"https://cykx-ok.github.io/posts/14/","mainEntityOfPage":"https://cykx-ok.github.io/posts/14/","description":"菜单栏里一眼看到今天，桌面上留一张卡，生日和纪念日按「还有几天」排好。这是 3.1 的样子。","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["开源项目","macOS","Android","组件"]}</script>
-    <link rel="stylesheet" href="css/01-base.css?v=405fca7bedd8" />
-    <link rel="stylesheet" href="css/02-components.css?v=405fca7bedd8" />
-    <link rel="stylesheet" href="css/03-layout.css?v=405fca7bedd8" />
-    <link rel="stylesheet" href="css/04-content.css?v=405fca7bedd8" />
-    <link rel="stylesheet" href="css/05-lab.css?v=405fca7bedd8" />
-    <link rel="stylesheet" href="css/06-editor.css?v=405fca7bedd8" />
-    <link rel="stylesheet" href="css/07-overlays.css?v=405fca7bedd8" />
-    <link rel="stylesheet" href="css/08-journal.css?v=405fca7bedd8" />
-    <link rel="stylesheet" href="css/09-projects.css?v=405fca7bedd8" />
-    <link rel="stylesheet" href="css/10-bilingual.css?v=405fca7bedd8" />
+    <meta name="twitter:title" content="桌面卡片 3.3：每一行都有日期，装不下就翻页" />
+    <meta name="twitter:description" content="3.2 的卡片有个偷懒的写法：放不下就折成一行「共 6 个 · 还有 4 个」。等于承认这张卡没把事说清。3.3 把这行字删了——每一行都写日期和天数，装不下就翻页。" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"桌面卡片 3.3：每一行都有日期，装不下就翻页","url":"https://cykx-ok.github.io/posts/14/","mainEntityOfPage":"https://cykx-ok.github.io/posts/14/","description":"3.2 的卡片有个偷懒的写法：放不下就折成一行「共 6 个 · 还有 4 个」。等于承认这张卡没把事说清。3.3 把这行字删了——每一行都写日期和天数，装不下就翻页。","datePublished":"2026-12-15","dateModified":"2026-12-15T05:10:00+08:00","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["开源项目","macOS","Android","桌面组件"]}</script>
+    <link rel="stylesheet" href="css/01-base.css?v=8f4ce5b21184" />
+    <link rel="stylesheet" href="css/02-components.css?v=8f4ce5b21184" />
+    <link rel="stylesheet" href="css/03-layout.css?v=8f4ce5b21184" />
+    <link rel="stylesheet" href="css/04-content.css?v=8f4ce5b21184" />
+    <link rel="stylesheet" href="css/05-lab.css?v=8f4ce5b21184" />
+    <link rel="stylesheet" href="css/06-editor.css?v=8f4ce5b21184" />
+    <link rel="stylesheet" href="css/07-overlays.css?v=8f4ce5b21184" />
+    <link rel="stylesheet" href="css/08-journal.css?v=8f4ce5b21184" />
+    <link rel="stylesheet" href="css/09-projects.css?v=8f4ce5b21184" />
+    <link rel="stylesheet" href="css/10-bilingual.css?v=8f4ce5b21184" />
   </head>
   <body class="visitor">
     <div id="wheel-menu">
@@ -180,7 +180,7 @@
     <nav>
       <div class="ni">
         <button class="logo" aria-label="回到博客首页" onclick="goNav('home')">
-          <img src="favicon.svg?v=405fca7bedd8" width="30" height="30" alt="" />菜鱼博客
+          <img src="favicon.svg?v=8f4ce5b21184" width="30" height="30" alt="" />菜鱼博客
         </button>
         <div class="nl">
           <button class="on" data-page="home" aria-current="page" onclick="goNav('home')">首页</button>
@@ -392,38 +392,28 @@
       </div>
 
       <div id="pg-lab" class="pg">
-        <div class="lab-head">
-          <div class="lab-kicker"><span class="lab-pulse"></span>LAB · 07 EXPERIMENTS</div>
-          <h1 class="lab-title">实验室</h1>
-          <p class="lab-sub">
-            只做浏览器今年才稳定的东西：GPU 合成、弹簧物理、可变字体、滚动时间线、视图转场。零依赖，点开就能玩。
-          </p>
-          <div class="lab-chips">
-            <span>Canvas 2D</span><span>Spring Physics</span><span>Variable Fonts</span><span>scroll-timeline</span><span>View Transitions</span>
+        <div class="lab-hero">
+          <div class="lab-hero-content">
+            <div class="lab-title">实验室</div>
+            <div class="lab-subtitle">生成艺术 · 视觉实验 · 轻量小游戏</div>
           </div>
-          <p class="lab-hint">指针移到卡片上就开始跑，点开可以进全屏调参数。</p>
         </div>
-        <div class="lab-grid" id="lab-list"></div>
-        <div class="lab-overlay" id="lab-overlay" aria-hidden="true">
-          <div class="lab-ov-bar">
-            <div class="lab-ov-meta">
-              <span class="lab-ov-kind" id="lab-ov-kind">CANVAS</span>
-              <div>
-                <h2 id="lab-ov-title">实验</h2>
-                <p id="lab-ov-sub">—</p>
+        <div class="lab-shell">
+          <div class="lab-list" id="lab-list"></div>
+          <div class="lab-stage" id="lab-stage">
+            <div class="lab-stage-inner" id="lab-stage-inner">
+              <div class="lab-placeholder">
+                <div class="lab-ph-icon">✦</div>
+                <div class="lab-ph-text">选择一个实验</div>
+                <div class="lab-ph-sub">悬停卡片预览，点击进入全屏体验</div>
               </div>
             </div>
-            <div class="lab-ov-actions">
-              <button class="lab-btn" id="lab-ov-reset">重置</button>
-              <button class="lab-btn lab-btn-ghost" id="lab-ov-close">退出 · ESC</button>
-            </div>
-          </div>
-          <div class="lab-ov-stage" id="lab-ov-stage"></div>
-          <div class="lab-ov-foot">
-            <div class="lab-ov-controls" id="lab-ov-controls"></div>
-            <p class="lab-ov-tech" id="lab-ov-tech"></p>
           </div>
         </div>
+        <canvas id="lab-canvas"></canvas>
+        <button class="lab-close" onclick="stopLabEffect()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" /></svg>退出
+        </button>
       </div>
 
       <div id="pg-series" class="pg">
@@ -529,55 +519,54 @@
         <button class="back" onclick="goBack()"><i data-lucide="arrow-left" class="icon-sm"></i>返回</button>
         <div id="pdetail"><article id="static-post">
           <a href="/">返回博客首页</a> · <a href="/#articles">全部文章</a> · <a href="/feed.xml">RSS</a>
-          <h1 class="ft">提醒、生日、组件：一张桌面卡装下所有特殊日子</h1><time datetime="2026-12-15">2026-12-15</time>
-          <div class="mb"><p>菜单栏里一眼看到今天，桌面上留一张卡，生日和纪念日按「还有几天」排好。这是 3.1 的样子。</p>
-<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v31/mac-ui.gif" alt="深海周历 → 月历 → 组件面板，一路点下去"><figcaption>深海周历 → 月历 → 组件面板，一路点下去</figcaption></figure>
-<h2>点一下菜单栏，今天就在那儿</h2>
-<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v31/mac-three.jpg" alt="左边周历、中间晴海月历、右边组件面板，同一份界面三种看法"><figcaption>左边周历、中间晴海月历、右边组件面板，同一份界面三种看法</figcaption></figure>
-<p>不用打开窗口：点待办直接完成，点太阳月亮换外观，点卡片图标显示或隐藏桌面卡。</p>
-<h2>生日和纪念日，同处一张卡</h2>
-<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v31/card.gif" alt="宽卡：生日实心点、纪念日空心环，放不下的折成一行"><figcaption>宽卡：生日实心点、纪念日空心环，放不下的折成一行</figcaption></figure>
-<p>两者合成「特殊节点」，按距今天数升序；今天到期的排最上面。显示几个自己定：<strong>1 个 / 2 个 / 3 个 / 全部</strong>。放不下就折成「共 6 个 · 还有 4 个」，点一下进应用看全部。</p>
-<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v31/cards-two.jpg" alt="宽卡把特殊节点和待办混排，小卡只留最近的一个"><figcaption>宽卡把特殊节点和待办混排，小卡只留最近的一个</figcaption></figure>
-<h2>每张卡只讲一件事</h2>
-<p>以前一张卡什么都塞：生日一多，待办直接被挤出画面。3.2 把它拆成四种内容，每个组件自己记一种，桌面上可以同时摆几张。</p>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v32/cards-cycle.gif" alt=""></figure>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v32/cards-four.png" alt=""></figure>
-<p>添加的时候先翻页挑内容：每页都是真卡片预览，左右滑或点两侧箭头；放上桌面后右键 →「显示内容」，随时换。</p>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v32/picker.png" alt=""></figure>
-<h2>月历：三种点，一眼看出哪天有事</h2>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v32/month.png" alt=""></figure>
-<p>待办薄荷、生日朱砂、纪念日陶土，同一天可以并排打几个点。</p>
-<h2>设置里能改的东西</h2>
-<figure class="fig fig-portrait"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v31/settings.png" alt="设置页：四种尺寸、七种配色、纯色 / 通透 / 磨砂、隐私模式、显示内容、1/2/3/全部"><figcaption>设置页：四种尺寸、七种配色、纯色 / 通透 / 磨砂、隐私模式、显示内容、1/2/3/全部</figcaption></figure>
-<p>组件和主界面可以用不同颜色；共享屏幕时打开<strong>隐私模式</strong>，姓名、标题、日程标记一起藏起来。</p>
-<h2>提醒</h2>
-<p>待办支持单次、每周、每月，没做完可以按间隔继续催；生日按公历或农历录入，农历换算走系统中国历；纪念日记周年，也记第 100 天、第 520 天。</p>
-<figure class="fig fig-portrait"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v31/phones-two.jpg" alt="左：安卓白天模式；右：iPhone 深色模式，同一套界面"><figcaption>左：安卓白天模式；右：iPhone 深色模式，同一套界面</figcaption></figure>
-<p>三个安装包都在 <a href="https://github.com/cykx-ok/calendar_helper/releases/tag/v3.1">v3.1 发布页</a>；macOS 拖进「应用程序」，安卓覆盖安装不掉数据，iPhone 的 IPA 未签名需自签。</p></div>
+          <h1 class="ft">桌面卡片 3.3：每一行都有日期，装不下就翻页</h1><time datetime="2026-12-15">2026-12-15</time>
+          <div class="mb"><p>3.2 的卡片有个偷懒的写法：放不下就折成一行「共 6 个 · 还有 4 个」。等于承认这张卡没把事说清。3.3 把这行字删了——每一行都写日期和天数，装不下就翻页。</p>
+<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v33/android-cards-four.png" alt="四张整卡：待办、生日、纪念日、汇总，每张只讲一件事"><figcaption>四张整卡：待办、生日、纪念日、汇总</figcaption></figure>
+<h2>每一行，先说几号，再说还有几天</h2>
+<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v33/android-cards-all.png" alt="横条卡第一页：左边日期，右边三条内容各带日期与「几天后」"><figcaption>横条第一页：左边是日期列，右边每条都有自己的日期和天数</figcaption></figure>
+<p>宽卡和大卡右侧是两行：上面 <code>12/22</code>，下面 <code>7 天后</code>。小卡只有一行，就压成 <code>12/15 · 今天</code>。待办不说「还有几天」，说「今天」「明天」「逾期 2 天」——逾期的符号以前会算成负数，这版一起修了。</p>
+<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v33/android-cards-page2.png" alt="横条卡第二页：剩下两条待办，底部写 4–5 / 5 点这回到第一页"><figcaption>点底部就翻页：第二页写「4–5 / 5 · 点这回到第一页」</figcaption></figure>
+<p>翻页是整行翻，不裁半行。页脚同时告诉你现在在第几页、总共几条、点一下去哪一页——不用猜还有没有内容。</p>
+<h2>八张卡，一张只讲一件事</h2>
+<p>除了小卡、横条、大卡、月历这四种尺寸，3.3 又加了四张整卡：<strong>待办、生日、纪念日、汇总</strong>。加卡时不用先想「我要多大的」，先想「我要看什么」。</p>
+<div class="gal" data-gal><div class="gal-track"><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v33/android-cards-todo.png" alt="待办整卡：两条待办各有日期与 7 天后、3 天后"><figcaption>待办：只列事，带日期和天数</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v33/android-cards-birthday.png" alt="生日整卡：梅梅 12/15 今天"><figcaption>生日：只留最近的几个人</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v33/android-cards-event.png" alt="纪念日整卡：相识、在一起，各有日期与天数"><figcaption>纪念日：周年和第 100 天都算</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张">‹</button><span class="gal-count">1/3</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
+<p>四张整卡不用挑内容，加进去就是对的；加完长按还能重配。尺寸卡则在添加时翻页挑内容——每一页都是真卡片预览，不是示意图。</p>
+<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v33/android-cards-gallery.png" alt="添加组件时的卡片画廊：四张整卡和尺寸卡的真实预览"><figcaption>添加时看到的就是桌面上的样子</figcaption></figure>
+<h2>月历还是三种点</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v33/android-cards-month.png" alt="月历卡：整月格子里有待办、生日、纪念日三种颜色小点"><figcaption>待办薄荷、生日朱砂、纪念日陶土，同一天可以并排打几个点</figcaption></figure>
+<p>点月份展开整月，点某一天只看当天。月历卡不参与翻页——它本来就能一眼看完一个月。</p>
+<h2>Mac 上，卡片可以分开看，也可以固定</h2>
+<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v31/mac-ui.gif" alt="Mac 菜单栏：点日历图标看农历、待办和组件菜单"><figcaption>菜单栏点一下就能看今天；卡片是桌面上另一块地方</figcaption></figure>
+<p>Mac 的卡片右键 →「显示内容」，待办、生日、纪念日、汇总逐项勾选；行数 5–8 行自己定；需要它一直在，就勾「固定在最前」。滚轮在卡片上直接翻页，不会把整张卡滚走。</p>
+<h2>设置不再是一长串</h2>
+<p>Mac 的设置分成外观、组件、提醒、数据四页，找东西不用从头翻到尾。共享屏幕时打开隐私模式，姓名、标题、日程标记一起藏起来；组件和主界面可以用不同颜色。</p>
+<h2>提醒仍然是三端各自的强项</h2>
+<p>待办支持单次、每周、每月，没做完按间隔继续催；生日按公历或农历录入，农历换算走系统中国历；纪念日记周年，也记第 100 天、第 520 天。通知留在本机，不上传。</p>
+<h2>装上试试</h2>
+<p>三端同为 v3.3：<a href="https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-macos-v3.3.dmg">macOS DMG</a> · <a href="https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-android-v3.3.apk">Android APK</a> · <a href="https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-ios-v3.3.ipa">iPhone IPA</a>。macOS 拖进「应用程序」，安卓覆盖安装不掉数据，iPhone 的 IPA 未签名需自签。</p></div>
         </article></div>
       </div>
     </div>
 
     <!-- 脚本按依赖顺序加载（defer 保证执行顺序，且在所有 DOM 就绪后执行）
      08-lab.js 不在这里：那 51KB 的实验室代码在第一次点进「实验室」时才下载 -->
-    <script defer src="js/00-boot.js?v=405fca7bedd8"></script>
-    <script defer src="js/00-libs.js?v=405fca7bedd8"></script>
-    <script defer src="js/01-data.js?v=405fca7bedd8"></script>
-    <script defer src="js/02-core.js?v=405fca7bedd8"></script>
-    <script defer src="js/03-storage.js?v=405fca7bedd8"></script>
-    <script defer src="js/04-auth.js?v=405fca7bedd8"></script>
-    <script defer src="js/05-checkins.js?v=405fca7bedd8"></script>
-    <script defer src="js/06-reader.js?v=405fca7bedd8"></script>
-    <script defer src="js/07-home.js?v=405fca7bedd8"></script>
-    <script defer src="js/09-post.js?v=405fca7bedd8"></script>
-    <script defer src="js/10-editor.js?v=405fca7bedd8"></script>
-    <script defer src="js/11-command.js?v=405fca7bedd8"></script>
-    <script defer src="js/12-export.js?v=405fca7bedd8"></script>
-    <script defer src="js/13-series.js?v=405fca7bedd8"></script>
-    <script defer src="js/14-nav.js?v=405fca7bedd8"></script>
-    <script defer src="js/17-projects.js?v=405fca7bedd8"></script>
-    <script defer src="js/15-app.js?v=405fca7bedd8"></script>
-    <script defer src="js/16-sync.js?v=405fca7bedd8"></script>
+    <script defer src="js/00-boot.js?v=8f4ce5b21184"></script>
+    <script defer src="js/00-libs.js?v=8f4ce5b21184"></script>
+    <script defer src="js/01-data.js?v=8f4ce5b21184"></script>
+    <script defer src="js/02-core.js?v=8f4ce5b21184"></script>
+    <script defer src="js/03-storage.js?v=8f4ce5b21184"></script>
+    <script defer src="js/04-auth.js?v=8f4ce5b21184"></script>
+    <script defer src="js/05-checkins.js?v=8f4ce5b21184"></script>
+    <script defer src="js/06-reader.js?v=8f4ce5b21184"></script>
+    <script defer src="js/07-home.js?v=8f4ce5b21184"></script>
+    <script defer src="js/09-post.js?v=8f4ce5b21184"></script>
+    <script defer src="js/10-editor.js?v=8f4ce5b21184"></script>
+    <script defer src="js/11-command.js?v=8f4ce5b21184"></script>
+    <script defer src="js/12-export.js?v=8f4ce5b21184"></script>
+    <script defer src="js/13-series.js?v=8f4ce5b21184"></script>
+    <script defer src="js/14-nav.js?v=8f4ce5b21184"></script>
+    <script defer src="js/17-projects.js?v=8f4ce5b21184"></script>
+    <script defer src="js/15-app.js?v=8f4ce5b21184"></script>
+    <script defer src="js/16-sync.js?v=8f4ce5b21184"></script>
   </body>
 </html>
