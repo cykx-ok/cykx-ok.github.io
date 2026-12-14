@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="zh-CN" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="blog-build" content="48bc733129e8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <meta name="blog-title" content="菜鱼博客 · 技术笔记与生活碎片" />
+    <meta property="article:published_time" content="2026-12-14" />
+    <title>三端一起发：菜鱼日历小助手 v3.0 · 菜鱼博客</title>
+    <meta name="description" content="上一篇写日历小帮手的时候，版本号还是 2.5，只有 Mac 和 Android 两个安装包。发完那天我自己用了一整天，发现两件小事：卡片终于能选「总在最前 / 总在最后」了，但这个选项只在桌面电脑上有意义；出门之后，这件事就断了——iPhone 上没有这个 app。" />
+    <meta name="author" content="菜鱼（cykx）" />
+    <meta name="theme-color" content="#0e1529" />
+    <script>
+      try {
+        if (JSON.parse(localStorage.getItem('devblog_v12_prefs'))?.dark === false) {
+          document.documentElement.classList.remove('dark');
+          document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+        }
+      } catch {}
+    </script>
+    <link rel="canonical" href="https://cykx-ok.github.io/posts/9/" />
+    <link rel="icon" href="favicon.svg?v=48bc733129e8" type="image/svg+xml" />
+    <link rel="alternate" type="application/json" title="站点内容" href="content/site.json" />
+    <link rel="alternate" type="application/rss+xml" title="菜鱼博客 · 最新文章" href="feed.xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="菜鱼博客" />
+    <meta property="og:title" content="三端一起发：菜鱼日历小助手 v3.0" />
+    <meta property="og:description" content="上一篇写日历小帮手的时候，版本号还是 2.5，只有 Mac 和 Android 两个安装包。发完那天我自己用了一整天，发现两件小事：卡片终于能选「总在最前 / 总在最后」了，但这个选项只在桌面电脑上有意义；出门之后，这件事就断了——iPhone 上没有这个 app。" />
+    <meta property="og:url" content="https://cykx-ok.github.io/posts/9/" />
+    <meta property="og:image" content="https://cykx-ok.github.io/og-cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="三端一起发：菜鱼日历小助手 v3.0" />
+    <meta name="twitter:description" content="上一篇写日历小帮手的时候，版本号还是 2.5，只有 Mac 和 Android 两个安装包。发完那天我自己用了一整天，发现两件小事：卡片终于能选「总在最前 / 总在最后」了，但这个选项只在桌面电脑上有意义；出门之后，这件事就断了——iPhone 上没有这个 app。" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"三端一起发：菜鱼日历小助手 v3.0","url":"https://cykx-ok.github.io/posts/9/","mainEntityOfPage":"https://cykx-ok.github.io/posts/9/","description":"上一篇写日历小帮手的时候，版本号还是 2.5，只有 Mac 和 Android 两个安装包。发完那天我自己用了一整天，发现两件小事：卡片终于能选「总在最前 / 总在最后」了，但这个选项只在桌面电脑上有意义；出门之后，这件事就断了——iPhone 上没有这个 app。","datePublished":"2026-12-14","dateModified":"2026-12-14T20:55:00+08:00","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["开源项目","iOS","Swift","macOS"]}</script>
+    <link rel="stylesheet" href="css/01-base.css?v=48bc733129e8" />
+    <link rel="stylesheet" href="css/02-components.css?v=48bc733129e8" />
+    <link rel="stylesheet" href="css/03-layout.css?v=48bc733129e8" />
+    <link rel="stylesheet" href="css/04-content.css?v=48bc733129e8" />
+    <link rel="stylesheet" href="css/05-lab.css?v=48bc733129e8" />
+    <link rel="stylesheet" href="css/06-editor.css?v=48bc733129e8" />
+    <link rel="stylesheet" href="css/07-overlays.css?v=48bc733129e8" />
+    <link rel="stylesheet" href="css/08-journal.css?v=48bc733129e8" />
+    <link rel="stylesheet" href="css/09-projects.css?v=48bc733129e8" />
+    <link rel="stylesheet" href="css/10-bilingual.css?v=48bc733129e8" />
+  </head>
+  <body class="visitor">
+    <div id="wheel-menu">
+      <div class="wheel-container">
+        <div class="wheel-center">⚙️</div>
+      </div>
+    </div>
+
+    <div id="update-bar" role="status">
+      <span id="update-message"></span>
+      <button onclick="forceRefresh()">刷新查看</button>
+      <button onclick="this.parentElement.classList.remove('show')">稍后</button>
+    </div>
+    <div id="progress"></div>
+    <div id="toast-stack"></div>
+    <button id="btt" aria-label="返回顶部" data-tip="返回顶部" data-tip-left><i data-lucide="arrow-up"></i></button>
+    <button id="immersive-exit" onclick="exitImmersive()"><i data-lucide="minimize-2" class="icon-sm"></i>退出沉浸模式 <span class="kbd">F</span></button>
+
+    <div id="lightbox" onclick="closeLightbox()">
+      <button
+        class="lb-close"
+        onclick="
+          event.stopPropagation();
+          closeLightbox();
+        "
+      >
+        <i data-lucide="x"></i>
+      </button>
+      <img id="lb-img" src="" />
+    </div>
+
+    <div id="cmd-palette" onclick="if (event.target === this) closeCmd();">
+      <div class="cmd-box" role="dialog" aria-modal="true" aria-label="站内搜索">
+        <div class="cmd-input-wrap">
+          <i data-lucide="search"></i>
+          <input id="cmd-input" class="cmd-input" aria-label="搜索文章、项目、标签或命令" placeholder="搜索文章、项目、标签或命令…" onkeydown="handleCmdKey(event)" />
+          <button class="cmd-close" onclick="closeCmd()">关闭</button>
+        </div>
+        <div class="cmd-results" id="cmd-results"></div>
+        <div class="cmd-footer">
+          <span><span class="kbd">↑</span><span class="kbd">↓</span> 选择</span>
+          <span><span class="kbd">⏎</span> 执行</span>
+          <span><span class="kbd">Esc</span> 关闭</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="slash-menu" class="block-add-menu"></div>
+
+    <div id="series-modal" class="modal" style="display: none">
+      <div class="modal-box" onclick="event.stopPropagation()">
+        <div class="modal-title"><i data-lucide="layers" class="icon-sm"></i>管理系列</div>
+        <div id="series-mgr-list"></div>
+        <div class="series-add-row">
+          <input type="text" id="new-series-name" placeholder="系列名称" class="series-input" />
+          <input type="text" id="new-series-desc" placeholder="简介（可选）" class="series-input" />
+          <button type="button" class="btn btn-primary" id="add-series-btn" style="white-space: nowrap">添加</button>
+        </div>
+        <div class="modal-foot"><button type="button" class="btn btn-ghost" onclick="closeSeriesModal()">完成</button></div>
+      </div>
+    </div>
+
+    <div id="draft-modal" class="modal" style="display: none" onclick="if (event.target === this) closeDraftModal();">
+      <div class="modal-box" style="width: 600px">
+        <div class="modal-title"><i data-lucide="file-text" class="icon-sm"></i>草稿仓库</div>
+        <div id="draft-list-modal"></div>
+        <div class="modal-foot"><button class="btn btn-ghost" onclick="closeDraftModal()">关闭</button></div>
+      </div>
+    </div>
+
+    <div id="series-post-modal" class="modal" style="display: none" onclick="if (event.target === this) closeSeriesPostModal();">
+      <div class="modal-box" style="width: 560px" onclick="event.stopPropagation()">
+        <div class="modal-title"><i data-lucide="settings-2" class="icon-sm"></i><span id="sp-modal-title">管理系列</span></div>
+        <input type="hidden" id="sp-series-id" />
+        <div id="sp-list"></div>
+        <div class="modal-foot"><button class="btn btn-ghost" onclick="closeSeriesPostModal()">完成</button></div>
+      </div>
+    </div>
+
+    <div id="preview-modal" class="modal preview-dlg" style="display: none" onclick="if (event.target === this) closePreview();">
+      <div class="modal-box" style="width: 720px">
+        <div class="modal-title"><i data-lucide="eye" class="icon-sm"></i>发布前预览</div>
+        <div id="preview-content" class="mb"></div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" onclick="closePreview()">返回修改</button>
+          <button
+            class="btn btn-ghost"
+            onclick="
+              closePreview();
+              savePost(true);
+            "
+          >
+            <i data-lucide="save" class="icon-sm"></i>存草稿
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="
+              closePreview();
+              doPublish();
+            "
+          >
+            <i data-lucide="send" class="icon-sm"></i>确认发布
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ci-detail-modal" class="modal ci-detail-modal" style="display: none" onclick="if (event.target === this) closeCheckinDetail();">
+      <div class="modal-box" style="width: 640px; max-width: 95%" onclick="event.stopPropagation()">
+        <div class="modal-title"><i data-lucide="coffee" class="icon-sm"></i>生活动态</div>
+        <div id="ci-detail-body"></div>
+        <div class="modal-foot"><button class="btn btn-ghost" onclick="closeCheckinDetail()">关闭</button></div>
+      </div>
+    </div>
+
+    <div id="login-modal" class="modal" style="display: none" onclick="if (event.target === this) closeLogin();">
+      <div class="modal-box" style="width: 360px; max-width: 92vw" onclick="event.stopPropagation()">
+        <div class="modal-title"><i data-lucide="lock" class="icon-sm"></i>博主登录</div>
+        <div class="login-box">
+          <input type="password" id="login-pwd" placeholder="请输入博主密码" onkeydown="if (event.key === 'Enter') doLogin();" />
+          <div class="login-hint">仅限博主本人访问 · 密码错误将保持访客模式</div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" onclick="closeLogin()">取消</button>
+          <button class="btn btn-primary" onclick="doLogin()">登录</button>
+        </div>
+      </div>
+    </div>
+
+    <input type="file" id="img-input" accept="image/*" style="display: none" />
+    <input type="file" id="ci-img-input" accept="image/*" style="display: none" onchange="handleCiImg(event)" />
+    <input type="file" id="import-input" accept=".json" style="display: none" onchange="importData(event)" />
+
+    <nav>
+      <div class="ni">
+        <button class="logo" aria-label="回到博客首页" onclick="goNav('home')">
+          <img src="favicon.svg?v=48bc733129e8" width="30" height="30" alt="" />菜鱼博客
+        </button>
+        <div class="nl">
+          <button class="on" data-page="home" aria-current="page" onclick="goNav('home')">首页</button>
+          <button data-page="articles" onclick="goNav('articles')">文章</button>
+          <button data-page="projects" onclick="goNav('projects')">项目</button>
+          <button data-page="life" onclick="goNav('life')">动态</button>
+          <button data-page="lab" onclick="goNav('lab')">实验室</button>
+          <button data-page="about" onclick="goNav('about')">关于</button>
+        </div>
+        <div class="nav-r">
+          <button class="icon-btn refresh-btn" id="refresh-btn" onclick="forceRefresh()" aria-label="刷新博客" data-tip="刷新博客，获取最新文章" data-tip-left>
+            <svg aria-hidden="true" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10a8 8 0 1 0-1.4 6M20 4v6h-6" />
+            </svg>
+          </button>
+          <button class="cmd-btn" onclick="openCmd()" data-tip="搜索 & 命令面板"><i data-lucide="search" class="icon-sm"></i>搜索<span class="kbd" id="cmd-kbd">⌘K</span></button>
+          <button class="cta-btn admin-only" onclick="goNav('write')" data-tip="开始写作">
+            <i data-lucide="pencil" class="icon-sm"></i>写作<span class="kbd" style="background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.2); color: rgba(255, 255, 255, 0.8)"
+              >N</span
+            >
+          </button>
+          <button class="icon-btn admin-only" id="sync-btn" onclick="openSyncModal()" data-tip="同步到仓库"><i data-lucide="git-branch" class="icon-sm"></i></button>
+          <button class="icon-btn admin-only" id="draft-btn" onclick="openDraftModal()" data-tip="草稿仓库" style="display: none">
+            <i data-lucide="file-text" class="icon-sm"></i
+            ><span
+              id="draft-badge"
+              style="position: absolute; top: -4px; right: -4px; background: #ef4444; color: #fff; font-size: 9px; padding: 1px 5px; border-radius: 99px; font-weight: 600"
+            ></span>
+          </button>
+          <button class="icon-btn admin-only" id="logout-btn" onclick="logout()" data-tip="退出登录" data-tip-left><i data-lucide="log-out" class="icon-sm"></i></button>
+          <button class="icon-btn visitor-only" id="login-btn" onclick="openLogin()" aria-label="博主登录" data-tip="博主登录" data-tip-left><i data-lucide="log-in" class="icon-sm">⇥</i></button>
+          <button class="icon-btn" id="dark-btn" onclick="toggleDark()" aria-label="切换到白天主题" data-tip="切换到白天主题 · D" data-tip-left>
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g class="sun-icon"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+              <path class="moon-icon" d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="wrap">
+      <div id="pg-home" class="pg">
+        <div id="onboard-slot"></div>
+        <header class="blog-heading home-intro">
+          <svg class="sea-scene" viewBox="0 0 1240 340" aria-hidden="true">
+            <defs>
+              <linearGradient id="scale" x2="0.9" y2="0.5">
+                <stop stop-color="#63bbdf"/><stop offset="1" stop-color="#99f6d5"/>
+              </linearGradient>
+              <path id="current" d="M295 396C555 385 611 86 866 211S1210 298 1360 104"/>
+            </defs>
+            <circle cx="963" cy="166" r="130" fill="var(--orb)"/>
+            <g stroke="var(--orbit)" fill="none" opacity=".35">
+              <circle cx="963" cy="166" r="151"/><circle cx="963" cy="166" r="180" stroke-dasharray="3 11"/>
+            </g>
+            <g class="sea-current" fill="none" stroke="var(--current)" stroke-width="2" opacity=".28">
+              <use href="#current" y="-42"/><use href="#current" y="-21"/><use href="#current"/>
+              <use href="#current" y="21"/><use href="#current" y="42"/><use href="#current" y="63"/>
+            </g>
+            <g class="sea-fish" transform="translate(948 173) rotate(-14)">
+              <path fill="#65bddb" d="M-84 0Q-128-48-176-62Q-138-5-176 62Q-125 45-84 0M-41-39Q-43-87 24-88L54-50Z"/>
+              <path fill="url(#scale)" d="M-91 0Q18-132 151 0Q18 132-91 0"/>
+              <path fill="#fff" opacity=".38" d="M-91 0Q18 132 151 0Q34 62-91 0"/>
+              <path stroke="#303866" stroke-width="7" fill="none" d="M48-64Q7 0 48 64"/>
+              <circle cx="94" cy="-10" r="10" fill="#151d39"/><circle cx="97" cy="-13" r="3" fill="white"/>
+              <circle cx="179" cy="-24" r="9" fill="var(--spark)"/><circle cx="209" cy="-51" r="6" fill="var(--spark)"/>
+            </g>
+            <g class="sea-stars" fill="var(--spark)">
+              <path d="M711 44q0 24 24 24-24 0-24 24 0-24-24-24 24 0 24-24"/>
+              <path d="M1150 195q0 18 18 18-18 0-18 18 0-18-18-18 18 0 18-18"/>
+            </g>
+          </svg>
+          <div class="sea-copy">
+            <div class="sea-label">CAIYU JOURNAL</div>
+            <h1>菜鱼博客<span aria-hidden="true">.</span></h1>
+            <p>写代码，<span>做工具，</span>记录生活。</p>
+            <p class="sea-en">Building local-first tools for desktop and mobile.</p>
+            <div class="profile-links">
+              <a href="https://github.com/cykx-ok">GitHub ↗</a>
+              <a href="feed.xml" type="application/rss+xml">订阅 RSS</a>
+            </div>
+          </div>
+        </header>
+        <div class="blog-heading archive-heading">
+          <h1>文章</h1>
+          <div class="profile-links">
+            <button onclick="goNav('tags')">分类</button>
+            <button onclick="goNav('series')">系列专栏</button>
+            <a href="feed.xml">订阅 RSS</a>
+          </div>
+        </div>
+        <section class="showcase" aria-labelledby="showcase-title">
+          <div class="section-heading"><h2 id="showcase-title">作品与学习<span class="h2-en">Projects &amp; Learning</span></h2><button onclick="goNav('projects')">全部项目 →</button></div>
+          <div id="project-picks">
+            <a class="project-pick photo-pick" href="#project-photo-index" onclick="followProject(event)">
+              <div><span>01 / ON-DEVICE AI</span><strong>菜鱼照片小助手<em>Photo Index</em></strong><small>Flutter · C++ · OCR</small></div>
+              <svg viewBox="423 26 152 152" aria-hidden="true">
+                <rect x="451" y="63" width="96" height="78" rx="12"/>
+                <path d="M452 121l28-27 28 27 16-16 22 21"/>
+                <circle cx="518" cy="85" r="9" fill="var(--photo-sun)" stroke="none"/>
+              </svg>
+            </a>
+            <a class="project-pick calendar-pick" href="#project-calendar_helper" onclick="followProject(event)">
+              <div><span>02 / DAILY TOOLS</span><strong>菜鱼日历小助手<em>Calendar Helper</em></strong><small>Kotlin · Swift</small></div>
+              <svg viewBox="423 26 152 152" aria-hidden="true">
+                <rect x="456" y="65" width="86" height="82" rx="12"/>
+                <path d="M456 89h86M478 55v20m42-20v20m-39 40 12 12 24-24"/>
+              </svg>
+            </a>
+            <a class="project-pick board-pick" href="#project-interview-board-mac" onclick="followProject(event)">
+              <div><span>03 / PRODUCTIVITY</span><strong>菜鱼面试小助手<em>Interview Board</em></strong><small>Swift · WebKit</small></div>
+              <svg viewBox="423 26 152 152" aria-hidden="true">
+                <path d="M470 72h42q16 0 16 15v30q0 15-16 15h-42"/>
+                <circle cx="469" cy="72" r="12" fill="var(--disc)"/><circle cx="528" cy="102" r="12" fill="var(--disc)"/>
+                <circle cx="469" cy="132" r="12" fill="currentColor"/>
+              </svg>
+            </a>
+            <a class="project-pick learning-pick" href="https://github.com/cykx-ok/cykx-ok/tree/main/learning">
+              <div><span>04 / LEARNING ARCHIVE</span><strong>学习文件<em>Learning Archive</em></strong><small>C++ · CMake · Git · Shell</small></div>
+              <svg viewBox="423 26 152 152" aria-hidden="true">
+                <path d="M450 132V73q0-8 8-8h27l13 13h40q8 0 8 8v48q0 8-8 8h-80q-8 0-8-10Z"/>
+                <path d="M451 137l12-40h91l-12 42q-1 3-6 3h-78q-6 0-7-5Z" fill="var(--folder)"/>
+              </svg>
+            </a>
+          </div>
+        </section>
+        <div class="home-layout">
+        <section class="article-column" aria-label="博客文章">
+        <div class="section-heading latest-heading"><h2>最新文章<span class="h2-en">Latest Writing</span></h2><button onclick="goNav('articles')">全部文章 →</button></div>
+        <div class="journal-tools">
+          <button id="all-posts" aria-pressed="true" onclick="showCollection(false)">全部文章 <span id="post-count"></span></button>
+          <button id="saved-posts" aria-pressed="false" onclick="showCollection(true)">我的收藏 <span id="saved-count"></span></button>
+          <select class="sort-sel" id="sort-sel" aria-label="文章排序" onchange="refreshHome()">
+            <option value="date">最新发布</option>
+            <option value="date-asc">最早发布</option>
+            <option value="words">长文优先</option>
+            <option value="words-asc">短文优先</option>
+          </select>
+        </div>
+        <div class="list-bar"><div id="tagbar" class="tag-bar"></div></div>
+        <div id="sr-info"></div>
+        <div id="plist"></div>
+        </section>
+        <aside class="home-aside">
+          <div class="section-heading"><h2>最近动态<span class="h2-en">Activity</span></h2><button onclick="goNav('life')">更多 →</button></div>
+          <div id="recent-activity"></div>
+        </aside>
+        </div>
+      </div>
+
+      <div id="pg-projects" class="pg">
+        <div id="project-content" aria-live="polite"></div>
+      </div>
+
+      <div id="pg-life" class="pg">
+        <div class="page-hd">
+          <div>
+            <h1 class="page-title">动态</h1>
+            <div class="page-sub">项目发布、旅行与读书笔记</div>
+          </div>
+          <button class="btn btn-primary" onclick="toggleCiForm()"><i data-lucide="plus" class="icon-sm"></i><span id="ci-btn-text">打卡</span></button>
+        </div>
+        <div id="ci-form-wrap" style="display: none">
+          <div class="checkin-form">
+            <div class="cf-row">
+              <select id="cf-type">
+                <option value="travel">🗺️ 旅行</option>
+                <option value="book">📖 读书</option>
+                <option value="mood">💭 心情</option>
+              </select>
+              <input id="cf-tags" placeholder="标签（逗号分隔）" />
+            </div>
+            <textarea class="cf-textarea" id="cf-content" placeholder="记录这一刻…"></textarea>
+            <div class="cf-img-area" id="ci-drop" onclick="document.getElementById('ci-img-input').click()">
+              <img class="cf-img-preview" id="cf-img-preview" />
+              <i data-lucide="image" class="icon-sm"></i><span id="cf-img-hint">点击或拖入图片（可选）</span>
+            </div>
+            <div class="mood-row">
+              <span class="mood-label">心情：</span>
+              <button class="mood-opt sel" onclick="pickMood('😊', this)">😊</button>
+              <button class="mood-opt" onclick="pickMood('🥰', this)">🥰</button>
+              <button class="mood-opt" onclick="pickMood('😌', this)">😌</button>
+              <button class="mood-opt" onclick="pickMood('🤔', this)">🤔</button>
+              <button class="mood-opt" onclick="pickMood('😴', this)">😴</button>
+              <button class="mood-opt" onclick="pickMood('😤', this)">😤</button>
+              <button class="mood-opt" onclick="pickMood('🥲', this)">🥲</button>
+            </div>
+            <div class="cf-footer">
+              <button class="btn btn-ghost" onclick="toggleCiForm()">取消</button>
+              <button class="btn btn-primary" onclick="submitCheckin()" id="ci-submit-btn">发布 ✓</button>
+            </div>
+          </div>
+        </div>
+        <div class="section-heading"><h2>版本发布</h2><button onclick="goNav('projects')">查看项目 →</button></div>
+        <div id="release-list"></div>
+        <div class="section-heading"><h2>生活碎片</h2></div>
+        <div class="checkin-grid" id="checkin-grid"></div>
+      </div>
+
+      <div id="pg-tags" class="pg">
+        <div class="page-hd">
+          <div>
+            <div class="page-title">分类</div>
+            <div class="page-sub">按主题浏览文章</div>
+          </div>
+        </div>
+        <div class="tags-grid" id="tags-grid"></div>
+      </div>
+
+      <div id="pg-lab" class="pg">
+        <div class="lab-hero">
+          <div class="lab-hero-content">
+            <div class="lab-title">实验室</div>
+            <div class="lab-subtitle">生成艺术 · 视觉实验 · 轻量小游戏</div>
+          </div>
+        </div>
+        <div class="lab-shell">
+          <div class="lab-list" id="lab-list"></div>
+          <div class="lab-stage" id="lab-stage">
+            <div class="lab-stage-inner" id="lab-stage-inner">
+              <div class="lab-placeholder">
+                <div class="lab-ph-icon">✦</div>
+                <div class="lab-ph-text">选择一个实验</div>
+                <div class="lab-ph-sub">悬停卡片预览，点击进入全屏体验</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <canvas id="lab-canvas"></canvas>
+        <button class="lab-close" onclick="stopLabEffect()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" /></svg>退出
+        </button>
+      </div>
+
+      <div id="pg-series" class="pg">
+        <div class="page-hd">
+          <div>
+            <div class="page-title">系列专栏</div>
+            <div class="page-sub">成组的深度内容</div>
+          </div>
+          <button class="btn btn-primary admin-only" onclick="openSeriesModal()"><i data-lucide="plus" class="icon-sm"></i>创建系列</button>
+        </div>
+        <div class="series-list" id="slist"></div>
+      </div>
+
+      <div id="pg-dash" class="pg">
+        <div class="page-hd">
+          <div>
+            <div class="page-title">数据看板</div>
+            <div class="page-sub">博客成长轨迹</div>
+          </div>
+        </div>
+        <div class="dash-grid" id="dash-stats"></div>
+        <div class="chart-wrap">
+          <div class="chart-box">
+            <div class="chart-title">📊 标签分布</div>
+            <div id="chart-tags"></div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">📅 每月发文</div>
+            <div id="chart-months"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="pg-write" class="pg">
+        <div class="page-hd">
+          <div>
+            <div class="page-title" id="write-title">写作</div>
+            <div class="page-sub" id="write-sub">点击空块按「/」唤起菜单 · 每个块可拖拽排序</div>
+          </div>
+        </div>
+        <div class="editor-shell">
+          <div class="editor-meta">
+            <input id="etitle" class="editor-meta-title" placeholder="无标题" />
+            <div class="editor-meta-row">
+              <input type="text" id="etags" placeholder="# 标签（逗号分隔）" />
+              <select id="eseries">
+                <option value="">无系列</option>
+              </select>
+              <button class="mini-btn" onclick="openSeriesModal()" data-tip="管理系列"><i data-lucide="settings" class="icon-sm"></i></button>
+              <div class="cpick"><label>封面色</label><input type="color" id="ecolor" value="#6366f1" /></div>
+            </div>
+          </div>
+          <div class="blocks" id="blocks-area"></div>
+          <div class="block-add-bottom" onclick="addBlockAtEnd()">
+            <i data-lucide="plus" class="icon-sm"></i>
+            <span>添加新块</span>
+            <span class="kbd" style="margin-left: 6px">/</span>
+          </div>
+          <div class="editor-footer">
+            <div class="ef-status">
+              <span id="wc">0 字</span>
+              <span class="autosave-indicator" id="autosave"><i data-lucide="check" class="icon-sm"></i>就绪</span>
+            </div>
+            <div class="ea">
+              <button class="btn btn-ghost" onclick="cancelWrite()">取消</button>
+              <button class="btn btn-ghost" onclick="savePost(true)" data-tip="保存为草稿"><i data-lucide="save" class="icon-sm"></i>草稿</button>
+              <button class="btn btn-ghost" onclick="openPreview()" data-tip="发布前预览"><i data-lucide="eye" class="icon-sm"></i>预览</button>
+              <button class="btn btn-primary" onclick="openPreview()">
+                <i data-lucide="send" class="icon-sm"></i>发布
+                <span class="kbd" style="background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.2); color: rgba(255, 255, 255, 0.8)" id="publish-kbd">⌘⏎</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="pg-about" class="pg about-wrap">
+        <div class="page-hd">
+          <div><div class="page-title">关于</div></div>
+        </div>
+        <div class="abn">你好，我是菜鱼（cykx）。</div>
+        <div class="abb">我喜欢把日常碰到的问题写成小工具：记住家人的农历生日、梳理面试进度，或用票根上的字找回一张照片。这个博客记录了我做这些工具时的取舍，也放着一些旅行和读书笔记。</div>
+        <div class="profile-links"><button onclick="goNav('projects')">我的项目 →</button><a href="feed.xml">订阅 RSS</a><a href="https://github.com/cykx-ok/cykx-ok.github.io/discussions/1">旧版留言板 ↗</a></div>
+        <div class="sl">技术栈</div>
+        <div class="sk"><span>C++</span><span>Python</span><span>Go</span><span>Linux</span><span>Docker</span><span>PostgreSQL</span><span>Redis</span></div>
+        <div class="sl">链接</div>
+        <div class="lk">
+          <a href="https://github.com/cykx-ok"><i data-lucide="github" class="icon-sm"></i> github.com/cykx-ok ↗</a>
+        </div>
+        <div class="sl admin-only" style="margin-top: 32px">数据管理</div>
+        <div class="admin-only" style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button class="btn btn-ghost" onclick="exportData()" data-tip="下载 JSON 到「下载」文件夹"><i data-lucide="download" class="icon-sm"></i>导出数据</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('import-input').click()" data-tip="从 JSON 恢复数据"><i data-lucide="upload" class="icon-sm"></i>导入数据</button>
+          <button class="btn btn-primary" onclick="exportPublicHTML()" data-tip="生成可上传到 GitHub Pages 的静态网站"><i data-lucide="globe" class="icon-sm"></i>导出公开版 HTML</button>
+        </div>
+        <div class="admin-only" style="margin-top: 10px; font-size: 12px; color: var(--text3); max-width: 560px; line-height: 1.6">
+          💡 <strong>导出公开版</strong>：生成一个独立 HTML 文件，包含所有已发布文章（草稿会被过滤）。访客看不到生活板块的编辑、看板的敏感数据、写作按钮。直接上传到 GitHub Pages / Vercel
+          就是你的公开博客。
+        </div>
+      </div>
+
+      <div id="pg-post" class="pg on">
+        <button class="back" onclick="goBack()"><i data-lucide="arrow-left" class="icon-sm"></i>返回</button>
+        <div id="pdetail"><article id="static-post">
+          <a href="/">返回博客首页</a> · <a href="/#articles">全部文章</a> · <a href="/feed.xml">RSS</a>
+          <h1 class="ft">三端一起发：菜鱼日历小助手 v3.0</h1><time datetime="2026-12-14">2026-12-14</time>
+          <div class="mb"><p>上一篇写日历小帮手的时候，版本号还是 2.5，只有 Mac 和 Android 两个安装包。发完那天我自己用了一整天，发现两件小事：卡片终于能选「总在最前 / 总在最后」了，但这个选项只在桌面电脑上有意义；出门之后，这件事就断了——iPhone 上没有这个 app。</p>
+<p>所以 3.0 要做的事很直白：<strong>把 iPhone 端补上，然后三端一起发</strong>。macOS 出 DMG，Android 出 APK，iOS 出 IPA。顺手把整个仓库的文档、模板和 Release 说明都改成中英双语。</p>
+<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v3/hero.jpg" alt="三端并排：macOS 主窗口、iPhone 首页、Android 首页"><figcaption>同一份界面文件，三种外壳：macOS 的 AppKit 窗口、iPhone 的 WKWebView、Android 的 WebView 加桌面小组件</figcaption></figure>
+<h2>三端为什么能一起发</h2>
+<p>因为界面从头到尾只有一份。<code>ui.html</code>（1803 行）、<code>ocean.css</code>、<code>Fish.svg</code> 放在 <code>macos-src/standalone/</code>：macOS 用 WebKit 加载它，Android 构建时把同一份复制进 assets，iOS 直接引用工程外的那个文件，不生成副本。</p>
+<p>原生这一层只负责四件事：把日程存到本机、到点发提醒、系统日期时间选择器、JSON 导入导出。界面、排序、农历换算、文案、动效全在网页层，所以三端的观感必须一致——包括那条会游的小鱼。</p>
+<figure class="fig fig-portrait"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v3/mac-window.jpg" alt="macOS 主窗口：日期 14、农历十一月初六、周历条、待办生日纪念日三张空态卡"><figcaption>macOS：540 × 732 的主窗口，菜单栏里另有一个轻量入口</figcaption></figure>
+<p>加一个平台，等于重写这四件事，不是重写界面。iOS 端一共 7 个 Swift 文件、约 1250 行，<code>WebShell.swift</code> 里那张 bridge 表和 Android 的 <code>MainActivity</code> 几乎一一对应：<code>state</code> 字段一样，<code>actions</code> 名字一样，<code>data.json</code> 一个字段都没差。</p>
+<h2>三端的差别在提醒</h2>
+<p>界面一样，系统和用户的期待不一样，真正分岔的是提醒：</p>
+<ul><li><strong>macOS</strong>：菜单栏进程每 20 秒轮询一次，优先走系统通知；桌面卡片是 AppKit 的 <code>NSPanel</code>，不是 WidgetKit。</li>
+<li><strong>Android</strong>：精确闹钟排未来 60 天，通知上挂「完成 / 推迟 10 分钟 / 推迟 1 小时」；桌面卡片有系统小组件、浮窗和壁纸三种做法。</li>
+<li><strong>iOS</strong>：不允许后台常驻，所以改成排队——数据一变，把未来 45 天该响的时刻全塞进 <code>UNUserNotificationCenter</code>，逾期汇总用一条重复通知。</li></ul>
+<blockquote>三种平台，三种提醒机制，要解决的都是同一件事：别让人靠记性。</blockquote>
+<h2>iPhone 版长什么样</h2>
+<p>打开是周历、待办、生日、纪念日四块，和另外两端一样。改的是细节：日期时间换成系统滚轮——手机上点「日期」再弹一个网页里的日历控件，手感永远不对；设置页把安卓专属的整组开关藏掉，浮窗、壁纸卡片、精准闹钟、桌面组件在 iOS 上都不存在，留着就是点不动的死开关。</p>
+<figure class="fig fig-portrait"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v3/ios-home.jpg" alt="iPhone 首页：待办 4 项、逾期 2 项，已逾期与接下来分组"><figcaption>待办、逾期、接下来分三组；逾期项是朱砂色，一眼能看出今天欠了什么</figcaption></figure>
+<figure class="fig fig-portrait"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v3/ios-picker.jpg" alt="iPhone 底部弹出的日期滚轮，深海军蓝底，薄荷绿「完成」按钮"><figcaption>点「日期」弹出系统滚轮，配色和界面同一套</figcaption></figure>
+<p>数据放在沙盒的 <code>Documents/data/data.json</code>，开了「文件」App 共享，可以直接拷走，也能在设置里导出、导入 JSON。没账号，没云同步，这一点三端一致。</p>
+<figure class="fig fig-portrait"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v3/android-day.jpg" alt="Android 首页：同一套界面，下面是待办和生日表单"><figcaption>Android 上同一份界面，接的是系统小组件和精确闹钟</figcaption></figure>
+<h2>三个坑，值得写下来</h2>
+<h3>一、只用 AppDelegate 建窗口，iOS 26 直接崩</h3>
+<p>第一版在模拟器里启动就 <code>EXC_BREAKPOINT</code>，日志只有一句 <code>UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption</code>。iOS 13 起必须有 scene，<code>@main</code> 里手动 <code>UIWindow</code> 的老写法在新系统上等于自杀。补一个实体的 <code>Info.plist</code>（<code>UIApplicationSceneManifest</code> + <code>SceneDelegate</code>），再把 <code>GENERATE_INFOPLIST_FILE</code> 关掉，才正常起来。</p>
+<h3>二、pbxproj 是手写的</h3>
+<p>这台机器上不开 Xcode 图形界面，<code>project.pbxproj</code> 是照模板一个 object 一个 object 敲出来的：objectVersion 56，固定 24 位十六进制 ID，files / groups / buildPhases 三处都要对得上。ID 错一处，Xcode 就静默当这个文件不存在。写完 <code>xcodebuild -list</code> 能认出 scheme，才算过关。</p>
+<h3>三、每张截图都被通知弹窗挡住</h3>
+<p>模拟器第一次启动会弹通知授权，抓图十次有十次是半张弹窗。最后给 app 加了一个 <code>CAIYU_SKIP_PERMISSION=1</code> 环境变量，调试时跳过 <code>requestPermission()</code>。另外弹窗会残留在 springboard 上，得 <code>simctl shutdown</code> 再 <code>boot</code> 才真正清干净。</p>
+<h2>提醒：从「轮询」改成「排队」</h2>
+<p>Android 有精确闹钟，Mac 有常驻进程，iOS 两样都没有。所以这一端把提醒预排进系统队列：每次数据变化，先撤掉旧的，再把未来 45 天所有该响的时刻重排一遍；每天的逾期汇总做成一条固定 identifier 的重复通知，重排时不会堆出第二条。</p>
+<p>点通知进来会高亮对应那条，和另外两端一样。代价是排程有上限——系统对单个应用待处理的通知数量有限制，所以 45 天以外的不提前排，等下一次数据变化再说。</p>
+<h2>文档也一起双语</h2>
+<p>这次三个包，README、Release 说明、仓库描述、topics 都是中英双语；补的时候顺手把 <code>docs/CHANGELOG.md</code> 里 2.5 到 1.0 七个历史版本也各补了一段英文，<code>BUILD.md</code>、两个 issue 模板、四个构建脚本的注释一起改了。</p>
+<p>理由很实际：这个仓库能被搜到的地方，一半是英文关键词。别人点进来第一屏如果只有中文，多半就走了。</p>
+<h2>下载</h2>
+<div class="table-scroll"><table><tr><th>平台</th><th>安装包</th><th>系统要求</th><th>说明</th></tr>
+<tr><td>macOS</td><td><a href="https://github.com/cykx-ok/calendar_helper/releases/download/v3.0/calendar-helper-macos-v3.0.dmg">DMG</a></td><td>macOS 14+，Apple Silicon</td><td>拖进「应用程序」，首次右键打开</td></tr>
+<tr><td>Android</td><td><a href="https://github.com/cykx-ok/calendar_helper/releases/download/v3.0/calendar-helper-android-v3.0.apk">APK</a></td><td>8.0+</td><td>覆盖安装，数据不丢</td></tr>
+<tr><td>iPhone</td><td><a href="https://github.com/cykx-ok/calendar_helper/releases/download/v3.0/calendar-helper-ios-v3.0.ipa">IPA</a></td><td>iOS 17+</td><td><strong>未签名</strong>，需 AltStore / Sideloadly 自签</td></tr></table></div>
+<p>iPhone 那个包是未签名的：这台机器上 <code>security find-identity</code> 是 0 个证书，签不出来。真机安装要么用自己的 Apple ID 重签，要么在 Xcode 里换成自己的 Team 直接跑。</p>
+<pre><code># macOS：装到 ~/Applications，并打 DMG
+bash macos-src/standalone/build.sh
+bash macos-src/make-dmg.sh
+
+# Android
+bash android/build.sh
+
+# iOS：先看模拟器，再出未签名 IPA
+bash ios/build.sh --sim
+bash ios/build.sh</code></pre>
+<h2>下一步</h2>
+<ul><li>三端各写了一遍提醒引擎，逻辑已经开始漂；想收成一份规则描述，三端各留一层薄适配。</li>
+<li>接系统日历（EventKit / CalendarContract）双向同步——现在导出的还只是自己的 JSON。</li>
+<li>iOS 的主屏组件得等一张开发者证书：WidgetKit 要 App Group 和签名能力，没证书连注册都不给。</li></ul>
+<p>仓库在 <a href="https://github.com/cykx-ok/calendar_helper">cykx-ok/calendar_helper</a>，更新记录在 <a href="https://github.com/cykx-ok/calendar_helper/blob/main/docs/CHANGELOG.md">docs/CHANGELOG.md</a>。上一篇写的是卡片怎么钉到桌面（<a href="/posts/5/">v2.5 那篇</a>），这一篇写它怎么从桌面走进了手机。</p></div>
+        </article></div>
+      </div>
+    </div>
+
+    <!-- 脚本按依赖顺序加载（defer 保证执行顺序，且在所有 DOM 就绪后执行）
+     08-lab.js 不在这里：那 51KB 的实验室代码在第一次点进「实验室」时才下载 -->
+    <script defer src="js/00-boot.js?v=48bc733129e8"></script>
+    <script defer src="js/00-libs.js?v=48bc733129e8"></script>
+    <script defer src="js/01-data.js?v=48bc733129e8"></script>
+    <script defer src="js/02-core.js?v=48bc733129e8"></script>
+    <script defer src="js/03-storage.js?v=48bc733129e8"></script>
+    <script defer src="js/04-auth.js?v=48bc733129e8"></script>
+    <script defer src="js/05-checkins.js?v=48bc733129e8"></script>
+    <script defer src="js/06-reader.js?v=48bc733129e8"></script>
+    <script defer src="js/07-home.js?v=48bc733129e8"></script>
+    <script defer src="js/09-post.js?v=48bc733129e8"></script>
+    <script defer src="js/10-editor.js?v=48bc733129e8"></script>
+    <script defer src="js/11-command.js?v=48bc733129e8"></script>
+    <script defer src="js/12-export.js?v=48bc733129e8"></script>
+    <script defer src="js/13-series.js?v=48bc733129e8"></script>
+    <script defer src="js/14-nav.js?v=48bc733129e8"></script>
+    <script defer src="js/17-projects.js?v=48bc733129e8"></script>
+    <script defer src="js/15-app.js?v=48bc733129e8"></script>
+    <script defer src="js/16-sync.js?v=48bc733129e8"></script>
+  </body>
+</html>
