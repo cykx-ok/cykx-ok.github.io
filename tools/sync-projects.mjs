@@ -139,7 +139,7 @@ const projects = await Promise.all(sources.map(async ([repo, name, postId, image
     const previous = cached.find(project => project.repo === repo && project.postId === postId);
     if (!previous) throw new Error(`${repo}: 无缓存，停止写入`, { cause: error });
     console.warn(`${repo}: ${error.message}，保留上次数据`);
-    return { ...previous, cover };
+    return { ...previous, cover, posts: postIds || previous.posts || [postId] };
   }
 }));
 
