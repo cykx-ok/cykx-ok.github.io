@@ -59,7 +59,8 @@ function articleFor(project) {
 function projectIntro(project) {
   var article = articleFor(project);
   if (article) {
-    var first = (article.blocks || []).find(function (block) { return block.type === 'p'; });
+    var paras = (article.blocks || []).filter(function (block) { return block.type === 'p'; });
+    var first = paras.find(function (block) { return !/^\*\*[^*]+\*\*$/.test(block.content); }) || paras[0];
     if (first) {
       var text = stripInline(first.content);
       return escText(text.length > 64 ? text.slice(0, 64) + '…' : text);
