@@ -13,7 +13,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const CONTENT = path.join(ROOT, 'content', 'site.json');
 const SITE = 'https://cykx-ok.github.io';
 
-const BLOCK_TYPES = new Set(['h1', 'h2', 'h3', 'p', 'quote', 'ul', 'ol', 'hr', 'code', 'math', 'mermaid', 'table', 'image']);
+const BLOCK_TYPES = new Set(['h1', 'h2', 'h3', 'p', 'quote', 'ul', 'ol', 'hr', 'code', 'math', 'mermaid', 'table', 'image', 'carousel']);
 
 function fail(msg) {
   console.error('✗ ' + msg);
@@ -40,6 +40,13 @@ function validate(data) {
       if (b && b.type === 'image') {
         if (!b.src) problems.push(`${at} blocks[${j}] image 缺少 src`);
         else if (b.src.startsWith('/') && !existsSync(path.join(ROOT, b.src))) problems.push(`${at} blocks[${j}] 图片不存在：${b.src}`);
+      }
+      if (b && b.type === 'carousel') {
+        if (!Array.isArray(b.items) || b.items.length < 2) problems.push(`${at} blocks[${j}] carousel 至少需要 2 张卡片`);
+        (b.items || []).forEach((it, k) => {
+          if (!it || !it.src) problems.push(`${at} blocks[${j}] carousel[${k}] 缺少 src`);
+          else if (it.src.startsWith('/') && !existsSync(path.join(ROOT, it.src))) problems.push(`${at} blocks[${j}] carousel[${k}] 图片不存在：${it.src}`);
+        });
       }
     });
     if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date || '') || !Number.isFinite(Date.parse(p.date)) || new Date(p.date).toISOString().slice(0, 10) !== p.date) problems.push(`${at} 日期格式应为 YYYY-MM-DD`);

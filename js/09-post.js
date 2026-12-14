@@ -136,6 +136,7 @@ function openPost(id, restoring) {
   updateProgress();
   refreshIcons();
   setupTocObserver();
+  initCarousels(document.getElementById('pdetail'));
   enhanceArticle(document.querySelector('#pdetail .mb'), blocks);
   // 加载 Giscus 评论
   if (GISCUS_CONFIG.enabled && !p.draft) {
@@ -157,6 +158,7 @@ async function enhanceArticle(article, blocks) {
   var diagramLibrary = libraries.includes('mermaid') ? ensureLib('mermaid') : null;
   if (needsMath && (await ensureLib('katex')) && article.isConnected) {
     article.innerHTML = renderBlocksHTML(blocks);
+    initCarousels(article);
     setupTocObserver();
     refreshIcons();
   }

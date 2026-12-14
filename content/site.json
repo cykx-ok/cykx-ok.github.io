@@ -10,782 +10,6 @@
   ],
   "posts": [
     {
-      "id": 11,
-      "date": "2026-12-14",
-      "tags": [
-        "开源项目",
-        "macOS",
-        "iOS",
-        "Android"
-      ],
-      "draft": false,
-      "color": "#5b5bd6",
-      "series": "s3",
-      "seriesOrder": 7,
-      "pinned": false,
-      "title": "一份页面，三个外壳：菜鱼面试小助手 1.3.1",
-      "blocks": [
-        {
-          "type": "p",
-          "content": "上一篇写这个看板的时候，它只在 Mac 上：一个 Swift 窗口套着 `index.html`，表格、抽屉、连线都在页面里。那篇的结尾我说「下一步是手机」。1.3 就是把这句话做完——但做法不是重写一遍界面，而是同一个页面换三个外壳装进去；1.3.1 又补掉了窄屏里露出来的一个小毛病。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/interview-v13/hero.jpg",
-          "alt": "三端并排：Android、macOS、iPhone 上同一份看板的极简视图",
-          "caption": "左边 Android、中间 macOS、右边 iPhone：同一份 `index.html`，同一套配色，同一根连线",
-          "wide": true
-        },
-        {
-          "type": "p",
-          "content": "三端发同一个版本号这件事，我原本以为会很重。真做下来发现，重的是打包和签名，界面反而是最省的那块——因为它从头到尾只有一份。"
-        },
-        {
-          "type": "h2",
-          "content": "为什么手机上不重写界面"
-        },
-        {
-          "type": "p",
-          "content": "看板的交互其实很窄：一行就是一场面试，点开抽屉改字段，同一家公司的连续面试用虚线箭头串起来，挂了的行划一道横杠。把它重写成 SwiftUI 和 Compose，等于把状态机、配色、导出格式各维护两遍，而我只有一个人。"
-        },
-        {
-          "type": "p",
-          "content": "代价也得说清楚：WebView 里的滚动没有原生那种跟手感，长列表在 iPhone 上会略「钝」。所以我没直接把宽屏页面塞进手机，而是先在 780px 以下把表格重排了一遍，再交给壳。"
-        },
-        {
-          "type": "h2",
-          "content": "窄屏不是缩小的宽屏"
-        },
-        {
-          "type": "p",
-          "content": "780px 以下是一串具体的数字改动：左侧栏从 76px 收到 52px，只留图标；页面 padding 收到 12px；搜索框换行独占一行并排到最后；表格给一个 `min-width: 660px`，外层容器开横向滚动；单元格不换行；抽屉宽度改成 `min(360px, 92vw)`，不然在 iPhone 上会超出屏幕。"
-        },
-        {
-          "type": "code",
-          "lang": "css",
-          "content": "@media (max-width:780px){\n  :root{ --side:52px; --gutter:12px }\n  .page{ padding:12px }\n  h1{ font-size:21px }\n  .actions{ flex-wrap:wrap }\n  #search{ flex:1 1 100%; order:9 }\n  #boardWrap{ overflow-x:auto }\n  #tMain{ min-width:660px }\n  #tMain.minimal{ min-width:520px }\n  th,td{ white-space:nowrap }\n  .drawer{ width:min(360px,92vw) }\n}"
-        },
-        {
-          "type": "p",
-          "content": "还有一行是给首次打开的人准备的：本地没有存储、且窗口窄于 820px 时，默认切到「极简」视图。否则一进手机就是一张要横向拖着看的表，看不出重点。"
-        },
-        {
-          "type": "h2",
-          "content": "三个外壳，三种脾气"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/interview-v13/shell.jpg",
-          "alt": "架构示意：一份 index.html 分出 macOS、iOS、Android 三个外壳",
-          "caption": "内容源只有一份，外壳各写各的：包体 1.2 MB、2.2 MB、105 KB",
-          "wide": true
-        },
-        {
-          "type": "h3",
-          "content": "macOS：Swift 窗口 + WKWebView"
-        },
-        {
-          "type": "p",
-          "content": "菜单栏、快捷键、导出 JSON 这些留在原生层，页面完全不知道自己在 Mac 里。这部分 1.2 的时候就是这样，1.3 只改了版本号和打包脚本——DMG 的输出名换成 ASCII 的 `CaiyuInterview-1.3.1.dmg`，否则在 Release 页上中文前缀会被截掉。"
-        },
-        {
-          "type": "h3",
-          "content": "iOS：被 UIScene 强制改了命"
-        },
-        {
-          "type": "p",
-          "content": "第一次跑模拟器，点开图标直接回桌面。原因不是代码崩了，是 iOS 26 SDK 起只认 UIScene 生命周期——只写 `AppDelegate` 里建窗口，日志只会给你一句 `UIScene life cycle is required`。"
-        },
-        {
-          "type": "p",
-          "content": "改法是手写 `Info.plist` 里的 `UIApplicationSceneManifest`，把 `UISceneDelegateClassName` 指到自己的 `SceneDelegate`，窗口从 scene 里拿。顺手把约束从 `view` 换成 `view.safeAreaLayoutGuide`，标题才不会被灵动岛压住。"
-        },
-        {
-          "type": "quote",
-          "content": "这不是「适配新系统」，是启动的前提。写错一行，App 连白屏都给你省了。"
-        },
-        {
-          "type": "p",
-          "content": "另外踩了个不值一提但很浪费时间的坑：想给 WKWebView 开 `allowFileAccessFromFileURLs`，用 KVC 塞私有键，结果是启动即崩。本地 HTML 用 `loadFileURL(_:allowingReadAccessTo:)` 就够了，不需要那些键。"
-        },
-        {
-          "type": "h3",
-          "content": "Android：一个 Activity 的 WebView"
-        },
-        {
-          "type": "p",
-          "content": "安卓这侧最简单：一个 `MainActivity`，`domStorageEnabled = true` 让页面走 `localStorage` 分支（桌面版写原生文件，手机版写网页存储，页面自己判断走哪条）。状态栏做成透明、`setDecorFitsSystemWindows(false)` 之后必须自己 `setPadding(0, bars.top, 0, bars.bottom)`，否则标题会被状态栏压住——这一点改了三轮才顺眼。"
-        },
-        {
-          "type": "h2",
-          "content": "没有 Gradle 的 Android 包"
-        },
-        {
-          "type": "p",
-          "content": "这台机器上没有 Android Studio 的工程模板，一开始也没有 Java。与其装一套工具链，不如直接调 SDK 里的命令行：`aapt2` 编资源、`javac` 编一个类、`d8` 出 dex、塞进 zip、`zipalign` 对齐、`apksigner` 签名。六步，跑完 105 KB。"
-        },
-        {
-          "type": "code",
-          "lang": "bash",
-          "content": "# 资源 → 编译后的 flat 文件\naapt2 compile --dir res -o build/res.zip\naapt2 link -o build/base.apk -I $SDK/android.jar \\\n  --manifest AndroidManifest.xml -A assets build/res.zip\n\n# 代码 → dex\njavac -source 17 -target 17 -classpath $SDK/android.jar \\\n  -d build/classes java/com/kasa/caiyu/MainActivity.java\nd8 --lib $SDK/android.jar --output build/dex build/classes/**/*.class\n\n# 合包、对齐、签名\nzip -j build/base.apk build/dex/classes.dex\nzipalign -f 4 build/base.apk build/aligned.apk\napksigner sign --ks caiyu.jks --ks-pass pass:*** \\\n  --out CaiyuInterview-1.3.1.apk build/aligned.apk"
-        },
-        {
-          "type": "p",
-          "content": "签名用的是自签 keystore（`CN=Caiyu Interview`），因为不上架任何商店——签名在这里只解决一件事：让系统允许安装。所以这个 APK 的 SHA-256 指纹以后不会变，除非我换证书。"
-        },
-        {
-          "type": "table",
-          "rows": [
-            [
-              "平台",
-              "安装包",
-              "体积",
-              "系统要求"
-            ],
-            [
-              "macOS",
-              "CaiyuInterview-1.3.1.dmg",
-              "1.2 MB",
-              "macOS 13+"
-            ],
-            [
-              "Android",
-              "CaiyuInterview-1.3.1.apk",
-              "105 KB",
-              "Android 7.0+"
-            ],
-            [
-              "iOS",
-              "CaiyuInterview-1.3.1-unsigned.ipa",
-              "2.2 MB",
-              "iOS 15+，需自行签名"
-            ]
-          ]
-        },
-        {
-          "type": "h2",
-          "content": "两个不肯丢的细节"
-        },
-        {
-          "type": "p",
-          "content": "这个看板有两个东西是我自己的用法养出来的，迭代多少版都得留着：一个是**同类箭头**——同一家公司连着面几轮，用一条虚线箭头从上一条串到下一条；另一个是**挂了的横杠**——没过的行，整行划掉。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/interview-v13/mac.jpg",
-          "alt": "macOS 1.3 看板：同类虚线箭头与挂了行的删除线",
-          "caption": "箭头串着同一家公司的连续面试；挂了的行划横杠——但横杠必须在结果胶囊前停住",
-          "wide": true
-        },
-        {
-          "type": "p",
-          "content": "1.2 的横杠是 `.dead td::after` 绝对定位，贯穿每个单元格——结果把「挂了」的胶囊、行尾的「⋯」菜单一起划掉了，看着像整行作废。1.3 只补了一行：`.dead td.c-status::after{ display:none }`，让线在状态列前收住，胶囊和菜单保持干净。"
-        },
-        {
-          "type": "h2",
-          "content": "顺手把设置补全"
-        },
-        {
-          "type": "p",
-          "content": "这一版把原来散在菜单里的东西收进一个面板：日夜主题、三种视图密度（极简 / 总览 / 明细）、字段显隐、连线编辑、导入导出 JSON、删除确认。设置存在数据里，Mac 和手机共用同一套键名，换端不会突然变回默认。"
-        },
-        {
-          "type": "h3",
-          "content": "1.3.1：图标栏里那条鱼压住了标题"
-        },
-        {
-          "type": "p",
-          "content": "1.3 打完包，我按惯例在 iPhone 上截一张图准备更新 README，才发现问题：52px 宽的图标栏顶部还留着桌面版的品牌位，那条鱼的 SVG 有 `overflow:visible`、宽 46px，横向溢出了四五个像素，正好压在「全部面试」的「全」字左上角。"
-        },
-        {
-          "type": "p",
-          "content": "在 1200px 的窗口里这个品牌位是相称的；收成 52px 之后，它既放不下一整条鱼，也没有任何信息量。所以 1.3.1 就一行：`@media (max-width:780px){ .brand{ display:none } }` —— 图标栏从第一项导航开始，标题左边终于干净了。"
-        },
-        {
-          "type": "p",
-          "content": "顺手把这条改动同步进了三端：DMG、APK、IPA 全部重打，版本号 1.3.1（Android versionCode 14，iOS build 14）。这也是我不想给手机端单独写一套 UI 的原因之一——这种一行的修，在三个端只要改一次。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/interview-v13/phones.jpg",
-          "alt": "Android 与 iPhone 上的 1.3.1：图标栏收到 52px，标题从图标栏右侧开始",
-          "caption": "1.3.1 修完之后的两端：图标栏只留图标，标题不再被品牌位挤压；表格横向可滑，右侧列拖一下就到",
-          "wide": true
-        },
-        {
-          "type": "p",
-          "content": "左上角那条鱼是 1.3 换掉的图标——上一版是一个蓝底白色的日历方块，放在 Dock 里和系统自带应用撞脸，认不出来。换成深海配色的小鱼之后，至少一眼能找着。"
-        },
-        {
-          "type": "h2",
-          "content": "数据在本机，不在云上"
-        },
-        {
-          "type": "p",
-          "content": "Mac 版把 JSON 写到 `~/Library/Application Support/面试记录小助手/data.json`，手机版走 WebView 的 `localStorage`。没有账号、没有同步、没有后端——换设备就靠导出一份 JSON 再导入。这也是我不做「登录」的原因：面试记录这种东西，放在自己电脑上比放在谁的服务器上都合适。"
-        },
-        {
-          "type": "h2",
-          "content": "下载"
-        },
-        {
-          "type": "ul",
-          "content": "**macOS**：[CaiyuInterview-1.3.1.dmg](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.3.1/CaiyuInterview-1.3.1.dmg) — 拖进「应用程序」，首次右键打开（未公证）。"
-        },
-        {
-          "type": "ul",
-          "content": "**Android**：[CaiyuInterview-1.3.1.apk](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.3.1/CaiyuInterview-1.3.1.apk) — 允许「安装未知来源应用」即可，105 KB。"
-        },
-        {
-          "type": "ul",
-          "content": "**iOS**：[CaiyuInterview-1.3.1-unsigned.ipa](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.3.1/CaiyuInterview-1.3.1-unsigned.ipa) — 未签名，得用你自己的 Apple ID 重签（Sideloadly / Xcode 都行）。"
-        },
-        {
-          "type": "p",
-          "content": "iPhone 那个包是未签名的：这台机器上 `security find-identity` 是 0 个证书，签不出来。真机安装要么用自己的 Apple ID 重签，要么在 Xcode 里换成自己的 Team 直接跑。这一条和日历小助手那篇里的说明是同一件事，短期内也不会变。"
-        },
-        {
-          "type": "h2",
-          "content": "下一步"
-        },
-        {
-          "type": "ul",
-          "content": "手机端补上「面试前一小时提醒」。桌面版已经有通知，手机端还缺一层系统权限流程。"
-        },
-        {
-          "type": "ul",
-          "content": "把三端的壳收成一个共用工程——现在三份 `index.html` 是手动同步的，改一次要记得 copy 三遍，迟早会漂。"
-        },
-        {
-          "type": "ul",
-          "content": "iOS 的主屏组件、Android 的桌面小组件：都想要，但都得先解决签名与 App Group。"
-        },
-        {
-          "type": "p",
-          "content": "仓库在 [cykx-ok/interview-board-mac](https://github.com/cykx-ok/interview-board-mac)，这一版的 Release 在 [v1.3.1](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.3.1)。上一篇写的是这张看板怎么长出来的（[面了 22 场之后](/posts/6/)），这一篇写它怎么从 Mac 爬到了两台手机上。"
-        }
-      ],
-      "updatedAt": "2026-12-14T21:20:00+08:00",
-      "cover": "/assets/posts/interview-v13/hero.jpg"
-    },
-    {
-      "id": 10,
-      "date": "2026-12-14",
-      "title": "菜鱼小助手：把每一次敲击，喂给菜单栏里的一条鱼",
-      "tags": [
-        "开源项目",
-        "macOS",
-        "SwiftUI"
-      ],
-      "draft": false,
-      "color": "#2e9c86",
-      "series": "s3",
-      "seriesOrder": 6,
-      "pinned": false,
-      "blocks": [
-        {
-          "id": "b17972546406540",
-          "type": "p",
-          "content": "菜单栏里的工具越来越多：电池、剪贴板、桌面卡片、风扇、温度。它们都很有用，但都是「你问它才回答」。我想加一个不打扰的反馈：不用点开什么报表，只要知道今天也在认真敲键盘，就有一条小鱼慢慢长大。于是有了菜鱼小助手，以及它最新的第六页——键盘鱼塘。"
-        },
-        {
-          "id": "b17972546406541",
-          "type": "image",
-          "src": "assets/uploads/caiyu-demo.gif",
-          "alt": "菜鱼小助手演示：鱼塘、热力图、成就、图鉴、报告轮播，中途从日间切到深海主题"
-        },
-        {
-          "id": "b17972546406542",
-          "type": "p",
-          "content": "这篇文章里的 GIF 都用模拟数据录制，不涉及真实输入。源码和安装包在 [cykx-ok/caiyu-mac](https://github.com/cykx-ok/caiyu-mac)，也可以直接[下载 v0.2.0](https://github.com/cykx-ok/caiyu-mac/releases/latest)。"
-        },
-        {
-          "id": "b17972546406543",
-          "type": "h2",
-          "content": "先是一只工具箱，再是一条鱼"
-        },
-        {
-          "id": "b17972546406544",
-          "type": "p",
-          "content": "应用是原生 SwiftUI 写的菜单栏工具，没有 Dock 图标，点菜单栏上的剪贴板图标打开面板。前五个页面解决的是日常小事：电池在充还是在放、刚复制的那段文字去哪了、桌面上的资源卡片、风扇转速和传感器温度。"
-        },
-        {
-          "id": "b17972546406545",
-          "type": "table",
-          "rows": [
-            [
-              "页面",
-              "回答的问题",
-              "默认状态"
-            ],
-            [
-              "电池",
-              "现在充电还是放电，健康度还剩多少",
-              "开"
-            ],
-            [
-              "剪贴板",
-              "最近复制的 50 条文本，可搜索、置顶、回填",
-              "记录开启"
-            ],
-            [
-              "桌面",
-              "CPU、内存、磁盘、网络的一张小卡片",
-              "卡片开启"
-            ],
-            [
-              "风扇",
-              "当前转速；手动调速是实验功能",
-              "系统自动"
-            ],
-            [
-              "温度",
-              "CPU、电池、GPU、闪存现在多少度",
-              "开"
-            ],
-            [
-              "鱼塘",
-              "我今天是怎么敲键盘的",
-              "授权一次后自动续上"
-            ]
-          ]
-        },
-        {
-          "id": "b17972546406546",
-          "type": "p",
-          "content": "这一版把「每次都要先开一遍」的步骤去掉了：剪贴板记录和桌面鱼缸默认开启，键盘统计授权一次后，之后启动自动续上。「置顶」仍然默认关，因为它会挡住别的窗口，应该由你决定。"
-        },
-        {
-          "id": "b17972546406547",
-          "type": "h2",
-          "content": "鱼塘：等级不是目的，是回头看的刻度"
-        },
-        {
-          "id": "b17972546406548",
-          "type": "p",
-          "content": "每按一次键，喂一粒鱼粮；按住不放只算一次。累计 100、500、2,000、5,000、15,000、50,000、100,000、300,000、1,000,000 次分别进化，从泡泡鱼苗一路长到百万星海鲸。休息不会掉级，经验也不会清零。"
-        },
-        {
-          "id": "b17972546406549",
-          "type": "image",
-          "src": "assets/uploads/caiyu-pond.gif",
-          "alt": "鱼塘场景：小鱼随等级长大，水草、珊瑚、海星和常用键小鱼一起游动"
-        },
-        {
-          "id": "b179725464065410",
-          "type": "p",
-          "content": "场景跟着等级长：Lv.3 起有水草，Lv.4 有珊瑚，Lv.5 有气泡，Lv.6 有海星，Lv.7 有月亮，Lv.8 有星海。最常用的三个键会变成跟游的小鱼，所以你的鱼塘和别人的不会长得一样。等级下面是更朴素的几行字：今天敲了多少次、连续几天、最忙是几点。"
-        },
-        {
-          "id": "b179725464065411",
-          "type": "h2",
-          "content": "热力图：让习惯有形状"
-        },
-        {
-          "id": "b179725464065412",
-          "type": "p",
-          "content": "按键排行只能说明「哪个键最多」，热力图能说明「手到底放在哪」。整块键盘按次数点亮，最热的键换成杏色，按得越少越接近底色。"
-        },
-        {
-          "id": "b179725464065413",
-          "type": "image",
-          "src": "assets/uploads/caiyu-heatmap.gif",
-          "alt": "键盘热力图：按次数点亮，下方给出覆盖、左右手和前五名键位"
-        },
-        {
-          "id": "b179725464065414",
-          "type": "p",
-          "content": "外接 Windows 键盘的人也可以看：右上角切换 Mac / Windows 布局，底行在 `fn ⌃ ⌥ ⌘` 和 `Ctrl Win Alt` 之间变化，统计和报告里的键名跟着改。"
-        },
-        {
-          "id": "b179725464065415",
-          "type": "image",
-          "src": "assets/uploads/caiyu-heatmap-mac.png",
-          "alt": "Mac 键盘布局的热力图"
-        },
-        {
-          "id": "b179725464065416",
-          "type": "image",
-          "src": "assets/uploads/caiyu-heatmap-windows.png",
-          "alt": "Windows 键盘布局的热力图"
-        },
-        {
-          "id": "b179725464065417",
-          "type": "p",
-          "content": "热力图下面还放着覆盖键位数、左手 / 右手 / 共用比例、偏爱的行排和前五名键位。这里有一个诚实的限制：macOS 给左右 Command 的是同一个键位码，所以图上没法区分左右，界面里写明了。"
-        },
-        {
-          "id": "b179725464065418",
-          "type": "h2",
-          "content": "成就和图鉴：给长期记录一个理由"
-        },
-        {
-          "id": "b179725464065419",
-          "type": "p",
-          "content": "如果只有等级，记录很快就会变成一条无聊的进度条。所以加了 17 项成就和 14 种鱼：万次敲击、快捷键大师、深夜码农、七日连击、左右开弓；空格多了会引来空格鳐，0–5 点还在敲会引来夜光水母，连续七天有敲击会引来连击海豚。"
-        },
-        {
-          "id": "b179725464065420",
-          "type": "image",
-          "src": "assets/uploads/caiyu-collection.gif",
-          "alt": "成就列表和鱼种图鉴：按累计记录解锁，未解锁的显示条件和进度"
-        },
-        {
-          "id": "b179725464065421",
-          "type": "p",
-          "content": "它们都按累计记录解锁，不随七天窗口清零。没解锁的鱼只显示轮廓，点卡片能看到条件和当前进度——这比直接送一条鱼更有意思。"
-        },
-        {
-          "id": "b179725464065422",
-          "type": "h2",
-          "content": "每周一次结算：不只是敲得多"
-        },
-        {
-          "id": "b179725464065423",
-          "type": "p",
-          "content": "「报告」页是这次最花心思的地方。它不问你敲得多不多，而是回答「你是怎么敲的」：文字创作者、快捷键达人、精雕细琢型、导航探索者、数字猎手、均衡全能型。判断依据是字母、空格、回车、组合键、删除、方向键和数字键各占多少。"
-        },
-        {
-          "id": "b179725464065424",
-          "type": "image",
-          "src": "assets/uploads/caiyu-report.gif",
-          "alt": "键盘习惯报告：今日结算、习惯画像、作息与左右手偏好、敲击构成"
-        },
-        {
-          "id": "b179725464065425",
-          "type": "p",
-          "content": "报告里还有今日结算（和昨天比）、近七天汇总、连续打卡、作息类型、左右手与行排偏好、键位覆盖率和修正率。最后可以导出一张周报图片，保存到桌面或直接分享。"
-        },
-        {
-          "id": "b179725464065426",
-          "type": "image",
-          "src": "assets/uploads/caiyu-report-poster.png",
-          "alt": "可分享的键盘周报图片"
-        },
-        {
-          "id": "b179725464065427",
-          "type": "p",
-          "content": "这张图片只含汇总数字，不含任何输入内容，所以可以放心发给别人。"
-        },
-        {
-          "id": "b179725464065428",
-          "type": "h2",
-          "content": "桌面鱼缸：不看面板的时候也在"
-        },
-        {
-          "id": "b179725464065429",
-          "type": "p",
-          "content": "小鱼不应该只在弹窗里活着。打开「桌面鱼缸」，会有一个独立的小面板贴在桌面上，鱼在里面慢慢游，水草轻轻摆。可以拖到任意位置，下次启动还在那里；跟随日间 / 深海主题，系统开启「减少动态效果」时会静下来。"
-        },
-        {
-          "id": "b179725464065430",
-          "type": "image",
-          "src": "assets/uploads/caiyu-aquarium.gif",
-          "alt": "桌面鱼缸：独立浮动面板，小鱼、水草和气泡在桌面上游动"
-        },
-        {
-          "id": "b179725464065431",
-          "type": "p",
-          "content": "它默认不置顶，免得挡住工作窗口；需要一直看到时，再打开「置于其他窗口上方」。"
-        },
-        {
-          "id": "b179725464065432",
-          "type": "h2",
-          "content": "工程上怎么落地"
-        },
-        {
-          "id": "b179725464065433",
-          "type": "p",
-          "content": "整个项目没有第三方依赖，数据也不出本机。做这类工具，边界比功能更重要："
-        },
-        {
-          "id": "b179725464065434",
-          "type": "ul",
-          "content": "剪贴板只记录新复制的文本，最多 50 条，只存内存，退出即清；密码管理器标记和敏感类型跳过。"
-        },
-        {
-          "id": "b179725464065435",
-          "type": "ul",
-          "content": "鱼塘只记录键位次数、每小时总数、累计经验、活跃天数和解锁日期；不记字符、输入顺序、逐次时间戳和应用名称。"
-        },
-        {
-          "id": "b179725464065436",
-          "type": "ul",
-          "content": "每日明细保留 7 个自然日，累计计数留在本机偏好设置；系统安全输入（比如密码框）期间自动跳过。"
-        },
-        {
-          "id": "b179725464065437",
-          "type": "ul",
-          "content": "风扇和温度只读传感器；手动风扇需要管理员权限，随时可以恢复系统自动。"
-        },
-        {
-          "id": "b179725464065438",
-          "type": "p",
-          "content": "构建和自检也保持简单："
-        },
-        {
-          "id": "b179725464065439",
-          "type": "code",
-          "lang": "bash",
-          "content": "bash build.sh\nopen build/菜鱼小助手.app\n./build/菜鱼小助手.app/Contents/MacOS/Caiyu --check"
-        },
-        {
-          "id": "b179725464065440",
-          "type": "p",
-          "content": "`--check` 会跑数据模型断言，并用模拟数据渲染日间、深海两套截图，包括 Mac 和 Windows 两种键盘布局。文章的 GIF 则用 `--demo` 录屏：它把模拟数据放进一个固定位置的独立窗口，自动轮播五个子视图，再用 `tools/makegif.swift` 抽帧、裁剪、写成 GIF。这样演示既好看，也不用拿真实输入冒险。"
-        },
-        {
-          "id": "b179725464065441",
-          "type": "h2",
-          "content": "我放弃了什么"
-        },
-        {
-          "id": "b179725464065442",
-          "type": "p",
-          "content": "没有做云端排行，没有做「专注时长」这种容易误判的指标，也没有为了热闹记录每一次输入的内容。键盘统计一旦需要解释「为什么它知道这些」，就已经做错了。"
-        },
-        {
-          "id": "b179725464065443",
-          "type": "p",
-          "content": "左右 Command 不区分，是因为系统不给；风扇手动调速标成实验功能，是因为它需要管理员权限，也应该随时可以退回系统自动。工具可以小，但不能含糊。"
-        },
-        {
-          "id": "b179725464065444",
-          "type": "p",
-          "content": "如果你也想在菜单栏养一条鱼，源码、双语 README 和安装包都在 [cykx-ok/caiyu-mac](https://github.com/cykx-ok/caiyu-mac)。macOS 13+ 可以直接[下载 v0.2.0](https://github.com/cykx-ok/caiyu-mac/releases/latest)，拖进 Applications 就能用。"
-        }
-      ]
-    },
-    {
-      "id": 9,
-      "date": "2026-12-14",
-      "tags": [
-        "开源项目",
-        "iOS",
-        "Swift",
-        "macOS"
-      ],
-      "draft": false,
-      "color": "#2f7f78",
-      "series": "s3",
-      "seriesOrder": 5,
-      "pinned": false,
-      "title": "三端一起发：菜鱼日历小助手 v3.0",
-      "updatedAt": "2026-12-14T20:55:00+08:00",
-      "cover": "/assets/posts/calendar-v3/hero.jpg",
-      "blocks": [
-        {
-          "type": "p",
-          "content": "上一篇写日历小帮手的时候，版本号还是 2.5，只有 Mac 和 Android 两个安装包。发完那天我自己用了一整天，发现两件小事：卡片终于能选「总在最前 / 总在最后」了，但这个选项只在桌面电脑上有意义；出门之后，这件事就断了——iPhone 上没有这个 app。"
-        },
-        {
-          "type": "p",
-          "content": "所以 3.0 要做的事很直白：**把 iPhone 端补上，然后三端一起发**。macOS 出 DMG，Android 出 APK，iOS 出 IPA。顺手把整个仓库的文档、模板和 Release 说明都改成中英双语。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/calendar-v3/hero.jpg",
-          "alt": "三端并排：macOS 主窗口、iPhone 首页、Android 首页",
-          "caption": "同一份界面文件，三种外壳：macOS 的 AppKit 窗口、iPhone 的 WKWebView、Android 的 WebView 加桌面小组件",
-          "wide": true
-        },
-        {
-          "type": "h2",
-          "content": "三端为什么能一起发"
-        },
-        {
-          "type": "p",
-          "content": "因为界面从头到尾只有一份。`ui.html`（1803 行）、`ocean.css`、`Fish.svg` 放在 `macos-src/standalone/`：macOS 用 WebKit 加载它，Android 构建时把同一份复制进 assets，iOS 直接引用工程外的那个文件，不生成副本。"
-        },
-        {
-          "type": "p",
-          "content": "原生这一层只负责四件事：把日程存到本机、到点发提醒、系统日期时间选择器、JSON 导入导出。界面、排序、农历换算、文案、动效全在网页层，所以三端的观感必须一致——包括那条会游的小鱼。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/calendar-v3/mac-window.jpg",
-          "alt": "macOS 主窗口：日期 14、农历十一月初六、周历条、待办生日纪念日三张空态卡",
-          "caption": "macOS：540 × 732 的主窗口，菜单栏里另有一个轻量入口",
-          "portrait": true
-        },
-        {
-          "type": "p",
-          "content": "加一个平台，等于重写这四件事，不是重写界面。iOS 端一共 7 个 Swift 文件、约 1250 行，`WebShell.swift` 里那张 bridge 表和 Android 的 `MainActivity` 几乎一一对应：`state` 字段一样，`actions` 名字一样，`data.json` 一个字段都没差。"
-        },
-        {
-          "type": "h2",
-          "content": "三端的差别在提醒"
-        },
-        {
-          "type": "p",
-          "content": "界面一样，系统和用户的期待不一样，真正分岔的是提醒："
-        },
-        {
-          "type": "ul",
-          "content": "**macOS**：菜单栏进程每 20 秒轮询一次，优先走系统通知；桌面卡片是 AppKit 的 `NSPanel`，不是 WidgetKit。"
-        },
-        {
-          "type": "ul",
-          "content": "**Android**：精确闹钟排未来 60 天，通知上挂「完成 / 推迟 10 分钟 / 推迟 1 小时」；桌面卡片有系统小组件、浮窗和壁纸三种做法。"
-        },
-        {
-          "type": "ul",
-          "content": "**iOS**：不允许后台常驻，所以改成排队——数据一变，把未来 45 天该响的时刻全塞进 `UNUserNotificationCenter`，逾期汇总用一条重复通知。"
-        },
-        {
-          "type": "quote",
-          "content": "三种平台，三种提醒机制，要解决的都是同一件事：别让人靠记性。"
-        },
-        {
-          "type": "h2",
-          "content": "iPhone 版长什么样"
-        },
-        {
-          "type": "p",
-          "content": "打开是周历、待办、生日、纪念日四块，和另外两端一样。改的是细节：日期时间换成系统滚轮——手机上点「日期」再弹一个网页里的日历控件，手感永远不对；设置页把安卓专属的整组开关藏掉，浮窗、壁纸卡片、精准闹钟、桌面组件在 iOS 上都不存在，留着就是点不动的死开关。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/calendar-v3/ios-home.jpg",
-          "alt": "iPhone 首页：待办 4 项、逾期 2 项，已逾期与接下来分组",
-          "caption": "待办、逾期、接下来分三组；逾期项是朱砂色，一眼能看出今天欠了什么",
-          "portrait": true
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/calendar-v3/ios-picker.jpg",
-          "alt": "iPhone 底部弹出的日期滚轮，深海军蓝底，薄荷绿「完成」按钮",
-          "caption": "点「日期」弹出系统滚轮，配色和界面同一套",
-          "portrait": true
-        },
-        {
-          "type": "p",
-          "content": "数据放在沙盒的 `Documents/data/data.json`，开了「文件」App 共享，可以直接拷走，也能在设置里导出、导入 JSON。没账号，没云同步，这一点三端一致。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/calendar-v3/android-day.jpg",
-          "alt": "Android 首页：同一套界面，下面是待办和生日表单",
-          "caption": "Android 上同一份界面，接的是系统小组件和精确闹钟",
-          "portrait": true
-        },
-        {
-          "type": "h2",
-          "content": "三个坑，值得写下来"
-        },
-        {
-          "type": "h3",
-          "content": "一、只用 AppDelegate 建窗口，iOS 26 直接崩"
-        },
-        {
-          "type": "p",
-          "content": "第一版在模拟器里启动就 `EXC_BREAKPOINT`，日志只有一句 `UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption`。iOS 13 起必须有 scene，`@main` 里手动 `UIWindow` 的老写法在新系统上等于自杀。补一个实体的 `Info.plist`（`UIApplicationSceneManifest` + `SceneDelegate`），再把 `GENERATE_INFOPLIST_FILE` 关掉，才正常起来。"
-        },
-        {
-          "type": "h3",
-          "content": "二、pbxproj 是手写的"
-        },
-        {
-          "type": "p",
-          "content": "这台机器上不开 Xcode 图形界面，`project.pbxproj` 是照模板一个 object 一个 object 敲出来的：objectVersion 56，固定 24 位十六进制 ID，files / groups / buildPhases 三处都要对得上。ID 错一处，Xcode 就静默当这个文件不存在。写完 `xcodebuild -list` 能认出 scheme，才算过关。"
-        },
-        {
-          "type": "h3",
-          "content": "三、每张截图都被通知弹窗挡住"
-        },
-        {
-          "type": "p",
-          "content": "模拟器第一次启动会弹通知授权，抓图十次有十次是半张弹窗。最后给 app 加了一个 `CAIYU_SKIP_PERMISSION=1` 环境变量，调试时跳过 `requestPermission()`。另外弹窗会残留在 springboard 上，得 `simctl shutdown` 再 `boot` 才真正清干净。"
-        },
-        {
-          "type": "h2",
-          "content": "提醒：从「轮询」改成「排队」"
-        },
-        {
-          "type": "p",
-          "content": "Android 有精确闹钟，Mac 有常驻进程，iOS 两样都没有。所以这一端把提醒预排进系统队列：每次数据变化，先撤掉旧的，再把未来 45 天所有该响的时刻重排一遍；每天的逾期汇总做成一条固定 identifier 的重复通知，重排时不会堆出第二条。"
-        },
-        {
-          "type": "p",
-          "content": "点通知进来会高亮对应那条，和另外两端一样。代价是排程有上限——系统对单个应用待处理的通知数量有限制，所以 45 天以外的不提前排，等下一次数据变化再说。"
-        },
-        {
-          "type": "h2",
-          "content": "文档也一起双语"
-        },
-        {
-          "type": "p",
-          "content": "这次三个包，README、Release 说明、仓库描述、topics 都是中英双语；补的时候顺手把 `docs/CHANGELOG.md` 里 2.5 到 1.0 七个历史版本也各补了一段英文，`BUILD.md`、两个 issue 模板、四个构建脚本的注释一起改了。"
-        },
-        {
-          "type": "p",
-          "content": "理由很实际：这个仓库能被搜到的地方，一半是英文关键词。别人点进来第一屏如果只有中文，多半就走了。"
-        },
-        {
-          "type": "h2",
-          "content": "下载"
-        },
-        {
-          "type": "table",
-          "rows": [
-            [
-              "平台",
-              "安装包",
-              "系统要求",
-              "说明"
-            ],
-            [
-              "macOS",
-              "[DMG](https://github.com/cykx-ok/calendar_helper/releases/download/v3.0/calendar-helper-macos-v3.0.dmg)",
-              "macOS 14+，Apple Silicon",
-              "拖进「应用程序」，首次右键打开"
-            ],
-            [
-              "Android",
-              "[APK](https://github.com/cykx-ok/calendar_helper/releases/download/v3.0/calendar-helper-android-v3.0.apk)",
-              "8.0+",
-              "覆盖安装，数据不丢"
-            ],
-            [
-              "iPhone",
-              "[IPA](https://github.com/cykx-ok/calendar_helper/releases/download/v3.0/calendar-helper-ios-v3.0.ipa)",
-              "iOS 17+",
-              "**未签名**，需 AltStore / Sideloadly 自签"
-            ]
-          ]
-        },
-        {
-          "type": "p",
-          "content": "iPhone 那个包是未签名的：这台机器上 `security find-identity` 是 0 个证书，签不出来。真机安装要么用自己的 Apple ID 重签，要么在 Xcode 里换成自己的 Team 直接跑。"
-        },
-        {
-          "type": "code",
-          "lang": "bash",
-          "content": "# macOS：装到 ~/Applications，并打 DMG\nbash macos-src/standalone/build.sh\nbash macos-src/make-dmg.sh\n\n# Android\nbash android/build.sh\n\n# iOS：先看模拟器，再出未签名 IPA\nbash ios/build.sh --sim\nbash ios/build.sh"
-        },
-        {
-          "type": "h2",
-          "content": "下一步"
-        },
-        {
-          "type": "ul",
-          "content": "三端各写了一遍提醒引擎，逻辑已经开始漂；想收成一份规则描述，三端各留一层薄适配。"
-        },
-        {
-          "type": "ul",
-          "content": "接系统日历（EventKit / CalendarContract）双向同步——现在导出的还只是自己的 JSON。"
-        },
-        {
-          "type": "ul",
-          "content": "iOS 的主屏组件得等一张开发者证书：WidgetKit 要 App Group 和签名能力，没证书连注册都不给。"
-        },
-        {
-          "type": "p",
-          "content": "仓库在 [cykx-ok/calendar_helper](https://github.com/cykx-ok/calendar_helper)，更新记录在 [docs/CHANGELOG.md](https://github.com/cykx-ok/calendar_helper/blob/main/docs/CHANGELOG.md)。上一篇写的是卡片怎么钉到桌面（[v2.5 那篇](/posts/5/)），这一篇写它怎么从桌面走进了手机。"
-        }
-      ]
-    },
-    {
       "id": 5,
       "date": "2026-12-14",
       "tags": [
@@ -1269,314 +493,136 @@
       "date": "2026-12-14",
       "tags": [
         "开源项目",
-        "Flutter",
-        "本地 AI"
+        "本地 AI",
+        "人脸聚类"
       ],
       "draft": false,
       "color": "#1f6f8b",
       "series": "s3",
       "seriesOrder": 3,
       "pinned": false,
-      "title": "用票根上的几个字，找回去年的照片",
+      "title": "同一张脸，认成了二十个人：人脸聚类的模型与阈值",
       "blocks": [
         {
           "type": "p",
-          "content": "手机 128G，相册占 90G，系统每天提醒我清理空间。删？每张都舍不得——孩子的照片、旅行的照片、随手拍的票根。"
+          "content": "手机上找照片，最难的一句话是「孩子三岁那年那张」。文件名没有答案，时间轴也要翻很久——只有脸能接住这个问题。"
         },
         {
-          "type": "p",
-          "content": "真正的问题其实不是「删不删」，是「我根本找不到想留的那张」。所以这个项目做了三件事：把照片搬回电脑、把图里的字变成能搜的、把同一个人的照片聚到一起。全部在本机跑，不上传、不注册。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/photo/demo.gif",
-          "alt": "桌面版：按天浏览、平铺、按文件名搜「山野」、打开大图、切换白天主题",
-          "caption": "v0.6.6 三端安装包，深海 / 白天双主题。动图由同一界面的几个状态合成，样片来自公开图库"
-        },
-        {
-          "type": "h2",
-          "content": "三个功能，解决三个不同的「找不到」"
-        },
-        {
-          "type": "table",
-          "rows": [
-            [
-              "我遇到的情况",
-              "它的做法"
-            ],
-            [
-              "只记得票根上有「山野」两个字",
-              "离线 OCR，搜图里的文字"
-            ],
-            [
-              "想找孩子三岁那年的照片",
-              "人脸聚类，点开头像按时间翻"
-            ],
-            [
-              "连拍 20 张，只想留一张",
-              "9×8 dHash + 汉明距离去重"
-            ],
-            [
-              "换手机后实况照片不动了",
-              "识别两种实况封装并互转"
-            ]
+          "type": "carousel",
+          "items": [
+            {
+              "src": "/assets/posts/photo/people.png",
+              "alt": "人脸聚类示意：同一张脸的照片归成一组",
+              "caption": "同一个人的照片归到一组，点开头像按时间翻。**图是示意图，头像为占位图形。**"
+            },
+            {
+              "src": "/assets/posts/photo/theme.gif",
+              "alt": "深潜与日光两套主题切换",
+              "caption": "深潜 / 日光两套主题，人物页同样适配。"
+            }
           ]
         },
         {
-          "type": "image",
-          "src": "/assets/posts/photo/deep-sea.jpg",
-          "alt": "深海主题的欢迎页",
-          "caption": "深海是小鱼、星光和水纹；侧栏的太阳或月亮切换主题"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/photo/daylight.jpg",
-          "alt": "白天主题的欢迎页",
-          "caption": "也可以选「跟随系统」，让界面跟着系统外观走"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/photo/theme.gif",
-          "alt": "深海与白天两套主题之间的切换",
-          "caption": "主题切换：深海 ↔ 白天，布局不变，只换配色；也可以跟随系统"
-        },
-        {
-          "type": "h2",
-          "content": "图上文字：只记得「山野」两个字"
-        },
-        {
           "type": "p",
-          "content": "OCR 结果会持久化到索引里，不是每次搜索都重新识别。多词默认 AND——同时输入「山野」和「咖啡」，只会出同时命中的照片。命中片段会裁切出来并高亮，不用在大图里自己找。"
-        },
-        {
-          "type": "p",
-          "content": "Mac 用 Vision，Android 用 ML Kit 中文识别，都在本机完成。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/photo/search.jpg",
-          "alt": "搜索「山野」，命中片段裁切并高亮",
-          "caption": "识别一次，之后搜索都是查本地索引"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/photo/search.gif",
-          "alt": "输入关键词后网格收窄到命中的照片",
-          "caption": "输入「山野」，18 张收窄到 6 张；动图为两个状态之间的过渡"
-        },
-        {
-          "type": "h2",
-          "content": "人脸：从 0.83 调到 0.45 的那次事故"
-        },
-        {
-          "type": "p",
-          "content": "第一版有个很尴尬的 bug：**人物页里所有人被并成了一个人**。"
-        },
-        {
-          "type": "p",
-          "content": "排查下来是聚类阈值的问题。链路是 YuNet 检测人脸 → ArcFace R50 取 512 维特征 → 平均链接聚类（UPGMA，最近邻链实现）。阈值 `PHOTOCORE_CLUSTER_CUT` 当时设成了 0.83，平均链接的特性是「链上任何一对够近就连」，结果整片人脸被串成一条。改成 0.45（也就是相似度 0.55）之后正常，实测依据写在仓库的 `docs/FIX-cluster-cut.md` 里。"
-        },
-        {
-          "type": "p",
-          "content": "代价也说清楚：这是轻量层次聚类，人特别多、角度跨度特别大时，仍然可能合错。阈值在 `engine/src/api.cpp` 和 Android 的 `FaceEngine.kt` 里都能改。人物可以命名、可以隐藏，点开头像就按时间轴看这个人的照片。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/photo/people.png",
-          "alt": "示意图：同一个人的照片按人脸自动聚成一组",
-          "caption": "示意图：卡片与头像都是占位图形。真实界面里是你自己的头像网格，只在本机生成，不上传"
-        },
-        {
-          "type": "h2",
-          "content": "相似照片：20 张连拍留一张"
-        },
-        {
-          "type": "p",
-          "content": "9×8 的 dHash 算出 64 位指纹，先按位分桶，再用汉明距离聚类。连拍、重复保存、截图副本会被归到一组，逐组比对清晰度和实况内容后再决定留哪张。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/photo/timeline.jpg",
-          "alt": "时间轴：年 / 月 / 日分组，网格与列表两种密度",
-          "caption": "复用本地索引，第二次打开不用重新扫描"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/photo/grid.jpg",
-          "alt": "平铺视图：同一页里看更多缩略图",
-          "caption": "缩略图有缓存，滑动不重新解码原图"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/photo/viewer.jpg",
-          "alt": "大图预览与信息面板",
-          "caption": "原图、信息面板、实况播放都在这一层"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/photo/viewer.gif",
-          "alt": "从网格点开一张照片，进入全屏预览",
-          "caption": "从网格点开大图；← → 翻页，Esc 退出，底部显示第几张"
-        },
-        {
-          "type": "h2",
-          "content": "实况照片：别把「动的那几秒」弄丢"
-        },
-        {
-          "type": "p",
-          "content": "苹果的 Live Photo 和安卓的动态照片是两种封装。备份的时候如果只拷了 jpg，那几秒就永久丢了。"
-        },
-        {
-          "type": "p",
-          "content": "这里两种都能识别，能播放，也能互转（`motion_lab.dart` 做的是字节级重封装，不重新编码画面）。换手机的时候，按下快门前后的那几秒还在。"
-        },
-        {
-          "type": "h2",
-          "content": "三端怎么分工"
+          "content": "整条管线都在本机跑，照片不出机器。三个环节，参数如下。"
         },
         {
           "type": "table",
           "rows": [
             [
-              "能力",
-              "macOS",
-              "Android",
-              "iOS"
-            ],
-            [
-              "解码 / 缩略图",
-              "C++ + ImageIO",
-              "MediaStore + Kotlin",
-              "PhotoKit"
-            ],
-            [
-              "相似哈希",
-              "引擎 `dhash`",
-              "同算法",
-              "同算法"
+              "环节",
+              "用什么",
+              "关键参数"
             ],
             [
               "人脸检测",
-              "YuNet (ONNX Runtime)",
-              "YuNet (onnxruntime-android)",
-              "Vision"
+              "YuNet（ONNX Runtime，CPU）",
+              "输入 320×320，最小脸边长约 40 px，单图最多 8 张"
             ],
             [
-              "人脸特征",
-              "ArcFace w600k_r50 512 维",
-              "ArcFace R50 512 维",
-              "Vision（回退像素特征）"
+              "特征提取",
+              "ArcFace R50（w600k_r50）",
+              "512 维，L2 归一化后取余弦相似度"
             ],
             [
-              "文字识别",
-              "Vision OCR",
-              "ML Kit 中文",
-              "Vision OCR"
+              "聚类",
+              "平均链接（UPGMA）",
+              "相似度阈值 0.55（即距离 0.45）"
+            ],
+            [
+              "落盘",
+              "SQLite + 头像缓存",
+              "只存向量和裁剪头像，不复制原图"
             ]
           ]
         },
         {
-          "type": "p",
-          "content": "界面是 Flutter 一套，桌面和移动共用的部分是 `lib/` 下那几个文件；`engine/` 是 C++ 本地引擎，暴露 `pc_create` / `pc_hash_many` / `pc_face_scan` / `pc_ocr_one` 四个 C API；`android/`、`ios/`、`macos/` 各自只做平台通道和窗口。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/photo/mobile.jpg",
-          "alt": "手机端：深海主题的旅行相册",
-          "caption": "移动端五个标签页，OCR 索引键 ocr.index.v1；白天主题同一套布局",
-          "portrait": true
-        },
-        {
           "type": "h2",
-          "content": "数据放在哪"
-        },
-        {
-          "type": "table",
-          "rows": [
-            [
-              "内容",
-              "位置"
-            ],
-            [
-              "照片源",
-              "默认 `~/Pictures/相册`，可以改"
-            ],
-            [
-              "索引与缩略图",
-              "`~/Library/Application Support/相册小帮手/`（目录名沿用旧称，改名不丢索引）"
-            ],
-            [
-              "导出副本",
-              "`~/Pictures/相册导出/<时间>/`"
-            ],
-            [
-              "人脸库",
-              "SQLite，默认 `~/Projects/face-arcface.db`"
-            ],
-            [
-              "移动端",
-              "应用私有目录"
-            ]
-          ]
+          "content": "为什么不用 KMeans"
         },
         {
           "type": "p",
-          "content": "本地识别不会上传照片或特征。但导出副本存在你自己选的位置，分享前看一眼那里有什么。"
-        },
-        {
-          "type": "h2",
-          "content": "已知限制，先说清楚"
-        },
-        {
-          "type": "ul",
-          "content": "macOS 只支持 Apple Silicon；安装包未签名，首次启动要右键 → 打开"
-        },
-        {
-          "type": "ul",
-          "content": "iOS 只能读「照片」App 的相册，不能指任意目录；IPA 未签名，需要自签"
-        },
-        {
-          "type": "ul",
-          "content": "移动端到电脑靠导出 + 数据线或网盘，应用本身不做局域网直传"
-        },
-        {
-          "type": "ul",
-          "content": "Android release 包沿用 debug 签名，只适合自用"
-        },
-        {
-          "type": "ul",
-          "content": "Android 三个 ABI 的包分别是 215 / 204 / 220 MB，其中 166 MB 是 ArcFace 模型——这是「本机识别人脸」的代价"
-        },
-        {
-          "type": "h2",
-          "content": "自己编译"
+          "content": "KMeans 要先知道分几类，可相册里有几个人事先谁也不知道。平均链接不需要预设数量，只判断「这两张脸够不够近」。"
         },
         {
           "type": "p",
-          "content": "模型权重和 ONNX Runtime 不打进仓库，先取模型，再按 `BUILD.md` 编引擎，最后编三端应用："
-        },
-        {
-          "type": "code",
-          "lang": "bash",
-          "content": "./scripts/fetch-models.sh"
-        },
-        {
-          "type": "p",
-          "content": "`BUILD.md` 里记了几个坑：AGP 8 的 `BuildConfig`、macOS `.app` 要手工补引擎、Gradle journal 锁、APK 版本号公式。"
+          "content": "代价是阈值敏感：放得太松，聚类会顺着相似链条一路并（A 像 B、B 像 C，最后 A 到 Z 成了一家），整片人脸塌成一个「人」；收得太紧，同一个人被拆成十几个。「**0.45**」是实测下来漏聚和过并之间最稳的点。"
         },
         {
           "type": "quote",
-          "content": "模型许可是分开的：YuNet（MIT）、SFace（Apache-2.0）可商用；ArcFace w600k_r50 是 InsightFace 非商用许可，仅限研究和自用。代码是 MIT，模型不是，用之前看清楚。"
+          "content": "判错的代价不对称：把陌生人并进来，比把同一个人拆开更让人不信任结果。所以阈值宁可略紧。"
         },
         {
-          "type": "hr"
+          "type": "h2",
+          "content": "其他功能：左滑看"
+        },
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "/assets/posts/photo/search.gif",
+              "alt": "搜索「山野」，结果切到命中位置",
+              "caption": "**搜字**：票根、菜单、聊天截图里的字都能搜，结果直接跳到那张图。"
+            },
+            {
+              "src": "/assets/posts/photo/viewer.gif",
+              "alt": "从网格打开大图，方向键翻页",
+              "caption": "**大图**：网格里点开，方向键连着翻，不用退回列表。"
+            },
+            {
+              "src": "/assets/posts/photo/mobile.gif",
+              "alt": "手机端深色与浅色界面",
+              "caption": "**手机端**：同一套索引，手机上也能翻。"
+            },
+            {
+              "src": "/assets/posts/photo/demo.gif",
+              "alt": "桌面端浏览与搜索的连续演示",
+              "caption": "**桌面端**：按天浏览、平铺、搜索，一镜到底。"
+            }
+          ]
         },
         {
           "type": "p",
-          "content": "v0.6.6 的 macOS / Android / iOS 包都在 [releases](https://github.com/cykx-ok/photo-index/releases)，Android 这次补齐了 armeabi-v7a、arm64-v8a、x86_64 三个架构；README 也拆成中文、English 两章。源码和完整档案在 [cykx-ok/photo-index](https://github.com/cykx-ok/photo-index)，包括引擎、通道、性能基线和已知限制。"
+          "content": "连拍去重是 9×8 dHash 加汉明距离，二十张里只留最清楚那张；实况照片按封装识别，安卓和苹果之间能互转。"
+        },
+        {
+          "type": "h2",
+          "content": "已知限制"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "侧脸、口罩、逆光容易漏检，策略是宁缺不并。",
+            "单图最多取 8 张脸，几十人的大合影会被截断。",
+            "第一次建库要跑全量，之后只算新增照片。"
+          ]
+        },
+        {
+          "type": "p",
+          "content": "完整复盘和踩过的坑在仓库 `docs/FIX-cluster-cut.md`，安装包在 [Release](https://github.com/cykx-ok/photo-index/releases/latest)。"
         }
       ],
-      "updatedAt": "2026-12-14T21:40:00+08:00",
+      "updatedAt": "2026-12-14T23:10:00+08:00",
       "cover": "/assets/posts/photo/deep-sea.jpg"
     },
     {
@@ -1590,7 +636,7 @@
       "draft": false,
       "color": "#5b5bd6",
       "series": "s3",
-      "seriesOrder": 4,
+      "seriesOrder": 5,
       "pinned": false,
       "title": "4470 行 HTML，拆成 28 个文件之后",
       "blocks": [
@@ -1797,6 +843,906 @@
       ],
       "updatedAt": "2026-12-14T21:30:00+08:00",
       "cover": "/screenshots/01-home.jpg"
+    },
+    {
+      "id": 9,
+      "date": "2026-12-14",
+      "tags": [
+        "开源项目",
+        "iOS",
+        "Swift",
+        "macOS"
+      ],
+      "draft": false,
+      "color": "#2f7f78",
+      "series": "s3",
+      "seriesOrder": 6,
+      "pinned": false,
+      "title": "三端一起发：菜鱼日历小助手 v3.0",
+      "updatedAt": "2026-12-14T20:55:00+08:00",
+      "cover": "/assets/posts/calendar-v3/hero.jpg",
+      "blocks": [
+        {
+          "type": "p",
+          "content": "上一篇写日历小帮手的时候，版本号还是 2.5，只有 Mac 和 Android 两个安装包。发完那天我自己用了一整天，发现两件小事：卡片终于能选「总在最前 / 总在最后」了，但这个选项只在桌面电脑上有意义；出门之后，这件事就断了——iPhone 上没有这个 app。"
+        },
+        {
+          "type": "p",
+          "content": "所以 3.0 要做的事很直白：**把 iPhone 端补上，然后三端一起发**。macOS 出 DMG，Android 出 APK，iOS 出 IPA。顺手把整个仓库的文档、模板和 Release 说明都改成中英双语。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar-v3/hero.jpg",
+          "alt": "三端并排：macOS 主窗口、iPhone 首页、Android 首页",
+          "caption": "同一份界面文件，三种外壳：macOS 的 AppKit 窗口、iPhone 的 WKWebView、Android 的 WebView 加桌面小组件",
+          "wide": true
+        },
+        {
+          "type": "h2",
+          "content": "三端为什么能一起发"
+        },
+        {
+          "type": "p",
+          "content": "因为界面从头到尾只有一份。`ui.html`（1803 行）、`ocean.css`、`Fish.svg` 放在 `macos-src/standalone/`：macOS 用 WebKit 加载它，Android 构建时把同一份复制进 assets，iOS 直接引用工程外的那个文件，不生成副本。"
+        },
+        {
+          "type": "p",
+          "content": "原生这一层只负责四件事：把日程存到本机、到点发提醒、系统日期时间选择器、JSON 导入导出。界面、排序、农历换算、文案、动效全在网页层，所以三端的观感必须一致——包括那条会游的小鱼。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar-v3/mac-window.jpg",
+          "alt": "macOS 主窗口：日期 14、农历十一月初六、周历条、待办生日纪念日三张空态卡",
+          "caption": "macOS：540 × 732 的主窗口，菜单栏里另有一个轻量入口",
+          "portrait": true
+        },
+        {
+          "type": "p",
+          "content": "加一个平台，等于重写这四件事，不是重写界面。iOS 端一共 7 个 Swift 文件、约 1250 行，`WebShell.swift` 里那张 bridge 表和 Android 的 `MainActivity` 几乎一一对应：`state` 字段一样，`actions` 名字一样，`data.json` 一个字段都没差。"
+        },
+        {
+          "type": "h2",
+          "content": "三端的差别在提醒"
+        },
+        {
+          "type": "p",
+          "content": "界面一样，系统和用户的期待不一样，真正分岔的是提醒："
+        },
+        {
+          "type": "ul",
+          "content": "**macOS**：菜单栏进程每 20 秒轮询一次，优先走系统通知；桌面卡片是 AppKit 的 `NSPanel`，不是 WidgetKit。"
+        },
+        {
+          "type": "ul",
+          "content": "**Android**：精确闹钟排未来 60 天，通知上挂「完成 / 推迟 10 分钟 / 推迟 1 小时」；桌面卡片有系统小组件、浮窗和壁纸三种做法。"
+        },
+        {
+          "type": "ul",
+          "content": "**iOS**：不允许后台常驻，所以改成排队——数据一变，把未来 45 天该响的时刻全塞进 `UNUserNotificationCenter`，逾期汇总用一条重复通知。"
+        },
+        {
+          "type": "quote",
+          "content": "三种平台，三种提醒机制，要解决的都是同一件事：别让人靠记性。"
+        },
+        {
+          "type": "h2",
+          "content": "iPhone 版长什么样"
+        },
+        {
+          "type": "p",
+          "content": "打开是周历、待办、生日、纪念日四块，和另外两端一样。改的是细节：日期时间换成系统滚轮——手机上点「日期」再弹一个网页里的日历控件，手感永远不对；设置页把安卓专属的整组开关藏掉，浮窗、壁纸卡片、精准闹钟、桌面组件在 iOS 上都不存在，留着就是点不动的死开关。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar-v3/ios-home.jpg",
+          "alt": "iPhone 首页：待办 4 项、逾期 2 项，已逾期与接下来分组",
+          "caption": "待办、逾期、接下来分三组；逾期项是朱砂色，一眼能看出今天欠了什么",
+          "portrait": true
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar-v3/ios-picker.jpg",
+          "alt": "iPhone 底部弹出的日期滚轮，深海军蓝底，薄荷绿「完成」按钮",
+          "caption": "点「日期」弹出系统滚轮，配色和界面同一套",
+          "portrait": true
+        },
+        {
+          "type": "p",
+          "content": "数据放在沙盒的 `Documents/data/data.json`，开了「文件」App 共享，可以直接拷走，也能在设置里导出、导入 JSON。没账号，没云同步，这一点三端一致。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar-v3/android-day.jpg",
+          "alt": "Android 首页：同一套界面，下面是待办和生日表单",
+          "caption": "Android 上同一份界面，接的是系统小组件和精确闹钟",
+          "portrait": true
+        },
+        {
+          "type": "h2",
+          "content": "三个坑，值得写下来"
+        },
+        {
+          "type": "h3",
+          "content": "一、只用 AppDelegate 建窗口，iOS 26 直接崩"
+        },
+        {
+          "type": "p",
+          "content": "第一版在模拟器里启动就 `EXC_BREAKPOINT`，日志只有一句 `UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption`。iOS 13 起必须有 scene，`@main` 里手动 `UIWindow` 的老写法在新系统上等于自杀。补一个实体的 `Info.plist`（`UIApplicationSceneManifest` + `SceneDelegate`），再把 `GENERATE_INFOPLIST_FILE` 关掉，才正常起来。"
+        },
+        {
+          "type": "h3",
+          "content": "二、pbxproj 是手写的"
+        },
+        {
+          "type": "p",
+          "content": "这台机器上不开 Xcode 图形界面，`project.pbxproj` 是照模板一个 object 一个 object 敲出来的：objectVersion 56，固定 24 位十六进制 ID，files / groups / buildPhases 三处都要对得上。ID 错一处，Xcode 就静默当这个文件不存在。写完 `xcodebuild -list` 能认出 scheme，才算过关。"
+        },
+        {
+          "type": "h3",
+          "content": "三、每张截图都被通知弹窗挡住"
+        },
+        {
+          "type": "p",
+          "content": "模拟器第一次启动会弹通知授权，抓图十次有十次是半张弹窗。最后给 app 加了一个 `CAIYU_SKIP_PERMISSION=1` 环境变量，调试时跳过 `requestPermission()`。另外弹窗会残留在 springboard 上，得 `simctl shutdown` 再 `boot` 才真正清干净。"
+        },
+        {
+          "type": "h2",
+          "content": "提醒：从「轮询」改成「排队」"
+        },
+        {
+          "type": "p",
+          "content": "Android 有精确闹钟，Mac 有常驻进程，iOS 两样都没有。所以这一端把提醒预排进系统队列：每次数据变化，先撤掉旧的，再把未来 45 天所有该响的时刻重排一遍；每天的逾期汇总做成一条固定 identifier 的重复通知，重排时不会堆出第二条。"
+        },
+        {
+          "type": "p",
+          "content": "点通知进来会高亮对应那条，和另外两端一样。代价是排程有上限——系统对单个应用待处理的通知数量有限制，所以 45 天以外的不提前排，等下一次数据变化再说。"
+        },
+        {
+          "type": "h2",
+          "content": "文档也一起双语"
+        },
+        {
+          "type": "p",
+          "content": "这次三个包，README、Release 说明、仓库描述、topics 都是中英双语；补的时候顺手把 `docs/CHANGELOG.md` 里 2.5 到 1.0 七个历史版本也各补了一段英文，`BUILD.md`、两个 issue 模板、四个构建脚本的注释一起改了。"
+        },
+        {
+          "type": "p",
+          "content": "理由很实际：这个仓库能被搜到的地方，一半是英文关键词。别人点进来第一屏如果只有中文，多半就走了。"
+        },
+        {
+          "type": "h2",
+          "content": "下载"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "平台",
+              "安装包",
+              "系统要求",
+              "说明"
+            ],
+            [
+              "macOS",
+              "[DMG](https://github.com/cykx-ok/calendar_helper/releases/download/v3.0/calendar-helper-macos-v3.0.dmg)",
+              "macOS 14+，Apple Silicon",
+              "拖进「应用程序」，首次右键打开"
+            ],
+            [
+              "Android",
+              "[APK](https://github.com/cykx-ok/calendar_helper/releases/download/v3.0/calendar-helper-android-v3.0.apk)",
+              "8.0+",
+              "覆盖安装，数据不丢"
+            ],
+            [
+              "iPhone",
+              "[IPA](https://github.com/cykx-ok/calendar_helper/releases/download/v3.0/calendar-helper-ios-v3.0.ipa)",
+              "iOS 17+",
+              "**未签名**，需 AltStore / Sideloadly 自签"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "content": "iPhone 那个包是未签名的：这台机器上 `security find-identity` 是 0 个证书，签不出来。真机安装要么用自己的 Apple ID 重签，要么在 Xcode 里换成自己的 Team 直接跑。"
+        },
+        {
+          "type": "code",
+          "lang": "bash",
+          "content": "# macOS：装到 ~/Applications，并打 DMG\nbash macos-src/standalone/build.sh\nbash macos-src/make-dmg.sh\n\n# Android\nbash android/build.sh\n\n# iOS：先看模拟器，再出未签名 IPA\nbash ios/build.sh --sim\nbash ios/build.sh"
+        },
+        {
+          "type": "h2",
+          "content": "下一步"
+        },
+        {
+          "type": "ul",
+          "content": "三端各写了一遍提醒引擎，逻辑已经开始漂；想收成一份规则描述，三端各留一层薄适配。"
+        },
+        {
+          "type": "ul",
+          "content": "接系统日历（EventKit / CalendarContract）双向同步——现在导出的还只是自己的 JSON。"
+        },
+        {
+          "type": "ul",
+          "content": "iOS 的主屏组件得等一张开发者证书：WidgetKit 要 App Group 和签名能力，没证书连注册都不给。"
+        },
+        {
+          "type": "p",
+          "content": "仓库在 [cykx-ok/calendar_helper](https://github.com/cykx-ok/calendar_helper)，更新记录在 [docs/CHANGELOG.md](https://github.com/cykx-ok/calendar_helper/blob/main/docs/CHANGELOG.md)。上一篇写的是卡片怎么钉到桌面（[v2.5 那篇](/posts/5/)），这一篇写它怎么从桌面走进了手机。"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "date": "2026-12-14",
+      "title": "菜鱼小助手：把每一次敲击，喂给菜单栏里的一条鱼",
+      "tags": [
+        "开源项目",
+        "macOS",
+        "SwiftUI"
+      ],
+      "draft": false,
+      "color": "#2e9c86",
+      "series": "s3",
+      "seriesOrder": 7,
+      "pinned": false,
+      "blocks": [
+        {
+          "id": "b17972546406540",
+          "type": "p",
+          "content": "菜单栏里的工具越来越多：电池、剪贴板、桌面卡片、风扇、温度。它们都很有用，但都是「你问它才回答」。我想加一个不打扰的反馈：不用点开什么报表，只要知道今天也在认真敲键盘，就有一条小鱼慢慢长大。于是有了菜鱼小助手，以及它最新的第六页——键盘鱼塘。"
+        },
+        {
+          "id": "b17972546406541",
+          "type": "image",
+          "src": "assets/uploads/caiyu-demo.gif",
+          "alt": "菜鱼小助手演示：鱼塘、热力图、成就、图鉴、报告轮播，中途从日间切到深海主题"
+        },
+        {
+          "id": "b17972546406542",
+          "type": "p",
+          "content": "这篇文章里的 GIF 都用模拟数据录制，不涉及真实输入。源码和安装包在 [cykx-ok/caiyu-mac](https://github.com/cykx-ok/caiyu-mac)，也可以直接[下载 v0.2.0](https://github.com/cykx-ok/caiyu-mac/releases/latest)。"
+        },
+        {
+          "id": "b17972546406543",
+          "type": "h2",
+          "content": "先是一只工具箱，再是一条鱼"
+        },
+        {
+          "id": "b17972546406544",
+          "type": "p",
+          "content": "应用是原生 SwiftUI 写的菜单栏工具，没有 Dock 图标，点菜单栏上的剪贴板图标打开面板。前五个页面解决的是日常小事：电池在充还是在放、刚复制的那段文字去哪了、桌面上的资源卡片、风扇转速和传感器温度。"
+        },
+        {
+          "id": "b17972546406545",
+          "type": "table",
+          "rows": [
+            [
+              "页面",
+              "回答的问题",
+              "默认状态"
+            ],
+            [
+              "电池",
+              "现在充电还是放电，健康度还剩多少",
+              "开"
+            ],
+            [
+              "剪贴板",
+              "最近复制的 50 条文本，可搜索、置顶、回填",
+              "记录开启"
+            ],
+            [
+              "桌面",
+              "CPU、内存、磁盘、网络的一张小卡片",
+              "卡片开启"
+            ],
+            [
+              "风扇",
+              "当前转速；手动调速是实验功能",
+              "系统自动"
+            ],
+            [
+              "温度",
+              "CPU、电池、GPU、闪存现在多少度",
+              "开"
+            ],
+            [
+              "鱼塘",
+              "我今天是怎么敲键盘的",
+              "授权一次后自动续上"
+            ]
+          ]
+        },
+        {
+          "id": "b17972546406546",
+          "type": "p",
+          "content": "这一版把「每次都要先开一遍」的步骤去掉了：剪贴板记录和桌面鱼缸默认开启，键盘统计授权一次后，之后启动自动续上。「置顶」仍然默认关，因为它会挡住别的窗口，应该由你决定。"
+        },
+        {
+          "id": "b17972546406547",
+          "type": "h2",
+          "content": "鱼塘：等级不是目的，是回头看的刻度"
+        },
+        {
+          "id": "b17972546406548",
+          "type": "p",
+          "content": "每按一次键，喂一粒鱼粮；按住不放只算一次。累计 100、500、2,000、5,000、15,000、50,000、100,000、300,000、1,000,000 次分别进化，从泡泡鱼苗一路长到百万星海鲸。休息不会掉级，经验也不会清零。"
+        },
+        {
+          "id": "b17972546406549",
+          "type": "image",
+          "src": "assets/uploads/caiyu-pond.gif",
+          "alt": "鱼塘场景：小鱼随等级长大，水草、珊瑚、海星和常用键小鱼一起游动"
+        },
+        {
+          "id": "b179725464065410",
+          "type": "p",
+          "content": "场景跟着等级长：Lv.3 起有水草，Lv.4 有珊瑚，Lv.5 有气泡，Lv.6 有海星，Lv.7 有月亮，Lv.8 有星海。最常用的三个键会变成跟游的小鱼，所以你的鱼塘和别人的不会长得一样。等级下面是更朴素的几行字：今天敲了多少次、连续几天、最忙是几点。"
+        },
+        {
+          "id": "b179725464065411",
+          "type": "h2",
+          "content": "热力图：让习惯有形状"
+        },
+        {
+          "id": "b179725464065412",
+          "type": "p",
+          "content": "按键排行只能说明「哪个键最多」，热力图能说明「手到底放在哪」。整块键盘按次数点亮，最热的键换成杏色，按得越少越接近底色。"
+        },
+        {
+          "id": "b179725464065413",
+          "type": "image",
+          "src": "assets/uploads/caiyu-heatmap.gif",
+          "alt": "键盘热力图：按次数点亮，下方给出覆盖、左右手和前五名键位"
+        },
+        {
+          "id": "b179725464065414",
+          "type": "p",
+          "content": "外接 Windows 键盘的人也可以看：右上角切换 Mac / Windows 布局，底行在 `fn ⌃ ⌥ ⌘` 和 `Ctrl Win Alt` 之间变化，统计和报告里的键名跟着改。"
+        },
+        {
+          "id": "b179725464065415",
+          "type": "image",
+          "src": "assets/uploads/caiyu-heatmap-mac.png",
+          "alt": "Mac 键盘布局的热力图"
+        },
+        {
+          "id": "b179725464065416",
+          "type": "image",
+          "src": "assets/uploads/caiyu-heatmap-windows.png",
+          "alt": "Windows 键盘布局的热力图"
+        },
+        {
+          "id": "b179725464065417",
+          "type": "p",
+          "content": "热力图下面还放着覆盖键位数、左手 / 右手 / 共用比例、偏爱的行排和前五名键位。这里有一个诚实的限制：macOS 给左右 Command 的是同一个键位码，所以图上没法区分左右，界面里写明了。"
+        },
+        {
+          "id": "b179725464065418",
+          "type": "h2",
+          "content": "成就和图鉴：给长期记录一个理由"
+        },
+        {
+          "id": "b179725464065419",
+          "type": "p",
+          "content": "如果只有等级，记录很快就会变成一条无聊的进度条。所以加了 17 项成就和 14 种鱼：万次敲击、快捷键大师、深夜码农、七日连击、左右开弓；空格多了会引来空格鳐，0–5 点还在敲会引来夜光水母，连续七天有敲击会引来连击海豚。"
+        },
+        {
+          "id": "b179725464065420",
+          "type": "image",
+          "src": "assets/uploads/caiyu-collection.gif",
+          "alt": "成就列表和鱼种图鉴：按累计记录解锁，未解锁的显示条件和进度"
+        },
+        {
+          "id": "b179725464065421",
+          "type": "p",
+          "content": "它们都按累计记录解锁，不随七天窗口清零。没解锁的鱼只显示轮廓，点卡片能看到条件和当前进度——这比直接送一条鱼更有意思。"
+        },
+        {
+          "id": "b179725464065422",
+          "type": "h2",
+          "content": "每周一次结算：不只是敲得多"
+        },
+        {
+          "id": "b179725464065423",
+          "type": "p",
+          "content": "「报告」页是这次最花心思的地方。它不问你敲得多不多，而是回答「你是怎么敲的」：文字创作者、快捷键达人、精雕细琢型、导航探索者、数字猎手、均衡全能型。判断依据是字母、空格、回车、组合键、删除、方向键和数字键各占多少。"
+        },
+        {
+          "id": "b179725464065424",
+          "type": "image",
+          "src": "assets/uploads/caiyu-report.gif",
+          "alt": "键盘习惯报告：今日结算、习惯画像、作息与左右手偏好、敲击构成"
+        },
+        {
+          "id": "b179725464065425",
+          "type": "p",
+          "content": "报告里还有今日结算（和昨天比）、近七天汇总、连续打卡、作息类型、左右手与行排偏好、键位覆盖率和修正率。最后可以导出一张周报图片，保存到桌面或直接分享。"
+        },
+        {
+          "id": "b179725464065426",
+          "type": "image",
+          "src": "assets/uploads/caiyu-report-poster.png",
+          "alt": "可分享的键盘周报图片"
+        },
+        {
+          "id": "b179725464065427",
+          "type": "p",
+          "content": "这张图片只含汇总数字，不含任何输入内容，所以可以放心发给别人。"
+        },
+        {
+          "id": "b179725464065428",
+          "type": "h2",
+          "content": "桌面鱼缸：不看面板的时候也在"
+        },
+        {
+          "id": "b179725464065429",
+          "type": "p",
+          "content": "小鱼不应该只在弹窗里活着。打开「桌面鱼缸」，会有一个独立的小面板贴在桌面上，鱼在里面慢慢游，水草轻轻摆。可以拖到任意位置，下次启动还在那里；跟随日间 / 深海主题，系统开启「减少动态效果」时会静下来。"
+        },
+        {
+          "id": "b179725464065430",
+          "type": "image",
+          "src": "assets/uploads/caiyu-aquarium.gif",
+          "alt": "桌面鱼缸：独立浮动面板，小鱼、水草和气泡在桌面上游动"
+        },
+        {
+          "id": "b179725464065431",
+          "type": "p",
+          "content": "它默认不置顶，免得挡住工作窗口；需要一直看到时，再打开「置于其他窗口上方」。"
+        },
+        {
+          "id": "b179725464065432",
+          "type": "h2",
+          "content": "工程上怎么落地"
+        },
+        {
+          "id": "b179725464065433",
+          "type": "p",
+          "content": "整个项目没有第三方依赖，数据也不出本机。做这类工具，边界比功能更重要："
+        },
+        {
+          "id": "b179725464065434",
+          "type": "ul",
+          "content": "剪贴板只记录新复制的文本，最多 50 条，只存内存，退出即清；密码管理器标记和敏感类型跳过。"
+        },
+        {
+          "id": "b179725464065435",
+          "type": "ul",
+          "content": "鱼塘只记录键位次数、每小时总数、累计经验、活跃天数和解锁日期；不记字符、输入顺序、逐次时间戳和应用名称。"
+        },
+        {
+          "id": "b179725464065436",
+          "type": "ul",
+          "content": "每日明细保留 7 个自然日，累计计数留在本机偏好设置；系统安全输入（比如密码框）期间自动跳过。"
+        },
+        {
+          "id": "b179725464065437",
+          "type": "ul",
+          "content": "风扇和温度只读传感器；手动风扇需要管理员权限，随时可以恢复系统自动。"
+        },
+        {
+          "id": "b179725464065438",
+          "type": "p",
+          "content": "构建和自检也保持简单："
+        },
+        {
+          "id": "b179725464065439",
+          "type": "code",
+          "lang": "bash",
+          "content": "bash build.sh\nopen build/菜鱼小助手.app\n./build/菜鱼小助手.app/Contents/MacOS/Caiyu --check"
+        },
+        {
+          "id": "b179725464065440",
+          "type": "p",
+          "content": "`--check` 会跑数据模型断言，并用模拟数据渲染日间、深海两套截图，包括 Mac 和 Windows 两种键盘布局。文章的 GIF 则用 `--demo` 录屏：它把模拟数据放进一个固定位置的独立窗口，自动轮播五个子视图，再用 `tools/makegif.swift` 抽帧、裁剪、写成 GIF。这样演示既好看，也不用拿真实输入冒险。"
+        },
+        {
+          "id": "b179725464065441",
+          "type": "h2",
+          "content": "我放弃了什么"
+        },
+        {
+          "id": "b179725464065442",
+          "type": "p",
+          "content": "没有做云端排行，没有做「专注时长」这种容易误判的指标，也没有为了热闹记录每一次输入的内容。键盘统计一旦需要解释「为什么它知道这些」，就已经做错了。"
+        },
+        {
+          "id": "b179725464065443",
+          "type": "p",
+          "content": "左右 Command 不区分，是因为系统不给；风扇手动调速标成实验功能，是因为它需要管理员权限，也应该随时可以退回系统自动。工具可以小，但不能含糊。"
+        },
+        {
+          "id": "b179725464065444",
+          "type": "p",
+          "content": "如果你也想在菜单栏养一条鱼，源码、双语 README 和安装包都在 [cykx-ok/caiyu-mac](https://github.com/cykx-ok/caiyu-mac)。macOS 13+ 可以直接[下载 v0.2.0](https://github.com/cykx-ok/caiyu-mac/releases/latest)，拖进 Applications 就能用。"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "date": "2026-12-14",
+      "tags": [
+        "开源项目",
+        "macOS",
+        "iOS",
+        "Android"
+      ],
+      "draft": false,
+      "color": "#5b5bd6",
+      "series": "s3",
+      "seriesOrder": 8,
+      "pinned": false,
+      "title": "一份页面，三个外壳：菜鱼面试小助手 1.3.1",
+      "blocks": [
+        {
+          "type": "p",
+          "content": "上一篇写这个看板的时候，它只在 Mac 上：一个 Swift 窗口套着 `index.html`，表格、抽屉、连线都在页面里。那篇的结尾我说「下一步是手机」。1.3 就是把这句话做完——但做法不是重写一遍界面，而是同一个页面换三个外壳装进去；1.3.1 又补掉了窄屏里露出来的一个小毛病。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview-v13/hero.jpg",
+          "alt": "三端并排：Android、macOS、iPhone 上同一份看板的极简视图",
+          "caption": "左边 Android、中间 macOS、右边 iPhone：同一份 `index.html`，同一套配色，同一根连线",
+          "wide": true
+        },
+        {
+          "type": "p",
+          "content": "三端发同一个版本号这件事，我原本以为会很重。真做下来发现，重的是打包和签名，界面反而是最省的那块——因为它从头到尾只有一份。"
+        },
+        {
+          "type": "h2",
+          "content": "为什么手机上不重写界面"
+        },
+        {
+          "type": "p",
+          "content": "看板的交互其实很窄：一行就是一场面试，点开抽屉改字段，同一家公司的连续面试用虚线箭头串起来，挂了的行划一道横杠。把它重写成 SwiftUI 和 Compose，等于把状态机、配色、导出格式各维护两遍，而我只有一个人。"
+        },
+        {
+          "type": "p",
+          "content": "代价也得说清楚：WebView 里的滚动没有原生那种跟手感，长列表在 iPhone 上会略「钝」。所以我没直接把宽屏页面塞进手机，而是先在 780px 以下把表格重排了一遍，再交给壳。"
+        },
+        {
+          "type": "h2",
+          "content": "窄屏不是缩小的宽屏"
+        },
+        {
+          "type": "p",
+          "content": "780px 以下是一串具体的数字改动：左侧栏从 76px 收到 52px，只留图标；页面 padding 收到 12px；搜索框换行独占一行并排到最后；表格给一个 `min-width: 660px`，外层容器开横向滚动；单元格不换行；抽屉宽度改成 `min(360px, 92vw)`，不然在 iPhone 上会超出屏幕。"
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "content": "@media (max-width:780px){\n  :root{ --side:52px; --gutter:12px }\n  .page{ padding:12px }\n  h1{ font-size:21px }\n  .actions{ flex-wrap:wrap }\n  #search{ flex:1 1 100%; order:9 }\n  #boardWrap{ overflow-x:auto }\n  #tMain{ min-width:660px }\n  #tMain.minimal{ min-width:520px }\n  th,td{ white-space:nowrap }\n  .drawer{ width:min(360px,92vw) }\n}"
+        },
+        {
+          "type": "p",
+          "content": "还有一行是给首次打开的人准备的：本地没有存储、且窗口窄于 820px 时，默认切到「极简」视图。否则一进手机就是一张要横向拖着看的表，看不出重点。"
+        },
+        {
+          "type": "h2",
+          "content": "三个外壳，三种脾气"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview-v13/shell.jpg",
+          "alt": "架构示意：一份 index.html 分出 macOS、iOS、Android 三个外壳",
+          "caption": "内容源只有一份，外壳各写各的：包体 1.2 MB、2.2 MB、105 KB",
+          "wide": true
+        },
+        {
+          "type": "h3",
+          "content": "macOS：Swift 窗口 + WKWebView"
+        },
+        {
+          "type": "p",
+          "content": "菜单栏、快捷键、导出 JSON 这些留在原生层，页面完全不知道自己在 Mac 里。这部分 1.2 的时候就是这样，1.3 只改了版本号和打包脚本——DMG 的输出名换成 ASCII 的 `CaiyuInterview-1.3.1.dmg`，否则在 Release 页上中文前缀会被截掉。"
+        },
+        {
+          "type": "h3",
+          "content": "iOS：被 UIScene 强制改了命"
+        },
+        {
+          "type": "p",
+          "content": "第一次跑模拟器，点开图标直接回桌面。原因不是代码崩了，是 iOS 26 SDK 起只认 UIScene 生命周期——只写 `AppDelegate` 里建窗口，日志只会给你一句 `UIScene life cycle is required`。"
+        },
+        {
+          "type": "p",
+          "content": "改法是手写 `Info.plist` 里的 `UIApplicationSceneManifest`，把 `UISceneDelegateClassName` 指到自己的 `SceneDelegate`，窗口从 scene 里拿。顺手把约束从 `view` 换成 `view.safeAreaLayoutGuide`，标题才不会被灵动岛压住。"
+        },
+        {
+          "type": "quote",
+          "content": "这不是「适配新系统」，是启动的前提。写错一行，App 连白屏都给你省了。"
+        },
+        {
+          "type": "p",
+          "content": "另外踩了个不值一提但很浪费时间的坑：想给 WKWebView 开 `allowFileAccessFromFileURLs`，用 KVC 塞私有键，结果是启动即崩。本地 HTML 用 `loadFileURL(_:allowingReadAccessTo:)` 就够了，不需要那些键。"
+        },
+        {
+          "type": "h3",
+          "content": "Android：一个 Activity 的 WebView"
+        },
+        {
+          "type": "p",
+          "content": "安卓这侧最简单：一个 `MainActivity`，`domStorageEnabled = true` 让页面走 `localStorage` 分支（桌面版写原生文件，手机版写网页存储，页面自己判断走哪条）。状态栏做成透明、`setDecorFitsSystemWindows(false)` 之后必须自己 `setPadding(0, bars.top, 0, bars.bottom)`，否则标题会被状态栏压住——这一点改了三轮才顺眼。"
+        },
+        {
+          "type": "h2",
+          "content": "没有 Gradle 的 Android 包"
+        },
+        {
+          "type": "p",
+          "content": "这台机器上没有 Android Studio 的工程模板，一开始也没有 Java。与其装一套工具链，不如直接调 SDK 里的命令行：`aapt2` 编资源、`javac` 编一个类、`d8` 出 dex、塞进 zip、`zipalign` 对齐、`apksigner` 签名。六步，跑完 105 KB。"
+        },
+        {
+          "type": "code",
+          "lang": "bash",
+          "content": "# 资源 → 编译后的 flat 文件\naapt2 compile --dir res -o build/res.zip\naapt2 link -o build/base.apk -I $SDK/android.jar \\\n  --manifest AndroidManifest.xml -A assets build/res.zip\n\n# 代码 → dex\njavac -source 17 -target 17 -classpath $SDK/android.jar \\\n  -d build/classes java/com/kasa/caiyu/MainActivity.java\nd8 --lib $SDK/android.jar --output build/dex build/classes/**/*.class\n\n# 合包、对齐、签名\nzip -j build/base.apk build/dex/classes.dex\nzipalign -f 4 build/base.apk build/aligned.apk\napksigner sign --ks caiyu.jks --ks-pass pass:*** \\\n  --out CaiyuInterview-1.3.1.apk build/aligned.apk"
+        },
+        {
+          "type": "p",
+          "content": "签名用的是自签 keystore（`CN=Caiyu Interview`），因为不上架任何商店——签名在这里只解决一件事：让系统允许安装。所以这个 APK 的 SHA-256 指纹以后不会变，除非我换证书。"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "平台",
+              "安装包",
+              "体积",
+              "系统要求"
+            ],
+            [
+              "macOS",
+              "CaiyuInterview-1.3.1.dmg",
+              "1.2 MB",
+              "macOS 13+"
+            ],
+            [
+              "Android",
+              "CaiyuInterview-1.3.1.apk",
+              "105 KB",
+              "Android 7.0+"
+            ],
+            [
+              "iOS",
+              "CaiyuInterview-1.3.1-unsigned.ipa",
+              "2.2 MB",
+              "iOS 15+，需自行签名"
+            ]
+          ]
+        },
+        {
+          "type": "h2",
+          "content": "两个不肯丢的细节"
+        },
+        {
+          "type": "p",
+          "content": "这个看板有两个东西是我自己的用法养出来的，迭代多少版都得留着：一个是**同类箭头**——同一家公司连着面几轮，用一条虚线箭头从上一条串到下一条；另一个是**挂了的横杠**——没过的行，整行划掉。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview-v13/mac.jpg",
+          "alt": "macOS 1.3 看板：同类虚线箭头与挂了行的删除线",
+          "caption": "箭头串着同一家公司的连续面试；挂了的行划横杠——但横杠必须在结果胶囊前停住",
+          "wide": true
+        },
+        {
+          "type": "p",
+          "content": "1.2 的横杠是 `.dead td::after` 绝对定位，贯穿每个单元格——结果把「挂了」的胶囊、行尾的「⋯」菜单一起划掉了，看着像整行作废。1.3 只补了一行：`.dead td.c-status::after{ display:none }`，让线在状态列前收住，胶囊和菜单保持干净。"
+        },
+        {
+          "type": "h2",
+          "content": "顺手把设置补全"
+        },
+        {
+          "type": "p",
+          "content": "这一版把原来散在菜单里的东西收进一个面板：日夜主题、三种视图密度（极简 / 总览 / 明细）、字段显隐、连线编辑、导入导出 JSON、删除确认。设置存在数据里，Mac 和手机共用同一套键名，换端不会突然变回默认。"
+        },
+        {
+          "type": "h3",
+          "content": "1.3.1：图标栏里那条鱼压住了标题"
+        },
+        {
+          "type": "p",
+          "content": "1.3 打完包，我按惯例在 iPhone 上截一张图准备更新 README，才发现问题：52px 宽的图标栏顶部还留着桌面版的品牌位，那条鱼的 SVG 有 `overflow:visible`、宽 46px，横向溢出了四五个像素，正好压在「全部面试」的「全」字左上角。"
+        },
+        {
+          "type": "p",
+          "content": "在 1200px 的窗口里这个品牌位是相称的；收成 52px 之后，它既放不下一整条鱼，也没有任何信息量。所以 1.3.1 就一行：`@media (max-width:780px){ .brand{ display:none } }` —— 图标栏从第一项导航开始，标题左边终于干净了。"
+        },
+        {
+          "type": "p",
+          "content": "顺手把这条改动同步进了三端：DMG、APK、IPA 全部重打，版本号 1.3.1（Android versionCode 14，iOS build 14）。这也是我不想给手机端单独写一套 UI 的原因之一——这种一行的修，在三个端只要改一次。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview-v13/phones.jpg",
+          "alt": "Android 与 iPhone 上的 1.3.1：图标栏收到 52px，标题从图标栏右侧开始",
+          "caption": "1.3.1 修完之后的两端：图标栏只留图标，标题不再被品牌位挤压；表格横向可滑，右侧列拖一下就到",
+          "wide": true
+        },
+        {
+          "type": "p",
+          "content": "左上角那条鱼是 1.3 换掉的图标——上一版是一个蓝底白色的日历方块，放在 Dock 里和系统自带应用撞脸，认不出来。换成深海配色的小鱼之后，至少一眼能找着。"
+        },
+        {
+          "type": "h2",
+          "content": "数据在本机，不在云上"
+        },
+        {
+          "type": "p",
+          "content": "Mac 版把 JSON 写到 `~/Library/Application Support/面试记录小助手/data.json`，手机版走 WebView 的 `localStorage`。没有账号、没有同步、没有后端——换设备就靠导出一份 JSON 再导入。这也是我不做「登录」的原因：面试记录这种东西，放在自己电脑上比放在谁的服务器上都合适。"
+        },
+        {
+          "type": "h2",
+          "content": "下载"
+        },
+        {
+          "type": "ul",
+          "content": "**macOS**：[CaiyuInterview-1.3.1.dmg](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.3.1/CaiyuInterview-1.3.1.dmg) — 拖进「应用程序」，首次右键打开（未公证）。"
+        },
+        {
+          "type": "ul",
+          "content": "**Android**：[CaiyuInterview-1.3.1.apk](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.3.1/CaiyuInterview-1.3.1.apk) — 允许「安装未知来源应用」即可，105 KB。"
+        },
+        {
+          "type": "ul",
+          "content": "**iOS**：[CaiyuInterview-1.3.1-unsigned.ipa](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.3.1/CaiyuInterview-1.3.1-unsigned.ipa) — 未签名，得用你自己的 Apple ID 重签（Sideloadly / Xcode 都行）。"
+        },
+        {
+          "type": "p",
+          "content": "iPhone 那个包是未签名的：这台机器上 `security find-identity` 是 0 个证书，签不出来。真机安装要么用自己的 Apple ID 重签，要么在 Xcode 里换成自己的 Team 直接跑。这一条和日历小助手那篇里的说明是同一件事，短期内也不会变。"
+        },
+        {
+          "type": "h2",
+          "content": "下一步"
+        },
+        {
+          "type": "ul",
+          "content": "手机端补上「面试前一小时提醒」。桌面版已经有通知，手机端还缺一层系统权限流程。"
+        },
+        {
+          "type": "ul",
+          "content": "把三端的壳收成一个共用工程——现在三份 `index.html` 是手动同步的，改一次要记得 copy 三遍，迟早会漂。"
+        },
+        {
+          "type": "ul",
+          "content": "iOS 的主屏组件、Android 的桌面小组件：都想要，但都得先解决签名与 App Group。"
+        },
+        {
+          "type": "p",
+          "content": "仓库在 [cykx-ok/interview-board-mac](https://github.com/cykx-ok/interview-board-mac)，这一版的 Release 在 [v1.3.1](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.3.1)。上一篇写的是这张看板怎么长出来的（[面了 22 场之后](/posts/6/)），这一篇写它怎么从 Mac 爬到了两台手机上。"
+        }
+      ],
+      "updatedAt": "2026-12-14T21:20:00+08:00",
+      "cover": "/assets/posts/interview-v13/hero.jpg"
+    },
+    {
+      "id": 12,
+      "date": "2026-12-14",
+      "tags": [
+        "开源项目",
+        "Flutter",
+        "三端"
+      ],
+      "draft": false,
+      "color": "#1f6f8b",
+      "series": "s3",
+      "seriesOrder": 4,
+      "pinned": false,
+      "title": "三个外壳，一套引擎：照片助手为什么三端都自己写",
+      "updatedAt": "2026-12-14T23:10:00+08:00",
+      "cover": "/assets/posts/photo/grid.jpg",
+      "blocks": [
+        {
+          "type": "p",
+          "content": "界面只有一份（Flutter），但读相册这件事，三个系统给的答案完全不一样。所以三端各写各的壳，共用同一个索引格式。"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "能力",
+              "macOS",
+              "Android",
+              "iOS"
+            ],
+            [
+              "读相册",
+              "C++ + ImageIO",
+              "MediaStore + Kotlin",
+              "PhotoKit"
+            ],
+            [
+              "人脸",
+              "YuNet + ArcFace（ONNX Runtime）",
+              "ML Kit 检测 + 同参数聚类",
+              "Vision"
+            ],
+            [
+              "文字",
+              "离线 OCR，中英混排",
+              "ML Kit OCR",
+              "Vision 文本识别"
+            ],
+            [
+              "实况",
+              "HEIC + MOV 解析",
+              "动态照片封装",
+              "Live Photo 资源对"
+            ]
+          ]
+        },
+        {
+          "type": "carousel",
+          "items": [
+            {
+              "src": "/assets/posts/photo/deep-sea.jpg",
+              "alt": "桌面端深潜主题首屏",
+              "caption": "**macOS**：C++ 读文件比走框架快一截，全量建库才跑得动。"
+            },
+            {
+              "src": "/assets/posts/photo/daylight.jpg",
+              "alt": "桌面端日光主题",
+              "caption": "**同一份界面**：换主题不动布局，人物页也一样。"
+            },
+            {
+              "src": "/assets/posts/photo/mobile.gif",
+              "alt": "手机端深色与浅色界面",
+              "caption": "**Android / iOS**：列表交给系统控件，滑动才跟手。"
+            },
+            {
+              "src": "/assets/posts/photo/grid.jpg",
+              "alt": "网格视图",
+              "caption": "**索引格式一致**：三端存同一套 SQLite 结构，迁移不重扫。"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "content": "装哪个"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "平台",
+              "文件",
+              "体积",
+              "要求"
+            ],
+            [
+              "macOS",
+              "dmg（备用 zip）",
+              "182 / 178 MB",
+              "macOS 13+，Apple Silicon"
+            ],
+            [
+              "Android",
+              "arm64-v8a / armeabi-v7a / x86_64",
+              "215 / 204 / 220 MB",
+              "Android 8.0+，不确定选 arm64"
+            ],
+            [
+              "iOS",
+              "未签名 ipa",
+              "7.8 MB",
+              "iOS 15+，自行签名"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "content": "为什么安卓要分三个包：人脸和 OCR 的模型是原生库，打进一个包里接近 640 MB。拆开之后每个包只带自己架构的 so，体积砍到五分之一。"
+        },
+        {
+          "type": "p",
+          "content": "下载与源码：[cykx-ok/photo-index](https://github.com/cykx-ok/photo-index)。"
+        }
+      ]
     }
   ],
   "checkins": [

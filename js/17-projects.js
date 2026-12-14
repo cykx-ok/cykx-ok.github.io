@@ -41,7 +41,22 @@ function followProject(event) {
 }
 
 function projectIntro(project) {
+  if (project.intro && project.intro.tagline) return escText(project.intro.tagline);
   return escText(project.description.split(/ [·|] [A-Za-z]/)[0] || project.repo);
+}
+
+function projectIntroBody(project) {
+  var intro = project.intro;
+  if (!intro) return '';
+  var bullets = (intro.bullets || []).map(function (item) {
+    return '<li><strong>' + escText(item.head) + '</strong>' + (item.head && item.body ? '：' : '') +
+      escText(item.body) + '</li>';
+  }).join('');
+  var chips = (intro.chips || []).map(function (chip) { return '<span>' + escText(chip) + '</span>'; }).join('');
+  return '<p class="intro-lead">' + escText(intro.tagline) + '</p>' +
+    '<ul class="intro-list">' + bullets + '</ul>' +
+    (intro.note ? '<p class="intro-note">' + escText(intro.note) + '</p>' : '') +
+    (chips ? '<div class="intro-chips">' + chips + '</div>' : '');
 }
 
 function projectVersion(project) {
@@ -117,7 +132,7 @@ function projectDetail(project) {
   return '<button class="back" onclick="goNav(\'projects\')">← 全部项目</button>' +
     '<div class="project-detail"><div><h1 class="page-title">' + escText(project.name) + '</h1>' +
     '<small>' + escText(projectPlatforms[project.repo]) + ' · 仓库更新于 ' + project.updatedAt.slice(0, 10) + '</small>' +
-    '<p>' + projectIntro(project) + '</p>' + projectStats(project) +
+    (project.intro ? projectIntroBody(project) : '<p>' + projectIntro(project) + '</p>') + projectStats(project) +
     '<div class="profile-links"><a href="' + esc(project.url) + '">GitHub 源码 ↗</a>' +
     '</div></div><button class="project-zoom" onclick="openLightbox(this.firstElementChild.src)">' +
     '<img src="' + esc(project.cover) + '" alt="放大查看' + esc(project.name) + '截图" /></button></div>' +
