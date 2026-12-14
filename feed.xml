@@ -7,39 +7,11 @@
     <description>技术笔记与生活碎片</description>
     <language>zh-CN</language>
     <item>
-      <title>提醒、生日、组件：一张桌面卡装下所有特殊日子</title>
-      <link>https://cykx-ok.github.io/posts/14/</link>
-      <guid isPermaLink="true">https://cykx-ok.github.io/posts/14/</guid>
-      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-      <description>菜单栏里一眼看到今天，桌面上留一张卡，生日和纪念日按「还有几天」排好。这是 3.1 的样子。</description>
-    </item>
-    <item>
-      <title>给农历生日做一张桌面卡片：菜鱼日历小帮手 v2.5</title>
-      <link>https://cykx-ok.github.io/posts/5/</link>
-      <guid isPermaLink="true">https://cykx-ok.github.io/posts/5/</guid>
-      <pubDate>Mon, 14 Dec 2026 12:10:00 GMT</pubDate>
-      <description>我妈的生日按农历过。每年到了那几天，我都得先打开日历翻农历，算还有几天、是不是已经过了。算完这件事就结束了——没有提醒，没有倒计时，全靠记性。</description>
-    </item>
-    <item>
-      <title>同一张脸，认成了二十个人：人脸聚类的模型与阈值</title>
-      <link>https://cykx-ok.github.io/posts/7/</link>
-      <guid isPermaLink="true">https://cykx-ok.github.io/posts/7/</guid>
-      <pubDate>Mon, 14 Dec 2026 15:20:00 GMT</pubDate>
-      <description>手机上找照片，最难的一句话是「孩子三岁那年那张」。文件名没有答案，时间轴也要翻很久——只有脸能接住这个问题。</description>
-    </item>
-    <item>
-      <title>4470 行 HTML，拆成 28 个文件之后</title>
-      <link>https://cykx-ok.github.io/posts/8/</link>
-      <guid isPermaLink="true">https://cykx-ok.github.io/posts/8/</guid>
-      <pubDate>Mon, 14 Dec 2026 13:30:00 GMT</pubDate>
-      <description>这个博客最早只有一个 index.html：4470 行，245 KB。改一行 CSS 要往回滚三分钟找位置，想在手机上改一篇文章更是不可能。</description>
-    </item>
-    <item>
-      <title>三端一起发：菜鱼日历小助手 v3.0</title>
-      <link>https://cykx-ok.github.io/posts/9/</link>
-      <guid isPermaLink="true">https://cykx-ok.github.io/posts/9/</guid>
-      <pubDate>Mon, 14 Dec 2026 12:55:00 GMT</pubDate>
-      <description>上一篇写日历小帮手的时候，版本号还是 2.5，只有 Mac 和 Android 两个安装包。发完那天我自己用了一整天，发现两件小事：卡片终于能选「总在最前 / 总在最后」了，但这个选项只在桌面电脑上有意义；出门之后，这件事就断了——iPhone 上没有这个 app。</description>
+      <title>菜鱼面试小助手：手机端推倒重做，一屏 24 场</title>
+      <link>https://cykx-ok.github.io/posts/11/</link>
+      <guid isPermaLink="true">https://cykx-ok.github.io/posts/11/</guid>
+      <pubDate>Mon, 14 Dec 2026 20:20:00 GMT</pubDate>
+      <description>22 场面试之后，我把结果都记在了同一张表里。1.5 是它现在的样子：一张看板、三种看法、三台设备，手机端推倒重做了一遍，扁平到只剩分隔线。</description>
     </item>
     <item>
       <title>菜鱼小助手：把每一次敲击，喂给菜单栏里的一条鱼</title>
@@ -49,32 +21,32 @@
       <description>菜单栏里的工具越来越多：电池、剪贴板、桌面卡片、风扇、温度。它们都很有用，但都是「你问它才回答」。我想加一个不打扰的反馈：不用点开什么报表，只要知道今天也在认真敲键盘，就有一条小鱼慢慢长大。于是有了菜鱼小助手，以及它最新的第六页——键盘鱼塘。</description>
     </item>
     <item>
-      <title>菜鱼面试小助手：一张看板，三种看法，三个平台</title>
-      <link>https://cykx-ok.github.io/posts/11/</link>
-      <guid isPermaLink="true">https://cykx-ok.github.io/posts/11/</guid>
-      <pubDate>Mon, 14 Dec 2026 13:20:00 GMT</pubDate>
-      <description>22 场面试之后，我把结果都记在了同一张表里。1.3.1 是它现在的样子：一张看板、三种看法、三台设备。</description>
+      <title>三端一起发：菜鱼日历小助手 v3.0</title>
+      <link>https://cykx-ok.github.io/posts/9/</link>
+      <guid isPermaLink="true">https://cykx-ok.github.io/posts/9/</guid>
+      <pubDate>Mon, 14 Dec 2026 12:55:00 GMT</pubDate>
+      <description>上一篇写日历小帮手的时候，版本号还是 2.5，只有 Mac 和 Android 两个安装包。发完那天我自己用了一整天，发现两件小事：卡片终于能选「总在最前 / 总在最后」了，但这个选项只在桌面电脑上有意义；出门之后，这件事就断了——iPhone 上没有这个 app。</description>
     </item>
     <item>
-      <title>三个外壳，一套引擎：照片助手为什么三端都自己写</title>
-      <link>https://cykx-ok.github.io/posts/12/</link>
-      <guid isPermaLink="true">https://cykx-ok.github.io/posts/12/</guid>
-      <pubDate>Mon, 14 Dec 2026 15:20:00 GMT</pubDate>
-      <description>界面只有一份（Flutter），但读相册这件事，三个系统给的答案完全不一样。所以三端各写各的壳，共用同一个索引格式。</description>
+      <title>给农历生日做一张桌面卡片：菜鱼日历小帮手 v2.5</title>
+      <link>https://cykx-ok.github.io/posts/5/</link>
+      <guid isPermaLink="true">https://cykx-ok.github.io/posts/5/</guid>
+      <pubDate>Mon, 14 Dec 2026 12:10:00 GMT</pubDate>
+      <description>我妈的生日按农历过。每年到了那几天，我都得先打开日历翻农历，算还有几天、是不是已经过了。算完这件事就结束了——没有提醒，没有倒计时，全靠记性。</description>
     </item>
     <item>
-      <title>一套界面，三个平台：菜鱼日历小助手为什么三端都自己做</title>
-      <link>https://cykx-ok.github.io/posts/15/</link>
-      <guid isPermaLink="true">https://cykx-ok.github.io/posts/15/</guid>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-      <description>一台 Mac、一部安卓、一台 iPhone，界面长得一样，数据各存各的。三端不是三个 App，是一份界面文件加三个原生外壳。</description>
+      <title>用票根上的几个字，找回去年的照片</title>
+      <link>https://cykx-ok.github.io/posts/7/</link>
+      <guid isPermaLink="true">https://cykx-ok.github.io/posts/7/</guid>
+      <pubDate>Mon, 14 Dec 2026 13:40:00 GMT</pubDate>
+      <description>手机 128G，相册占 90G，系统每天提醒我清理空间。删？每张都舍不得——孩子的照片、旅行的照片、随手拍的票根。</description>
     </item>
     <item>
-      <title>菜鱼日历小助手</title>
-      <link>https://cykx-ok.github.io/posts/13/</link>
-      <guid isPermaLink="true">https://cykx-ok.github.io/posts/13/</guid>
-      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-      <description>macOS 原生菜单栏日历 · Android 桌面小组件 · iPhone 应用</description>
+      <title>4470 行 HTML，拆成 28 个文件之后</title>
+      <link>https://cykx-ok.github.io/posts/8/</link>
+      <guid isPermaLink="true">https://cykx-ok.github.io/posts/8/</guid>
+      <pubDate>Mon, 14 Dec 2026 13:30:00 GMT</pubDate>
+      <description>这个博客最早只有一个 index.html：4470 行，245 KB。改一行 CSS 要往回滚三分钟找位置，想在手机上改一篇文章更是不可能。</description>
     </item>
   </channel>
 </rss>
