@@ -213,13 +213,13 @@ body:not(.articles-only) #plist .pi {
   letter-spacing: .13em;
 }
 .project-pick strong {
-  font-size: 7.65cqi;
-  letter-spacing: -.035em;
-  line-height: 1.07;
+  font-size: 7.2cqi;
+  letter-spacing: .015em;
+  line-height: 1.2;
 }
 .project-pick small {
   color: var(--text3);
-  font-size: 4.65cqi;
+  font-size: clamp(12px, 4cqi, 16px);
   font-weight: 500;
 }
 .project-pick:is(:hover, :focus-visible) {
