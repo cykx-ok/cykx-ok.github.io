@@ -1117,6 +1117,7 @@ body.visitor #ci-form-wrap {
 }
 .car-track {
   display: flex;
+  align-items: flex-start;
   gap: 12px;
   overflow-x: auto;
   overflow-y: hidden;
@@ -1145,8 +1146,15 @@ body.visitor #ci-form-wrap {
 .car-item img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 232px;
+  object-fit: contain;
+  background: var(--bg2);
   cursor: zoom-in;
+}
+@media (min-width: 720px) {
+  .car-item img {
+    height: 340px;
+  }
 }
 .car-item figcaption {
   padding: 9px 13px 11px;
