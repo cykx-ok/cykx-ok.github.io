@@ -7,13 +7,6 @@
     <description>技术笔记与生活碎片</description>
     <language>zh-CN</language>
     <item>
-      <title>一份页面，三个外壳：菜鱼面试小助手 1.3</title>
-      <link>https://cykx-ok.github.io/posts/10/</link>
-      <guid isPermaLink="true">https://cykx-ok.github.io/posts/10/</guid>
-      <pubDate>Mon, 14 Dec 2026 13:20:00 GMT</pubDate>
-      <description>上一篇写这个看板的时候，它只在 Mac 上：一个 Swift 窗口套着 index.html，表格、抽屉、连线都在页面里。那篇的结尾我说「下一步是手机」。1.3 就是把这句话做完——但做法不是重写一遍界面，而是同一个页面换三个外壳装进去。</description>
-    </item>
-    <item>
       <title>三端一起发：菜鱼日历小助手 v3.0</title>
       <link>https://cykx-ok.github.io/posts/9/</link>
       <guid isPermaLink="true">https://cykx-ok.github.io/posts/9/</guid>
