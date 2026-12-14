@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15T05:10:00+08:00",
+  "updatedAt": "2026-12-14",
   "series": [
     {
       "id": "s3",
@@ -1819,7 +1819,7 @@
         },
         {
           "type": "quote",
-          "content": "Since v3.0 (now v3.1) all three platforms ship together: a DMG for macOS, an APK for Android, and an IPA for iPhone (unsigned — sign it yourself)."
+          "content": "Since v3.0 (now v3.3) all three platforms ship together: a DMG for macOS, an APK for Android, and an IPA for iPhone (unsigned — sign it yourself)."
         },
         {
           "type": "h3",
