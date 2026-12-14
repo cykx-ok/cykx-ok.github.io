@@ -1,2074 +1,1144 @@
-/* ═══ Lab - 现代化展示式布局 ═══ */
+/* ══════════════════════════════════════════════════════════════
+   实验室 · 7 个前沿 UI 实验（零依赖）
+   ------------------------------------------------------------------
+   设计原则：
+   1. 一个 rAF 调度器，只跑「可见 + 正在交互 / 主推」的场景
+   2. 卡片是 Bento 网格，主推卡自动播放，其余 hover / 点击才启动
+   3. 全屏舞台与卡片共用同一套 create()，参数面板实时改参数
+   4. 尊重 prefers-reduced-motion：只出一帧静态画面
+   5. DPR 上限 1.75，移动端不预热
+   ══════════════════════════════════════════════════════════════ */
+
 var LAB_ITEMS = [
   {
-    id: 'fluid',
-    icon: '🌊',
-    title: '流体渐变',
-    kind: '生成艺术',
-    desc: '基于噪声函数驱动的彩色流体，跟随鼠标缓缓变幻。',
-    tags: ['Canvas 2D', 'Noise', '鼠标交互'],
-    preview: 'previewFluid',
-    run: 'startFluid',
-  },
-  {
-    id: 'nebula',
-    icon: '✦',
-    title: '星云宇宙',
-    kind: '生成艺术',
-    desc: '穿梭于 3D 粒子星空，近大远小的透视深度感。',
-    tags: ['3D 投影', '粒子系统'],
-    preview: 'previewNebula',
-    run: 'startNebula',
-  },
-  {
     id: 'aurora',
-    icon: '๑',
-    title: '极光',
-    kind: '生成艺术',
-    desc: '多层波段叠加出北极光的流光气息。',
-    tags: ['波形叠加', '渐变色'],
-    preview: 'previewAurora',
-    run: 'startAurora',
+    name: '极光网格',
+    en: 'Aurora Mesh',
+    kind: 'CANVAS',
+    size: 'big',
+    desc: '六团径向渐变在 lighter 合成里互相叠加，配一层缓存的颗粒噪点压住色带。GPU 合成器扛，CPU 只画六个圆。',
+    tech: 'Canvas 2D 径向渐变 · globalCompositeOperation: lighter · 缓存噪点图案叠加',
+    params: { speed: 1, hue: 0 },
+    controls: [
+      { key: 'speed', label: '流动速度', min: 0.2, max: 3, step: 0.1 },
+      { key: 'hue', label: '色相偏移', min: -120, max: 120, step: 4 }
+    ],
+    create: fxAurora
   },
   {
-    id: 'kaleidoscope',
-    icon: '✧',
-    title: '几何万花筒',
-    kind: '生成艺术',
-    desc: '12 段对称旋转，实时生成几何图案组合。',
-    tags: ['对称几何', 'HSL'],
-    preview: 'previewKaleido',
-    run: 'startKaleidoscope',
+    id: 'boids',
+    name: '鱼群算法',
+    en: 'Boids Flock',
+    kind: 'CANVAS',
+    size: 'wide',
+    desc: '分离、对齐、聚合三条规则，两百多条鱼，鼠标当捕食者。尾巴用 sin 相位甩，不是贴图。',
+    tech: 'Boids 分离 / 对齐 / 聚合 · O(n²) 邻域 · 尾部 sin 相位摆动 · 拖影合成',
+    params: { count: 150 },
+    controls: [{ key: 'count', label: '鱼群数量', min: 40, max: 260, step: 10 }],
+    create: fxBoids
   },
   {
-    id: 'fractal',
-    icon: '◈',
-    title: '分形之树',
-    kind: '生成艺术',
-    desc: '递归分形树生长动画，每次刷新都不同。',
-    tags: ['递归', '分形'],
-    preview: 'previewFractal',
-    run: 'startFractal',
+    id: 'magnetic',
+    name: '磁吸点阵',
+    en: 'Magnetic Dots',
+    kind: 'CANVAS',
+    size: '',
+    desc: '26px 网格上的弹簧质点，指针是斥力场，松手回弹。',
+    tech: '弹簧阻尼积分 · 距离场斥力 · 位移映射半径与透明度',
+    params: { radius: 130 },
+    controls: [{ key: 'radius', label: '斥力半径', min: 60, max: 260, step: 10 }],
+    create: fxMagnetic
   },
   {
-    id: 'ocean',
-    icon: '≋',
-    title: '波浪海洋',
-    kind: '生成艺术',
-    desc: '多层正弦波叠加，呈现数字化的海面律动。',
-    tags: ['正弦波', '模拟'],
-    preview: 'previewOcean',
-    run: 'startOcean',
+    id: 'glass',
+    name: '玻璃光',
+    en: 'Glass Light',
+    kind: 'DOM',
+    size: '',
+    desc: '指针驱动的 3D 倾斜 + 跟随高光，模糊和饱和度全交给 backdrop-filter。',
+    tech: 'pointer → CSS 变量 · backdrop-filter: blur+saturate · mix-blend-mode: screen',
+    params: { tilt: 1 },
+    controls: [{ key: 'tilt', label: '倾斜强度', min: 0, max: 2, step: 0.1 }],
+    create: fxGlass
   },
   {
-    id: 'particleflow',
-    icon: '◉',
-    title: '粒子流',
-    kind: '生成艺术',
-    desc: '鼠标吸附粒子群，相邻节点自动连线。',
-    tags: ['力场', '鼠标交互'],
-    preview: 'previewParticle',
-    run: 'startParticleFlow',
+    id: 'type',
+    name: '动态字重',
+    en: 'Kinetic Type',
+    kind: 'DOM',
+    size: '',
+    desc: '可变字体按指针距离逐字改字重，点击换词。字距跟着呼吸。',
+    tech: 'DOM 逐字 · font-weight 可变插值 · 距离衰减映射 · 点击换词',
+    params: {},
+    controls: [],
+    create: fxType
   },
   {
-    id: 'dino',
-    icon: '🦖',
-    title: '像素恐龙',
-    kind: '小游戏',
-    desc: '类 Chrome 离线恐龙，空格 / 点按跳跃，长按蹲下。',
-    tags: ['键盘', '触屏'],
-    preview: 'previewDino',
-    run: 'startDino',
+    id: 'scroll',
+    name: '滚动叙事',
+    en: 'Scroll Story',
+    kind: 'CSS',
+    size: '',
+    desc: '滚一下换一段，数字随进度放大。scroll-snap 吸附，进度驱动一切。',
+    tech: 'scroll-snap-type · 滚动进度插值 · Chrome 115+ 可用 CSS scroll-timeline 接管',
+    params: {},
+    controls: [],
+    create: fxScroll
   },
   {
-    id: 'snake',
-    icon: '🐍',
-    title: '贪吃蛇',
-    kind: '小游戏',
-    desc: '经典贪吃蛇，方向键 / 滑动控制，别撞到自己。',
-    tags: ['键盘', '触屏'],
-    preview: 'previewSnake',
-    run: 'startSnake',
-  },
-  {
-    id: 'breakout',
-    icon: '🧱',
-    title: '打砖块',
-    kind: '小游戏',
-    desc: '弹球消除砖块，手机端支持手指拖动挡板。',
-    tags: ['键盘', '触屏'],
-    preview: 'previewBreakout',
-    run: 'startBreakout',
-  },
-  {
-    id: 'reaction',
-    icon: '🎯',
-    title: '反应力测试',
-    kind: '小游戏',
-    desc: '等候圆圈变绿立即点击，挑战反应极限。',
-    tags: ['触屏', '计时'],
-    preview: 'previewReaction',
-    run: 'startReaction',
-  },
-  {
-    id: 'memory',
-    icon: '🧠',
-    title: '记忆翻牌',
-    kind: '小游戏',
-    desc: '6×3 卡牌配对，考验短时记忆与专注。',
-    tags: ['触屏', '脑力'],
-    preview: 'previewMemory',
-    run: 'startMemory',
-  },
+    id: 'morph',
+    name: '形状转场',
+    en: 'View Transition',
+    kind: 'API',
+    size: '',
+    desc: '同一个形状在两个状态间补间，靠浏览器原生 View Transition API。',
+    tech: 'document.startViewTransition · view-transition-name: lab-shape · 不支持时降级 CSS 过渡',
+    params: {},
+    controls: [],
+    create: fxMorph
+  }
 ];
 
-var labCurrentId = null,
-  labPreviewId = null,
-  labPreviewAnim = null,
-  labHoverTimer = null;
-
-function renderLabShell() {
-  var list = document.getElementById('lab-list');
-  if (!list) return;
-  list.innerHTML = LAB_ITEMS.map(function (it) {
-    return (
-      '<div class="lab-entry" data-id="' +
-      it.id +
-      '" onclick="selectLabItem(\'' +
-      it.id +
-      '\',true)" onmouseenter="hoverLabItem(\'' +
-      it.id +
-      '\')">' +
-      '<div class="lab-entry-icon">' +
-      it.icon +
-      '</div>' +
-      '<div class="lab-entry-body"><div class="lab-entry-title">' +
-      it.title +
-      '</div><div class="lab-entry-kind">' +
-      it.kind +
-      '</div></div>' +
-      '<div class="lab-entry-arrow">→</div>' +
-      '</div>'
-    );
-  }).join('');
-  // 默认选中第一项（延迟以等待布局完成，避免 preview canvas 尺寸为 0）
-  setTimeout(function () {
-    if (document.getElementById('lab-list')) selectLabItem(LAB_ITEMS[0].id, false);
-  }, 50);
+/* ── 基础工具 ── */
+function labDPR() {
+  return Math.min(window.devicePixelRatio || 1, 1.75);
+}
+function labReduced() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+function labEl(tag, cls) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  return n;
+}
+/* 建一个铺满 host 的 canvas，自带 DPR 缩放 */
+function labMakeCanvas(host) {
+  var cv = document.createElement('canvas');
+  cv.style.cssText = 'display:block;width:100%;height:100%';
+  host.appendChild(cv);
+  var ctx = cv.getContext('2d');
+  var o = {
+    cv: cv,
+    ctx: ctx,
+    w: 1,
+    h: 1,
+    d: 1,
+    resize: function (w, h) {
+      o.w = Math.max(1, w);
+      o.h = Math.max(1, h);
+      o.d = labDPR();
+      cv.width = Math.round(o.w * o.d);
+      cv.height = Math.round(o.h * o.d);
+      ctx.setTransform(o.d, 0, 0, o.d, 0, 0);
+    }
+  };
+  return o;
 }
 
-function hoverLabItem(id) {
-  if (labHoverTimer) clearTimeout(labHoverTimer);
-  labHoverTimer = setTimeout(function () {
-    selectLabItem(id, false);
-  }, 180);
-}
-
-function selectLabItem(id, launch) {
-  labCurrentId = id;
-  var it = LAB_ITEMS.find(function (x) {
-    return x.id === id;
-  });
-  if (!it) return;
-  // 列表高亮
-  var list = document.getElementById('lab-list');
-  if (list) {
-    list.querySelectorAll('.lab-entry').forEach(function (el) {
-      el.classList.toggle('active', el.getAttribute('data-id') === id);
-    });
-  }
-  // 渲染详情
-  var stage = document.getElementById('lab-stage-inner');
-  stage.innerHTML =
-    '<div class="lab-detail">' +
-    '<div class="lab-detail-top">' +
-    '<div class="lab-detail-icon">' +
-    it.icon +
-    '</div>' +
-    '<div class="lab-detail-meta">' +
-    '<span class="lab-detail-kind">' +
-    it.kind +
-    '</span>' +
-    '<div class="lab-detail-title">' +
-    it.title +
-    '</div>' +
-    '<div class="lab-detail-desc">' +
-    it.desc +
-    '</div>' +
-    '</div>' +
-    '</div>' +
-    '<div class="lab-preview"><canvas id="lab-preview-canvas"></canvas></div>' +
-    '<div class="lab-badges">' +
-    it.tags
-      .map(function (t) {
-        return '<span class="lab-badge">' + t + '</span>';
+/* 用参数把一件实验跑起来（卡片与全屏共用） */
+function LabScene(host, def, params) {
+  this.host = host;
+  this.def = def;
+  this.params = {};
+  var k;
+  for (k in def.params || {}) this.params[k] = def.params[k];
+  for (k in params || {}) this.params[k] = params[k];
+  this.inst = def.create(host, this.params) || {};
+  this.raf = 0;
+  this.last = 0;
+  this.time = 0;
+  this.alive = true;
+  var self = this;
+  this.ro = window.ResizeObserver
+    ? new ResizeObserver(function () {
+        self.resize();
       })
-      .join('') +
-    '</div>' +
-    '<button class="lab-launch" onclick="launchLabItem(\'' +
-    id +
-    '\')"><i data-lucide="play" class="icon-sm"></i>开始全屏体验</button>' +
-    '</div>';
-  refreshIcons();
-  startLabPreview(it.preview);
+    : null;
+  if (this.ro) this.ro.observe(host);
+  this.resize();
+  if (labReduced()) this.paintOnce();
 }
-
-function launchLabItem(id) {
-  var it = LAB_ITEMS.find(function (x) {
-    return x.id === id;
-  });
-  if (!it) return;
-  stopLabPreview();
-  if (typeof window[it.run] === 'function') window[it.run]();
-}
-
-/* ═══ 预览画布（缩略、轻量） ═══ */
-function startLabPreview(fn) {
-  stopLabPreview();
-  var cv = document.getElementById('lab-preview-canvas');
-  if (!cv) return;
-  var box = cv.parentElement;
-  var cw = box.clientWidth,
-    ch = box.clientHeight;
-  if (!cw || !ch) {
-    setTimeout(function () {
-      startLabPreview(fn);
-    }, 80);
+LabScene.prototype.resize = function () {
+  if (!this.alive) return;
+  var r = this.host.getBoundingClientRect();
+  if (r.width < 2 || r.height < 2) return;
+  if (this.inst.resize) this.inst.resize(Math.round(r.width), Math.round(r.height));
+  if (!this.raf) this.paintOnce();
+};
+LabScene.prototype.paintOnce = function () {
+  if (this.inst.frame) this.inst.frame(0.016, this.time);
+};
+LabScene.prototype.tick = function (now) {
+  if (!this.alive) return;
+  var dt = this.last ? Math.min((now - this.last) / 1000, 0.05) : 0.016;
+  this.last = now;
+  this.time += dt;
+  if (this.inst.frame) this.inst.frame(dt, this.time);
+  this.raf = requestAnimationFrame(this.tick.bind(this));
+};
+LabScene.prototype.start = function () {
+  if (!this.alive || this.raf) return;
+  if (labReduced()) {
+    this.paintOnce();
     return;
   }
-  cv.width = cw;
-  cv.height = ch;
-  var ctx = cv.getContext('2d');
-  if (!ctx) return;
-  labPreviewId = fn;
-  if (typeof window[fn] === 'function') window[fn](cv, ctx);
-}
-function stopLabPreview() {
-  if (labPreviewAnim) {
-    cancelAnimationFrame(labPreviewAnim);
-    labPreviewAnim = null;
-  }
-  var cv = document.getElementById('lab-preview-canvas');
-  if (cv && cv.getContext) {
-    try {
-      cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
-    } catch (e) {}
-  }
-  labPreviewId = null;
-}
-function previewFluid(cv, ctx) {
-  var t = 0;
-  function tick() {
-    var w = cv.width,
-      h = cv.height;
-    var img = ctx.createImageData(w, h),
-      d = img.data;
-    for (var y = 0; y < h; y += 3) {
-      for (var x = 0; x < w; x += 3) {
-        var n = Math.sin(x * 0.015 + t * 0.03) * Math.cos(y * 0.015 + t * 0.04);
-        var r = Math.sin(n * 3.14 + t * 0.02) * 127 + 128;
-        var g = Math.sin(n * 3.14 + 2 + t * 0.025) * 127 + 128;
-        var b = Math.sin(n * 3.14 + 4 + t * 0.03) * 127 + 128;
-        for (var dy = 0; dy < 3; dy++)
-          for (var dx = 0; dx < 3; dx++) {
-            var i = ((y + dy) * w + (x + dx)) * 4;
-            d[i] = r;
-            d[i + 1] = g;
-            d[i + 2] = b;
-            d[i + 3] = 255;
-          }
-      }
-    }
-    ctx.putImageData(img, 0, 0);
-    t++;
-    labPreviewAnim = requestAnimationFrame(tick);
-  }
-  tick();
-}
-function previewNebula(cv, ctx) {
-  var stars = [];
-  for (var i = 0; i < 150; i++)
-    stars.push({
-      x: Math.random() * cv.width,
-      y: Math.random() * cv.height,
-      z: Math.random(),
-      s: Math.random() * 1.5 + 0.3,
+  this.last = 0;
+  this.raf = requestAnimationFrame(this.tick.bind(this));
+};
+LabScene.prototype.stop = function () {
+  if (this.raf) cancelAnimationFrame(this.raf);
+  this.raf = 0;
+  this.last = 0;
+};
+LabScene.prototype.setParam = function (k, v) {
+  this.params[k] = v;
+  if (this.inst.setParam) this.inst.setParam(k, v);
+  if (!this.raf) this.paintOnce();
+};
+LabScene.prototype.pointer = function (x, y, type) {
+  if (this.inst.pointer) this.inst.pointer(x, y, type);
+};
+LabScene.prototype.destroy = function () {
+  this.stop();
+  this.alive = false;
+  if (this.ro) this.ro.disconnect();
+  if (this.inst.destroy) this.inst.destroy();
+  this.host.innerHTML = '';
+};
+
+/* ══════════════════════ 01 极光网格 ══════════════════════ */
+function fxAurora(host, p) {
+  var c = labMakeCanvas(host);
+  var ctx = c.ctx;
+  var hues = [188, 268, 316, 158, 212, 300];
+  var blobs = [];
+  for (var i = 0; i < 6; i++) {
+    blobs.push({
+      h: hues[i],
+      ph: Math.random() * 6.283,
+      sp: 0.05 + Math.random() * 0.09,
+      ax: 0.16 + Math.random() * 0.24,
+      ay: 0.12 + Math.random() * 0.22,
+      r: 0.42 + Math.random() * 0.32
     });
-  function tick() {
-    ctx.fillStyle = 'rgba(10,5,30,0.25)';
-    ctx.fillRect(0, 0, cv.width, cv.height);
-    stars.forEach(function (s) {
-      s.z += 0.003;
-      if (s.z > 1) s.z = 0;
-      var size = s.s * s.z * 2;
-      ctx.fillStyle = 'hsla(' + (220 + s.z * 80) + ',80%,' + (50 + s.z * 30) + '%,' + s.z + ')';
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, size, 0, 6.28);
-      ctx.fill();
-    });
-    labPreviewAnim = requestAnimationFrame(tick);
   }
-  tick();
-}
-function previewAurora(cv, ctx) {
-  var t = 0;
-  function tick() {
-    ctx.fillStyle = 'rgba(5,10,25,0.15)';
-    ctx.fillRect(0, 0, cv.width, cv.height);
-    for (var layer = 0; layer < 4; layer++) {
-      ctx.beginPath();
-      ctx.moveTo(0, cv.height);
-      for (var x = 0; x <= cv.width; x += 4) {
-        var y =
-          cv.height * 0.5 +
-          Math.sin(x * 0.01 + t * 0.02 + layer) * 30 +
-          Math.sin(x * 0.005 + t * 0.01 + layer * 2) * 60 +
-          layer * 15;
-        ctx.lineTo(x, y);
-      }
-      ctx.lineTo(cv.width, cv.height);
-      ctx.closePath();
-      var grad = ctx.createLinearGradient(0, 0, 0, cv.height);
-      var hue = (140 + layer * 40 + t * 0.1) % 360;
-      grad.addColorStop(0, 'hsla(' + hue + ',80%,60%,0)');
-      grad.addColorStop(0.5, 'hsla(' + hue + ',80%,60%,0.4)');
-      grad.addColorStop(1, 'hsla(' + hue + ',80%,60%,0)');
-      ctx.fillStyle = grad;
-      ctx.fill();
-    }
-    t++;
-    labPreviewAnim = requestAnimationFrame(tick);
+  var grain = labEl('canvas');
+  grain.width = grain.height = 96;
+  var gctx = grain.getContext('2d');
+  var img = gctx.createImageData(96, 96);
+  for (var j = 0; j < img.data.length; j += 4) {
+    var v = 128 + (Math.random() * 96 - 48);
+    img.data[j] = img.data[j + 1] = img.data[j + 2] = v;
+    img.data[j + 3] = 16;
   }
-  tick();
-}
-function previewKaleido(cv, ctx) {
-  var t = 0,
-    shapes = [];
-  for (var i = 0; i < 12; i++)
-    shapes.push({
-      r: 20 + Math.random() * 100,
-      a: Math.random() * 6.28,
-      s: 5 + Math.random() * 15,
-      hue: Math.random() * 360,
-      sp: (Math.random() - 0.5) * 0.02,
-    });
-  function tick() {
-    ctx.fillStyle = 'rgba(0,0,0,0.15)';
-    ctx.fillRect(0, 0, cv.width, cv.height);
-    var cx = cv.width / 2,
-      cy = cv.height / 2;
-    for (var s = 0; s < 8; s++) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate((s * Math.PI) / 4 + t * 0.005);
-      shapes.forEach(function (sh) {
-        sh.a += sh.sp;
-        ctx.save();
-        ctx.translate(Math.cos(sh.a) * sh.r, Math.sin(sh.a) * sh.r);
-        ctx.fillStyle = 'hsla(' + ((sh.hue + t * 0.5) % 360) + ',70%,55%,0.6)';
+  gctx.putImageData(img, 0, 0);
+  var pat = ctx.createPattern(grain, 'repeat');
+  var speed = p.speed == null ? 1 : p.speed;
+  var hue = p.hue || 0;
+
+  return {
+    resize: function (w, h) {
+      c.resize(w, h);
+    },
+    frame: function (dt, t) {
+      var w = c.w,
+        h = c.h;
+      ctx.setTransform(c.d, 0, 0, c.d, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = '#070b14';
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      var tt = t * speed;
+      for (var i = 0; i < blobs.length; i++) {
+        var b = blobs[i];
+        var x = w * (0.5 + Math.cos(tt * b.sp + b.ph) * b.ax);
+        var y = h * (0.5 + Math.sin(tt * b.sp * 1.25 + b.ph * 1.7) * b.ay);
+        var R = Math.max(w, h) * b.r;
+        var g = ctx.createRadialGradient(x, y, 0, x, y, R);
+        g.addColorStop(0, 'hsla(' + (b.h + hue) + ',92%,60%,0.44)');
+        g.addColorStop(0.42, 'hsla(' + (b.h + hue + 16) + ',88%,48%,0.15)');
+        g.addColorStop(1, 'hsla(' + (b.h + hue + 30) + ',80%,42%,0)');
+        ctx.fillStyle = g;
         ctx.beginPath();
-        ctx.arc(0, 0, sh.s, 0, 6.28);
+        ctx.arc(x, y, R, 0, 6.2832);
+        ctx.fill();
+      }
+      if (pat) {
+        ctx.globalCompositeOperation = 'overlay';
+        ctx.globalAlpha = 0.45;
+        ctx.fillStyle = pat;
+        ctx.fillRect(0, 0, w, h);
+        ctx.globalAlpha = 1;
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    },
+    setParam: function (k, v) {
+      if (k === 'speed') speed = v;
+      if (k === 'hue') hue = v;
+    },
+    destroy: function () {
+      host.innerHTML = '';
+    }
+  };
+}
+
+/* ══════════════════════ 02 鱼群 ══════════════════════ */
+function fxBoids(host, p) {
+  var c = labMakeCanvas(host);
+  var ctx = c.ctx;
+  var fish = [];
+  var target = Math.round(p.count || 150);
+  var ptr = { x: -9999, y: -9999, on: false };
+  var want = target;
+
+  function spawn(n) {
+    fish = [];
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * 6.283;
+      fish.push({
+        x: Math.random() * c.w,
+        y: Math.random() * c.h,
+        vx: Math.cos(a) * 0.8,
+        vy: Math.sin(a) * 0.8,
+        s: 3.4 + Math.random() * 3.2,
+        ph: Math.random() * 6.283,
+        h: 168 + Math.random() * 46
+      });
+    }
+  }
+
+  function onMove(e) {
+    var r = host.getBoundingClientRect();
+    ptr.x = e.clientX - r.left;
+    ptr.y = e.clientY - r.top;
+    ptr.on = true;
+  }
+  function onLeave() {
+    ptr.on = false;
+    ptr.x = ptr.y = -9999;
+  }
+  host.addEventListener('pointermove', onMove);
+  host.addEventListener('pointerleave', onLeave);
+
+  return {
+    resize: function (w, h) {
+      c.resize(w, h);
+      if (!fish.length) spawn(want);
+    },
+    frame: function (dt, t) {
+      var w = c.w,
+        h = c.h;
+      if (fish.length !== want) {
+        while (fish.length < want)
+          fish.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5),
+            vy: (Math.random() - 0.5),
+            s: 3.4 + Math.random() * 3.2,
+            ph: Math.random() * 6.283,
+            h: 168 + Math.random() * 46
+          });
+        if (fish.length > want) fish.length = want;
+      }
+      var i, j, a, b, dx, dy, d2;
+      var near = 46 * 46;
+      var sepR = 20 * 20;
+      for (i = 0; i < fish.length; i++) {
+        a = fish[i];
+        var cx = 0,
+          cy = 0,
+          ax = 0,
+          ay = 0,
+          sx = 0,
+          sy = 0,
+          n = 0,
+          ns = 0;
+        for (j = 0; j < fish.length; j++) {
+          if (i === j) continue;
+          b = fish[j];
+          dx = b.x - a.x;
+          dy = b.y - a.y;
+          d2 = dx * dx + dy * dy;
+          if (d2 > near || d2 < 0.0001) continue;
+          cx += b.x;
+          cy += b.y;
+          ax += b.vx;
+          ay += b.vy;
+          n++;
+          if (d2 < sepR) {
+            sx -= dx / d2;
+            sy -= dy / d2;
+            ns++;
+          }
+        }
+        var fx = 0,
+          fy = 0;
+        if (n) {
+          fx += (cx / n - a.x) * 0.0009;
+          fy += (cy / n - a.y) * 0.0009;
+          fx += (ax / n - a.vx) * 0.06;
+          fy += (ay / n - a.vy) * 0.06;
+        }
+        if (ns) {
+          fx += sx * 26;
+          fy += sy * 26;
+        }
+        if (ptr.on) {
+          dx = a.x - ptr.x;
+          dy = a.y - ptr.y;
+          d2 = dx * dx + dy * dy;
+          if (d2 < 15000) {
+            var f = (1 - d2 / 15000) * 1.7;
+            fx += (dx / (Math.sqrt(d2) + 1)) * f;
+            fy += (dy / (Math.sqrt(d2) + 1)) * f;
+          }
+        }
+        a.vx += fx;
+        a.vy += fy;
+        // 边界绕行
+        if (a.x < 18) a.vx += 0.4;
+        if (a.x > w - 18) a.vx -= 0.4;
+        if (a.y < 18) a.vy += 0.4;
+        if (a.y > h - 18) a.vy -= 0.4;
+        var sp = Math.hypot(a.vx, a.vy) || 0.0001;
+        var max = 2.1,
+          min = 0.7;
+        if (sp > max) {
+          a.vx = (a.vx / sp) * max;
+          a.vy = (a.vy / sp) * max;
+        } else if (sp < min) {
+          a.vx = (a.vx / sp) * min;
+          a.vy = (a.vy / sp) * min;
+        }
+        a.x += a.vx * 60 * dt;
+        a.y += a.vy * 60 * dt;
+      }
+      // 拖影：半透明铺底
+      ctx.setTransform(c.d, 0, 0, c.d, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = 'rgba(7,11,20,0.26)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      for (i = 0; i < fish.length; i++) {
+        a = fish[i];
+        var ang = Math.atan2(a.vy, a.vx);
+        var flap = Math.sin(t * 7 + a.ph) * 0.55;
+        var s = a.s;
+        ctx.save();
+        ctx.translate(a.x, a.y);
+        ctx.rotate(ang);
+        ctx.fillStyle = 'hsla(' + a.h + ',88%,68%,0.78)';
+        ctx.beginPath();
+        ctx.moveTo(s * 1.05, 0);
+        ctx.quadraticCurveTo(0, s * 0.66, -s * 0.55, 0);
+        ctx.quadraticCurveTo(0, -s * 0.66, s * 1.05, 0);
+        ctx.fill();
+        ctx.fillStyle = 'hsla(' + (a.h + 14) + ',90%,62%,0.62)';
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.5, 0);
+        ctx.lineTo(-s * 1.2, s * 0.52 * (1 + flap));
+        ctx.lineTo(-s * 1.2, -s * 0.52 * (1 + flap));
+        ctx.closePath();
         ctx.fill();
         ctx.restore();
-      });
-      ctx.restore();
-    }
-    t++;
-    labPreviewAnim = requestAnimationFrame(tick);
-  }
-  tick();
-}
-function previewFractal(cv, ctx) {
-  var t = 0;
-  function draw(x, y, len, ang, depth) {
-    if (depth <= 0) return;
-    var x2 = x + Math.cos(ang) * len,
-      y2 = y + Math.sin(ang) * len;
-    ctx.strokeStyle = 'hsl(' + ((t + depth * 20) % 360) + ',70%,60%)';
-    ctx.lineWidth = depth * 0.5;
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.lineTo(x2, y2);
-    ctx.stroke();
-    draw(x2, y2, len * 0.75, ang - 0.4 + Math.sin(t * 0.02) * 0.2, depth - 1);
-    draw(x2, y2, len * 0.75, ang + 0.4 + Math.sin(t * 0.02) * 0.2, depth - 1);
-  }
-  function tick() {
-    ctx.fillStyle = 'rgba(10,10,20,0.15)';
-    ctx.fillRect(0, 0, cv.width, cv.height);
-    draw(cv.width / 2, cv.height - 10, cv.height * 0.18, -Math.PI / 2, 8);
-    t++;
-    labPreviewAnim = requestAnimationFrame(tick);
-  }
-  tick();
-}
-function previewOcean(cv, ctx) {
-  var t = 0;
-  function tick() {
-    ctx.fillStyle = '#0a1f3d';
-    ctx.fillRect(0, 0, cv.width, cv.height);
-    for (var layer = 0; layer < 4; layer++) {
-      ctx.beginPath();
-      ctx.moveTo(0, cv.height);
-      for (var x = 0; x <= cv.width; x += 3) {
-        var y =
-          cv.height * 0.4 +
-          layer * 18 +
-          Math.sin(x * 0.02 + t * 0.05 + layer) * 8 +
-          Math.sin(x * 0.01 + t * 0.03) * 14;
-        ctx.lineTo(x, y);
       }
-      ctx.lineTo(cv.width, cv.height);
-      ctx.closePath();
-      ctx.fillStyle = 'hsla(' + (200 + layer * 10) + ',70%,' + (25 + layer * 8) + '%,0.85)';
-      ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
+    },
+    setParam: function (k, v) {
+      if (k === 'count') want = Math.round(v);
+    },
+    pointer: onMove2,
+    destroy: function () {
+      host.removeEventListener('pointermove', onMove);
+      host.removeEventListener('pointerleave', onLeave);
+      host.innerHTML = '';
     }
-    t++;
-    labPreviewAnim = requestAnimationFrame(tick);
+  };
+  function onMove2(x, y) {
+    ptr.x = x;
+    ptr.y = y;
+    ptr.on = true;
   }
-  tick();
-}
-function previewParticle(cv, ctx) {
-  var parts = [];
-  for (var i = 0; i < 80; i++)
-    parts.push({
-      x: Math.random() * cv.width,
-      y: Math.random() * cv.height,
-      vx: (Math.random() - 0.5) * 0.6,
-      vy: (Math.random() - 0.5) * 0.6,
-    });
-  function tick() {
-    ctx.fillStyle = 'rgba(10,10,20,0.2)';
-    ctx.fillRect(0, 0, cv.width, cv.height);
-    parts.forEach(function (p) {
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.x < 0 || p.x > cv.width) p.vx *= -1;
-      if (p.y < 0 || p.y > cv.height) p.vy *= -1;
-    });
-    for (var i = 0; i < parts.length; i++) {
-      for (var j = i + 1; j < parts.length; j++) {
-        var dx = parts[i].x - parts[j].x,
-          dy = parts[i].y - parts[j].y,
-          d = dx * dx + dy * dy;
-        if (d < 3000) {
-          ctx.strokeStyle = 'rgba(139,92,246,' + (1 - d / 3000) * 0.5 + ')';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(parts[i].x, parts[i].y);
-          ctx.lineTo(parts[j].x, parts[j].y);
-          ctx.stroke();
-        }
-      }
-    }
-    parts.forEach(function (p) {
-      ctx.fillStyle = '#a78bfa';
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 1.5, 0, 6.28);
-      ctx.fill();
-    });
-    labPreviewAnim = requestAnimationFrame(tick);
-  }
-  tick();
-}
-function previewDino(cv, ctx) {
-  var groundY,
-    dinoY,
-    vy = 0,
-    jumping = false,
-    t = 0,
-    cacti = [{ x: 0, spawn: 120 }];
-  function reset() {
-    groundY = cv.height - 22;
-    dinoY = groundY;
-    cacti = [{ x: cv.width, spawn: 120 }];
-  }
-  reset();
-  function tick() {
-    ctx.fillStyle = '#f8f9fa';
-    ctx.fillRect(0, 0, cv.width, cv.height);
-    ctx.strokeStyle = '#888';
-    ctx.beginPath();
-    ctx.moveTo(0, groundY + 14);
-    ctx.lineTo(cv.width, groundY + 14);
-    ctx.stroke();
-    // 仙人掌
-    cacti.forEach(function (c) {
-      c.x -= 2.5;
-      ctx.fillStyle = '#4a6a2a';
-      ctx.fillRect(c.x, groundY - 4, 6, 18);
-    });
-    if (cacti[cacti.length - 1].x < cv.width - 120 - Math.random() * 80) cacti.push({ x: cv.width });
-    cacti = cacti.filter(function (c) {
-      return c.x > -20;
-    });
-    // 自动跳
-    if (
-      !jumping &&
-      cacti.some(function (c) {
-        return c.x > 50 && c.x < 90;
-      })
-    ) {
-      jumping = true;
-      vy = -6;
-    }
-    if (jumping) {
-      vy += 0.35;
-      dinoY += vy;
-      if (dinoY >= groundY) {
-        dinoY = groundY;
-        jumping = false;
-      }
-    }
-    // 恐龙
-    ctx.fillStyle = '#333';
-    ctx.fillRect(20, dinoY - 14, 14, 14);
-    ctx.fillRect(28, dinoY - 20, 8, 8);
-    t++;
-    labPreviewAnim = requestAnimationFrame(tick);
-  }
-  tick();
-}
-function previewSnake(cv, ctx) {
-  var cell = 12,
-    cols = Math.floor(cv.width / cell),
-    rows = Math.floor(cv.height / cell);
-  var snake = [{ x: Math.floor(cols / 2), y: Math.floor(rows / 2) }],
-    dir = { x: 1, y: 0 },
-    food = { x: Math.floor(cols * 0.7), y: Math.floor(rows / 2) },
-    tickN = 0;
-  function tick() {
-    tickN++;
-    if (tickN % 8 === 0) {
-      var head = { x: (snake[0].x + dir.x + cols) % cols, y: (snake[0].y + dir.y + rows) % rows };
-      snake.unshift(head);
-      if (head.x === food.x && head.y === food.y) {
-        food = { x: Math.floor(Math.random() * cols), y: Math.floor(Math.random() * rows) };
-      } else snake.pop();
-      if (snake.length > 8 && Math.random() < 0.3) {
-        var d = [
-          [1, 0],
-          [-1, 0],
-          [0, 1],
-          [0, -1],
-        ];
-        var nd = d[Math.floor(Math.random() * 4)];
-        if (nd[0] !== -dir.x || nd[1] !== -dir.y) {
-          dir = { x: nd[0], y: nd[1] };
-        }
-      }
-    }
-    ctx.fillStyle = '#0f172a';
-    ctx.fillRect(0, 0, cv.width, cv.height);
-    ctx.fillStyle = '#ef4444';
-    ctx.fillRect(food.x * cell + 1, food.y * cell + 1, cell - 2, cell - 2);
-    snake.forEach(function (s, i) {
-      ctx.fillStyle = 'hsl(' + (140 - i * 3) + ',70%,55%)';
-      ctx.fillRect(s.x * cell + 1, s.y * cell + 1, cell - 2, cell - 2);
-    });
-    labPreviewAnim = requestAnimationFrame(tick);
-  }
-  tick();
-}
-function previewBreakout(cv, ctx) {
-  var bricks = [];
-  for (var r = 0; r < 3; r++)
-    for (var c = 0; c < 7; c++)
-      bricks.push({
-        x: 10 + c * ((cv.width - 20) / 7),
-        y: 20 + r * 14,
-        w: (cv.width - 20) / 7 - 4,
-        h: 10,
-        color: ['#ef4444', '#f97316', '#eab308'][r],
-      });
-  var ball = { x: cv.width / 2, y: cv.height - 30, vx: 2, vy: -2, r: 5 },
-    paddleX = cv.width / 2 - 30,
-    paddleW = 60;
-  function tick() {
-    ctx.fillStyle = '#0f172a';
-    ctx.fillRect(0, 0, cv.width, cv.height);
-    bricks.forEach(function (b) {
-      if (b.alive !== false) {
-        ctx.fillStyle = b.color;
-        ctx.fillRect(b.x, b.y, b.w, b.h);
-      }
-    });
-    ctx.fillStyle = '#a78bfa';
-    ctx.fillRect(paddleX, cv.height - 14, paddleW, 6);
-    ctx.fillStyle = '#fff';
-    ctx.beginPath();
-    ctx.arc(ball.x, ball.y, ball.r, 0, 6.28);
-    ctx.fill();
-    ball.x += ball.vx;
-    ball.y += ball.vy;
-    if (ball.x < ball.r || ball.x > cv.width - ball.r) ball.vx *= -1;
-    if (ball.y < ball.r) ball.vy *= -1;
-    if (ball.y > cv.height - 20 && ball.x > paddleX && ball.x < paddleX + paddleW)
-      ball.vy = -Math.abs(ball.vy);
-    if (ball.y > cv.height) {
-      ball.y = cv.height / 2;
-      ball.vy = -2;
-    }
-    paddleX += (ball.x - paddleX - paddleW / 2) * 0.08;
-    bricks.forEach(function (b) {
-      if (b.alive !== false && ball.x > b.x && ball.x < b.x + b.w && ball.y > b.y && ball.y < b.y + b.h) {
-        b.alive = false;
-        ball.vy *= -1;
-      }
-    });
-    if (
-      bricks.every(function (b) {
-        return b.alive === false;
-      })
-    )
-      bricks.forEach(function (b) {
-        b.alive = true;
-      });
-    labPreviewAnim = requestAnimationFrame(tick);
-  }
-  tick();
-}
-function previewReaction(cv, ctx) {
-  var state = 'wait',
-    t = 0,
-    next = 60 + Math.random() * 80;
-  function tick() {
-    t++;
-    if (state === 'wait' && t > next) {
-      state = 'go';
-      t = 0;
-      next = 30;
-    } else if (state === 'go' && t > next) {
-      state = 'wait';
-      t = 0;
-      next = 60 + Math.random() * 80;
-    }
-    ctx.fillStyle = state === 'go' ? '#22c55e' : '#1e293b';
-    ctx.fillRect(0, 0, cv.width, cv.height);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 20px system-ui';
-    ctx.textAlign = 'center';
-    ctx.fillText(state === 'go' ? '点！' : '等…', cv.width / 2, cv.height / 2 + 7);
-    ctx.textAlign = 'left';
-    labPreviewAnim = requestAnimationFrame(tick);
-  }
-  tick();
-}
-function previewMemory(cv, ctx) {
-  var cols = 6,
-    rows = 3,
-    pad = 4;
-  var cw = (cv.width - pad * (cols + 1)) / cols,
-    ch = (cv.height - pad * (rows + 1)) / rows;
-  var cards = [];
-  var pool = ['🍎', '🍌', '🍇', '🍓', '🍊', '🍑', '🍋', '🍉', '🥝'];
-  for (var i = 0; i < (cols * rows) / 2; i++) {
-    cards.push(pool[i]);
-    cards.push(pool[i]);
-  }
-  cards.sort(function () {
-    return Math.random() - 0.5;
-  });
-  var flipped = [],
-    matched = {},
-    t = 0;
-  function tick() {
-    t++;
-    ctx.fillStyle = '#0f172a';
-    ctx.fillRect(0, 0, cv.width, cv.height);
-    for (var r = 0; r < rows; r++)
-      for (var c = 0; c < cols; c++) {
-        var i = r * cols + c,
-          x = pad + c * (cw + pad),
-          y = pad + r * (ch + pad);
-        ctx.fillStyle = matched[i] ? '#22c55e' : flipped.indexOf(i) >= 0 ? '#fbbf24' : '#3b82f6';
-        ctx.fillRect(x, y, cw, ch);
-        if (flipped.indexOf(i) >= 0 || matched[i]) {
-          ctx.fillStyle = '#fff';
-          ctx.font = 'bold ' + Math.min(cw, ch) * 0.5 + 'px system-ui';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(cards[i], x + cw / 2, y + ch / 2);
-        }
-      }
-    ctx.textBaseline = 'alphabetic';
-    ctx.textAlign = 'left';
-    // 自动演示：每 50 帧翻一张
-    if (t % 45 === 0) {
-      var avail = [];
-      for (var k = 0; k < cards.length; k++) if (!matched[k] && flipped.indexOf(k) < 0) avail.push(k);
-      if (!avail.length) {
-        matched = {};
-        flipped = [];
-        return (labPreviewAnim = requestAnimationFrame(tick));
-      }
-      flipped.push(avail[Math.floor(Math.random() * avail.length)]);
-      if (flipped.length >= 2) {
-        if (cards[flipped[0]] === cards[flipped[1]]) {
-          matched[flipped[0]] = matched[flipped[1]] = true;
-        }
-        setTimeout(function () {
-          flipped = [];
-        }, 400);
-      }
-    }
-    labPreviewAnim = requestAnimationFrame(tick);
-  }
-  tick();
 }
 
-window.selectLabItem = selectLabItem;
-window.hoverLabItem = hoverLabItem;
-window.launchLabItem = launchLabItem;
+/* ══════════════════════ 03 磁吸点阵 ══════════════════════ */
+function fxMagnetic(host, p) {
+  var c = labMakeCanvas(host);
+  var ctx = c.ctx;
+  var GAP = 23;
+  var dots = [];
+  var ptr = { x: -9999, y: -9999, on: false, down: false };
+  var radius = p.radius || 130;
+  var accent = '#7ee8cf';
+  try {
+    var css = getComputedStyle(document.documentElement).getPropertyValue('--accent');
+    if (css && css.trim()) accent = css.trim();
+  } catch (e) {}
 
-var labAnimationId = null,
-  labCanvas = null,
-  labCtx = null,
-  labTime = 0,
-  labResizeHandler = null;
-function initLabCanvas() {
-  // 先停止任何正在运行的效果，防止状态冲突
-  if (labAnimationId) {
-    cancelAnimationFrame(labAnimationId);
-    labAnimationId = null;
-  }
-  labCanvas = document.getElementById('lab-canvas');
-  if (!labCanvas) return false;
-  labCtx = labCanvas.getContext('2d');
-  if (!labCtx) {
-    toast('浏览器不支持 Canvas', 'err');
-    return false;
-  }
-  labCanvas.width = window.innerWidth;
-  labCanvas.height = window.innerHeight;
-  labCanvas.classList.add('on');
-  document.querySelector('.lab-close').classList.add('on');
-  labCanvas.onmousemove = null;
-  labCanvas.onclick = function (e) {
-    if (e.target === labCanvas) stopLabEffect();
-  };
-  labCanvas.ontouchstart = null;
-  labCanvas.ontouchmove = null;
-  labTime = 0;
-  // 窗口尺寸变化时更新画布
-  if (labResizeHandler) window.removeEventListener('resize', labResizeHandler);
-  labResizeHandler = function () {
-    if (labCanvas) {
-      labCanvas.width = window.innerWidth;
-      labCanvas.height = window.innerHeight;
-    }
-  };
-  window.addEventListener('resize', labResizeHandler);
-  return true;
-}
-function stopLabEffect() {
-  if (labAnimationId) {
-    cancelAnimationFrame(labAnimationId);
-    labAnimationId = null;
-  }
-  if (labCanvas) {
-    labCanvas.classList.remove('on');
-    labCanvas.onmousemove = null;
-    labCanvas.onclick = null;
-    labCanvas.ontouchstart = null;
-    labCanvas.ontouchmove = null;
-    labCanvas.ontouchend = null;
-    if (labCanvas._dinoCleanup) {
-      labCanvas._dinoCleanup();
-      labCanvas._dinoCleanup = null;
-    }
-    if (labCanvas._snakeCleanup) {
-      labCanvas._snakeCleanup();
-      labCanvas._snakeCleanup = null;
-    }
-    if (labCanvas._reactionTimer) {
-      clearTimeout(labCanvas._reactionTimer);
-      labCanvas._reactionTimer = null;
-    }
-    if (labCanvas._memoryTimer) {
-      clearTimeout(labCanvas._memoryTimer);
-      labCanvas._memoryTimer = null;
+  function build(w, h) {
+    dots = [];
+    var cols = Math.ceil(w / GAP) + 1;
+    var rows = Math.ceil(h / GAP) + 1;
+    var ox = (w - (cols - 1) * GAP) / 2;
+    var oy = (h - (rows - 1) * GAP) / 2;
+    for (var y = 0; y < rows; y++) {
+      for (var x = 0; x < cols; x++) {
+        dots.push({
+          hx: ox + x * GAP,
+          hy: oy + y * GAP,
+          x: ox + x * GAP,
+          y: oy + y * GAP,
+          vx: 0,
+          vy: 0
+        });
+      }
     }
   }
-  var closeBtn = document.querySelector('.lab-close');
-  if (closeBtn) closeBtn.classList.remove('on');
-  if (labCtx && labCanvas) labCtx.clearRect(0, 0, labCanvas.width, labCanvas.height);
-  if (labResizeHandler) {
-    window.removeEventListener('resize', labResizeHandler);
-    labResizeHandler = null;
+  function onMove(e) {
+    var r = host.getBoundingClientRect();
+    ptr.x = e.clientX - r.left;
+    ptr.y = e.clientY - r.top;
+    ptr.on = true;
   }
-  labTime = 0;
-}
+  function onLeave() {
+    ptr.on = false;
+  }
+  function onDown(e) {
+    onMove(e);
+    ptr.down = true;
+  }
+  function onUp() {
+    ptr.down = false;
+  }
+  host.addEventListener('pointermove', onMove);
+  host.addEventListener('pointerleave', onLeave);
+  host.addEventListener('pointerdown', onDown);
+  host.addEventListener('pointerup', onUp);
 
-// 1. 流体渐变 - 基于噪声的流动色彩
-function startFluid() {
-  initLabCanvas();
-  var noise = function (x, y, t) {
-    return Math.sin(x * 0.01 + t) * Math.cos(y * 0.01 + t) * 0.5 + Math.sin((x + y) * 0.005 + t * 0.7) * 0.5;
-  };
-  var mouse = { x: labCanvas.width / 2, y: labCanvas.height / 2 };
-  labCanvas.onmousemove = function (e) {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-  };
-  function animate() {
-    var w = labCanvas.width,
-      h = labCanvas.height;
-    var img = labCtx.createImageData(w, h);
-    var d = img.data;
-    for (var y = 0; y < h; y += 2) {
-      for (var x = 0; x < w; x += 2) {
-        var dx = (x - mouse.x) * 0.002,
-          dy = (y - mouse.y) * 0.002;
-        var n1 = noise(x, y, labTime * 0.01) + noise(x * 0.5, y * 0.5, labTime * 0.02);
-        var n2 = noise(x + 100, y + 100, labTime * 0.015);
-        var r = Math.sin(n1 * 3.14 + labTime * 0.02) * 127 + 128;
-        var g = Math.sin(n1 * 3.14 + 2 + labTime * 0.025) * 127 + 128;
-        var b = Math.sin(n1 * 3.14 + 4 + labTime * 0.03) * 127 + 128;
-        for (var dy2 = 0; dy2 < 2; dy2++)
-          for (var dx2 = 0; dx2 < 2; dx2++) {
-            var i = ((y + dy2) * w + (x + dx2)) * 4;
-            d[i] = r;
-            d[i + 1] = g;
-            d[i + 2] = b;
-            d[i + 3] = 255;
+  return {
+    resize: function (w, h) {
+      c.resize(w, h);
+      build(w, h);
+    },
+    frame: function (dt, t) {
+      ctx.setTransform(c.d, 0, 0, c.d, 0, 0);
+      ctx.fillStyle = '#070b14';
+      ctx.fillRect(0, 0, c.w, c.h);
+      var R2 = radius * radius;
+      var push = ptr.on ? (ptr.down ? 44 : 26) : 0;
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i];
+        var tx = d.hx,
+          ty = d.hy;
+        if (push) {
+          var dx = d.hx - ptr.x,
+            dy = d.hy - ptr.y;
+          var dd = dx * dx + dy * dy;
+          if (dd < R2 && dd > 0.01) {
+            var f = 1 - dd / R2;
+            var inv = 1 / Math.sqrt(dd);
+            tx += dx * inv * f * push;
+            ty += dy * inv * f * push;
           }
-      }
-    }
-    labCtx.putImageData(img, 0, 0);
-    labTime++;
-    labAnimationId = requestAnimationFrame(animate);
-  }
-  animate();
-}
-
-// 2. 星云宇宙 - 3D星空粒子系统
-function startNebula() {
-  initLabCanvas();
-  var stars = [],
-    nebula = [];
-  for (var i = 0; i < 800; i++) {
-    stars.push({
-      x: Math.random() * labCanvas.width,
-      y: Math.random() * labCanvas.height,
-      z: Math.random() * 3,
-      size: Math.random() * 2,
-      twinkle: Math.random() * Math.PI * 2,
-    });
-  }
-  for (var i = 0; i < 50; i++) {
-    nebula.push({
-      x: Math.random() * labCanvas.width,
-      y: Math.random() * labCanvas.height,
-      r: 50 + Math.random() * 150,
-      hue: Math.random() * 360,
-      vx: (Math.random() - 0.5) * 0.3,
-      vy: (Math.random() - 0.5) * 0.3,
-    });
-  }
-  function animate() {
-    labCtx.fillStyle = '#000';
-    labCtx.fillRect(0, 0, labCanvas.width, labCanvas.height);
-    // 星云
-    for (var i = 0; i < nebula.length; i++) {
-      var n = nebula[i];
-      n.x += n.vx;
-      n.y += n.vy;
-      if (n.x < 0) n.x = labCanvas.width;
-      if (n.x > labCanvas.width) n.x = 0;
-      if (n.y < 0) n.y = labCanvas.height;
-      if (n.y > labCanvas.height) n.y = 0;
-      var grad = labCtx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r);
-      grad.addColorStop(0, 'hsla(' + n.hue + ',80%,50%,0.1)');
-      grad.addColorStop(0.5, 'hsla(' + n.hue + ',70%,40%,0.05)');
-      grad.addColorStop(1, 'transparent');
-      labCtx.fillStyle = grad;
-      labCtx.fillRect(n.x - n.r, n.y - n.r, n.r * 2, n.r * 2);
-    }
-    // 星星
-    for (var i = 0; i < stars.length; i++) {
-      var s = stars[i];
-      s.z += 0.02;
-      s.twinkle += 0.05;
-      if (s.z > 3) s.z = 0;
-      var scale = 1 - s.z / 4;
-      var x = (s.x - labCanvas.width / 2) * scale + labCanvas.width / 2;
-      var y = (s.y - labCanvas.height / 2) * scale + labCanvas.height / 2;
-      var alpha = 0.3 + Math.sin(s.twinkle) * 0.4;
-      labCtx.beginPath();
-      labCtx.arc(x, y, s.size * scale, 0, Math.PI * 2);
-      labCtx.fillStyle = 'rgba(255,255,255,' + alpha + ')';
-      labCtx.fill();
-    }
-    labTime++;
-    labAnimationId = requestAnimationFrame(animate);
-  }
-  animate();
-}
-
-// 3. 分形之树 - 递归分形生成
-function startFractal() {
-  initLabCanvas();
-  function drawBranch(x, y, len, angle, depth, hue) {
-    if (depth === 0 || len < 2) return;
-    var x2 = x + Math.cos(angle) * len;
-    var y2 = y + Math.sin(angle) * len;
-    labCtx.beginPath();
-    labCtx.moveTo(x, y);
-    labCtx.lineTo(x2, y2);
-    labCtx.strokeStyle = 'hsl(' + (hue + depth * 15) + ',70%,' + (40 + depth * 4) + '%)';
-    labCtx.lineWidth = depth * 0.8;
-    labCtx.stroke();
-    var swing = Math.sin(labTime * 0.02 + depth * 0.3) * 0.1;
-    drawBranch(x2, y2, len * 0.7, angle - 0.5 + swing, depth - 1, hue);
-    drawBranch(x2, y2, len * 0.7, angle + 0.5 + swing, depth - 1, hue);
-  }
-  function animate() {
-    labCtx.fillStyle = 'rgba(0,0,0,0.05)';
-    labCtx.fillRect(0, 0, labCanvas.width, labCanvas.height);
-    var hue = (labTime * 0.5) % 360;
-    drawBranch(labCanvas.width / 2, labCanvas.height, 120, -Math.PI / 2, 11, hue);
-    labTime++;
-    labAnimationId = requestAnimationFrame(animate);
-  }
-  animate();
-}
-
-// 4. 极光 - 北极光效果
-function startAurora() {
-  initLabCanvas();
-  var waves = [];
-  for (var i = 0; i < 8; i++) {
-    waves.push({
-      y: labCanvas.height * 0.3 + Math.random() * labCanvas.height * 0.4,
-      amplitude: 30 + Math.random() * 80,
-      frequency: 0.002 + Math.random() * 0.003,
-      speed: 0.02 + Math.random() * 0.02,
-      phase: Math.random() * Math.PI * 2,
-      hue: 100 + Math.random() * 80,
-    });
-  }
-  function animate() {
-    labCtx.fillStyle = '#001';
-    labCtx.fillRect(0, 0, labCanvas.width, labCanvas.height);
-    for (var i = 0; i < waves.length; i++) {
-      var w = waves[i];
-      w.phase += w.speed;
-      labCtx.beginPath();
-      labCtx.moveTo(0, labCanvas.height);
-      for (var x = 0; x <= labCanvas.width; x += 5) {
-        var y =
-          w.y +
-          Math.sin(x * w.frequency + w.phase) * w.amplitude +
-          Math.sin(x * w.frequency * 2 + w.phase * 1.3) * w.amplitude * 0.5;
-        labCtx.lineTo(x, y);
-      }
-      labCtx.lineTo(labCanvas.width, labCanvas.height);
-      labCtx.closePath();
-      var grad = labCtx.createLinearGradient(0, w.y - w.amplitude, 0, labCanvas.height);
-      grad.addColorStop(0, 'hsla(' + w.hue + ',80%,50%,0.3)');
-      grad.addColorStop(0.3, 'hsla(' + w.hue + ',70%,40%,0.15)');
-      grad.addColorStop(1, 'transparent');
-      labCtx.fillStyle = grad;
-      labCtx.fill();
-    }
-    // 星星
-    for (var i = 0; i < 100; i++) {
-      var sx = (Math.sin(i * 123.456 + labTime * 0.001) * 0.5 + 0.5) * labCanvas.width;
-      var sy = (Math.cos(i * 789.012 + labTime * 0.002) * 0.5 + 0.5) * labCanvas.height * 0.6;
-      var alpha = 0.3 + Math.sin(labTime * 0.1 + i) * 0.3;
-      labCtx.beginPath();
-      labCtx.arc(sx, sy, 1, 0, Math.PI * 2);
-      labCtx.fillStyle = 'rgba(255,255,255,' + alpha + ')';
-      labCtx.fill();
-    }
-    labTime++;
-    labAnimationId = requestAnimationFrame(animate);
-  }
-  animate();
-}
-
-// 5. 几何万花筒 - 旋转对称图案
-function startKaleidoscope() {
-  initLabCanvas();
-  var cx = labCanvas.width / 2,
-    cy = labCanvas.height / 2;
-  var segments = 12;
-  var shapes = [];
-  for (var i = 0; i < 30; i++) {
-    shapes.push({
-      r: 50 + Math.random() * 200,
-      angle: Math.random() * Math.PI * 2,
-      size: 5 + Math.random() * 30,
-      rotation: Math.random() * Math.PI * 2,
-      speed: (Math.random() - 0.5) * 0.02,
-      rspeed: (Math.random() - 0.5) * 0.05,
-      hue: Math.random() * 360,
-      sides: 3 + Math.floor(Math.random() * 4),
-    });
-  }
-  function animate() {
-    labCtx.fillStyle = 'rgba(0,0,0,0.1)';
-    labCtx.fillRect(0, 0, labCanvas.width, labCanvas.height);
-    for (var s = 0; s < segments; s++) {
-      labCtx.save();
-      labCtx.translate(cx, cy);
-      labCtx.rotate((s * Math.PI * 2) / segments + labTime * 0.005);
-      for (var i = 0; i < shapes.length; i++) {
-        var sh = shapes[i];
-        sh.angle += sh.speed;
-        sh.rotation += sh.rspeed;
-        var x = Math.cos(sh.angle) * sh.r;
-        var y = Math.sin(sh.angle) * sh.r;
-        labCtx.save();
-        labCtx.translate(x, y);
-        labCtx.rotate(sh.rotation);
-        labCtx.fillStyle = 'hsla(' + ((sh.hue + labTime * 0.5) % 360) + ',70%,50%,0.6)';
-        labCtx.beginPath();
-        // 多边形
-        var sides = sh.sides;
-        for (var j = 0; j < sides; j++) {
-          var a = (j * Math.PI * 2) / sides;
-          var px = Math.cos(a) * sh.size,
-            py = Math.sin(a) * sh.size;
-          if (j === 0) labCtx.moveTo(px, py);
-          else labCtx.lineTo(px, py);
         }
-        labCtx.closePath();
-        labCtx.fill();
-        labCtx.restore();
+        d.vx += (tx - d.x) * 0.22;
+        d.vy += (ty - d.y) * 0.22;
+        d.vx *= 0.78;
+        d.vy *= 0.78;
+        d.x += d.vx;
+        d.y += d.vy;
+        var disp = Math.min(1, (Math.abs(d.x - d.hx) + Math.abs(d.y - d.hy)) / 18);
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, 1.55 + disp * 1.7, 0, 6.2832);
+        ctx.fillStyle = disp > 0.04 ? accent : 'rgba(158,178,202,0.7)';
+        ctx.globalAlpha = 0.5 + disp * 0.5;
+        ctx.fill();
       }
-      labCtx.restore();
+      ctx.globalAlpha = 1;
+    },
+    setParam: function (k, v) {
+      if (k === 'radius') radius = v;
+    },
+    pointer: function (x, y) {
+      ptr.x = x;
+      ptr.y = y;
+      ptr.on = true;
+    },
+    destroy: function () {
+      host.removeEventListener('pointermove', onMove);
+      host.removeEventListener('pointerleave', onLeave);
+      host.removeEventListener('pointerdown', onDown);
+      host.removeEventListener('pointerup', onUp);
+      host.innerHTML = '';
     }
-    labTime++;
-    labAnimationId = requestAnimationFrame(animate);
-  }
-  animate();
+  };
 }
 
-// 6. 波浪海洋 - 海浪模拟
-function startOcean() {
-  initLabCanvas();
-  var waves = [];
-  for (var i = 0; i < 5; i++) {
-    waves.push({
-      y: labCanvas.height * 0.5 + i * 40,
-      amplitude: 20 + Math.random() * 40,
-      frequency: 0.005 + Math.random() * 0.01,
-      speed: 0.02 + Math.random() * 0.02,
-      phase: Math.random() * Math.PI * 2,
-      hue: 200 + i * 10,
-    });
+/* ══════════════════════ 04 玻璃光 ══════════════════════ */
+function fxGlass(host, p) {
+  var wrap = labEl('div', 'fx-glass');
+  wrap.innerHTML =
+    '<span class="fx-glass-blob a"></span><span class="fx-glass-blob b"></span>' +
+    '<div class="fx-glass-card"><i></i><i></i><i></i></div>';
+  host.appendChild(wrap);
+  var card = wrap.querySelector('.fx-glass-card');
+  var tilt = p.tilt == null ? 1 : p.tilt;
+  var active = false;
+  var px = 0.5,
+    py = 0.5;
+
+  function onMove(e) {
+    var r = wrap.getBoundingClientRect();
+    px = (e.clientX - r.left) / Math.max(1, r.width);
+    py = (e.clientY - r.top) / Math.max(1, r.height);
+    active = true;
+    apply();
   }
-  var foam = [];
-  function animate() {
-    var grad = labCtx.createLinearGradient(0, 0, 0, labCanvas.height);
-    grad.addColorStop(0, '#1a1a2e');
-    grad.addColorStop(0.5, '#16213e');
-    grad.addColorStop(1, '#0f3460');
-    labCtx.fillStyle = grad;
-    labCtx.fillRect(0, 0, labCanvas.width, labCanvas.height);
-    // 月亮
-    labCtx.beginPath();
-    labCtx.arc(labCanvas.width * 0.8, 80, 40, 0, Math.PI * 2);
-    labCtx.fillStyle = 'rgba(255,255,200,0.9)';
-    labCtx.fill();
-    labCtx.beginPath();
-    labCtx.arc(labCanvas.width * 0.8 + 15, 75, 35, 0, Math.PI * 2);
-    labCtx.fillStyle = '#1a1a2e';
-    labCtx.fill();
-    // 波浪
-    for (var i = waves.length - 1; i >= 0; i--) {
-      var w = waves[i];
-      w.phase += w.speed;
-      labCtx.beginPath();
-      labCtx.moveTo(0, labCanvas.height);
-      for (var x = 0; x <= labCanvas.width; x += 5) {
-        var y = w.y + Math.sin(x * w.frequency + w.phase) * w.amplitude;
-        y += Math.sin(x * w.frequency * 2 + w.phase * 1.5) * w.amplitude * 0.3;
-        labCtx.lineTo(x, y);
-        // 泡沫
-        if (Math.random() < 0.002 && i === 0) {
-          foam.push({ x: x, y: y - 5, life: 30, vx: Math.random() * 2 - 1 });
-        }
-      }
-      labCtx.lineTo(labCanvas.width, labCanvas.height);
-      labCtx.closePath();
-      var waveGrad = labCtx.createLinearGradient(0, w.y - w.amplitude, 0, labCanvas.height);
-      waveGrad.addColorStop(0, 'hsla(' + w.hue + ',70%,' + (40 - i * 5) + '%,0.8)');
-      waveGrad.addColorStop(1, 'hsla(' + (w.hue + 20) + ',60%,30%,0.9)');
-      labCtx.fillStyle = waveGrad;
-      labCtx.fill();
-    }
-    // 泡沫
-    for (var i = foam.length - 1; i >= 0; i--) {
-      var f = foam[i];
-      f.x += f.vx;
-      f.y -= 0.5;
-      f.life--;
-      labCtx.beginPath();
-      labCtx.arc(f.x, f.y, 2, 0, Math.PI * 2);
-      labCtx.fillStyle = 'rgba(255,255,255,' + (f.life / 30) * 0.8 + ')';
-      labCtx.fill();
-      if (f.life <= 0) foam.splice(i, 1);
-    }
-    labTime++;
-    labAnimationId = requestAnimationFrame(animate);
+  function onLeave() {
+    active = false;
   }
-  animate();
+  function apply() {
+    card.style.setProperty('--rx', ((px - 0.5) * 18 * tilt).toFixed(2));
+    card.style.setProperty('--ry', ((py - 0.5) * 14 * tilt).toFixed(2));
+    card.style.setProperty('--gx', (px * 140 - 20).toFixed(1) + '%');
+    card.style.setProperty('--gy', (py * 140 - 20).toFixed(1) + '%');
+  }
+  wrap.addEventListener('pointermove', onMove);
+  wrap.addEventListener('pointerleave', onLeave);
+
+  return {
+    resize: function () {},
+    frame: function (dt, t) {
+      if (active) return;
+      var x = 0.5 + Math.cos(t * 0.7) * 0.22;
+      var y = 0.5 + Math.sin(t * 0.55) * 0.18;
+      card.style.setProperty('--rx', ((x - 0.5) * 18 * tilt).toFixed(2));
+      card.style.setProperty('--ry', ((y - 0.5) * 14 * tilt).toFixed(2));
+      card.style.setProperty('--gx', (x * 140 - 20).toFixed(1) + '%');
+      card.style.setProperty('--gy', (y * 140 - 20).toFixed(1) + '%');
+    },
+    setParam: function (k, v) {
+      if (k === 'tilt') tilt = v;
+    },
+    pointer: function (x, y) {
+      var r = wrap.getBoundingClientRect();
+      px = x / Math.max(1, r.width);
+      py = y / Math.max(1, r.height);
+      active = true;
+      apply();
+    },
+    destroy: function () {
+      wrap.removeEventListener('pointermove', onMove);
+      wrap.removeEventListener('pointerleave', onLeave);
+      host.innerHTML = '';
+    }
+  };
 }
 
-// 7. 打砖块游戏
-function startBreakout() {
-  initLabCanvas();
-  var isMobile = labCanvas.width < 720;
-  var paddleW = isMobile ? Math.max(70, labCanvas.width * 0.22) : 100,
-    paddleH = isMobile ? 14 : 12;
-  var paddleX = (labCanvas.width - paddleW) / 2;
-  var ballR = isMobile ? 10 : 8,
-    ballX = labCanvas.width / 2,
-    ballY = labCanvas.height - 60;
-  var baseSpeed = isMobile ? 3.4 : 4;
-  var ballDX = baseSpeed,
-    ballDY = -baseSpeed;
-  var brickCols = isMobile ? 6 : 8,
-    brickRows = 5;
-  var sidePad = isMobile ? 12 : 30;
-  var brickW = (labCanvas.width - sidePad * 2 - (brickCols - 1) * 6) / brickCols,
-    brickH = isMobile ? 20 : 25,
-    brickPad = 6,
-    brickTop = isMobile ? 80 : 60;
-  var bricks = [],
-    score = 0,
-    lives = 3,
-    gameOver = false,
-    win = false;
-  var colors = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6'];
-  var paddleBottom = isMobile ? 50 : 30; // 给拇指留出空间
+/* ══════════════════════ 05 动态字重 ══════════════════════ */
+function fxType(host, p) {
+  var words = ['菜鱼', 'CYBER', '用力设计', 'MOTION', '深海', '排版'];
+  var wi = 0;
+  var wrap = labEl('div', 'fx-type');
+  var word = labEl('div', 'fx-type-word');
+  var hint = labEl('div', 'fx-type-hint');
+  hint.textContent = '移动指针 · 点击换词';
+  wrap.appendChild(word);
+  wrap.appendChild(hint);
+  host.appendChild(wrap);
+  var letters = [];
+  var ptr = { x: -9999, y: -9999, on: false };
 
-  for (var r = 0; r < brickRows; r++) {
-    bricks[r] = [];
-    for (var c = 0; c < brickCols; c++) {
-      bricks[r][c] = {
-        x: sidePad + c * (brickW + brickPad),
-        y: brickTop + r * (brickH + brickPad),
-        alive: true,
-        color: colors[r],
-      };
+  function setWord(text) {
+    word.innerHTML = '';
+    letters = [];
+    for (var i = 0; i < text.length; i++) {
+      var s = labEl('span');
+      s.textContent = text[i] === ' ' ? '\u00A0' : text[i];
+      word.appendChild(s);
+      letters.push(s);
     }
   }
-
-  function movePaddleTo(clientX) {
-    var rect = labCanvas.getBoundingClientRect();
-    var x = clientX - rect.left;
-    paddleX = Math.max(0, Math.min(labCanvas.width - paddleW, x - paddleW / 2));
+  function onMove(e) {
+    var r = wrap.getBoundingClientRect();
+    ptr.x = e.clientX - r.left;
+    ptr.y = e.clientY - r.top;
+    ptr.on = true;
   }
-  labCanvas.onmousemove = function (e) {
-    movePaddleTo(e.clientX);
-  };
-  labCanvas.ontouchstart = function (e) {
-    if (e.touches[0]) movePaddleTo(e.touches[0].clientX);
-  };
-  labCanvas.ontouchmove = function (e) {
-    if (e.touches[0]) {
-      e.preventDefault();
-      movePaddleTo(e.touches[0].clientX);
+  function onLeave() {
+    ptr.on = false;
+  }
+  function onTap(e) {
+    wi = (wi + 1) % words.length;
+    setWord(words[wi]);
+    for (var i = 0; i < letters.length; i++) {
+      letters[i].style.transform = 'translateY(-10px)';
+      (function (n) {
+        setTimeout(function () {
+          if (n.style) n.style.transform = '';
+        }, 90 + i * 24);
+      })(letters[i]);
     }
-  };
-  // 点击重开
-  labCanvas.onclick = function () {
-    if (gameOver || win) {
-      stopLabEffect();
-      setTimeout(startBreakout, 50);
-    }
-  };
+  }
+  wrap.addEventListener('pointermove', onMove);
+  wrap.addEventListener('pointerleave', onLeave);
+  wrap.addEventListener('click', onTap);
+  setWord(words[0]);
 
-  function draw() {
-    labCtx.fillStyle = '#0f172a';
-    labCtx.fillRect(0, 0, labCanvas.width, labCanvas.height);
-    // 砖块
-    for (var r = 0; r < brickRows; r++) {
-      for (var c = 0; c < brickCols; c++) {
-        var b = bricks[r][c];
-        if (b.alive) {
-          labCtx.fillStyle = b.color;
-          labCtx.beginPath();
-          labCtx.roundRect(b.x, b.y, brickW, brickH, 4);
-          labCtx.fill();
-        }
+  return {
+    resize: function () {},
+    frame: function (dt, t) {
+      var r = word.getBoundingClientRect();
+      for (var i = 0; i < letters.length; i++) {
+        var L = letters[i];
+        var lb = L.getBoundingClientRect();
+        var cx = lb.left - r.left + lb.width / 2;
+        var cy = lb.top - r.top + lb.height / 2;
+        var dist = ptr.on ? Math.hypot(ptr.x - cx, ptr.y - cy) : 999;
+        var near = Math.max(0, 1 - dist / 170);
+        var w = 320 + near * 600;
+        var lift = Math.sin(t * 2.4 + i * 0.5) * 4 * (0.4 + near);
+        L.style.fontWeight = Math.round(w);
+        L.style.transform = 'translateY(' + (lift - near * 6).toFixed(2) + 'px)';
+        L.style.opacity = (0.72 + near * 0.28).toFixed(2);
       }
+    },
+    setParam: function () {},
+    pointer: function (x, y) {
+      ptr.x = x;
+      ptr.y = y;
+      ptr.on = true;
+    },
+    destroy: function () {
+      wrap.removeEventListener('pointermove', onMove);
+      wrap.removeEventListener('pointerleave', onLeave);
+      wrap.removeEventListener('click', onTap);
+      host.innerHTML = '';
     }
-    // 挡板
-    var paddleGrad = labCtx.createLinearGradient(paddleX, 0, paddleX + paddleW, 0);
-    paddleGrad.addColorStop(0, '#8b5cf6');
-    paddleGrad.addColorStop(1, '#a78bfa');
-    labCtx.fillStyle = paddleGrad;
-    labCtx.beginPath();
-    labCtx.roundRect(paddleX, labCanvas.height - paddleBottom, paddleW, paddleH, 6);
-    labCtx.fill();
-    // 球
-    labCtx.fillStyle = '#fff';
-    labCtx.beginPath();
-    labCtx.arc(ballX, ballY, ballR, 0, Math.PI * 2);
-    labCtx.fill();
-    // 分数
-    labCtx.fillStyle = '#fff';
-    labCtx.font = 'bold ' + (isMobile ? 14 : 16) + 'px system-ui';
-    labCtx.fillText('得分: ' + score + '  |  生命: ' + lives, 16, isMobile ? 28 : 30);
-    if (isMobile && score === 0 && lives === 3) {
-      labCtx.fillStyle = 'rgba(255,255,255,0.5)';
-      labCtx.font = '12px system-ui';
-      labCtx.textAlign = 'center';
-      labCtx.fillText('手指滑动控制挡板', labCanvas.width / 2, labCanvas.height - paddleBottom - 24);
-      labCtx.textAlign = 'left';
-    }
-    if (gameOver) {
-      labCtx.fillStyle = 'rgba(0,0,0,0.8)';
-      labCtx.fillRect(0, 0, labCanvas.width, labCanvas.height);
-      labCtx.fillStyle = '#fff';
-      labCtx.font = 'bold ' + (isMobile ? 24 : 32) + 'px system-ui';
-      labCtx.textAlign = 'center';
-      labCtx.fillText('游戏结束!', labCanvas.width / 2, labCanvas.height / 2 - 20);
-      labCtx.font = (isMobile ? 14 : 18) + 'px system-ui';
-      labCtx.fillText('最终得分: ' + score, labCanvas.width / 2, labCanvas.height / 2 + 14);
-      labCtx.fillText('点击屏幕重开', labCanvas.width / 2, labCanvas.height / 2 + 40);
-      labCtx.textAlign = 'left';
-    }
-    if (win) {
-      labCtx.fillStyle = 'rgba(0,0,0,0.8)';
-      labCtx.fillRect(0, 0, labCanvas.width, labCanvas.height);
-      labCtx.fillStyle = '#4ade80';
-      labCtx.font = 'bold ' + (isMobile ? 24 : 32) + 'px system-ui';
-      labCtx.textAlign = 'center';
-      labCtx.fillText('恭喜通关!', labCanvas.width / 2, labCanvas.height / 2 - 10);
-      labCtx.fillStyle = '#fff';
-      labCtx.font = (isMobile ? 14 : 18) + 'px system-ui';
-      labCtx.fillText('点击屏幕再来一局', labCanvas.width / 2, labCanvas.height / 2 + 30);
-      labCtx.textAlign = 'left';
-    }
+  };
+}
+
+/* ══════════════════════ 06 滚动叙事 ══════════════════════ */
+function fxScroll(host, p) {
+  var secs = [
+    ['00', '从一次滚动开始'],
+    ['01', '进度就是时间轴'],
+    ['02', '每一帧都能插值'],
+    ['03', '不写一行动画时间']
+  ];
+  var wrap = labEl('div', 'fx-scroll');
+  var bar = labEl('div', 'fx-scroll-bar');
+  wrap.appendChild(bar);
+  var nodes = [];
+  for (var i = 0; i < secs.length; i++) {
+    var s = labEl('div', 'fx-scroll-sec');
+    var num = labEl('div', 'fx-scroll-num');
+    num.textContent = secs[i][0];
+    var cap = labEl('div', 'fx-scroll-cap');
+    cap.textContent = secs[i][1];
+    s.appendChild(num);
+    s.appendChild(cap);
+    wrap.appendChild(s);
+    nodes.push(num);
   }
+  host.appendChild(wrap);
 
   function update() {
-    if (gameOver || win) {
-      draw();
-      return;
+    var max = wrap.scrollHeight - wrap.clientHeight;
+    var prog = max > 0 ? wrap.scrollTop / max : 0;
+    bar.style.setProperty('--p', prog.toFixed(3));
+    for (var i = 0; i < nodes.length; i++) {
+      var s = nodes[i].parentNode;
+      var r = s.getBoundingClientRect();
+      var wr = wrap.getBoundingClientRect();
+      var c = (r.top + r.height / 2 - wr.top) / Math.max(1, wr.height);
+      var focus = Math.max(0, 1 - Math.abs(c - 0.5) * 2);
+      nodes[i].style.setProperty('--p', focus.toFixed(3));
     }
-    ballX += ballDX;
-    ballY += ballDY;
-    if (ballX < ballR || ballX > labCanvas.width - ballR) ballDX = -ballDX;
-    if (ballY < ballR) ballDY = -ballDY;
-    if (
-      ballY + ballR > labCanvas.height - paddleBottom &&
-      ballY - ballR < labCanvas.height - paddleBottom + paddleH &&
-      ballX > paddleX &&
-      ballX < paddleX + paddleW
-    ) {
-      ballDY = -Math.abs(ballDY);
-      var rel = (ballX - (paddleX + paddleW / 2)) / (paddleW / 2); // -1..1
-      rel = Math.max(-1, Math.min(1, rel));
-      var cap = isMobile ? 3.5 : 4.5;
-      ballDX = cap * rel;
-    }
-    if (ballY > labCanvas.height) {
-      lives--;
-      if (lives <= 0) {
-        gameOver = true;
-        draw();
-        return;
-      }
-      ballX = labCanvas.width / 2;
-      ballY = labCanvas.height - 60;
-      ballDX = baseSpeed;
-      ballDY = -baseSpeed;
-    }
-    var allDestroyed = true;
-    for (var r = 0; r < brickRows; r++) {
-      for (var c = 0; c < brickCols; c++) {
-        var b = bricks[r][c];
-        if (b.alive) {
-          allDestroyed = false;
-          if (ballX > b.x && ballX < b.x + brickW && ballY > b.y && ballY < b.y + brickH) {
-            b.alive = false;
-            ballDY = -ballDY;
-            score += 10;
-          }
-        }
-      }
-    }
-    if (allDestroyed) {
-      win = true;
-      draw();
-      return;
-    }
-    draw();
-    labAnimationId = requestAnimationFrame(update);
   }
+  wrap.addEventListener('scroll', update, { passive: true });
 
-  draw();
-  update();
+  return {
+    resize: function () {
+      update();
+    },
+    frame: function () {
+      update();
+    },
+    setParam: function () {},
+    pointer: function () {},
+    destroy: function () {
+      wrap.removeEventListener('scroll', update);
+      host.innerHTML = '';
+    }
+  };
 }
 
-// 9. 粒子流 - 鼠标交互
-function startParticleFlow() {
-  initLabCanvas();
-  var particles = [];
-  var mouse = { x: labCanvas.width / 2, y: labCanvas.height / 2 };
+/* ══════════════════════ 07 形状转场 ══════════════════════ */
+function fxMorph(host, p) {
+  var wrap = labEl('div', 'fx-vt');
+  var shape = labEl('div', 'fx-vt-shape');
+  var hint = labEl('div', 'fx-vt-hint');
+  var native = typeof document.startViewTransition === 'function';
+  hint.textContent = (native ? '当前浏览器原生支持 View Transition' : '当前浏览器已降级为 CSS 过渡') + ' · 点击形状';
+  wrap.appendChild(shape);
+  wrap.appendChild(hint);
+  host.appendChild(wrap);
+  var alt = false;
 
-  for (var i = 0; i < 300; i++) {
-    particles.push({
-      x: Math.random() * labCanvas.width,
-      y: Math.random() * labCanvas.height,
-      vx: 0,
-      vy: 0,
-      size: 1 + Math.random() * 2,
-      hue: 250 + Math.random() * 60,
-    });
-  }
-
-  labCanvas.onmousemove = function (e) {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-  };
-
-  function animate() {
-    labCtx.fillStyle = 'rgba(10,10,20,0.1)';
-    labCtx.fillRect(0, 0, labCanvas.width, labCanvas.height);
-
-    particles.forEach(function (p) {
-      var dx = mouse.x - p.x;
-      var dy = mouse.y - p.y;
-      var dist = Math.sqrt(dx * dx + dy * dy);
-      var force = Math.min(50 / dist, 2);
-
-      p.vx += dx * force * 0.001;
-      p.vy += dy * force * 0.001;
-      p.vx *= 0.98;
-      p.vy *= 0.98;
-      p.x += p.vx;
-      p.y += p.vy;
-
-      if (p.x < 0) p.x = labCanvas.width;
-      if (p.x > labCanvas.width) p.x = 0;
-      if (p.y < 0) p.y = labCanvas.height;
-      if (p.y > labCanvas.height) p.y = 0;
-
-      labCtx.beginPath();
-      labCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      labCtx.fillStyle = 'hsla(' + p.hue + ',80%,60%,0.8)';
-      labCtx.fill();
-    });
-
-    // 连线
-    labCtx.strokeStyle = 'rgba(139,92,246,0.1)';
-    labCtx.lineWidth = 0.5;
-    for (var i = 0; i < particles.length; i++) {
-      for (var j = i + 1; j < particles.length; j++) {
-        var dx = particles[i].x - particles[j].x;
-        var dy = particles[i].y - particles[j].y;
-        if (dx * dx + dy * dy < 2500) {
-          labCtx.beginPath();
-          labCtx.moveTo(particles[i].x, particles[i].y);
-          labCtx.lineTo(particles[j].x, particles[j].y);
-          labCtx.stroke();
-        }
-      }
-    }
-
-    labTime++;
-    labAnimationId = requestAnimationFrame(animate);
-  }
-  animate();
-}
-
-/* ═══ 小游戏 ═══ */
-// 像素恐龙
-function startDino() {
-  if (!initLabCanvas()) return;
-  var w = labCanvas.width,
-    h = labCanvas.height;
-  var groundY = h * 0.72;
-  var dino = { x: w * 0.12, y: groundY, vy: 0, w: 28, h: 32, duck: false };
-  var obs = [],
-    speed = 5,
-    score = 0,
-    best = parseInt(localStorage.getItem('dino_best') || '0', 10);
-  var over = false,
-    frame = 0,
-    paused = false;
-  function spawn() {
-    var t = Math.random() < 0.7 ? 'cactus' : 'bird';
-    if (t === 'cactus') {
-      var ws = 12 + Math.random() * 18;
-      obs.push({ type: 'cactus', x: w, y: groundY - 24, w: ws, h: 28 });
-    } else {
-      obs.push({ type: 'bird', x: w, y: groundY - 50 - Math.random() * 30, w: 32, h: 20 });
-    }
-  }
-  spawn();
-  function jump() {
-    if (!over && dino.y >= groundY - 1) {
-      dino.vy = -12;
-    }
-  }
-  function duckStart() {
-    dino.duck = true;
-  }
-  function duckEnd() {
-    dino.duck = false;
-  }
-  function restart() {
-    over = false;
-    obs = [];
-    speed = 5;
-    score = 0;
-    dino.y = groundY;
-    dino.vy = 0;
-    spawn();
-    loop();
-  }
-  var keyH = function (e) {
-    if (e.code === 'Space' || e.code === 'ArrowUp') {
-      e.preventDefault();
-      over ? restart() : jump();
-    }
-    if (e.code === 'ArrowDown') {
-      e.preventDefault();
-      duckStart();
-    }
-  };
-  var keyU = function (e) {
-    if (e.code === 'ArrowDown') {
-      duckEnd();
-    }
-  };
-  window.addEventListener('keydown', keyH);
-  window.addEventListener('keyup', keyU);
-  labCanvas.ontouchstart = function (e) {
-    e.preventDefault();
-    if (over) {
-      restart();
-      return;
-    }
-    var ty = e.touches[0].clientY;
-    if (ty > h * 0.65) duckStart();
-    else jump();
-  };
-  labCanvas.ontouchend = function () {
-    duckEnd();
-  };
-  labCanvas.onclick = function () {
-    if (over) {
-      restart();
-      return;
-    }
-    jump();
-  };
-  labCanvas._dinoCleanup = function () {
-    window.removeEventListener('keydown', keyH);
-    window.removeEventListener('keyup', keyU);
-  };
-  function draw() {
-    var isDark = true;
-    labCtx.fillStyle = isDark ? '#1a1a2e' : '#f8f9fa';
-    labCtx.fillRect(0, 0, w, h);
-    // 云
-    labCtx.fillStyle = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)';
-    for (var i = 0; i < 3; i++) {
-      var cx = ((frame * 0.5 + i * 250) % (w + 100)) - 50;
-      labCtx.beginPath();
-      labCtx.arc(cx, h * 0.2 + i * 20, 14, 0, 6.28);
-      labCtx.arc(cx + 16, h * 0.2 + i * 20, 18, 0, 6.28);
-      labCtx.arc(cx + 32, h * 0.2 + i * 20, 12, 0, 6.28);
-      labCtx.fill();
-    }
-    // 地面
-    labCtx.strokeStyle = isDark ? '#666' : '#888';
-    labCtx.lineWidth = 2;
-    labCtx.beginPath();
-    labCtx.moveTo(0, groundY + 4);
-    labCtx.lineTo(w, groundY + 4);
-    labCtx.stroke();
-    // 恐龙
-    var dy = dino.duck ? dino.y + 8 : dino.y;
-    var dh = dino.duck ? dino.h - 10 : dino.h;
-    labCtx.fillStyle = isDark ? '#e5e7eb' : '#333';
-    labCtx.fillRect(dino.x, dy - dh, dino.w, dh);
-    labCtx.fillRect(dino.x + dino.w - 4, dy - dh - 8, 12, 10);
-    labCtx.fillStyle = '#0ea5e9';
-    labCtx.fillRect(dino.x + dino.w + 2, dy - dh - 4, 2, 2);
-    // 腿动画
-    if (dino.y >= groundY - 1 && !over) {
-      var leg = Math.floor(frame / 8) % 2;
-      labCtx.fillStyle = isDark ? '#e5e7eb' : '#333';
-      labCtx.fillRect(dino.x + 4, dy, 5, 5);
-      labCtx.fillRect(dino.x + 16, dy, 5, 5);
-      if (leg) labCtx.fillRect(dino.x + 4, dy + 4, 5, 3);
-    }
-    // 障碍
-    obs.forEach(function (o) {
-      if (o.type === 'cactus') {
-        labCtx.fillStyle = '#22c55e';
-        labCtx.fillRect(o.x, o.y, o.w, o.h);
-        labCtx.fillRect(o.x - 4, o.y + 6, 4, 8);
-        labCtx.fillRect(o.x + o.w, o.y + 10, 4, 8);
-      } else {
-        labCtx.fillStyle = isDark ? '#fca5a5' : '#ef4444';
-        var fly = Math.floor(frame / 10) % 2;
-        labCtx.fillRect(o.x + 8, o.y, 16, o.h);
-        if (fly) (labCtx.fillRect(o.x, o.y - 4, 8, 6), labCtx.fillRect(o.x + 24, o.y - 4, 8, 6));
-        else (labCtx.fillRect(o.x, o.y + 8, 8, 6), labCtx.fillRect(o.x + 24, o.y + 8, 8, 6));
-      }
-    });
-    // 分数
-    labCtx.fillStyle = isDark ? '#e5e7eb' : '#333';
-    labCtx.font = 'bold 18px monospace';
-    labCtx.textAlign = 'right';
-    labCtx.fillText(
-      'HI ' + String(best).padStart(5, '0') + '  ' + String(score).padStart(5, '0'),
-      w - 20,
-      30
-    );
-    labCtx.textAlign = 'left';
-    if (over) {
-      labCtx.fillStyle = 'rgba(0,0,0,0.55)';
-      labCtx.fillRect(0, 0, w, h);
-      labCtx.fillStyle = '#fff';
-      labCtx.font = 'bold 32px system-ui';
-      labCtx.textAlign = 'center';
-      labCtx.fillText('Game Over', w / 2, h / 2 - 10);
-      labCtx.font = '16px system-ui';
-      labCtx.fillText('空格 / 点击屏幕 重开', w / 2, h / 2 + 22);
-      labCtx.textAlign = 'left';
-    }
-  }
-  function loop() {
-    if (over) {
-      draw();
-      return;
-    }
-    frame++;
-    dino.vy += 0.6;
-    dino.y += dino.vy;
-    if (dino.y > groundY) {
-      dino.y = groundY;
-      dino.vy = 0;
-    }
-    obs.forEach(function (o) {
-      o.x -= speed;
-    });
-    obs = obs.filter(function (o) {
-      return o.x + o.w > 0;
-    });
-    if (obs.length < 2 && (obs.length === 0 || w - obs[obs.length - 1].x > 200 + Math.random() * 200))
-      spawn();
-    score++;
-    if (score % 800 === 0 && speed < 9) speed += 0.2;
-    // 碰撞（使用与绘制一致的可视包围盒，收窄 2px 减少误判）
-    obs.forEach(function (o) {
-      var dtop = (dino.duck ? dino.y + 8 : dino.y) - (dino.duck ? dino.h - 10 : dino.h);
-      var dbot = dino.duck ? dino.y + 8 : dino.y;
-      var dleft = dino.x + 2,
-        dright = dino.x + dino.w - 2;
-      if (dleft < o.x + o.w - 2 && dright > o.x + 2 && dtop < o.y + o.h - 2 && dbot > o.y + 2) {
-        over = true;
-        if (score > best) {
-          best = score;
-          try {
-            localStorage.setItem('dino_best', String(best));
-          } catch (e) {}
-        }
-      }
-    });
-    draw();
-    labAnimationId = requestAnimationFrame(loop);
-  }
-  loop();
-}
-// 贪吃蛇
-function startSnake() {
-  if (!initLabCanvas()) return;
-  var w = labCanvas.width,
-    h = labCanvas.height;
-  var isMobile = w < 720;
-  var cell = isMobile ? Math.max(14, Math.floor(w / 24)) : 22;
-  var cols = Math.floor(w / cell),
-    rows = Math.floor(h / cell);
-  var snake = [{ x: Math.floor(cols / 2), y: Math.floor(rows / 2) }],
-    dir = { x: 1, y: 0 },
-    nextDir = { x: 1, y: 0 };
-  var food = randFood(),
-    score = 0,
-    best = parseInt(localStorage.getItem('snake_best') || '0', 10);
-  var tick = 0,
-    speed = 6,
-    over = false,
-    win = false;
-  function randFood() {
-    var f, ok;
-    do {
-      f = { x: Math.floor(Math.random() * cols), y: Math.floor(Math.random() * rows) };
-      ok = !snake.some(function (s) {
-        return s.x === f.x && s.y === f.y;
+  function toggle() {
+    alt = !alt;
+    if (native) {
+      document.startViewTransition(function () {
+        shape.classList.toggle('alt', alt);
       });
-    } while (!ok);
-    return f;
+    } else {
+      shape.classList.toggle('alt', alt);
+    }
   }
-  function setDir(x, y) {
-    if (x === -dir.x && y === -dir.y) return;
-    nextDir = { x: x, y: y };
+  shape.addEventListener('click', toggle);
+  wrap.addEventListener('click', function (e) {
+    if (e.target === shape) return;
+    toggle();
+  });
+
+  return {
+    resize: function () {},
+    frame: function () {},
+    setParam: function () {},
+    pointer: function () {},
+    destroy: function () {
+      shape.removeEventListener('click', toggle);
+      host.innerHTML = '';
+    }
+  };
+}
+
+/* ══════════════════════ 网格渲染 ══════════════════════ */
+var __labScenes = {}; // id -> LabScene（卡片预览）
+var __labIO = null;
+
+function labFind(id) {
+  for (var i = 0; i < LAB_ITEMS.length; i++) if (LAB_ITEMS[i].id === id) return LAB_ITEMS[i];
+  return null;
+}
+
+function renderLabShell() {
+  var grid = document.getElementById('lab-list');
+  if (!grid) return;
+  // 清理旧场景
+  for (var k in __labScenes) {
+    if (__labScenes[k]) __labScenes[k].destroy();
   }
-  var keyH = function (e) {
-    if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      setDir(0, -1);
-    }
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      setDir(0, 1);
-    }
-    if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      setDir(-1, 0);
-    }
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      setDir(1, 0);
-    }
-    if (e.code === 'Space' && over) {
-      restart();
-    }
-  };
-  window.addEventListener('keydown', keyH);
-  labCanvas._snakeCleanup = function () {
-    window.removeEventListener('keydown', keyH);
-  };
-  var touchStart = null;
-  labCanvas.ontouchstart = function (e) {
-    if (over) {
-      restart();
-      return;
-    }
-    touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-  };
-  labCanvas.ontouchmove = function (e) {
-    if (!touchStart) return;
-    e.preventDefault();
-    var dx = e.touches[0].clientX - touchStart.x,
-      dy = e.touches[0].clientY - touchStart.y;
-    if (Math.abs(dx) < 20 && Math.abs(dy) < 20) return;
-    if (Math.abs(dx) > Math.abs(dy)) setDir(dx > 0 ? 1 : -1, 0);
-    else setDir(0, dy > 0 ? 1 : -1);
-    touchStart = null;
-  };
-  labCanvas.onclick = function () {
-    if (over) restart();
-  };
-  function restart() {
-    snake = [{ x: Math.floor(cols / 2), y: Math.floor(rows / 2) }];
-    dir = { x: 1, y: 0 };
-    nextDir = { x: 1, y: 0 };
-    food = randFood();
-    score = 0;
-    speed = 6;
-    over = false;
-    win = false;
-    loop();
+  __labScenes = {};
+  if (__labIO) {
+    __labIO.disconnect();
+    __labIO = null;
   }
-  function draw() {
-    labCtx.fillStyle = '#0f172a';
-    labCtx.fillRect(0, 0, w, h);
-    // 网格
-    labCtx.strokeStyle = 'rgba(255,255,255,0.03)';
-    for (var i = 0; i <= cols; i++) {
-      labCtx.beginPath();
-      labCtx.moveTo(i * cell, 0);
-      labCtx.lineTo(i * cell, rows * cell);
-      labCtx.stroke();
+  grid.innerHTML = '';
+
+  // 顶部计数跟着 LAB_ITEMS 走，别写死
+  var kicker = document.querySelector('.lab-kicker');
+  if (kicker) {
+    kicker.innerHTML = '<span class="lab-pulse"></span>LAB · ' + ('0' + LAB_ITEMS.length).slice(-2) + ' EXPERIMENTS';
+  }
+
+  LAB_ITEMS.forEach(function (def, i) {
+    var card = labEl('article', 'lab-card ' + (def.size || ''));
+    card.dataset.id = def.id;
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', def.name + ' · ' + def.en);
+
+    var media = labEl('div', 'lab-media');
+    var fade = labEl('div', 'lab-media-fade');
+    var tag = labEl('span', 'lab-tagline');
+    tag.textContent = def.kind;
+    var open = labEl('span', 'lab-open');
+    open.textContent = '打开实验 ↗';
+
+    var copy = labEl('div', 'lab-copy');
+    var idx = labEl('span', 'lab-idx');
+    idx.textContent = ('0' + (i + 1)).slice(-2) + ' / ' + def.kind;
+    var name = labEl('h3', 'lab-name');
+    name.textContent = def.name;
+    var en = labEl('span', 'lab-en');
+    en.textContent = def.en;
+    var desc = labEl('p', 'lab-desc');
+    desc.textContent = def.desc;
+    copy.appendChild(idx);
+    copy.appendChild(name);
+    copy.appendChild(en);
+    copy.appendChild(desc);
+
+    card.appendChild(media);
+    card.appendChild(fade);
+    card.appendChild(tag);
+    card.appendChild(open);
+    card.appendChild(copy);
+    grid.appendChild(card);
+
+    // 静态首帧：每张卡一进来就有内容，不是黑框（不占 CPU，跑完就停）
+    try {
+      __labScenes[def.id] = new LabScene(media, def, {});
+    } catch (err) {
+      if (window.console) console.warn('[lab] 场景初始化失败：' + def.id, err);
     }
-    for (var j = 0; j <= rows; j++) {
-      labCtx.beginPath();
-      labCtx.moveTo(0, j * cell);
-      labCtx.lineTo(cols * cell, j * cell);
-      labCtx.stroke();
-    }
-    // 食物
-    labCtx.fillStyle = '#ef4444';
-    labCtx.beginPath();
-    labCtx.arc(food.x * cell + cell / 2, food.y * cell + cell / 2, cell * 0.4, 0, 6.28);
-    labCtx.fill();
-    // 蛇
-    snake.forEach(function (s, i) {
-      var hue = 140 + i * 2;
-      labCtx.fillStyle =
-        i === 0 ? '#22c55e' : 'hsl(' + ((hue % 120) + 100) + ',70%,' + Math.max(35, 55 - i * 0.5) + '%)';
-      labCtx.beginPath();
-      labCtx.roundRect(s.x * cell + 1, s.y * cell + 1, cell - 2, cell - 2, 4);
-      labCtx.fill();
-      if (i === 0) {
-        labCtx.fillStyle = '#fff';
-        var ex = s.x * cell + cell / 2 + dir.x * cell * 0.2,
-          ey = s.y * cell + cell / 2 + dir.y * cell * 0.2;
-        labCtx.beginPath();
-        labCtx.arc(ex - 3, ey - 2, 2, 0, 6.28);
-        labCtx.arc(ex + 3, ey - 2, 2, 0, 6.28);
-        labCtx.fill();
+
+    // 指针：高光位置 + 场景交互
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', e.clientX - r.left + 'px');
+      card.style.setProperty('--my', e.clientY - r.top + 'px');
+      var sc = __labScenes[def.id];
+      if (sc) sc.pointer(e.clientX - r.left, e.clientY - r.top, 'move');
+    });
+    card.addEventListener('pointerenter', function () {
+      hoverLabItem(def.id, true);
+    });
+    card.addEventListener('pointerleave', function () {
+      hoverLabItem(def.id, false);
+    });
+    var downAt = null;
+    card.addEventListener('pointerdown', function (e) {
+      downAt = { x: e.clientX, y: e.clientY };
+    });
+    card.addEventListener('click', function (e) {
+      if (downAt) {
+        var moved = Math.abs(e.clientX - downAt.x) + Math.abs(e.clientY - downAt.y);
+        downAt = null;
+        if (moved > 8) return; // 拖动 / 滚动不算点击
+      }
+      launchLabItem(def.id);
+    });
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        launchLabItem(def.id);
       }
     });
-    // 分数
-    labCtx.fillStyle = '#fff';
-    labCtx.font = 'bold 16px system-ui';
-    labCtx.fillText('得分 ' + score + '  ·  最佳 ' + best, 16, 28);
-    if (over) {
-      labCtx.fillStyle = 'rgba(0,0,0,0.65)';
-      labCtx.fillRect(0, 0, w, h);
-      labCtx.fillStyle = '#fff';
-      labCtx.font = 'bold 32px system-ui';
-      labCtx.textAlign = 'center';
-      labCtx.fillText(win ? '通关！' : 'Game Over', w / 2, h / 2 - 10);
-      labCtx.font = '16px system-ui';
-      labCtx.fillText('点击 / 空格 重开', w / 2, h / 2 + 22);
-      labCtx.textAlign = 'left';
-    }
-  }
-  function loop() {
-    if (over) {
-      draw();
-      return;
-    }
-    tick++;
-    if (tick % Math.max(6, 14 - Math.floor(score / 120)) === 0) {
-      dir = nextDir;
-      var head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-      if (
-        head.x < 0 ||
-        head.x >= cols ||
-        head.y < 0 ||
-        head.y >= rows ||
-        snake.some(function (s) {
-          return s.x === head.x && s.y === head.y;
-        })
-      ) {
-        over = true;
-        if (score > best) {
-          best = score;
-          try {
-            localStorage.setItem('snake_best', String(best));
-          } catch (e) {}
-        }
-      } else {
-        snake.unshift(head);
-        if (head.x === food.x && head.y === food.y) {
-          score += 10;
-          if (snake.length >= cols * rows) {
-            win = true;
-            over = true;
-          } else food = randFood();
-        } else snake.pop();
-      }
-    }
-    draw();
-    labAnimationId = requestAnimationFrame(loop);
-  }
-  loop();
-}
-// 反应力测试
-function startReaction() {
-  if (!initLabCanvas()) return;
-  var w = labCanvas.width,
-    h = labCanvas.height;
-  var state = 'ready',
-    startTime = 0,
-    reactionTime = 0;
-  var bestRaw = parseInt(localStorage.getItem('reaction_best') || '-1', 10);
-  var best = isNaN(bestRaw) ? -1 : bestRaw;
-  function schedule() {
-    state = 'waiting';
-    if (labCanvas._reactionTimer) clearTimeout(labCanvas._reactionTimer);
-    labCanvas._reactionTimer = setTimeout(
-      function () {
-        state = 'go';
-        startTime = performance.now();
-        draw();
-      },
-      1000 + Math.random() * 3000
-    );
-  }
-  function onTap() {
-    if (state === 'ready') {
-      schedule();
-    } else if (state === 'waiting') {
-      if (labCanvas._reactionTimer) {
-        clearTimeout(labCanvas._reactionTimer);
-        labCanvas._reactionTimer = null;
-      }
-      state = 'fail';
-    } else if (state === 'go') {
-      reactionTime = Math.round(performance.now() - startTime);
-      if (best < 0 || reactionTime < best) {
-        best = reactionTime;
-        try {
-          localStorage.setItem('reaction_best', String(best));
-        } catch (e) {}
-      }
-      state = 'done';
-    } else if (state === 'done' || state === 'fail') {
-      state = 'ready';
-    }
-    draw();
-  }
-  labCanvas.onclick = onTap;
-  labCanvas.ontouchstart = function (e) {
-    e.preventDefault();
-    onTap();
-  };
-  function draw() {
-    var bg = '#1e293b',
-      txt = '#fff',
-      sub = '准备好后点击屏幕开始';
-    var bestStr = best < 0 ? '—' : best + ' ms';
-    if (state === 'waiting') {
-      bg = '#b91c1c';
-      sub = '等变绿…千万别抢跳！';
-    } else if (state === 'go') {
-      bg = '#16a34a';
-      sub = '现在！点击！';
-    } else if (state === 'done') {
-      bg = '#0f172a';
-      sub = reactionTime + ' ms  ·  最佳 ' + bestStr + '  （点击重试）';
-    } else if (state === 'fail') {
-      bg = '#dc2626';
-      sub = '抢跳了，点击重新开始';
-    }
-    labCtx.fillStyle = bg;
-    labCtx.fillRect(0, 0, w, h);
-    labCtx.fillStyle = txt;
-    labCtx.font = 'bold ' + (w < 720 ? 32 : 48) + 'px system-ui';
-    labCtx.textAlign = 'center';
-    labCtx.fillText(
-      state === 'go'
-        ? '点！'
-        : state === 'waiting'
-          ? '...'
-          : state === 'done'
-            ? reactionTime + ' ms'
-            : '反应力测试',
-      w / 2,
-      h / 2 - 10
-    );
-    labCtx.font = (w < 720 ? 14 : 18) + 'px system-ui';
-    labCtx.fillText(sub, w / 2, h / 2 + 30);
-    labCtx.textAlign = 'left';
-  }
-  draw();
-}
-// 记忆翻牌
-function startMemory() {
-  if (!initLabCanvas()) return;
-  var w = labCanvas.width,
-    h = labCanvas.height;
-  var isMobile = w < 720;
-  var cols = isMobile ? 4 : 6,
-    rows = isMobile ? 4 : 3;
-  var pad = 12;
-  var maxW = Math.min(w - 40, 900);
-  var cw = (maxW - pad * (cols - 1)) / cols,
-    ch = cw * 1.25;
-  if (ch * rows + pad * (rows - 1) > h - 120) ch = (h - 120 - pad * (rows - 1)) / rows;
-  var offX = (w - (cw * cols + pad * (cols - 1))) / 2,
-    offY = (h - (ch * rows + pad * (rows - 1))) / 2;
-  var pool = ['🍎', '🍌', '🍇', '🍓', '🍊', '🍑', '🍋', '🍉', '🥝', '🍒', '🥭', '🍍'];
-  var total = cols * rows;
-  var cards = [];
-  for (var i = 0; i < total / 2; i++) {
-    cards.push(pool[i % pool.length]);
-    cards.push(pool[i % pool.length]);
-  }
-  cards.sort(function () {
-    return Math.random() - 0.5;
   });
-  var flipped = [],
-    matched = {},
-    moves = 0,
-    startMs = performance.now(),
-    locked = false,
-    won = false;
-  function onTap(x, y) {
-    if (locked || won) return;
-    for (var r = 0; r < rows; r++)
-      for (var c = 0; c < cols; c++) {
-        var i = r * cols + c,
-          cx = offX + c * (cw + pad),
-          cy = offY + r * (ch + pad);
-        if (x >= cx && x < cx + cw && y >= cy && y < cy + ch) {
-          if (matched[i] || flipped.indexOf(i) >= 0) return;
-          flipped.push(i);
-          if (flipped.length === 2) {
-            moves++;
-            if (cards[flipped[0]] === cards[flipped[1]]) {
-              matched[flipped[0]] = matched[flipped[1]] = true;
-              flipped = [];
-              if (Object.keys(matched).length === total) {
-                won = true;
-              }
-            } else {
-              locked = true;
-              if (labCanvas._memoryTimer) clearTimeout(labCanvas._memoryTimer);
-              labCanvas._memoryTimer = setTimeout(function () {
-                flipped = [];
-                locked = false;
-                labCanvas._memoryTimer = null;
-                draw();
-              }, 700);
-            }
-          }
-          draw();
-          return;
-        }
-      }
-  }
-  labCanvas.onclick = function (e) {
-    var rect = labCanvas.getBoundingClientRect();
-    onTap(e.clientX - rect.left, e.clientY - rect.top);
-  };
-  labCanvas.ontouchstart = function (e) {
-    e.preventDefault();
-    var rect = labCanvas.getBoundingClientRect();
-    onTap(e.touches[0].clientX - rect.left, e.touches[0].clientY - rect.top);
-  };
-  function draw() {
-    labCtx.fillStyle = '#0f172a';
-    labCtx.fillRect(0, 0, w, h);
-    labCtx.fillStyle = '#fff';
-    labCtx.font = 'bold 16px system-ui';
-    var elapsed = Math.round((performance.now() - startMs) / 1000);
-    labCtx.fillText('步数 ' + moves + '  ·  用时 ' + elapsed + 's', 16, 28);
-    for (var r = 0; r < rows; r++)
-      for (var c = 0; c < cols; c++) {
-        var i = r * cols + c,
-          cx = offX + c * (cw + pad),
-          cy = offY + r * (ch + pad);
-        var shown = matched[i] || flipped.indexOf(i) >= 0;
-        labCtx.fillStyle = matched[i] ? '#22c55e' : shown ? '#fbbf24' : '#3b82f6';
-        labCtx.beginPath();
-        labCtx.roundRect(cx, cy, cw, ch, 10);
-        labCtx.fill();
-        if (shown) {
-          labCtx.fillStyle = '#fff';
-          labCtx.font = 'bold ' + Math.min(cw, ch) * 0.5 + 'px system-ui';
-          labCtx.textAlign = 'center';
-          labCtx.textBaseline = 'middle';
-          labCtx.fillText(cards[i], cx + cw / 2, cy + ch / 2);
-          labCtx.textAlign = 'left';
-          labCtx.textBaseline = 'alphabetic';
-        } else {
-          labCtx.fillStyle = 'rgba(255,255,255,0.3)';
-          labCtx.font = 'bold ' + Math.min(cw, ch) * 0.4 + 'px system-ui';
-          labCtx.textAlign = 'center';
-          labCtx.textBaseline = 'middle';
-          labCtx.fillText('?', cx + cw / 2, cy + ch / 2);
-          labCtx.textAlign = 'left';
-          labCtx.textBaseline = 'alphabetic';
-        }
-      }
-    if (won) {
-      labCtx.fillStyle = 'rgba(0,0,0,0.7)';
-      labCtx.fillRect(0, 0, w, h);
-      labCtx.fillStyle = '#4ade80';
-      labCtx.font = 'bold 36px system-ui';
-      labCtx.textAlign = 'center';
-      labCtx.fillText('完美！', w / 2, h / 2 - 10);
-      labCtx.fillStyle = '#fff';
-      labCtx.font = '18px system-ui';
-      labCtx.fillText(
-        moves + ' 步 / ' + Math.round((performance.now() - startMs) / 1000) + ' 秒',
-        w / 2,
-        h / 2 + 22
-      );
-      labCtx.textAlign = 'left';
-    }
-  }
-  draw();
-}
-window.startDino = startDino;
-window.startSnake = startSnake;
-window.startReaction = startReaction;
-window.startMemory = startMemory;
 
-function renderDash() {
-  var pub = posts.filter(function (p) {
-    return !p.draft;
-  });
-  var tw = pub.reduce(function (a, p) {
-    return a + wcFromBlocks(p.blocks || []);
-  }, 0);
-  var m = tagMap();
-  if (isVisitorMode) {
-    document.getElementById('dash-stats').innerHTML =
-      stat(pub.length, '已发布文章') +
-      stat(Object.keys(m).length, '标签数') +
-      stat(seriesList.length, '系列数') +
-      stat(tw.toLocaleString(), '总字数');
-  } else {
-    document.getElementById('dash-stats').innerHTML =
-      stat(pub.length, '已发布') +
-      stat(
-        posts.filter(function (p) {
-          return p.draft;
-        }).length,
-        '草稿'
-      ) +
-      stat(checkins.length, '生活打卡') +
-      stat(tw.toLocaleString(), '总字数');
+  // 主推卡自动播放：只有它进入视口才跑
+  var first = grid.querySelector('.lab-card.big');
+  if (first && 'IntersectionObserver' in window) {
+    __labIO = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (en) {
+          var id = en.target.dataset.id;
+          if (en.isIntersecting && en.intersectionRatio > 0.35) {
+            startLabPreview(id);
+          } else {
+            stopPreview(id);
+          }
+        });
+      },
+      { threshold: [0, 0.35, 0.75] }
+    );
+    __labIO.observe(first);
+  } else if (first) {
+    startLabPreview(first.dataset.id);
   }
-  var te = Object.entries(m).sort(function (a, b) {
-    return b[1] - a[1];
-  });
-  var maxT = te[0] ? te[0][1] : 1;
-  document.getElementById('chart-tags').innerHTML = te
-    .map(function (e, i) {
-      return (
-        '<div class="bar-row"><span class="bar-label">' +
-        escText(e[0]) +
-        '</span><div class="bar-track"><div class="bar-fill" style="width:' +
-        (e[1] / maxT) * 100 +
-        '%;background:' +
-        COLORS[i % 8] +
-        '"></div></div><span class="bar-count">' +
-        e[1] +
-        '</span></div>'
-      );
-    })
-    .join('');
-  var mo = {};
-  pub.forEach(function (p) {
-    var k = p.date.slice(0, 7);
-    mo[k] = (mo[k] || 0) + 1;
-  });
-  var months = Object.keys(mo).sort().slice(-6);
-  var maxM = Math.max.apply(
-    null,
-    months.map(function (k) {
-      return mo[k];
-    }) || [1]
-  );
-  document.getElementById('chart-months').innerHTML = months
-    .map(function (k, i) {
-      return (
-        '<div class="bar-row"><span class="bar-label">' +
-        k.slice(5) +
-        '月</span><div class="bar-track"><div class="bar-fill" style="width:' +
-        (mo[k] / maxM) * 100 +
-        '%;background:' +
-        COLORS[i % 8] +
-        '"></div></div><span class="bar-count">' +
-        mo[k] +
-        '</span></div>'
-      );
-    })
-    .join('');
+  if (typeof refreshIcons === 'function') refreshIcons();
 }
-function stat(v, l) {
-  return (
-    '<div class="stat-card"><div class="stat-val">' + v + '</div><div class="stat-lbl">' + l + '</div></div>'
-  );
+
+function startLabPreview(id) {
+  var card = document.querySelector('.lab-card[data-id="' + id + '"]');
+  if (!card) return;
+  var media = card.querySelector('.lab-media');
+  if (!media) return;
+  if (__labScenes[id]) {
+    __labScenes[id].start();
+    return;
+  }
+  var def = labFind(id);
+  if (!def) return;
+  // 同时最多两个预览，省电
+  var running = Object.keys(__labScenes);
+  if (running.length >= 2) {
+    var drop = running.filter(function (k) {
+      var n = document.querySelector('.lab-card[data-id="' + k + '"]');
+      return k !== id && n && !n.matches(':hover');
+    })[0];
+    if (drop) stopPreview(drop, true);
+  }
+  var sc = new LabScene(media, def, {});
+  __labScenes[id] = sc;
+  sc.start();
 }
+function stopPreview(id, keep) {
+  var sc = __labScenes[id];
+  if (!sc) return;
+  sc.stop();
+  if (!keep) return;
+}
+
+function hoverLabItem(id, on) {
+  var card = document.querySelector('.lab-card[data-id="' + id + '"]');
+  if (card) card.classList.toggle('on', !!on);
+  if (on) {
+    startLabPreview(id);
+  } else {
+    var sc = __labScenes[id];
+    var first = document.querySelector('.lab-card.big');
+    var isFeatured = first && first.dataset.id === id;
+    var visible = isFeatured && first.getBoundingClientRect().top < window.innerHeight - 80;
+    if (sc && !visible) sc.stop();
+  }
+}
+
+function stopLabPreview() {
+  for (var k in __labScenes) {
+    if (__labScenes[k]) {
+      __labScenes[k].destroy();
+      delete __labScenes[k];
+    }
+  }
+}
+
+/* ══════════════════════ 全屏舞台 ══════════════════════ */
+var __labOv = null; // { id, scene }
+var __labPrevOverflow = '';
+
+function labOverlayNode() {
+  return document.getElementById('lab-overlay');
+}
+
+function openLabOverlay(id) {
+  var def = labFind(id);
+  var ov = labOverlayNode();
+  if (!def || !ov) return;
+  closeLabOverlay();
+  window.labCanvas = ov;
+  // 挂到 body 上：页面里的 .pg 动画会造出新的层叠上下文，留在里面会被顶栏压住
+  if (ov.parentNode !== document.body) document.body.appendChild(ov);
+
+  var stage = document.getElementById('lab-ov-stage');
+  var kind = document.getElementById('lab-ov-kind');
+  var title = document.getElementById('lab-ov-title');
+  var sub = document.getElementById('lab-ov-sub');
+  var tech = document.getElementById('lab-ov-tech');
+  var controls = document.getElementById('lab-ov-controls');
+  if (kind) kind.textContent = def.kind;
+  if (title) title.textContent = def.name + ' · ' + def.en;
+  if (sub) sub.textContent = def.desc;
+  if (tech) tech.textContent = def.tech;
+  if (controls) {
+    controls.innerHTML = '';
+    (def.controls || []).forEach(function (c) {
+      var wrap = labEl('label', 'lab-ctl');
+      var txt = labEl('span');
+      txt.textContent = c.label;
+      var input = labEl('input');
+      input.type = 'range';
+      input.min = c.min;
+      input.max = c.max;
+      input.step = c.step;
+      var val = __labOv && __labOv.params && __labOv.params[c.key] != null ? __labOv.params[c.key] : def.params[c.key];
+      input.value = val;
+      var out = labEl('b');
+      out.textContent = val;
+      input.addEventListener('input', function () {
+        out.textContent = input.value;
+        if (__labOv && __labOv.scene) __labOv.scene.setParam(c.key, parseFloat(input.value));
+      });
+      wrap.appendChild(txt);
+      wrap.appendChild(input);
+      wrap.appendChild(out);
+      controls.appendChild(wrap);
+    });
+  }
+
+  stage.innerHTML = '';
+  var scene = new LabScene(stage, def, {});
+  __labOv = { id: id, scene: scene, def: def, params: scene.params };
+  __labPrevOverflow = document.body.style.overflow;
+  document.body.style.overflow = 'hidden';
+  ov.classList.add('on');
+  ov.setAttribute('aria-hidden', 'false');
+  scene.start();
+  var closeBtn = document.getElementById('lab-ov-close');
+  if (closeBtn) closeBtn.focus({ preventScroll: true });
+  // 舞台内指针直接喂给实验
+  stage.addEventListener('pointermove', function (e) {
+    var r = stage.getBoundingClientRect();
+    if (__labOv && __labOv.scene) __labOv.scene.pointer(e.clientX - r.left, e.clientY - r.top, 'move');
+  });
+}
+
+function closeLabOverlay() {
+  var ov = labOverlayNode();
+  if (__labOv && __labOv.scene) __labOv.scene.destroy();
+  __labOv = null;
+  if (ov) {
+    ov.classList.remove('on');
+    ov.setAttribute('aria-hidden', 'true');
+  }
+  document.body.style.overflow = __labPrevOverflow || '';
+}
+
+/* 全局 API（外部模块依赖这几个名字，不要改） */
+function selectLabItem(id) {
+  openLabOverlay(id);
+}
+function launchLabItem(id) {
+  openLabOverlay(id);
+}
+function stopLabEffect() {
+  closeLabOverlay();
+}
+
+/* 事件绑定（脚本只加载一次） */
+function labBindOnce() {
+  if (window.__LAB_BOUND__) return;
+  window.__LAB_BOUND__ = true;
+  var ov = labOverlayNode();
+  if (ov) {
+    var btn = document.getElementById('lab-ov-close');
+    if (btn) btn.addEventListener('click', closeLabOverlay);
+    var reset = document.getElementById('lab-ov-reset');
+    if (reset) {
+      reset.addEventListener('click', function () {
+        if (!__labOv) return;
+        var def = __labOv.def;
+        var controls = def.controls || [];
+        var inputs = document.querySelectorAll('#lab-ov-controls input');
+        for (var i = 0; i < controls.length; i++) {
+          var c = controls[i];
+          var v = def.params[c.key];
+          __labOv.scene.setParam(c.key, v);
+          if (inputs[i]) {
+            inputs[i].value = v;
+            var out = inputs[i].parentNode.querySelector('b');
+            if (out) out.textContent = v;
+          }
+        }
+      });
+    }
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov) closeLabOverlay();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && __labOv) {
+      e.stopPropagation();
+      closeLabOverlay();
+    }
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', labBindOnce);
+} else {
+  labBindOnce();
+}
+
+window.LAB_ITEMS = LAB_ITEMS;
+window.renderLabShell = renderLabShell;
+window.selectLabItem = selectLabItem;
+window.launchLabItem = launchLabItem;
+window.hoverLabItem = hoverLabItem;
+window.startLabPreview = startLabPreview;
+window.stopLabPreview = stopLabPreview;
+window.stopLabEffect = stopLabEffect;

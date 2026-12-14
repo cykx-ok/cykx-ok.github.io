@@ -2,7 +2,7 @@
 <html lang="zh-CN" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="blog-build" content="ebc666f55a5e" />
+    <meta name="blog-build" content="98cbab8a7a55" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
@@ -21,7 +21,7 @@
       } catch {}
     </script>
     <link rel="canonical" href="https://cykx-ok.github.io/posts/7/" />
-    <link rel="icon" href="favicon.svg?v=ebc666f55a5e" type="image/svg+xml" />
+    <link rel="icon" href="favicon.svg?v=98cbab8a7a55" type="image/svg+xml" />
     <link rel="alternate" type="application/json" title="站点内容" href="content/site.json" />
     <link rel="alternate" type="application/rss+xml" title="菜鱼博客 · 最新文章" href="feed.xml" />
     <meta property="og:type" content="article" />
@@ -34,16 +34,16 @@
     <meta name="twitter:title" content="同一张脸，认成了二十个人：人脸聚类的模型与阈值" />
     <meta name="twitter:description" content="手机上找照片，最难的一句话是「孩子三岁那年那张」。文件名没有答案，时间轴也要翻很久——只有脸能接住这个问题。" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"同一张脸，认成了二十个人：人脸聚类的模型与阈值","url":"https://cykx-ok.github.io/posts/7/","mainEntityOfPage":"https://cykx-ok.github.io/posts/7/","description":"手机上找照片，最难的一句话是「孩子三岁那年那张」。文件名没有答案，时间轴也要翻很久——只有脸能接住这个问题。","datePublished":"2026-12-14","dateModified":"2026-12-14T23:20:00+08:00","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["开源项目","本地 AI","人脸聚类"]}</script>
-    <link rel="stylesheet" href="css/01-base.css?v=ebc666f55a5e" />
-    <link rel="stylesheet" href="css/02-components.css?v=ebc666f55a5e" />
-    <link rel="stylesheet" href="css/03-layout.css?v=ebc666f55a5e" />
-    <link rel="stylesheet" href="css/04-content.css?v=ebc666f55a5e" />
-    <link rel="stylesheet" href="css/05-lab.css?v=ebc666f55a5e" />
-    <link rel="stylesheet" href="css/06-editor.css?v=ebc666f55a5e" />
-    <link rel="stylesheet" href="css/07-overlays.css?v=ebc666f55a5e" />
-    <link rel="stylesheet" href="css/08-journal.css?v=ebc666f55a5e" />
-    <link rel="stylesheet" href="css/09-projects.css?v=ebc666f55a5e" />
-    <link rel="stylesheet" href="css/10-bilingual.css?v=ebc666f55a5e" />
+    <link rel="stylesheet" href="css/01-base.css?v=98cbab8a7a55" />
+    <link rel="stylesheet" href="css/02-components.css?v=98cbab8a7a55" />
+    <link rel="stylesheet" href="css/03-layout.css?v=98cbab8a7a55" />
+    <link rel="stylesheet" href="css/04-content.css?v=98cbab8a7a55" />
+    <link rel="stylesheet" href="css/05-lab.css?v=98cbab8a7a55" />
+    <link rel="stylesheet" href="css/06-editor.css?v=98cbab8a7a55" />
+    <link rel="stylesheet" href="css/07-overlays.css?v=98cbab8a7a55" />
+    <link rel="stylesheet" href="css/08-journal.css?v=98cbab8a7a55" />
+    <link rel="stylesheet" href="css/09-projects.css?v=98cbab8a7a55" />
+    <link rel="stylesheet" href="css/10-bilingual.css?v=98cbab8a7a55" />
   </head>
   <body class="visitor">
     <div id="wheel-menu">
@@ -180,7 +180,7 @@
     <nav>
       <div class="ni">
         <button class="logo" aria-label="回到博客首页" onclick="goNav('home')">
-          <img src="favicon.svg?v=ebc666f55a5e" width="30" height="30" alt="" />菜鱼博客
+          <img src="favicon.svg?v=98cbab8a7a55" width="30" height="30" alt="" />菜鱼博客
         </button>
         <div class="nl">
           <button class="on" data-page="home" aria-current="page" onclick="goNav('home')">首页</button>
@@ -392,28 +392,37 @@
       </div>
 
       <div id="pg-lab" class="pg">
-        <div class="lab-hero">
-          <div class="lab-hero-content">
-            <div class="lab-title">实验室</div>
-            <div class="lab-subtitle">生成艺术 · 视觉实验 · 轻量小游戏</div>
+        <div class="lab-head">
+          <div class="lab-kicker"><span class="lab-pulse"></span>LAB · 07 EXPERIMENTS</div>
+          <h1 class="lab-title">实验室</h1>
+          <p class="lab-sub">
+            只做浏览器今年才稳定的东西：GPU 合成、弹簧物理、可变字体、滚动时间线、视图转场。零依赖，点开就能玩。
+          </p>
+          <div class="lab-chips">
+            <span>Canvas 2D</span><span>Spring Physics</span><span>Variable Fonts</span><span>scroll-timeline</span><span>View Transitions</span>
           </div>
         </div>
-        <div class="lab-shell">
-          <div class="lab-list" id="lab-list"></div>
-          <div class="lab-stage" id="lab-stage">
-            <div class="lab-stage-inner" id="lab-stage-inner">
-              <div class="lab-placeholder">
-                <div class="lab-ph-icon">✦</div>
-                <div class="lab-ph-text">选择一个实验</div>
-                <div class="lab-ph-sub">悬停卡片预览，点击进入全屏体验</div>
+        <div class="lab-grid" id="lab-list"></div>
+        <div class="lab-overlay" id="lab-overlay" aria-hidden="true">
+          <div class="lab-ov-bar">
+            <div class="lab-ov-meta">
+              <span class="lab-ov-kind" id="lab-ov-kind">CANVAS</span>
+              <div>
+                <h2 id="lab-ov-title">实验</h2>
+                <p id="lab-ov-sub">—</p>
               </div>
             </div>
+            <div class="lab-ov-actions">
+              <button class="lab-btn" id="lab-ov-reset">重置</button>
+              <button class="lab-btn lab-btn-ghost" id="lab-ov-close">退出 · ESC</button>
+            </div>
+          </div>
+          <div class="lab-ov-stage" id="lab-ov-stage"></div>
+          <div class="lab-ov-foot">
+            <div class="lab-ov-controls" id="lab-ov-controls"></div>
+            <p class="lab-ov-tech" id="lab-ov-tech"></p>
           </div>
         </div>
-        <canvas id="lab-canvas"></canvas>
-        <button class="lab-close" onclick="stopLabEffect()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" /></svg>退出
-        </button>
       </div>
 
       <div id="pg-series" class="pg">
@@ -544,23 +553,23 @@
 
     <!-- 脚本按依赖顺序加载（defer 保证执行顺序，且在所有 DOM 就绪后执行）
      08-lab.js 不在这里：那 51KB 的实验室代码在第一次点进「实验室」时才下载 -->
-    <script defer src="js/00-boot.js?v=ebc666f55a5e"></script>
-    <script defer src="js/00-libs.js?v=ebc666f55a5e"></script>
-    <script defer src="js/01-data.js?v=ebc666f55a5e"></script>
-    <script defer src="js/02-core.js?v=ebc666f55a5e"></script>
-    <script defer src="js/03-storage.js?v=ebc666f55a5e"></script>
-    <script defer src="js/04-auth.js?v=ebc666f55a5e"></script>
-    <script defer src="js/05-checkins.js?v=ebc666f55a5e"></script>
-    <script defer src="js/06-reader.js?v=ebc666f55a5e"></script>
-    <script defer src="js/07-home.js?v=ebc666f55a5e"></script>
-    <script defer src="js/09-post.js?v=ebc666f55a5e"></script>
-    <script defer src="js/10-editor.js?v=ebc666f55a5e"></script>
-    <script defer src="js/11-command.js?v=ebc666f55a5e"></script>
-    <script defer src="js/12-export.js?v=ebc666f55a5e"></script>
-    <script defer src="js/13-series.js?v=ebc666f55a5e"></script>
-    <script defer src="js/14-nav.js?v=ebc666f55a5e"></script>
-    <script defer src="js/17-projects.js?v=ebc666f55a5e"></script>
-    <script defer src="js/15-app.js?v=ebc666f55a5e"></script>
-    <script defer src="js/16-sync.js?v=ebc666f55a5e"></script>
+    <script defer src="js/00-boot.js?v=98cbab8a7a55"></script>
+    <script defer src="js/00-libs.js?v=98cbab8a7a55"></script>
+    <script defer src="js/01-data.js?v=98cbab8a7a55"></script>
+    <script defer src="js/02-core.js?v=98cbab8a7a55"></script>
+    <script defer src="js/03-storage.js?v=98cbab8a7a55"></script>
+    <script defer src="js/04-auth.js?v=98cbab8a7a55"></script>
+    <script defer src="js/05-checkins.js?v=98cbab8a7a55"></script>
+    <script defer src="js/06-reader.js?v=98cbab8a7a55"></script>
+    <script defer src="js/07-home.js?v=98cbab8a7a55"></script>
+    <script defer src="js/09-post.js?v=98cbab8a7a55"></script>
+    <script defer src="js/10-editor.js?v=98cbab8a7a55"></script>
+    <script defer src="js/11-command.js?v=98cbab8a7a55"></script>
+    <script defer src="js/12-export.js?v=98cbab8a7a55"></script>
+    <script defer src="js/13-series.js?v=98cbab8a7a55"></script>
+    <script defer src="js/14-nav.js?v=98cbab8a7a55"></script>
+    <script defer src="js/17-projects.js?v=98cbab8a7a55"></script>
+    <script defer src="js/15-app.js?v=98cbab8a7a55"></script>
+    <script defer src="js/16-sync.js?v=98cbab8a7a55"></script>
   </body>
 </html>
