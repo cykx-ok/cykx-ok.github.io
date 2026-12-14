@@ -8,56 +8,100 @@ function closeLightbox() {
 }
 
 /* ═══ Syntax highlight ═══ */
+/* 单遍词法扫描：每条规则只在原始代码上匹配一次，已注入的 <span> 不会被后续规则二次匹配。
+   旧实现是连续 replace，关键字会把刚生成的 class="pp" 里的 class 又包一层，代码就显示成乱码。 */
+var HL_LANGS = {
+  python: [
+    ['cm', /#[^\n]*/y],
+    ['st', /"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/y],
+    ['pp', /@\w+/y],
+    ['nm', /\b\d[\d_]*(?:\.\d+)?\b/y],
+    [
+      'kw',
+      /\b(?:False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)\b/y,
+    ],
+    [
+      'bi',
+      /\b(?:print|len|range|int|str|float|list|dict|set|tuple|bool|type|input|open|enumerate|zip|map|filter|sorted|sum|min|max|abs|round|isinstance|super|Exception)\b/y,
+    ],
+    ['fn', /\b[A-Za-z_]\w*(?=\s*\()/y],
+  ],
+  js: [
+    ['cm', /\/\/[^\n]*|\/\*[\s\S]*?\*\//y],
+    ['st', /`(?:[^`\\]|\\.)*`|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/y],
+    ['nm', /\b\d[\d_]*(?:\.\d+)?\b/y],
+    [
+      'kw',
+      /\b(?:async|await|break|case|catch|class|const|continue|default|delete|do|else|export|extends|false|finally|for|from|function|if|import|in|instanceof|let|new|null|of|return|static|super|switch|this|throw|true|try|typeof|undefined|var|void|while|yield)\b/y,
+    ],
+    [
+      'bi',
+      /\b(?:console|Math|JSON|Object|Array|String|Number|Boolean|Promise|setTimeout|parseInt|parseFloat|isNaN|fetch|document|window)\b/y,
+    ],
+    ['fn', /\b[A-Za-z_$][\w$]*(?=\s*\()/y],
+  ],
+  rust: [
+    ['cm', /\/\/[^\n]*|\/\*[\s\S]*?\*\//y],
+    ['st', /"(?:[^"\\\n]|\\.)*"/y],
+    ['pp', /#!?\[[^\]]*\]/y],
+    ['nm', /\b\d[\d_]*(?:\.\d+)?(?:[iuf](?:8|16|32|64|size))?\b/y],
+    [
+      'kw',
+      /\b(?:as|async|await|break|const|continue|crate|dyn|else|enum|extern|false|fn|for|if|impl|in|let|loop|match|mod|move|mut|pub|ref|return|self|Self|static|struct|super|trait|true|type|unsafe|use|where|while)\b/y,
+    ],
+    [
+      'bi',
+      /\b(?:i8|i16|i32|i64|u8|u16|u32|u64|usize|f32|f64|bool|char|str|String|Vec|HashMap|Option|Result|Box)\b/y,
+    ],
+    ['fn', /\b[A-Za-z_]\w*(?=\s*[(!])/y],
+  ],
+  cpp: [
+    ['cm', /\/\/[^\n]*|\/\*[\s\S]*?\*\//y],
+    ['st', /"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'/y],
+    ['pp', /#[ \t]*\w+[^\n]*/y],
+    ['nm', /\b\d[\d.]*[uUlLfF]*\b/y],
+    [
+      'kw',
+      /\b(?:auto|break|case|class|const|constexpr|continue|default|delete|else|enum|false|for|if|inline|namespace|new|nullptr|private|protected|public|return|sizeof|static|struct|switch|template|this|throw|true|try|typedef|using|virtual|void|while)\b/y,
+    ],
+    [
+      'bi',
+      /\b(?:int|long|short|char|float|double|bool|string|vector|map|set|size_t|uint8_t|int32_t|uint32_t|int64_t)\b/y,
+    ],
+    ['fn', /\b[A-Za-z_]\w*(?=\s*\()/y],
+  ],
+};
+HL_LANGS.py = HL_LANGS.python;
+HL_LANGS.javascript = HL_LANGS.js;
+HL_LANGS.c = HL_LANGS.cpp;
+HL_LANGS['c++'] = HL_LANGS.cpp;
+
 function highlight(code, lang) {
-  var c = code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  if (lang === 'python' || lang === 'py') {
-    var K =
-      'False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield';
-    var B =
-      'print|len|range|int|str|float|list|dict|set|tuple|bool|type|input|open|enumerate|zip|map|filter|sorted|sum|min|max|abs|round|isinstance|super|Exception';
-    c = c.replace(/(#.*)$/gm, '<span class="cm">$1</span>');
-    c = c.replace(
-      /("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g,
-      '<span class="st">$1</span>'
-    );
-    c = c.replace(new RegExp('\\b(' + K + ')\\b', 'g'), '<span class="kw">$1</span>');
-    c = c.replace(new RegExp('\\b(' + B + ')\\b', 'g'), '<span class="bi">$1</span>');
-    c = c.replace(/\bdef\s+(\w+)/g, 'def <span class="fn">$1</span>');
-    c = c.replace(/(@\w+)/g, '<span class="pp">$1</span>');
-    c = c.replace(/\b(\d+\.?\d*)\b/g, '<span class="nm">$1</span>');
-  } else if (lang === 'js' || lang === 'javascript') {
-    var K2 =
-      'async|await|break|case|catch|class|const|continue|default|delete|do|else|export|extends|false|finally|for|from|function|if|import|in|instanceof|let|new|null|of|return|static|super|switch|this|throw|true|try|typeof|undefined|var|void|while|yield';
-    var B2 =
-      'console|Math|JSON|Object|Array|String|Number|Boolean|Promise|setTimeout|parseInt|parseFloat|isNaN|fetch|document|window';
-    c = c.replace(/(\/\/.*?)$/gm, '<span class="cm">$1</span>');
-    c = c.replace(/(`(?:[^`\\]|\\.)*`|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g, '<span class="st">$1</span>');
-    c = c.replace(new RegExp('\\b(' + K2 + ')\\b', 'g'), '<span class="kw">$1</span>');
-    c = c.replace(new RegExp('\\b(' + B2 + ')\\b', 'g'), '<span class="bi">$1</span>');
-    c = c.replace(/\b(\d+\.?\d*)\b/g, '<span class="nm">$1</span>');
-  } else if (lang === 'rust') {
-    var K3 =
-      'as|async|await|break|const|continue|crate|dyn|else|enum|extern|false|fn|for|if|impl|in|let|loop|match|mod|move|mut|pub|ref|return|self|Self|static|struct|super|trait|true|type|unsafe|use|where|while';
-    var B3 = 'i8|i16|i32|i64|u8|u16|u32|u64|usize|f32|f64|bool|char|str|String|Vec|HashMap|Option|Result|Box';
-    c = c.replace(/(\/\/.*?)$/gm, '<span class="cm">$1</span>');
-    c = c.replace(/("(?:[^"\\]|\\.)*")/g, '<span class="st">$1</span>');
-    c = c.replace(new RegExp('\\b(' + K3 + ')\\b', 'g'), '<span class="kw">$1</span>');
-    c = c.replace(new RegExp('\\b(' + B3 + ')\\b', 'g'), '<span class="bi">$1</span>');
-    c = c.replace(/\bfn\s+(\w+)/g, 'fn <span class="fn">$1</span>');
-    c = c.replace(/(#\[[\s\S]*?\])/g, '<span class="pp">$1</span>');
-    c = c.replace(/\b(\d+\.?\d*)\b/g, '<span class="nm">$1</span>');
-  } else if (lang === 'cpp' || lang === 'c' || lang === 'c++') {
-    var K4 =
-      'auto|break|case|class|const|constexpr|continue|default|delete|else|enum|false|for|if|inline|namespace|new|nullptr|private|protected|public|return|sizeof|static|struct|switch|template|this|throw|true|try|typedef|using|virtual|void|while';
-    var B4 = 'int|long|short|char|float|double|bool|string|vector|map|set|size_t';
-    c = c.replace(/(\/\/.*?)$/gm, '<span class="cm">$1</span>');
-    c = c.replace(/(#\s*\w+[^\n]*)/g, '<span class="pp">$1</span>');
-    c = c.replace(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g, '<span class="st">$1</span>');
-    c = c.replace(new RegExp('\\b(' + K4 + ')\\b', 'g'), '<span class="kw">$1</span>');
-    c = c.replace(new RegExp('\\b(' + B4 + ')\\b', 'g'), '<span class="bi">$1</span>');
-    c = c.replace(/\b(\d+\.?\d*[uUlLfF]*)\b/g, '<span class="nm">$1</span>');
+  var rules = HL_LANGS[(lang || '').toLowerCase()];
+  if (!rules) return escText(code);
+  var out = '';
+  var i = 0;
+  var n = code.length;
+  while (i < n) {
+    var hit = null;
+    for (var k = 0; k < rules.length; k++) {
+      var re = rules[k][1];
+      re.lastIndex = i;
+      var m = re.exec(code);
+      if (m && m.index === i && m[0].length) {
+        hit = { cls: rules[k][0], text: m[0] };
+        break;
+      }
+    }
+    if (hit) {
+      out += '<span class="' + hit.cls + '">' + escText(hit.text) + '</span>';
+      i += hit.text.length;
+    } else {
+      out += escText(code.charAt(i));
+      i++;
+    }
   }
-  return c;
+  return out;
 }
 
 /* ═══ Render blocks to HTML (for reading) ═══ */

@@ -619,6 +619,9 @@ body.immersive #immersive-exit {
   }
   .nl {
     order: 3;
+    /* 桌面端 .nl 是 flex:1，这里必须改成 100% 基准，否则它挤在第一行只剩 ~160px，
+       三列各被压到 50px，「实验室」会折成两行 */
+    flex: 0 0 100%;
     width: 100%;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
