@@ -156,7 +156,6 @@ function LabScene(host, def, params) {
     : null;
   if (this.ro) this.ro.observe(host);
   this.resize();
-  if (labReduced()) this.paintOnce();
 }
 LabScene.prototype.resize = function () {
   if (!this.alive) return;
@@ -178,10 +177,8 @@ LabScene.prototype.tick = function (now) {
 };
 LabScene.prototype.start = function () {
   if (!this.alive || this.raf) return;
-  if (labReduced()) {
-    this.paintOnce();
-    return;
-  }
+  // 注意：这里刻意不看 prefers-reduced-motion。
+  // 实验室的实验本身就是「动了才有意义」的内容，降级只用于页面装饰动效（见 CSS）。
   this.last = 0;
   this.raf = requestAnimationFrame(this.tick.bind(this));
 };
@@ -1060,11 +1057,7 @@ function openLabOverlay(id) {
   scene.start();
   var closeBtn = document.getElementById('lab-ov-close');
   if (closeBtn) closeBtn.focus({ preventScroll: true });
-  // 舞台内指针直接喂给实验
-  stage.addEventListener('pointermove', function (e) {
-    var r = stage.getBoundingClientRect();
-    if (__labOv && __labOv.scene) __labOv.scene.pointer(e.clientX - r.left, e.clientY - r.top, 'move');
-  });
+  // 舞台内指针直接喂给实验（监听在 labBindOnce 里只绑一次）
 }
 
 function closeLabOverlay() {
@@ -1119,6 +1112,14 @@ function labBindOnce() {
     ov.addEventListener('click', function (e) {
       if (e.target === ov) closeLabOverlay();
     });
+    var stageNode = document.getElementById('lab-ov-stage');
+    if (stageNode) {
+      stageNode.addEventListener('pointermove', function (e) {
+        if (!__labOv || !__labOv.scene) return;
+        var r = stageNode.getBoundingClientRect();
+        __labOv.scene.pointer(e.clientX - r.left, e.clientY - r.top, 'move');
+      });
+    }
   }
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && __labOv) {
