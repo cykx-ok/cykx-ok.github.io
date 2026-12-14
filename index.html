@@ -49,6 +49,7 @@
     <link rel="stylesheet" href="css/07-overlays.css?v=207b3df9a6d7" />
     <link rel="stylesheet" href="css/08-journal.css?v=207b3df9a6d7" />
     <link rel="stylesheet" href="css/09-projects.css?v=207b3df9a6d7" />
+    <link rel="stylesheet" href="css/10-bilingual.css?v=1" />
   </head>
   <body class="visitor">
     <div id="wheel-menu">
@@ -263,6 +264,7 @@
             <div class="sea-label">CAIYU JOURNAL</div>
             <h1>菜鱼博客<span aria-hidden="true">.</span></h1>
             <p>写代码，<span>做工具，</span>记录生活。</p>
+            <p class="sea-en">Building local-first tools for desktop and mobile.</p>
             <div class="profile-links">
               <a href="https://github.com/cykx-ok">GitHub ↗</a>
               <a href="feed.xml" type="application/rss+xml">订阅 RSS</a>
@@ -278,10 +280,10 @@
           </div>
         </div>
         <section class="showcase" aria-labelledby="showcase-title">
-          <div class="section-heading"><h2 id="showcase-title">作品与学习</h2><button onclick="goNav('projects')">全部项目 →</button></div>
+          <div class="section-heading"><h2 id="showcase-title">作品与学习<span class="h2-en">Projects &amp; Learning</span></h2><button onclick="goNav('projects')">全部项目 →</button></div>
           <div id="project-picks">
             <a class="project-pick photo-pick" href="#project-photo-index" onclick="followProject(event)">
-              <div><span>01 / ON-DEVICE AI</span><strong>Photo Index</strong><small>Flutter · C++ · OCR</small></div>
+              <div><span>01 / ON-DEVICE AI</span><strong>端侧智能相册<em>Photo Index</em></strong><small>Flutter · C++ · OCR</small></div>
               <svg viewBox="423 26 152 152" aria-hidden="true">
                 <rect x="451" y="63" width="96" height="78" rx="12"/>
                 <path d="M452 121l28-27 28 27 16-16 22 21"/>
@@ -289,14 +291,14 @@
               </svg>
             </a>
             <a class="project-pick calendar-pick" href="#project-calendar_helper" onclick="followProject(event)">
-              <div><span>02 / DAILY TOOLS</span><strong>Calendar Helper</strong><small>Kotlin · Swift</small></div>
+              <div><span>02 / DAILY TOOLS</span><strong>双端日历<em>Calendar Helper</em></strong><small>Kotlin · Swift</small></div>
               <svg viewBox="423 26 152 152" aria-hidden="true">
                 <rect x="456" y="65" width="86" height="82" rx="12"/>
                 <path d="M456 89h86M478 55v20m42-20v20m-39 40 12 12 24-24"/>
               </svg>
             </a>
             <a class="project-pick board-pick" href="#project-interview-board-mac" onclick="followProject(event)">
-              <div><span>03 / PRODUCTIVITY</span><strong>Interview Board</strong><small>Swift · WebKit</small></div>
+              <div><span>03 / PRODUCTIVITY</span><strong>菜鱼面试小助手<em>Interview Board</em></strong><small>Swift · WebKit</small></div>
               <svg viewBox="423 26 152 152" aria-hidden="true">
                 <path d="M470 72h42q16 0 16 15v30q0 15-16 15h-42"/>
                 <circle cx="469" cy="72" r="12" fill="var(--disc)"/><circle cx="528" cy="102" r="12" fill="var(--disc)"/>
@@ -304,7 +306,7 @@
               </svg>
             </a>
             <a class="project-pick learning-pick" href="https://github.com/cykx-ok/cykx-ok/tree/main/learning">
-              <div><span>04 / LEARNING ARCHIVE</span><strong>学习文件</strong><small>C++ · CMake · Git · Shell</small></div>
+              <div><span>04 / LEARNING ARCHIVE</span><strong>学习文件<em>Learning Archive</em></strong><small>C++ · CMake · Git · Shell</small></div>
               <svg viewBox="423 26 152 152" aria-hidden="true">
                 <path d="M450 132V73q0-8 8-8h27l13 13h40q8 0 8 8v48q0 8-8 8h-80q-8 0-8-10Z"/>
                 <path d="M451 137l12-40h91l-12 42q-1 3-6 3h-78q-6 0-7-5Z" fill="var(--folder)"/>
@@ -314,7 +316,7 @@
         </section>
         <div class="home-layout">
         <section class="article-column" aria-label="博客文章">
-        <div class="section-heading latest-heading"><h2>最新文章</h2><button onclick="goNav('articles')">全部文章 →</button></div>
+        <div class="section-heading latest-heading"><h2>最新文章<span class="h2-en">Latest Writing</span></h2><button onclick="goNav('articles')">全部文章 →</button></div>
         <div class="journal-tools">
           <button id="all-posts" aria-pressed="true" onclick="showCollection(false)">全部文章 <span id="post-count"></span></button>
           <button id="saved-posts" aria-pressed="false" onclick="showCollection(true)">我的收藏 <span id="saved-count"></span></button>
@@ -330,7 +332,7 @@
         <div id="plist"></div>
         </section>
         <aside class="home-aside">
-          <div class="section-heading"><h2>最近动态</h2><button onclick="goNav('life')">更多 →</button></div>
+          <div class="section-heading"><h2>最近动态<span class="h2-en">Activity</span></h2><button onclick="goNav('life')">更多 →</button></div>
           <div id="recent-activity"></div>
         </aside>
         </div>
