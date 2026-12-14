@@ -213,13 +213,13 @@ body:not(.articles-only) #plist .pi {
   letter-spacing: .13em;
 }
 .project-pick strong {
-  font-size: 7.2cqi;
-  letter-spacing: .015em;
-  line-height: 1.2;
+  font-size: 7.65cqi;
+  letter-spacing: -.035em;
+  line-height: 1.07;
 }
 .project-pick small {
   color: var(--text3);
-  font-size: clamp(12px, 4cqi, 16px);
+  font-size: 4.65cqi;
   font-weight: 500;
 }
 .project-pick:is(:hover, :focus-visible) {
@@ -675,4 +675,29 @@ body:not(.articles-only) #plist .pi {
   .np-sheet b {
     opacity: 1;
   }
+}
+
+/* 项目详情 = 文章正文，同一份内容 */
+.project-article {
+  max-width: 780px;
+  margin-top: 4px;
+}
+.project-article > :first-child {
+  margin-top: 0;
+}
+.project-article .fig-wide {
+  margin-left: 0;
+  margin-right: 0;
+}
+.project-downloads {
+  max-width: 780px;
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.project-downloads h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text2);
 }

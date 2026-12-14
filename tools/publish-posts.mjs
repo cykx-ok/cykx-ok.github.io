@@ -19,7 +19,7 @@ function inline(text) {
     });
 }
 
-function renderBlock({ type, content, rows, src, alt, caption, wide, portrait }, index, blocks) {
+function renderBlock({ type, content, rows, items, tall, src, alt, caption, wide, portrait }, index, blocks) {
   const text = escapeText(content);
   switch (type) {
     case 'hr': return '<hr>';
@@ -27,6 +27,18 @@ function renderBlock({ type, content, rows, src, alt, caption, wide, portrait },
       const fig = `<img loading="lazy" decoding="async" src="${escapeText(src)}" alt="${escapeText(alt)}">` +
         (caption ? `<figcaption>${inline(caption)}</figcaption>` : '');
       return `<figure class="fig${wide ? ' fig-wide' : ''}${portrait ? ' fig-portrait' : ''}">${fig}</figure>`;
+    }
+    case 'gallery': {
+      const list0 = Array.isArray(items) ? items : [];
+      const list = list0.map(item =>
+        `<figure class="gal-card"><img loading="lazy" decoding="async" src="${escapeText(item.src)}" alt="${escapeText(item.alt)}">` +
+        (item.caption ? `<figcaption>${inline(item.caption)}</figcaption>` : '') + '</figure>').join('');
+      const nav = `<div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张">\u2039</button>` +
+        `<span class="gal-count">1/${list0.length}</span>` +
+        `<button type="button" data-gal-dir="1" aria-label="下一张">\u203a</button></div>`;
+      return `<div class="gal${tall ? ' tall' : ''}" data-gal>` +
+        (content ? `<div class="gal-head"><h4>${escapeText(content)}</h4><span class="gal-count">1/${list0.length}</span></div>` : '') +
+        `<div class="gal-track">${list}</div>${nav}</div>`;
     }
     case 'quote': return `<blockquote>${inline(content)}</blockquote>`;
     case 'p': return `<p>${inline(content)}</p>`;

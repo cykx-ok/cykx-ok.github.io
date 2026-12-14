@@ -12,6 +12,33 @@ window.addEventListener('beforeunload', function (e) {
   }
 });
 window.addEventListener('keydown', handleGlobalKey);
+
+/* ---------- gallery：横滑卡片 ---------- */
+function updateGalIndex(track) {
+  var gal = track.closest('.gal');
+  if (!gal) return;
+  var cards = track.querySelectorAll('.gal-card');
+  if (!cards.length) return;
+  var step = cards[0].getBoundingClientRect().width + 12;
+  var index = Math.round(track.scrollLeft / step) + 1;
+  index = Math.min(cards.length, Math.max(1, index));
+  gal.querySelectorAll('.gal-count').forEach(function (el) {
+    el.textContent = index + '/' + cards.length;
+  });
+}
+document.addEventListener(
+  'scroll',
+  function (e) {
+    var target = e.target;
+    if (!target || !target.classList || !target.classList.contains('gal-track')) return;
+    updateGalIndex(target);
+  },
+  true
+);
+window.addEventListener('resize', function () {
+  document.querySelectorAll('.gal-track').forEach(updateGalIndex);
+});
+
 document.addEventListener('compositionstart', function () {
   isComposing = true;
 });
@@ -19,6 +46,17 @@ document.addEventListener('compositionend', function () {
   isComposing = false;
 });
 document.addEventListener('click', function (e) {
+  var galBtn = e.target.closest('[data-gal-dir]');
+  if (galBtn) {
+    var gal = galBtn.closest('.gal');
+    var track = gal && gal.querySelector('.gal-track');
+    if (track) {
+      var card = track.querySelector('.gal-card');
+      var step = card ? card.getBoundingClientRect().width + 12 : track.clientWidth * 0.8;
+      track.scrollBy({ left: step * Number(galBtn.dataset.galDir), behavior: 'smooth' });
+    }
+    return;
+  }
   if (!e.target.closest('.pi')) {
     document.querySelectorAll('.pi.kb-focus').forEach(function (p) {
       p.classList.remove('kb-focus');

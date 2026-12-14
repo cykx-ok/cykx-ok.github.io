@@ -10,1004 +10,143 @@
   ],
   "posts": [
     {
-      "id": 5,
+      "id": 11,
       "date": "2026-12-14",
       "tags": [
         "开源项目",
         "macOS",
-        "Android"
-      ],
-      "draft": false,
-      "color": "#c26338",
-      "series": "s3",
-      "seriesOrder": 1,
-      "pinned": false,
-      "title": "给农历生日做一张桌面卡片：菜鱼日历小帮手 v2.5",
-      "blocks": [
-        {
-          "type": "p",
-          "content": "我妈的生日按农历过。每年到了那几天，我都得先打开日历翻农历，算还有几天、是不是已经过了。算完这件事就结束了——没有提醒，没有倒计时，全靠记性。"
-        },
-        {
-          "type": "p",
-          "content": "后来我把这件小事写成了一个 app：待办、农历生日、纪念日，做一张能钉在桌面上的卡片。这是菜鱼日历小助手，v2.5 已经打好包，Mac 和 Android 都能装。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/calendar/demo.gif",
-          "alt": "深海主题：周历、勾选待办、展开整月、切到晴海再收回来",
-          "caption": "深海 → 展开月历 → 晴海 → 返回周历。动图用的是开发版和示例日程，v2.5 安装包还是旧界面"
-        },
-        {
-          "type": "h2",
-          "content": "先说清楚它是什么"
-        },
-        {
-          "type": "p",
-          "content": "一共三件事，都留在本机：没有账号，没有云同步，也没有「登录以继续」。"
-        },
-        {
-          "type": "ul",
-          "content": "**待办**：单次、每周、每月三种周期，没做完的会一直留在逾期列表里"
-        },
-        {
-          "type": "ul",
-          "content": "**生日**：可以按公历或农历录，显示下一次生日和还剩几天"
-        },
-        {
-          "type": "ul",
-          "content": "**纪念日**：记周年，也记第 100 天、第 520 天这种自己定的里程碑"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/calendar/ocean.jpg",
-          "alt": "深海 · 今日安排：上面是日期和农历，下面是待办、生日倒计时",
-          "caption": "深海主题的周历。顶栏的太阳和月亮用来切换外观",
-          "portrait": true
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/calendar/month.jpg",
-          "alt": "晴海 · 整月概览：待办、生日、纪念日各用一种颜色",
-          "caption": "点月份展开整月，点某一天只看当天待办。新建时会带入选中的日期",
-          "portrait": true
-        },
-        {
-          "type": "h2",
-          "content": "待办：关掉通知，不等于做完了"
-        },
-        {
-          "type": "p",
-          "content": "大部分待办工具把「通知」当终点。手机响了，你看一眼，划掉，任务就从视野里消失了——但快递还在门口，水费还没交。"
-        },
-        {
-          "type": "p",
-          "content": "菜鱼这里换了个默认值：**没勾选，就不算完**。任务会进入逾期列表，按设定间隔继续提醒，直到你勾掉它，或者达到提醒次数上限。"
-        },
-        {
-          "type": "quote",
-          "content": "提醒不是打扰，是「这件事还没完」的记账方式。"
-        },
-        {
-          "type": "p",
-          "content": "这也是我把待办放在桌面卡片上的原因。卡片一直在那儿，比通知更难无视；宽卡上点一下圆圈就能完成，不用打开主窗口。"
-        },
-        {
-          "type": "h2",
-          "content": "生日按农历录，倒计时自己算"
-        },
-        {
-          "type": "p",
-          "content": "录入生日时直接选「农历」，不用你每年去查对应的公历日期。农历换算用的是系统的中国历，跨闰月也不会算错。"
-        },
-        {
-          "type": "p",
-          "content": "提醒可以设两次：提前 7 天一次，当天一次。第一次用来安排寄送或者订蛋糕，第二次留给电话。卡片上永远显示「还有 N 天」，一眼能看到。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/calendar/card-wide.jpg",
-          "alt": "晴海宽卡：日期、农历和两项可直接勾选的待办",
-          "caption": "宽卡上点圆圈就能完成待办。卡片可以放多张，分别换色或专门显示生日倒计时"
-        },
-        {
-          "type": "h2",
-          "content": "桌面卡片是原生画的，不是 WidgetKit"
-        },
-        {
-          "type": "p",
-          "content": "Mac 上的卡片不是系统小组件，是 AppKit 画的 `NSPanel`：无边框、可拖动、松手时靠近屏幕边缘会吸附，按住 `Option` 再松手可以跳过吸附。"
-        },
-        {
-          "type": "ul",
-          "content": "右键菜单里能锁定位置，或者直接移到屏幕四角"
-        },
-        {
-          "type": "ul",
-          "content": "「添加当前款式」可以再放一张卡，单独换颜色，或者专门用来显示生日、纪念日倒计时"
-        },
-        {
-          "type": "ul",
-          "content": "想让它待在最前面可以置顶，想安静写代码就贴着桌面，显示桌面时再看"
-        },
-        {
-          "type": "p",
-          "content": "它不会出现在系统的「编辑小组件」列表里，这是有意的：WidgetKit 的刷新时机不受应用控制，勾选待办这种交互做不了。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/calendar/widget-settings.jpg",
-          "alt": "设置 → 桌面组件：七种配色、三种材质、隐私模式开关",
-          "caption": "先看预览再摆上桌面。组件和应用可以用不同颜色，纯色 / 通透 / 磨砂三种材质",
-          "portrait": true
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/calendar/fullscreen.jpg",
-          "alt": "整屏效果：卡片贴在桌面上，旁边是正在写的代码",
-          "caption": "贴桌面模式。桌面卡片和主界面用的是同一份数据"
-        },
-        {
-          "type": "h2",
-          "content": "共享屏幕的时候，别让人看见你的日程"
-        },
-        {
-          "type": "p",
-          "content": "开「隐私模式」，卡片里的姓名、标题和日程标记会隐藏，只剩时间块。这个开关不隐藏主界面，也不隐藏系统通知——录屏前记得两边都看一眼。"
-        },
-        {
-          "type": "p",
-          "content": "也可以单独关掉农历、待办、生日或纪念日中的任意一项，只留想看的那部分。"
-        },
-        {
-          "type": "h2",
-          "content": "Android 那份：小卡、宽卡、大卡、月历"
-        },
-        {
-          "type": "p",
-          "content": "Android 走系统小组件：小卡只显示日期，宽卡带待办，大卡能看一周，还有月历组件。轻点组件上的小鱼或 `◐`，可以只给这一个组件换配色，再点会循环回全局设置。"
-        },
-        {
-          "type": "p",
-          "content": "有些手机的桌面不允许添加第三方组件，这时候可以退到浮窗，或者干脆用壁纸卡片。浮窗需要悬浮权限，「总在最后」还要额外开使用情况访问权限。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/calendar/android.jpg",
-          "alt": "安卓窄屏：周历、快速新增待办和生日表单",
-          "caption": "Android 图是窄屏界面预览，不是真机截图；桌面卡片由原生组件绘制",
-          "portrait": true
-        },
-        {
-          "type": "h2",
-          "content": "下载"
-        },
-        {
-          "type": "table",
-          "rows": [
-            [
-              "版本",
-              "平台",
-              "系统要求"
-            ],
-            [
-              "[macOS ZIP](https://github.com/cykx-ok/calendar_helper/releases/download/v2.5/calendar-helper-macos-v2.5.zip)",
-              "macOS 14+",
-              "Apple Silicon"
-            ],
-            [
-              "[Android APK](https://github.com/cykx-ok/calendar_helper/releases/download/v2.5/calendar-helper-android-v2.5.apk)",
-              "Android 8.0+",
-              "arm64"
-            ]
-          ]
-        },
-        {
-          "type": "p",
-          "content": "首次使用记得允许通知。Android 还要检查「准时提醒」权限，部分设备会限制后台运行，需要手动加白名单。Mac 版靠菜单栏进程发提醒，**退出应用就不会提醒了**，这是我目前最不满意的一点。"
-        },
-        {
-          "type": "h2",
-          "content": "数据放在哪"
-        },
-        {
-          "type": "table",
-          "rows": [
-            [
-              "平台",
-              "位置"
-            ],
-            [
-              "macOS",
-              "`~/Library/Application Support/日历小帮手/data.json`（改过名，目录沿用旧称）"
-            ],
-            [
-              "Android",
-              "应用私有目录 `files/data/data.json`"
-            ]
-          ]
-        },
-        {
-          "type": "p",
-          "content": "两端不会自动同步。换设备时在设置里导出 JSON，到另一台导入。请注意备份文件里是明文的日程，别随手丢在共享盘里。"
-        },
-        {
-          "type": "h2",
-          "content": "自己编译"
-        },
-        {
-          "type": "p",
-          "content": "Mac 需要 Xcode 命令行工具，Android 需要 JDK 17 和 Android SDK 35。装之前先退出旧版，避免两个进程同时写数据。"
-        },
-        {
-          "type": "code",
-          "lang": "bash",
-          "content": "# macOS\nbash macos-src/standalone/build.sh\nopen ~/Applications/菜鱼日历小助手.app\n\n# Android\nbash android/build.sh"
-        },
-        {
-          "type": "p",
-          "content": "两端共用 `macos-src/standalone/` 下的 `ui.html`、`ocean.css` 和 `Fish.svg`，Android 构建脚本会把这三份资源同步过去；原生组件分别用 Swift 和 Kotlin 实现。这样改一次界面，两端一起变。"
-        },
-        {
-          "type": "h2",
-          "content": "还没做完的"
-        },
-        {
-          "type": "ul",
-          "content": "v2.5 的安装包还是旧界面，深海 / 晴海主题和月历组件目前只在 `main` 分支上，需要自己编译"
-        },
-        {
-          "type": "ul",
-          "content": "退出 Mac 应用后提醒会停，理想状态是留一个轻量的常驻进程"
-        },
-        {
-          "type": "ul",
-          "content": "iOS 版没做，代码结构上不难，但我还没时间"
-        },
-        {
-          "type": "p",
-          "content": "源码和更新记录都在 [cykx-ok/calendar_helper](https://github.com/cykx-ok/calendar_helper)，遇到问题可以直接开 issue，我会看。"
-        }
-      ],
-      "updatedAt": "2026-12-14T20:10:00+08:00",
-      "cover": "/assets/posts/calendar/ocean.jpg"
-    },
-    {
-      "id": 6,
-      "date": "2026-12-14",
-      "tags": [
-        "开源项目",
-        "macOS",
-        "Swift"
-      ],
-      "draft": false,
-      "color": "#2f7d63",
-      "series": "s3",
-      "seriesOrder": 2,
-      "pinned": false,
-      "title": "面了 22 场之后，我把面试记录做成了看板",
-      "blocks": [
-        {
-          "type": "p",
-          "content": "秋招那阵子我同时跟进七八家公司。Excel 记到第三周就崩了：这家二面到底过没过？那家 HR 说「等通知」是哪天说的？改到最后一版，我已经不敢动任何一个格子，怕覆盖掉某次面试的反馈。"
-        },
-        {
-          "type": "p",
-          "content": "后来干脆自己写了一个：一行一场面试，同公司同部门的几轮自动连起来，能切三种视图。这是菜鱼面试小助手，Swift + WKWebView，本地存储，离线可用。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/interview/demo.gif",
-          "alt": "切换极简视图、筛选两家公司、展开面试记录、切白天模式并安排下一轮",
-          "caption": "动图用的是当前源码和虚构数据。旧版 1.2 安装包还叫「面试记录小助手」，界面也不是这一版"
-        },
-        {
-          "type": "h2",
-          "content": "三种看法，同一份记录"
-        },
-        {
-          "type": "p",
-          "content": "同一批数据，按当下要干什么，切三种密度："
-        },
-        {
-          "type": "table",
-          "rows": [
-            [
-              "视图",
-              "什么时候用",
-              "显示什么"
-            ],
-            [
-              "极简",
-              "出门前扫一眼日程",
-              "同日同时间合并，只留时间、公司、轮次、结果"
-            ],
-            [
-              "总览（默认）",
-              "对比几家公司的进度",
-              "每场一行，摘要优先展示反馈"
-            ],
-            [
-              "明细",
-              "面完立刻整理笔记",
-              "部门、业务、算法题、面试内容、反馈全展开"
-            ]
-          ]
-        },
-        {
-          "type": "p",
-          "content": "我不想做「一个视图解决所有问题」的东西。找信息的时候，密度太高反而更慢。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/interview/minimal.jpg",
-          "alt": "极简视图：一屏装下示例里的 22 条记录",
-          "caption": "同日同时间合并显示，只留必要信息。适合面试当天早上扫一眼"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/interview/board.jpg",
-          "alt": "总览视图：按日期分组，每场一行",
-          "caption": "摘要优先展示反馈，点公司展开编辑。默认最早优先排序"
-        },
-        {
-          "type": "h2",
-          "content": "表格左边那几根线，是可以改的"
-        },
-        {
-          "type": "p",
-          "content": "面试不是孤立的事件，是一条流程：一面、二面、三面，中间还夹着 HR 沟通和等结果。所以我用连线把同公司同部门的轮次串起来，箭头指向较晚的那个可见轮次。"
-        },
-        {
-          "type": "p",
-          "content": "不同部门可以分开跟进——同一家公司两条业务线，本来就该分开记。分组手动也能调，线可以换颜色和线型，区分「已结束」和「还在走」。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/interview/lines.jpg",
-          "alt": "展开记录后，可以调整连线的颜色和线型",
-          "caption": "连线默认按公司同部门生成，手动改过的不会被自动覆盖"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/interview/detail.jpg",
-          "alt": "明细视图：同时看到部门、业务、题目和反馈",
-          "caption": "面完趁记忆还在，直接在这一列里补笔记"
-        },
-        {
-          "type": "h2",
-          "content": "筛选是组合条件，收起面板也看得见"
-        },
-        {
-          "type": "p",
-          "content": "`⌘F` 搜索，或者多选公司、轮次、状态、日期范围。规则是：**同组里满足任一项，不同组同时满足**。"
-        },
-        {
-          "type": "p",
-          "content": "收起面板后，生效的条件仍然显示在标题下面，不会出现「列表怎么只剩两条了」的困惑。点「清除筛选」会保留搜索词，点「全部重置」才回到完整列表。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/interview/filter.jpg",
-          "alt": "多选公司和轮次，限定日期范围",
-          "caption": "筛选条件会以标签形式留在列表上方"
-        },
-        {
-          "type": "h2",
-          "content": "安排下一轮，别重新填一遍"
-        },
-        {
-          "type": "p",
-          "content": "行尾 `⋯ → 安排下一轮`，会沿用公司、部门、业务，轮次自动 +1，但**不复制上次的题目和反馈**——新的一轮应该从空白开始记。"
-        },
-        {
-          "type": "p",
-          "content": "时间确定后点「下一场」，直接定位到最近的那场面试。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/interview/next-round.jpg",
-          "alt": "安排下一轮的表单",
-          "caption": "公司、部门、业务自动带过来，轮次递增"
-        },
-        {
-          "type": "h2",
-          "content": "「待反馈」不是「挂了」"
-        },
-        {
-          "type": "p",
-          "content": "这条是我自己踩过的坑。用 Excel 的时候，面试日期一过，那行看起来就像结束了，于是我以为自己挂了，实际上只是还没出结果。"
-        },
-        {
-          "type": "p",
-          "content": "所以这里把「待反馈」做成了一个正式状态：**日期过了也不会自动判定为失败**，只有你手动标记「未通过」才算。统计里的「已面」也只算待反馈、已通过、未通过、谈薪和 Offer 这几种，预约和放弃保留记录但不计入。"
-        },
-        {
-          "type": "p",
-          "content": "示例数据里 22 条记录：已面 12 场，涉及 16 家公司（按全部记录去重）。「通过公司全程」会和进度分类重叠，看的时候别相加。"
-        },
-        {
-          "type": "h2",
-          "content": "外观：跟随系统，也能只改密度"
-        },
-        {
-          "type": "p",
-          "content": "默认深海主题，侧栏一键切白天。同一公司的面试和待办共用底色，可选关闭、柔和或鲜明；极简视图里只保留公司色条。表格密度可调，屏幕小的时候能多塞几行。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/interview/settings.jpg",
-          "alt": "外观与数据设置：跟随系统、表格密度、公司底色",
-          "caption": "侧栏底部进设置。清空记录前会二次确认，删完还能撤销"
-        },
-        {
-          "type": "h2",
-          "content": "自己构建"
-        },
-        {
-          "type": "p",
-          "content": "在 Mac 上装好 Xcode Command Line Tools，然后："
-        },
-        {
-          "type": "code",
-          "lang": "bash",
-          "content": "git clone https://github.com/cykx-ok/interview-board-mac.git\ncd interview-board-mac\nbash 源码/build.sh\nopen 菜鱼面试小助手.app"
-        },
-        {
-          "type": "p",
-          "content": "构建脚本会替换仓库根目录的同名应用，用本机临时签名，不需要 npm。第一次打开带示例数据，在「设置 → 清空记录，开始使用」确认后清空。"
-        },
-        {
-          "type": "h2",
-          "content": "数据与备份"
-        },
-        {
-          "type": "ul",
-          "content": "为了兼容旧版，数据仍在 `~/Library/Application Support/面试记录小助手/data.json`，新旧应用不要同时编辑"
-        },
-        {
-          "type": "ul",
-          "content": "「数据管理」可以导出 JSON 和 CSV。CSV 导出不受筛选影响"
-        },
-        {
-          "type": "ul",
-          "content": "**导入会覆盖全部面试记录**，不影响待办；删除、导入、清空之后都能在提示消失前撤销"
-        },
-        {
-          "type": "p",
-          "content": "重要操作前先备份那个 json，比什么都可靠。"
-        },
-        {
-          "type": "hr"
-        },
-        {
-          "type": "p",
-          "content": "项目在 [cykx-ok/interview-board-mac](https://github.com/cykx-ok/interview-board-mac)，使用说明写在仓库的 `使用说明.md` 里。目前还没有正式安装包——如果你只想要个能用的版本，从源码构建最省事，我下一步会补签名和 dmg。"
-        }
-      ],
-      "updatedAt": "2026-12-14T20:40:00+08:00",
-      "cover": "/assets/posts/interview/board.jpg"
-    },
-    {
-      "id": 7,
-      "date": "2026-12-14",
-      "tags": [
-        "开源项目",
-        "本地 AI",
-        "人脸聚类"
-      ],
-      "draft": false,
-      "color": "#1f6f8b",
-      "series": "s3",
-      "seriesOrder": 3,
-      "pinned": false,
-      "title": "同一张脸，认成了二十个人：人脸聚类的模型与阈值",
-      "blocks": [
-        {
-          "type": "p",
-          "content": "手机上找照片，最难的一句话是「孩子三岁那年那张」。文件名没有答案，时间轴也要翻很久——只有脸能接住这个问题。"
-        },
-        {
-          "type": "carousel",
-          "items": [
-            {
-              "src": "/assets/posts/photo/people.png",
-              "alt": "人脸聚类示意：同一张脸的照片归成一组",
-              "caption": "同一个人的照片归到一组，点开头像按时间翻。**图是示意图，头像为占位图形。**"
-            },
-            {
-              "src": "/assets/posts/photo/theme.gif",
-              "alt": "深潜与日光两套主题切换",
-              "caption": "深潜 / 日光两套主题，人物页同样适配。"
-            }
-          ]
-        },
-        {
-          "type": "p",
-          "content": "整条管线都在本机跑，照片不出机器。三个环节，参数如下。"
-        },
-        {
-          "type": "table",
-          "rows": [
-            [
-              "环节",
-              "用什么",
-              "关键参数"
-            ],
-            [
-              "人脸检测",
-              "YuNet（ONNX Runtime，CPU）",
-              "输入 320×320，最小脸边长约 40 px，单图最多 8 张"
-            ],
-            [
-              "特征提取",
-              "ArcFace R50（w600k_r50）",
-              "512 维，L2 归一化后取余弦相似度"
-            ],
-            [
-              "聚类",
-              "平均链接（UPGMA）",
-              "相似度阈值 0.55（即距离 0.45）"
-            ],
-            [
-              "落盘",
-              "SQLite + 头像缓存",
-              "只存向量和裁剪头像，不复制原图"
-            ]
-          ]
-        },
-        {
-          "type": "h2",
-          "content": "为什么不用 KMeans"
-        },
-        {
-          "type": "p",
-          "content": "KMeans 要先知道分几类，可相册里有几个人事先谁也不知道。平均链接不需要预设数量，只判断「这两张脸够不够近」。"
-        },
-        {
-          "type": "p",
-          "content": "代价是阈值敏感：放得太松，聚类会顺着相似链条一路并（A 像 B、B 像 C，最后 A 到 Z 成了一家），整片人脸塌成一个「人」；收得太紧，同一个人被拆成十几个。「**0.45**」是实测下来漏聚和过并之间最稳的点。"
-        },
-        {
-          "type": "quote",
-          "content": "判错的代价不对称：把陌生人并进来，比把同一个人拆开更让人不信任结果。所以阈值宁可略紧。"
-        },
-        {
-          "type": "h2",
-          "content": "其他功能：左滑看"
-        },
-        {
-          "type": "carousel",
-          "items": [
-            {
-              "src": "/assets/posts/photo/search.gif",
-              "alt": "搜索「山野」，结果切到命中位置",
-              "caption": "**搜字**：票根、菜单、聊天截图里的字都能搜，结果直接跳到那张图。"
-            },
-            {
-              "src": "/assets/posts/photo/viewer.gif",
-              "alt": "从网格打开大图，方向键翻页",
-              "caption": "**大图**：网格里点开，方向键连着翻，不用退回列表。"
-            },
-            {
-              "src": "/assets/posts/photo/mobile.gif",
-              "alt": "手机端深色与浅色界面",
-              "caption": "**手机端**：同一套索引，手机上也能翻。"
-            },
-            {
-              "src": "/assets/posts/photo/demo.gif",
-              "alt": "桌面端浏览与搜索的连续演示",
-              "caption": "**桌面端**：按天浏览、平铺、搜索，一镜到底。"
-            }
-          ]
-        },
-        {
-          "type": "p",
-          "content": "连拍去重是 9×8 dHash 加汉明距离，二十张里只留最清楚那张；实况照片按封装识别，安卓和苹果之间能互转。"
-        },
-        {
-          "type": "h2",
-          "content": "已知限制"
-        },
-        {
-          "type": "ul",
-          "items": [
-            "侧脸、口罩、逆光容易漏检，策略是宁缺不并。",
-            "单图最多取 8 张脸，几十人的大合影会被截断。",
-            "第一次建库要跑全量，之后只算新增照片。"
-          ]
-        },
-        {
-          "type": "p",
-          "content": "完整复盘和踩过的坑在仓库 `docs/FIX-cluster-cut.md`，安装包在 [Release](https://github.com/cykx-ok/photo-index/releases/latest)。"
-        }
-      ],
-      "updatedAt": "2026-12-14T23:10:00+08:00",
-      "cover": "/assets/posts/photo/deep-sea.jpg"
-    },
-    {
-      "id": 8,
-      "date": "2026-12-14",
-      "tags": [
-        "开源项目",
-        "JavaScript",
-        "GitHub Pages"
+        "iOS",
+        "Android",
+        "面试"
       ],
       "draft": false,
       "color": "#5b5bd6",
       "series": "s3",
-      "seriesOrder": 5,
+      "seriesOrder": 7,
       "pinned": false,
-      "title": "4470 行 HTML，拆成 28 个文件之后",
+      "title": "菜鱼面试小助手：一张看板，三种看法，三个平台",
       "blocks": [
         {
           "type": "p",
-          "content": "这个博客最早只有一个 `index.html`：4470 行，245 KB。改一行 CSS 要往回滚三分钟找位置，想在手机上改一篇文章更是不可能。"
+          "content": "22 场面试之后，我把结果都记在了同一张表里。1.3.1 是它现在的样子：**一张看板、三种看法、三台设备**。"
         },
         {
-          "type": "p",
-          "content": "前几天我把它拆了：CSS 九个文件，JS 十九个文件，`index.html` 从 4470 行降到 549 行——现在里面只剩页面骨架和容器。拆完顺手把部署也换成了 GitHub Actions，还加了预渲染的文章页和 RSS。这篇记录一下怎么拆、怎么保证没拆坏，以及还有哪些没解决。"
-        },
-        {
-          "type": "image",
-          "src": "/screenshots/preview.gif",
-          "alt": "首页往下滚一段，再点右上角的月亮切到白天",
-          "caption": "这段动图是本地无头浏览器录的 16 帧，不是拼图。README 里那张演示也是它"
-        },
-        {
-          "type": "h2",
-          "content": "按「改它的频率」分，而不是按页面"
-        },
-        {
-          "type": "p",
-          "content": "拆文件最容易犯的错是按视觉区块分，结果每个文件都被所有页面引用。我按改它的频率分："
-        },
-        {
-          "type": "table",
-          "rows": [
-            [
-              "层",
-              "文件",
-              "什么时候动"
-            ],
-            [
-              "样式",
-              "`css/01-base` … `09-projects`",
-              "调视觉、加组件"
-            ],
-            [
-              "脚本",
-              "`js/00-boot` … `17-projects`",
-              "加交互、修渲染"
-            ],
-            [
-              "内容",
-              "`content/site.json`、`content/projects.json`",
-              "写文章、改项目介绍"
-            ],
-            [
-              "构建",
-              "`tools/build.mjs`、`package-pages.mjs`",
-              "改部署与产物"
-            ]
+          "type": "gallery",
+          "title": "三种看法 + 日夜主题",
+          "items": [
+            {
+              "src": "/assets/posts/interview-v13/modes-minimal.jpg",
+              "alt": "极简视图：日期、时间、公司、轮次、结果",
+              "caption": "极简 · 一屏看完 22 场"
+            },
+            {
+              "src": "/assets/posts/interview-v13/modes-overview.jpg",
+              "alt": "总览视图：带同类箭头与摘要",
+              "caption": "总览 · 带箭头和一句摘要"
+            },
+            {
+              "src": "/assets/posts/interview-v13/modes-detail.jpg",
+              "alt": "明细视图：整行铺开面试记录",
+              "caption": "明细 · 每行铺开记录"
+            },
+            {
+              "src": "/assets/posts/interview-v13/light.jpg",
+              "alt": "白天模式",
+              "caption": "白天模式，一键切换"
+            }
           ]
         },
         {
           "type": "p",
-          "content": "样式里 `01-base` 是变量和重置，越往后越具体；脚本按「先加载核心、后加载交互」排列，`08-lab.js` 那 51 KB 的实验内容干脆延迟注入，首屏不下载。"
-        },
-        {
-          "type": "h2",
-          "content": "怎么证明没拆坏"
-        },
-        {
-          "type": "p",
-          "content": "拆文件最怕「看起来一样，其实少了一段」。所以验证不是靠肉眼："
-        },
-        {
-          "type": "ul",
-          "content": "按行区间切分，拼接回去和原文件**逐字节比对**"
-        },
-        {
-          "type": "ul",
-          "content": "拆的时候 16 个 JS 文件逐个 `node --check`"
-        },
-        {
-          "type": "ul",
-          "content": "无头 Chrome 抓 DOM 文本 166 行，和改造前**零差异**"
-        },
-        {
-          "type": "ul",
-          "content": "26 项交互断言（切页、搜索、收藏、字号、主题、命令面板）逐项走一遍"
-        },
-        {
-          "type": "ul",
-          "content": "移动端截图和改造前**逐字节相同**"
-        },
-        {
-          "type": "p",
-          "content": "后面这一版加了内容层、预渲染和 Actions，每次 `npm run pages` 都会重新校验一遍，产物 3.3 MB，跑完 `git status` 是干净的——构建可重现，这点比「能跑」重要。"
-        },
-        {
-          "type": "h2",
-          "content": "内容是数据，不是 HTML"
-        },
-        {
-          "type": "p",
-          "content": "现在 `content/site.json` 是唯一的内容源，浏览器里的 localStorage 只作为工作副本。站内编辑器改完点「同步到仓库」，走 GitHub Contents API 提交；插图会转成 dataURL，同步时自动落到 `assets/uploads/`，不会把 base64 塞进 JSON 里。"
-        },
-        {
-          "type": "p",
-          "content": "正文拆成 blocks，渲染器很小，预渲染也能直接复用同一套："
-        },
-        {
-          "type": "code",
-          "lang": "json",
-          "content": "{\n  \"type\": \"image\",\n  \"src\": \"/assets/posts/photo/demo.gif\",\n  \"alt\": \"桌面版演示\",\n  \"caption\": \"图注会渲染在图片下方\"\n}"
-        },
-        {
-          "type": "p",
-          "content": "`p` / `h2` / `code` / `image` / `table` / `quote` / `ul` / `mermaid` 这些块类型，写文章够用了。图注就是这次加的，之前图片是裸的 `<img>`，写教程时说不清哪张是哪步。"
-        },
-        {
-          "type": "h2",
-          "content": "代码高亮自己写，因为 CDN 太贵"
-        },
-        {
-          "type": "p",
-          "content": "引一个高亮库要几十 KB，而且样式和主题要额外对齐。最后写了 60 行的单遍词法扫描，只支持 python / js / rust / cpp / json 五种语言。"
-        },
-        {
-          "type": "p",
-          "content": "中间踩了个很隐蔽的坑：一开始用连续 `replace` 给关键字着色，结果注入的 `<span class=\"st\">` 又被后面的规则二次匹配，`#include <memory>` 渲染成了 `class=class=\"st\">\"pp\">...` 这种乱码。改成单遍扫描——每条规则只在原始代码上匹配一次——就彻底好了。"
-        },
-        {
-          "type": "h2",
-          "content": "部署换成 Actions"
-        },
-        {
-          "type": "p",
-          "content": "以前是「推送即上线」，现在是 push 触发 workflow：先抓 GitHub 仓库元数据更新项目页，再跑 `npm run pages` 生成产物，最后 `upload-pages-artifact` + `deploy-pages`。每 6 小时还会定时同步一次 star、版本号这些会变的数据。"
-        },
-        {
-          "type": "p",
-          "content": "顺手加了预渲染：每篇文章生成一个 `/posts/N/index.html`，带 canonical、OG、Twitter 卡片和 JSON-LD 的 BlogPosting；`feed.xml` 是 4 条 RSS，`sitemap.xml` 跟着文章数自动变。文章页现在是干净路径，不再是 `/#post-5`。"
+          "content": "极简只看时间和结果；总览给箭头和摘要；明细把每一行的题目、反馈都铺开。左上角一键切，主题跟着一起走。"
         },
         {
           "type": "image",
-          "src": "/screenshots/06-command.jpg",
-          "alt": "⌘K 命令面板：搜索文章、跳页面、切主题",
-          "caption": "命令面板是原生写的，没有引第三方库"
-        },
-        {
-          "type": "h2",
-          "content": "两个主题，一个还没做好的决定"
-        },
-        {
-          "type": "p",
-          "content": "默认是深海暗夜。有太阳/月亮按钮可以切白天，选择存在 `devblog_v12_prefs` 里。"
-        },
-        {
-          "type": "p",
-          "content": "诚实说一个没做好的地方：**首次访问永远是暗夜，没有跟随系统的 `prefers-color-scheme`**。想做，但还没决定默认该听系统的、还是听我的。这条留给下一版。"
-        },
-        {
-          "type": "image",
-          "src": "/screenshots/02-day.jpg",
-          "alt": "白天模式：同一页，浅色背景",
-          "caption": "白天模式的对比度调过两轮，正文没有再发灰"
-        },
-        {
-          "type": "image",
-          "src": "/screenshots/07-mobile.jpg",
-          "alt": "移动端 390 宽：六个导航项一行排开",
-          "caption": "移动端没有横向溢出，导航折叠成一行",
-          "portrait": true
-        },
-        {
-          "type": "h2",
-          "content": "还没解决的几件事"
-        },
-        {
-          "type": "ul",
-          "content": "预渲染页里现在有 4 个 `<h1>`：站名、页面标题、文章标题都在同一份 HTML 里，SEO 上属于自己稀释自己"
-        },
-        {
-          "type": "ul",
-          "content": "`/projects/`、`/articles/` 只有 `/#projects` 这种 hash 入口，直接敲路径是 404"
-        },
-        {
-          "type": "ul",
-          "content": "首页「作品与学习」四张卡是写死的，和项目页的数据源不一致，加第五个项目时得手动改"
-        },
-        {
-          "type": "ul",
-          "content": "定时同步会用 GitHub 仓库的 description 覆盖 `projects.json` 里手写的介绍"
-        },
-        {
-          "type": "p",
-          "content": "这些我记在自己的清单里，一条条改。"
-        },
-        {
-          "type": "h2",
-          "content": "想订阅的话"
-        },
-        {
-          "type": "p",
-          "content": "文章更新会进 [RSS](https://cykx-ok.github.io/feed.xml)，比刷首页靠谱。源码在 [cykx-ok/cykx-ok.github.io](https://github.com/cykx-ok/cykx-ok.github.io)，`README.md` 里写了目录结构和本地构建方式，`npm run serve` 就能在本地看。"
-        },
-        {
-          "type": "p",
-          "content": "如果你也想把自己的单文件页面拆开，欢迎直接抄这套目录——真正值钱的不是文件怎么分，是那几条「拆完怎么证明没拆坏」的验证。"
-        }
-      ],
-      "updatedAt": "2026-12-14T21:30:00+08:00",
-      "cover": "/screenshots/01-home.jpg"
-    },
-    {
-      "id": 9,
-      "date": "2026-12-14",
-      "tags": [
-        "开源项目",
-        "iOS",
-        "Swift",
-        "macOS"
-      ],
-      "draft": false,
-      "color": "#2f7f78",
-      "series": "s3",
-      "seriesOrder": 6,
-      "pinned": false,
-      "title": "三端一起发：菜鱼日历小助手 v3.0",
-      "updatedAt": "2026-12-14T20:55:00+08:00",
-      "cover": "/assets/posts/calendar-v3/hero.jpg",
-      "blocks": [
-        {
-          "type": "p",
-          "content": "上一篇写日历小帮手的时候，版本号还是 2.5，只有 Mac 和 Android 两个安装包。发完那天我自己用了一整天，发现两件小事：卡片终于能选「总在最前 / 总在最后」了，但这个选项只在桌面电脑上有意义；出门之后，这件事就断了——iPhone 上没有这个 app。"
-        },
-        {
-          "type": "p",
-          "content": "所以 3.0 要做的事很直白：**把 iPhone 端补上，然后三端一起发**。macOS 出 DMG，Android 出 APK，iOS 出 IPA。顺手把整个仓库的文档、模板和 Release 说明都改成中英双语。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/calendar-v3/hero.jpg",
-          "alt": "三端并排：macOS 主窗口、iPhone 首页、Android 首页",
-          "caption": "同一份界面文件，三种外壳：macOS 的 AppKit 窗口、iPhone 的 WKWebView、Android 的 WebView 加桌面小组件",
+          "src": "/assets/posts/interview-v13/modes.gif",
+          "alt": "两秒循环：极简切到总览再切到明细",
+          "caption": "两秒一轮：极简 → 总览 → 明细",
           "wide": true
         },
         {
           "type": "h2",
-          "content": "三端为什么能一起发"
+          "content": "两个不肯丢的标记"
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "/assets/posts/interview-v13/arrow.jpg",
+              "alt": "同一家公司的连续面试用虚线箭头串起来",
+              "caption": "同一家公司连着面几轮，虚线箭头一路串下去"
+            },
+            {
+              "src": "/assets/posts/interview-v13/strike.jpg",
+              "alt": "挂了的行划横杠，横杠停在结果胶囊之前",
+              "caption": "挂了的行划横杠，横杠在结果胶囊前收住"
+            }
+          ]
         },
         {
           "type": "p",
-          "content": "因为界面从头到尾只有一份。`ui.html`（1803 行）、`ocean.css`、`Fish.svg` 放在 `macos-src/standalone/`：macOS 用 WebKit 加载它，Android 构建时把同一份复制进 assets，iOS 直接引用工程外的那个文件，不生成副本。"
-        },
-        {
-          "type": "p",
-          "content": "原生这一层只负责四件事：把日程存到本机、到点发提醒、系统日期时间选择器、JSON 导入导出。界面、排序、农历换算、文案、动效全在网页层，所以三端的观感必须一致——包括那条会游的小鱼。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/calendar-v3/mac-window.jpg",
-          "alt": "macOS 主窗口：日期 14、农历十一月初六、周历条、待办生日纪念日三张空态卡",
-          "caption": "macOS：540 × 732 的主窗口，菜单栏里另有一个轻量入口",
-          "portrait": true
-        },
-        {
-          "type": "p",
-          "content": "加一个平台，等于重写这四件事，不是重写界面。iOS 端一共 7 个 Swift 文件、约 1250 行，`WebShell.swift` 里那张 bridge 表和 Android 的 `MainActivity` 几乎一一对应：`state` 字段一样，`actions` 名字一样，`data.json` 一个字段都没差。"
+          "content": "箭头从上一条指向下一条，一眼看出「这家面到第几轮」；横杠只划到结果列之前，不把胶囊和行尾菜单一起划掉。"
         },
         {
           "type": "h2",
-          "content": "三端的差别在提醒"
-        },
-        {
-          "type": "p",
-          "content": "界面一样，系统和用户的期待不一样，真正分岔的是提醒："
+          "content": "筛选项"
         },
         {
           "type": "ul",
-          "content": "**macOS**：菜单栏进程每 20 秒轮询一次，优先走系统通知；桌面卡片是 AppKit 的 `NSPanel`，不是 WidgetKit。"
+          "content": "**状态**：待进行 / 已通过 / 未通过 / 谈薪 / 待更新，点一下只剩一类。"
         },
         {
           "type": "ul",
-          "content": "**Android**：精确闹钟排未来 60 天，通知上挂「完成 / 推迟 10 分钟 / 推迟 1 小时」；桌面卡片有系统小组件、浮窗和壁纸三种做法。"
+          "content": "**公司**：按公司聚合，点开就是这家公司的全程。"
         },
         {
           "type": "ul",
-          "content": "**iOS**：不允许后台常驻，所以改成排队——数据一变，把未来 45 天该响的时刻全塞进 `UNUserNotificationCenter`，逾期汇总用一条重复通知。"
-        },
-        {
-          "type": "quote",
-          "content": "三种平台，三种提醒机制，要解决的都是同一件事：别让人靠记性。"
-        },
-        {
-          "type": "h2",
-          "content": "iPhone 版长什么样"
+          "content": "**关键词**：`⌘F` 搜公司、部门、记录、题目。"
         },
         {
           "type": "p",
-          "content": "打开是周历、待办、生日、纪念日四块，和另外两端一样。改的是细节：日期时间换成系统滚轮——手机上点「日期」再弹一个网页里的日历控件，手感永远不对；设置页把安卓专属的整组开关藏掉，浮窗、壁纸卡片、精准闹钟、桌面组件在 iOS 上都不存在，留着就是点不动的死开关。"
+          "content": "三个能叠着用：先按状态收窄，再按公司定位，最后拿关键词捞题目。"
+        },
+        {
+          "type": "h2",
+          "content": "三个平台"
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "/assets/posts/interview-v13/android.jpg",
+              "alt": "Android 版极简视图",
+              "caption": "Android 7.0+ · 图标栏 52px"
+            },
+            {
+              "src": "/assets/posts/interview-v13/ios.jpg",
+              "alt": "iPhone 版极简视图",
+              "caption": "iOS 15+ · 标题落在安全区内"
+            }
+          ],
+          "tall": true
         },
         {
           "type": "image",
-          "src": "/assets/posts/calendar-v3/ios-home.jpg",
-          "alt": "iPhone 首页：待办 4 项、逾期 2 项，已逾期与接下来分组",
-          "caption": "待办、逾期、接下来分三组；逾期项是朱砂色，一眼能看出今天欠了什么",
-          "portrait": true
+          "src": "/assets/posts/interview-v13/mac.jpg",
+          "alt": "macOS 版明细视图，箭头与横杠都在",
+          "caption": "macOS 13+ · 原生窗口、快捷键、导出 JSON",
+          "wide": true
+        },
+        {
+          "type": "p",
+          "content": "三端共用同一份 `index.html`：macOS 是 Swift 窗口 + WKWebView，iOS 是 WKWebView，Android 是一个 Activity。手机端侧栏收成 52px 图标条，表格横向滑动看全列。"
         },
         {
           "type": "image",
-          "src": "/assets/posts/calendar-v3/ios-picker.jpg",
-          "alt": "iPhone 底部弹出的日期滚轮，深海军蓝底，薄荷绿「完成」按钮",
-          "caption": "点「日期」弹出系统滚轮，配色和界面同一套",
-          "portrait": true
-        },
-        {
-          "type": "p",
-          "content": "数据放在沙盒的 `Documents/data/data.json`，开了「文件」App 共享，可以直接拷走，也能在设置里导出、导入 JSON。没账号，没云同步，这一点三端一致。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/calendar-v3/android-day.jpg",
-          "alt": "Android 首页：同一套界面，下面是待办和生日表单",
-          "caption": "Android 上同一份界面，接的是系统小组件和精确闹钟",
-          "portrait": true
-        },
-        {
-          "type": "h2",
-          "content": "三个坑，值得写下来"
-        },
-        {
-          "type": "h3",
-          "content": "一、只用 AppDelegate 建窗口，iOS 26 直接崩"
-        },
-        {
-          "type": "p",
-          "content": "第一版在模拟器里启动就 `EXC_BREAKPOINT`，日志只有一句 `UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption`。iOS 13 起必须有 scene，`@main` 里手动 `UIWindow` 的老写法在新系统上等于自杀。补一个实体的 `Info.plist`（`UIApplicationSceneManifest` + `SceneDelegate`），再把 `GENERATE_INFOPLIST_FILE` 关掉，才正常起来。"
-        },
-        {
-          "type": "h3",
-          "content": "二、pbxproj 是手写的"
-        },
-        {
-          "type": "p",
-          "content": "这台机器上不开 Xcode 图形界面，`project.pbxproj` 是照模板一个 object 一个 object 敲出来的：objectVersion 56，固定 24 位十六进制 ID，files / groups / buildPhases 三处都要对得上。ID 错一处，Xcode 就静默当这个文件不存在。写完 `xcodebuild -list` 能认出 scheme，才算过关。"
-        },
-        {
-          "type": "h3",
-          "content": "三、每张截图都被通知弹窗挡住"
-        },
-        {
-          "type": "p",
-          "content": "模拟器第一次启动会弹通知授权，抓图十次有十次是半张弹窗。最后给 app 加了一个 `CAIYU_SKIP_PERMISSION=1` 环境变量，调试时跳过 `requestPermission()`。另外弹窗会残留在 springboard 上，得 `simctl shutdown` 再 `boot` 才真正清干净。"
-        },
-        {
-          "type": "h2",
-          "content": "提醒：从「轮询」改成「排队」"
-        },
-        {
-          "type": "p",
-          "content": "Android 有精确闹钟，Mac 有常驻进程，iOS 两样都没有。所以这一端把提醒预排进系统队列：每次数据变化，先撤掉旧的，再把未来 45 天所有该响的时刻重排一遍；每天的逾期汇总做成一条固定 identifier 的重复通知，重排时不会堆出第二条。"
-        },
-        {
-          "type": "p",
-          "content": "点通知进来会高亮对应那条，和另外两端一样。代价是排程有上限——系统对单个应用待处理的通知数量有限制，所以 45 天以外的不提前排，等下一次数据变化再说。"
-        },
-        {
-          "type": "h2",
-          "content": "文档也一起双语"
-        },
-        {
-          "type": "p",
-          "content": "这次三个包，README、Release 说明、仓库描述、topics 都是中英双语；补的时候顺手把 `docs/CHANGELOG.md` 里 2.5 到 1.0 七个历史版本也各补了一段英文，`BUILD.md`、两个 issue 模板、四个构建脚本的注释一起改了。"
-        },
-        {
-          "type": "p",
-          "content": "理由很实际：这个仓库能被搜到的地方，一半是英文关键词。别人点进来第一屏如果只有中文，多半就走了。"
+          "src": "/assets/posts/interview-v13/shell.jpg",
+          "alt": "一份页面分出三个外壳的示意",
+          "caption": "一份页面，三个外壳；只有存盘方式不同",
+          "wide": true
         },
         {
           "type": "h2",
@@ -1018,60 +157,33 @@
           "rows": [
             [
               "平台",
-              "安装包",
-              "系统要求",
+              "文件",
               "说明"
             ],
             [
               "macOS",
-              "[DMG](https://github.com/cykx-ok/calendar_helper/releases/download/v3.0/calendar-helper-macos-v3.0.dmg)",
-              "macOS 14+，Apple Silicon",
+              "CaiyuInterview-1.3.1.dmg",
               "拖进「应用程序」，首次右键打开"
             ],
             [
               "Android",
-              "[APK](https://github.com/cykx-ok/calendar_helper/releases/download/v3.0/calendar-helper-android-v3.0.apk)",
-              "8.0+",
-              "覆盖安装，数据不丢"
+              "CaiyuInterview-1.3.1.apk",
+              "105 KB，允许未知来源"
             ],
             [
-              "iPhone",
-              "[IPA](https://github.com/cykx-ok/calendar_helper/releases/download/v3.0/calendar-helper-ios-v3.0.ipa)",
-              "iOS 17+",
-              "**未签名**，需 AltStore / Sideloadly 自签"
+              "iOS",
+              "CaiyuInterview-1.3.1-unsigned.ipa",
+              "未签名，需自行重签"
             ]
           ]
         },
         {
           "type": "p",
-          "content": "iPhone 那个包是未签名的：这台机器上 `security find-identity` 是 0 个证书，签不出来。真机安装要么用自己的 Apple ID 重签，要么在 Xcode 里换成自己的 Team 直接跑。"
-        },
-        {
-          "type": "code",
-          "lang": "bash",
-          "content": "# macOS：装到 ~/Applications，并打 DMG\nbash macos-src/standalone/build.sh\nbash macos-src/make-dmg.sh\n\n# Android\nbash android/build.sh\n\n# iOS：先看模拟器，再出未签名 IPA\nbash ios/build.sh --sim\nbash ios/build.sh"
-        },
-        {
-          "type": "h2",
-          "content": "下一步"
-        },
-        {
-          "type": "ul",
-          "content": "三端各写了一遍提醒引擎，逻辑已经开始漂；想收成一份规则描述，三端各留一层薄适配。"
-        },
-        {
-          "type": "ul",
-          "content": "接系统日历（EventKit / CalendarContract）双向同步——现在导出的还只是自己的 JSON。"
-        },
-        {
-          "type": "ul",
-          "content": "iOS 的主屏组件得等一张开发者证书：WidgetKit 要 App Group 和签名能力，没证书连注册都不给。"
-        },
-        {
-          "type": "p",
-          "content": "仓库在 [cykx-ok/calendar_helper](https://github.com/cykx-ok/calendar_helper)，更新记录在 [docs/CHANGELOG.md](https://github.com/cykx-ok/calendar_helper/blob/main/docs/CHANGELOG.md)。上一篇写的是卡片怎么钉到桌面（[v2.5 那篇](/posts/5/)），这一篇写它怎么从桌面走进了手机。"
+          "content": "[下载页](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.3.1) · [源码](https://github.com/cykx-ok/interview-board-mac)。数据只在本机，换设备靠导出一份 JSON。"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-14T21:20:00+08:00",
+      "cover": "/assets/posts/interview-v13/hero.jpg"
     },
     {
       "id": 10,
@@ -1085,7 +197,7 @@
       "draft": false,
       "color": "#2e9c86",
       "series": "s3",
-      "seriesOrder": 7,
+      "seriesOrder": 6,
       "pinned": false,
       "blocks": [
         {
@@ -1362,128 +474,173 @@
       ]
     },
     {
-      "id": 11,
+      "id": 9,
       "date": "2026-12-14",
       "tags": [
         "开源项目",
-        "macOS",
         "iOS",
-        "Android"
+        "Swift",
+        "macOS"
       ],
       "draft": false,
-      "color": "#5b5bd6",
+      "color": "#2f7f78",
       "series": "s3",
-      "seriesOrder": 8,
+      "seriesOrder": 5,
       "pinned": false,
-      "title": "一份页面，三个外壳：菜鱼面试小助手 1.3.1",
+      "title": "三端一起发：菜鱼日历小助手 v3.0",
+      "updatedAt": "2026-12-14T20:55:00+08:00",
+      "cover": "/assets/posts/calendar-v3/hero.jpg",
       "blocks": [
         {
           "type": "p",
-          "content": "上一篇写这个看板的时候，它只在 Mac 上：一个 Swift 窗口套着 `index.html`，表格、抽屉、连线都在页面里。那篇的结尾我说「下一步是手机」。1.3 就是把这句话做完——但做法不是重写一遍界面，而是同一个页面换三个外壳装进去；1.3.1 又补掉了窄屏里露出来的一个小毛病。"
+          "content": "上一篇写日历小帮手的时候，版本号还是 2.5，只有 Mac 和 Android 两个安装包。发完那天我自己用了一整天，发现两件小事：卡片终于能选「总在最前 / 总在最后」了，但这个选项只在桌面电脑上有意义；出门之后，这件事就断了——iPhone 上没有这个 app。"
+        },
+        {
+          "type": "p",
+          "content": "所以 3.0 要做的事很直白：**把 iPhone 端补上，然后三端一起发**。macOS 出 DMG，Android 出 APK，iOS 出 IPA。顺手把整个仓库的文档、模板和 Release 说明都改成中英双语。"
         },
         {
           "type": "image",
-          "src": "/assets/posts/interview-v13/hero.jpg",
-          "alt": "三端并排：Android、macOS、iPhone 上同一份看板的极简视图",
-          "caption": "左边 Android、中间 macOS、右边 iPhone：同一份 `index.html`，同一套配色，同一根连线",
+          "src": "/assets/posts/calendar-v3/hero.jpg",
+          "alt": "三端并排：macOS 主窗口、iPhone 首页、Android 首页",
+          "caption": "同一份界面文件，三种外壳：macOS 的 AppKit 窗口、iPhone 的 WKWebView、Android 的 WebView 加桌面小组件",
           "wide": true
         },
         {
-          "type": "p",
-          "content": "三端发同一个版本号这件事，我原本以为会很重。真做下来发现，重的是打包和签名，界面反而是最省的那块——因为它从头到尾只有一份。"
-        },
-        {
           "type": "h2",
-          "content": "为什么手机上不重写界面"
+          "content": "三端为什么能一起发"
         },
         {
           "type": "p",
-          "content": "看板的交互其实很窄：一行就是一场面试，点开抽屉改字段，同一家公司的连续面试用虚线箭头串起来，挂了的行划一道横杠。把它重写成 SwiftUI 和 Compose，等于把状态机、配色、导出格式各维护两遍，而我只有一个人。"
+          "content": "因为界面从头到尾只有一份。`ui.html`（1803 行）、`ocean.css`、`Fish.svg` 放在 `macos-src/standalone/`：macOS 用 WebKit 加载它，Android 构建时把同一份复制进 assets，iOS 直接引用工程外的那个文件，不生成副本。"
         },
         {
           "type": "p",
-          "content": "代价也得说清楚：WebView 里的滚动没有原生那种跟手感，长列表在 iPhone 上会略「钝」。所以我没直接把宽屏页面塞进手机，而是先在 780px 以下把表格重排了一遍，再交给壳。"
-        },
-        {
-          "type": "h2",
-          "content": "窄屏不是缩小的宽屏"
-        },
-        {
-          "type": "p",
-          "content": "780px 以下是一串具体的数字改动：左侧栏从 76px 收到 52px，只留图标；页面 padding 收到 12px；搜索框换行独占一行并排到最后；表格给一个 `min-width: 660px`，外层容器开横向滚动；单元格不换行；抽屉宽度改成 `min(360px, 92vw)`，不然在 iPhone 上会超出屏幕。"
-        },
-        {
-          "type": "code",
-          "lang": "css",
-          "content": "@media (max-width:780px){\n  :root{ --side:52px; --gutter:12px }\n  .page{ padding:12px }\n  h1{ font-size:21px }\n  .actions{ flex-wrap:wrap }\n  #search{ flex:1 1 100%; order:9 }\n  #boardWrap{ overflow-x:auto }\n  #tMain{ min-width:660px }\n  #tMain.minimal{ min-width:520px }\n  th,td{ white-space:nowrap }\n  .drawer{ width:min(360px,92vw) }\n}"
-        },
-        {
-          "type": "p",
-          "content": "还有一行是给首次打开的人准备的：本地没有存储、且窗口窄于 820px 时，默认切到「极简」视图。否则一进手机就是一张要横向拖着看的表，看不出重点。"
-        },
-        {
-          "type": "h2",
-          "content": "三个外壳，三种脾气"
+          "content": "原生这一层只负责四件事：把日程存到本机、到点发提醒、系统日期时间选择器、JSON 导入导出。界面、排序、农历换算、文案、动效全在网页层，所以三端的观感必须一致——包括那条会游的小鱼。"
         },
         {
           "type": "image",
-          "src": "/assets/posts/interview-v13/shell.jpg",
-          "alt": "架构示意：一份 index.html 分出 macOS、iOS、Android 三个外壳",
-          "caption": "内容源只有一份，外壳各写各的：包体 1.2 MB、2.2 MB、105 KB",
-          "wide": true
-        },
-        {
-          "type": "h3",
-          "content": "macOS：Swift 窗口 + WKWebView"
+          "src": "/assets/posts/calendar-v3/mac-window.jpg",
+          "alt": "macOS 主窗口：日期 14、农历十一月初六、周历条、待办生日纪念日三张空态卡",
+          "caption": "macOS：540 × 732 的主窗口，菜单栏里另有一个轻量入口",
+          "portrait": true
         },
         {
           "type": "p",
-          "content": "菜单栏、快捷键、导出 JSON 这些留在原生层，页面完全不知道自己在 Mac 里。这部分 1.2 的时候就是这样，1.3 只改了版本号和打包脚本——DMG 的输出名换成 ASCII 的 `CaiyuInterview-1.3.1.dmg`，否则在 Release 页上中文前缀会被截掉。"
+          "content": "加一个平台，等于重写这四件事，不是重写界面。iOS 端一共 7 个 Swift 文件、约 1250 行，`WebShell.swift` 里那张 bridge 表和 Android 的 `MainActivity` 几乎一一对应：`state` 字段一样，`actions` 名字一样，`data.json` 一个字段都没差。"
         },
         {
-          "type": "h3",
-          "content": "iOS：被 UIScene 强制改了命"
-        },
-        {
-          "type": "p",
-          "content": "第一次跑模拟器，点开图标直接回桌面。原因不是代码崩了，是 iOS 26 SDK 起只认 UIScene 生命周期——只写 `AppDelegate` 里建窗口，日志只会给你一句 `UIScene life cycle is required`。"
+          "type": "h2",
+          "content": "三端的差别在提醒"
         },
         {
           "type": "p",
-          "content": "改法是手写 `Info.plist` 里的 `UIApplicationSceneManifest`，把 `UISceneDelegateClassName` 指到自己的 `SceneDelegate`，窗口从 scene 里拿。顺手把约束从 `view` 换成 `view.safeAreaLayoutGuide`，标题才不会被灵动岛压住。"
+          "content": "界面一样，系统和用户的期待不一样，真正分岔的是提醒："
+        },
+        {
+          "type": "ul",
+          "content": "**macOS**：菜单栏进程每 20 秒轮询一次，优先走系统通知；桌面卡片是 AppKit 的 `NSPanel`，不是 WidgetKit。"
+        },
+        {
+          "type": "ul",
+          "content": "**Android**：精确闹钟排未来 60 天，通知上挂「完成 / 推迟 10 分钟 / 推迟 1 小时」；桌面卡片有系统小组件、浮窗和壁纸三种做法。"
+        },
+        {
+          "type": "ul",
+          "content": "**iOS**：不允许后台常驻，所以改成排队——数据一变，把未来 45 天该响的时刻全塞进 `UNUserNotificationCenter`，逾期汇总用一条重复通知。"
         },
         {
           "type": "quote",
-          "content": "这不是「适配新系统」，是启动的前提。写错一行，App 连白屏都给你省了。"
-        },
-        {
-          "type": "p",
-          "content": "另外踩了个不值一提但很浪费时间的坑：想给 WKWebView 开 `allowFileAccessFromFileURLs`，用 KVC 塞私有键，结果是启动即崩。本地 HTML 用 `loadFileURL(_:allowingReadAccessTo:)` 就够了，不需要那些键。"
-        },
-        {
-          "type": "h3",
-          "content": "Android：一个 Activity 的 WebView"
-        },
-        {
-          "type": "p",
-          "content": "安卓这侧最简单：一个 `MainActivity`，`domStorageEnabled = true` 让页面走 `localStorage` 分支（桌面版写原生文件，手机版写网页存储，页面自己判断走哪条）。状态栏做成透明、`setDecorFitsSystemWindows(false)` 之后必须自己 `setPadding(0, bars.top, 0, bars.bottom)`，否则标题会被状态栏压住——这一点改了三轮才顺眼。"
+          "content": "三种平台，三种提醒机制，要解决的都是同一件事：别让人靠记性。"
         },
         {
           "type": "h2",
-          "content": "没有 Gradle 的 Android 包"
+          "content": "iPhone 版长什么样"
         },
         {
           "type": "p",
-          "content": "这台机器上没有 Android Studio 的工程模板，一开始也没有 Java。与其装一套工具链，不如直接调 SDK 里的命令行：`aapt2` 编资源、`javac` 编一个类、`d8` 出 dex、塞进 zip、`zipalign` 对齐、`apksigner` 签名。六步，跑完 105 KB。"
+          "content": "打开是周历、待办、生日、纪念日四块，和另外两端一样。改的是细节：日期时间换成系统滚轮——手机上点「日期」再弹一个网页里的日历控件，手感永远不对；设置页把安卓专属的整组开关藏掉，浮窗、壁纸卡片、精准闹钟、桌面组件在 iOS 上都不存在，留着就是点不动的死开关。"
         },
         {
-          "type": "code",
-          "lang": "bash",
-          "content": "# 资源 → 编译后的 flat 文件\naapt2 compile --dir res -o build/res.zip\naapt2 link -o build/base.apk -I $SDK/android.jar \\\n  --manifest AndroidManifest.xml -A assets build/res.zip\n\n# 代码 → dex\njavac -source 17 -target 17 -classpath $SDK/android.jar \\\n  -d build/classes java/com/kasa/caiyu/MainActivity.java\nd8 --lib $SDK/android.jar --output build/dex build/classes/**/*.class\n\n# 合包、对齐、签名\nzip -j build/base.apk build/dex/classes.dex\nzipalign -f 4 build/base.apk build/aligned.apk\napksigner sign --ks caiyu.jks --ks-pass pass:*** \\\n  --out CaiyuInterview-1.3.1.apk build/aligned.apk"
+          "type": "image",
+          "src": "/assets/posts/calendar-v3/ios-home.jpg",
+          "alt": "iPhone 首页：待办 4 项、逾期 2 项，已逾期与接下来分组",
+          "caption": "待办、逾期、接下来分三组；逾期项是朱砂色，一眼能看出今天欠了什么",
+          "portrait": true
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar-v3/ios-picker.jpg",
+          "alt": "iPhone 底部弹出的日期滚轮，深海军蓝底，薄荷绿「完成」按钮",
+          "caption": "点「日期」弹出系统滚轮，配色和界面同一套",
+          "portrait": true
         },
         {
           "type": "p",
-          "content": "签名用的是自签 keystore（`CN=Caiyu Interview`），因为不上架任何商店——签名在这里只解决一件事：让系统允许安装。所以这个 APK 的 SHA-256 指纹以后不会变，除非我换证书。"
+          "content": "数据放在沙盒的 `Documents/data/data.json`，开了「文件」App 共享，可以直接拷走，也能在设置里导出、导入 JSON。没账号，没云同步，这一点三端一致。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar-v3/android-day.jpg",
+          "alt": "Android 首页：同一套界面，下面是待办和生日表单",
+          "caption": "Android 上同一份界面，接的是系统小组件和精确闹钟",
+          "portrait": true
+        },
+        {
+          "type": "h2",
+          "content": "三个坑，值得写下来"
+        },
+        {
+          "type": "h3",
+          "content": "一、只用 AppDelegate 建窗口，iOS 26 直接崩"
+        },
+        {
+          "type": "p",
+          "content": "第一版在模拟器里启动就 `EXC_BREAKPOINT`，日志只有一句 `UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption`。iOS 13 起必须有 scene，`@main` 里手动 `UIWindow` 的老写法在新系统上等于自杀。补一个实体的 `Info.plist`（`UIApplicationSceneManifest` + `SceneDelegate`），再把 `GENERATE_INFOPLIST_FILE` 关掉，才正常起来。"
+        },
+        {
+          "type": "h3",
+          "content": "二、pbxproj 是手写的"
+        },
+        {
+          "type": "p",
+          "content": "这台机器上不开 Xcode 图形界面，`project.pbxproj` 是照模板一个 object 一个 object 敲出来的：objectVersion 56，固定 24 位十六进制 ID，files / groups / buildPhases 三处都要对得上。ID 错一处，Xcode 就静默当这个文件不存在。写完 `xcodebuild -list` 能认出 scheme，才算过关。"
+        },
+        {
+          "type": "h3",
+          "content": "三、每张截图都被通知弹窗挡住"
+        },
+        {
+          "type": "p",
+          "content": "模拟器第一次启动会弹通知授权，抓图十次有十次是半张弹窗。最后给 app 加了一个 `CAIYU_SKIP_PERMISSION=1` 环境变量，调试时跳过 `requestPermission()`。另外弹窗会残留在 springboard 上，得 `simctl shutdown` 再 `boot` 才真正清干净。"
+        },
+        {
+          "type": "h2",
+          "content": "提醒：从「轮询」改成「排队」"
+        },
+        {
+          "type": "p",
+          "content": "Android 有精确闹钟，Mac 有常驻进程，iOS 两样都没有。所以这一端把提醒预排进系统队列：每次数据变化，先撤掉旧的，再把未来 45 天所有该响的时刻重排一遍；每天的逾期汇总做成一条固定 identifier 的重复通知，重排时不会堆出第二条。"
+        },
+        {
+          "type": "p",
+          "content": "点通知进来会高亮对应那条，和另外两端一样。代价是排程有上限——系统对单个应用待处理的通知数量有限制，所以 45 天以外的不提前排，等下一次数据变化再说。"
+        },
+        {
+          "type": "h2",
+          "content": "文档也一起双语"
+        },
+        {
+          "type": "p",
+          "content": "这次三个包，README、Release 说明、仓库描述、topics 都是中英双语；补的时候顺手把 `docs/CHANGELOG.md` 里 2.5 到 1.0 七个历史版本也各补了一段英文，`BUILD.md`、两个 issue 模板、四个构建脚本的注释一起改了。"
+        },
+        {
+          "type": "p",
+          "content": "理由很实际：这个仓库能被搜到的地方，一半是英文关键词。别人点进来第一屏如果只有中文，多半就走了。"
+        },
+        {
+          "type": "h2",
+          "content": "下载"
         },
         {
           "type": "table",
@@ -1491,110 +648,37 @@
             [
               "平台",
               "安装包",
-              "体积",
-              "系统要求"
+              "系统要求",
+              "说明"
             ],
             [
               "macOS",
-              "CaiyuInterview-1.3.1.dmg",
-              "1.2 MB",
-              "macOS 13+"
+              "[DMG](https://github.com/cykx-ok/calendar_helper/releases/download/v3.0/calendar-helper-macos-v3.0.dmg)",
+              "macOS 14+，Apple Silicon",
+              "拖进「应用程序」，首次右键打开"
             ],
             [
               "Android",
-              "CaiyuInterview-1.3.1.apk",
-              "105 KB",
-              "Android 7.0+"
+              "[APK](https://github.com/cykx-ok/calendar_helper/releases/download/v3.0/calendar-helper-android-v3.0.apk)",
+              "8.0+",
+              "覆盖安装，数据不丢"
             ],
             [
-              "iOS",
-              "CaiyuInterview-1.3.1-unsigned.ipa",
-              "2.2 MB",
-              "iOS 15+，需自行签名"
+              "iPhone",
+              "[IPA](https://github.com/cykx-ok/calendar_helper/releases/download/v3.0/calendar-helper-ios-v3.0.ipa)",
+              "iOS 17+",
+              "**未签名**，需 AltStore / Sideloadly 自签"
             ]
           ]
         },
         {
-          "type": "h2",
-          "content": "两个不肯丢的细节"
-        },
-        {
           "type": "p",
-          "content": "这个看板有两个东西是我自己的用法养出来的，迭代多少版都得留着：一个是**同类箭头**——同一家公司连着面几轮，用一条虚线箭头从上一条串到下一条；另一个是**挂了的横杠**——没过的行，整行划掉。"
+          "content": "iPhone 那个包是未签名的：这台机器上 `security find-identity` 是 0 个证书，签不出来。真机安装要么用自己的 Apple ID 重签，要么在 Xcode 里换成自己的 Team 直接跑。"
         },
         {
-          "type": "image",
-          "src": "/assets/posts/interview-v13/mac.jpg",
-          "alt": "macOS 1.3 看板：同类虚线箭头与挂了行的删除线",
-          "caption": "箭头串着同一家公司的连续面试；挂了的行划横杠——但横杠必须在结果胶囊前停住",
-          "wide": true
-        },
-        {
-          "type": "p",
-          "content": "1.2 的横杠是 `.dead td::after` 绝对定位，贯穿每个单元格——结果把「挂了」的胶囊、行尾的「⋯」菜单一起划掉了，看着像整行作废。1.3 只补了一行：`.dead td.c-status::after{ display:none }`，让线在状态列前收住，胶囊和菜单保持干净。"
-        },
-        {
-          "type": "h2",
-          "content": "顺手把设置补全"
-        },
-        {
-          "type": "p",
-          "content": "这一版把原来散在菜单里的东西收进一个面板：日夜主题、三种视图密度（极简 / 总览 / 明细）、字段显隐、连线编辑、导入导出 JSON、删除确认。设置存在数据里，Mac 和手机共用同一套键名，换端不会突然变回默认。"
-        },
-        {
-          "type": "h3",
-          "content": "1.3.1：图标栏里那条鱼压住了标题"
-        },
-        {
-          "type": "p",
-          "content": "1.3 打完包，我按惯例在 iPhone 上截一张图准备更新 README，才发现问题：52px 宽的图标栏顶部还留着桌面版的品牌位，那条鱼的 SVG 有 `overflow:visible`、宽 46px，横向溢出了四五个像素，正好压在「全部面试」的「全」字左上角。"
-        },
-        {
-          "type": "p",
-          "content": "在 1200px 的窗口里这个品牌位是相称的；收成 52px 之后，它既放不下一整条鱼，也没有任何信息量。所以 1.3.1 就一行：`@media (max-width:780px){ .brand{ display:none } }` —— 图标栏从第一项导航开始，标题左边终于干净了。"
-        },
-        {
-          "type": "p",
-          "content": "顺手把这条改动同步进了三端：DMG、APK、IPA 全部重打，版本号 1.3.1（Android versionCode 14，iOS build 14）。这也是我不想给手机端单独写一套 UI 的原因之一——这种一行的修，在三个端只要改一次。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/interview-v13/phones.jpg",
-          "alt": "Android 与 iPhone 上的 1.3.1：图标栏收到 52px，标题从图标栏右侧开始",
-          "caption": "1.3.1 修完之后的两端：图标栏只留图标，标题不再被品牌位挤压；表格横向可滑，右侧列拖一下就到",
-          "wide": true
-        },
-        {
-          "type": "p",
-          "content": "左上角那条鱼是 1.3 换掉的图标——上一版是一个蓝底白色的日历方块，放在 Dock 里和系统自带应用撞脸，认不出来。换成深海配色的小鱼之后，至少一眼能找着。"
-        },
-        {
-          "type": "h2",
-          "content": "数据在本机，不在云上"
-        },
-        {
-          "type": "p",
-          "content": "Mac 版把 JSON 写到 `~/Library/Application Support/面试记录小助手/data.json`，手机版走 WebView 的 `localStorage`。没有账号、没有同步、没有后端——换设备就靠导出一份 JSON 再导入。这也是我不做「登录」的原因：面试记录这种东西，放在自己电脑上比放在谁的服务器上都合适。"
-        },
-        {
-          "type": "h2",
-          "content": "下载"
-        },
-        {
-          "type": "ul",
-          "content": "**macOS**：[CaiyuInterview-1.3.1.dmg](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.3.1/CaiyuInterview-1.3.1.dmg) — 拖进「应用程序」，首次右键打开（未公证）。"
-        },
-        {
-          "type": "ul",
-          "content": "**Android**：[CaiyuInterview-1.3.1.apk](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.3.1/CaiyuInterview-1.3.1.apk) — 允许「安装未知来源应用」即可，105 KB。"
-        },
-        {
-          "type": "ul",
-          "content": "**iOS**：[CaiyuInterview-1.3.1-unsigned.ipa](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.3.1/CaiyuInterview-1.3.1-unsigned.ipa) — 未签名，得用你自己的 Apple ID 重签（Sideloadly / Xcode 都行）。"
-        },
-        {
-          "type": "p",
-          "content": "iPhone 那个包是未签名的：这台机器上 `security find-identity` 是 0 个证书，签不出来。真机安装要么用自己的 Apple ID 重签，要么在 Xcode 里换成自己的 Team 直接跑。这一条和日历小助手那篇里的说明是同一件事，短期内也不会变。"
+          "type": "code",
+          "lang": "bash",
+          "content": "# macOS：装到 ~/Applications，并打 DMG\nbash macos-src/standalone/build.sh\nbash macos-src/make-dmg.sh\n\n# Android\nbash android/build.sh\n\n# iOS：先看模拟器，再出未签名 IPA\nbash ios/build.sh --sim\nbash ios/build.sh"
         },
         {
           "type": "h2",
@@ -1602,44 +686,670 @@
         },
         {
           "type": "ul",
-          "content": "手机端补上「面试前一小时提醒」。桌面版已经有通知，手机端还缺一层系统权限流程。"
+          "content": "三端各写了一遍提醒引擎，逻辑已经开始漂；想收成一份规则描述，三端各留一层薄适配。"
         },
         {
           "type": "ul",
-          "content": "把三端的壳收成一个共用工程——现在三份 `index.html` 是手动同步的，改一次要记得 copy 三遍，迟早会漂。"
+          "content": "接系统日历（EventKit / CalendarContract）双向同步——现在导出的还只是自己的 JSON。"
         },
         {
           "type": "ul",
-          "content": "iOS 的主屏组件、Android 的桌面小组件：都想要，但都得先解决签名与 App Group。"
+          "content": "iOS 的主屏组件得等一张开发者证书：WidgetKit 要 App Group 和签名能力，没证书连注册都不给。"
         },
         {
           "type": "p",
-          "content": "仓库在 [cykx-ok/interview-board-mac](https://github.com/cykx-ok/interview-board-mac)，这一版的 Release 在 [v1.3.1](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.3.1)。上一篇写的是这张看板怎么长出来的（[面了 22 场之后](/posts/6/)），这一篇写它怎么从 Mac 爬到了两台手机上。"
+          "content": "仓库在 [cykx-ok/calendar_helper](https://github.com/cykx-ok/calendar_helper)，更新记录在 [docs/CHANGELOG.md](https://github.com/cykx-ok/calendar_helper/blob/main/docs/CHANGELOG.md)。上一篇写的是卡片怎么钉到桌面（[v2.5 那篇](/posts/5/)），这一篇写它怎么从桌面走进了手机。"
         }
-      ],
-      "updatedAt": "2026-12-14T21:20:00+08:00",
-      "cover": "/assets/posts/interview-v13/hero.jpg"
+      ]
     },
     {
-      "id": 12,
+      "id": 5,
+      "date": "2026-12-14",
+      "tags": [
+        "开源项目",
+        "macOS",
+        "Android"
+      ],
+      "draft": false,
+      "color": "#c26338",
+      "series": "s3",
+      "seriesOrder": 1,
+      "pinned": false,
+      "title": "给农历生日做一张桌面卡片：菜鱼日历小帮手 v2.5",
+      "blocks": [
+        {
+          "type": "p",
+          "content": "我妈的生日按农历过。每年到了那几天，我都得先打开日历翻农历，算还有几天、是不是已经过了。算完这件事就结束了——没有提醒，没有倒计时，全靠记性。"
+        },
+        {
+          "type": "p",
+          "content": "后来我把这件小事写成了一个 app：待办、农历生日、纪念日，做一张能钉在桌面上的卡片。这是菜鱼日历小助手，v2.5 已经打好包，Mac 和 Android 都能装。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar/demo.gif",
+          "alt": "深海主题：周历、勾选待办、展开整月、切到晴海再收回来",
+          "caption": "深海 → 展开月历 → 晴海 → 返回周历。动图用的是开发版和示例日程，v2.5 安装包还是旧界面"
+        },
+        {
+          "type": "h2",
+          "content": "先说清楚它是什么"
+        },
+        {
+          "type": "p",
+          "content": "一共三件事，都留在本机：没有账号，没有云同步，也没有「登录以继续」。"
+        },
+        {
+          "type": "ul",
+          "content": "**待办**：单次、每周、每月三种周期，没做完的会一直留在逾期列表里"
+        },
+        {
+          "type": "ul",
+          "content": "**生日**：可以按公历或农历录，显示下一次生日和还剩几天"
+        },
+        {
+          "type": "ul",
+          "content": "**纪念日**：记周年，也记第 100 天、第 520 天这种自己定的里程碑"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar/ocean.jpg",
+          "alt": "深海 · 今日安排：上面是日期和农历，下面是待办、生日倒计时",
+          "caption": "深海主题的周历。顶栏的太阳和月亮用来切换外观",
+          "portrait": true
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar/month.jpg",
+          "alt": "晴海 · 整月概览：待办、生日、纪念日各用一种颜色",
+          "caption": "点月份展开整月，点某一天只看当天待办。新建时会带入选中的日期",
+          "portrait": true
+        },
+        {
+          "type": "h2",
+          "content": "待办：关掉通知，不等于做完了"
+        },
+        {
+          "type": "p",
+          "content": "大部分待办工具把「通知」当终点。手机响了，你看一眼，划掉，任务就从视野里消失了——但快递还在门口，水费还没交。"
+        },
+        {
+          "type": "p",
+          "content": "菜鱼这里换了个默认值：**没勾选，就不算完**。任务会进入逾期列表，按设定间隔继续提醒，直到你勾掉它，或者达到提醒次数上限。"
+        },
+        {
+          "type": "quote",
+          "content": "提醒不是打扰，是「这件事还没完」的记账方式。"
+        },
+        {
+          "type": "p",
+          "content": "这也是我把待办放在桌面卡片上的原因。卡片一直在那儿，比通知更难无视；宽卡上点一下圆圈就能完成，不用打开主窗口。"
+        },
+        {
+          "type": "h2",
+          "content": "生日按农历录，倒计时自己算"
+        },
+        {
+          "type": "p",
+          "content": "录入生日时直接选「农历」，不用你每年去查对应的公历日期。农历换算用的是系统的中国历，跨闰月也不会算错。"
+        },
+        {
+          "type": "p",
+          "content": "提醒可以设两次：提前 7 天一次，当天一次。第一次用来安排寄送或者订蛋糕，第二次留给电话。卡片上永远显示「还有 N 天」，一眼能看到。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar/card-wide.jpg",
+          "alt": "晴海宽卡：日期、农历和两项可直接勾选的待办",
+          "caption": "宽卡上点圆圈就能完成待办。卡片可以放多张，分别换色或专门显示生日倒计时"
+        },
+        {
+          "type": "h2",
+          "content": "桌面卡片是原生画的，不是 WidgetKit"
+        },
+        {
+          "type": "p",
+          "content": "Mac 上的卡片不是系统小组件，是 AppKit 画的 `NSPanel`：无边框、可拖动、松手时靠近屏幕边缘会吸附，按住 `Option` 再松手可以跳过吸附。"
+        },
+        {
+          "type": "ul",
+          "content": "右键菜单里能锁定位置，或者直接移到屏幕四角"
+        },
+        {
+          "type": "ul",
+          "content": "「添加当前款式」可以再放一张卡，单独换颜色，或者专门用来显示生日、纪念日倒计时"
+        },
+        {
+          "type": "ul",
+          "content": "想让它待在最前面可以置顶，想安静写代码就贴着桌面，显示桌面时再看"
+        },
+        {
+          "type": "p",
+          "content": "它不会出现在系统的「编辑小组件」列表里，这是有意的：WidgetKit 的刷新时机不受应用控制，勾选待办这种交互做不了。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar/widget-settings.jpg",
+          "alt": "设置 → 桌面组件：七种配色、三种材质、隐私模式开关",
+          "caption": "先看预览再摆上桌面。组件和应用可以用不同颜色，纯色 / 通透 / 磨砂三种材质",
+          "portrait": true
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar/fullscreen.jpg",
+          "alt": "整屏效果：卡片贴在桌面上，旁边是正在写的代码",
+          "caption": "贴桌面模式。桌面卡片和主界面用的是同一份数据"
+        },
+        {
+          "type": "h2",
+          "content": "共享屏幕的时候，别让人看见你的日程"
+        },
+        {
+          "type": "p",
+          "content": "开「隐私模式」，卡片里的姓名、标题和日程标记会隐藏，只剩时间块。这个开关不隐藏主界面，也不隐藏系统通知——录屏前记得两边都看一眼。"
+        },
+        {
+          "type": "p",
+          "content": "也可以单独关掉农历、待办、生日或纪念日中的任意一项，只留想看的那部分。"
+        },
+        {
+          "type": "h2",
+          "content": "Android 那份：小卡、宽卡、大卡、月历"
+        },
+        {
+          "type": "p",
+          "content": "Android 走系统小组件：小卡只显示日期，宽卡带待办，大卡能看一周，还有月历组件。轻点组件上的小鱼或 `◐`，可以只给这一个组件换配色，再点会循环回全局设置。"
+        },
+        {
+          "type": "p",
+          "content": "有些手机的桌面不允许添加第三方组件，这时候可以退到浮窗，或者干脆用壁纸卡片。浮窗需要悬浮权限，「总在最后」还要额外开使用情况访问权限。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/calendar/android.jpg",
+          "alt": "安卓窄屏：周历、快速新增待办和生日表单",
+          "caption": "Android 图是窄屏界面预览，不是真机截图；桌面卡片由原生组件绘制",
+          "portrait": true
+        },
+        {
+          "type": "h2",
+          "content": "下载"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "版本",
+              "平台",
+              "系统要求"
+            ],
+            [
+              "[macOS ZIP](https://github.com/cykx-ok/calendar_helper/releases/download/v2.5/calendar-helper-macos-v2.5.zip)",
+              "macOS 14+",
+              "Apple Silicon"
+            ],
+            [
+              "[Android APK](https://github.com/cykx-ok/calendar_helper/releases/download/v2.5/calendar-helper-android-v2.5.apk)",
+              "Android 8.0+",
+              "arm64"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "content": "首次使用记得允许通知。Android 还要检查「准时提醒」权限，部分设备会限制后台运行，需要手动加白名单。Mac 版靠菜单栏进程发提醒，**退出应用就不会提醒了**，这是我目前最不满意的一点。"
+        },
+        {
+          "type": "h2",
+          "content": "数据放在哪"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "平台",
+              "位置"
+            ],
+            [
+              "macOS",
+              "`~/Library/Application Support/日历小帮手/data.json`（改过名，目录沿用旧称）"
+            ],
+            [
+              "Android",
+              "应用私有目录 `files/data/data.json`"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "content": "两端不会自动同步。换设备时在设置里导出 JSON，到另一台导入。请注意备份文件里是明文的日程，别随手丢在共享盘里。"
+        },
+        {
+          "type": "h2",
+          "content": "自己编译"
+        },
+        {
+          "type": "p",
+          "content": "Mac 需要 Xcode 命令行工具，Android 需要 JDK 17 和 Android SDK 35。装之前先退出旧版，避免两个进程同时写数据。"
+        },
+        {
+          "type": "code",
+          "lang": "bash",
+          "content": "# macOS\nbash macos-src/standalone/build.sh\nopen ~/Applications/菜鱼日历小助手.app\n\n# Android\nbash android/build.sh"
+        },
+        {
+          "type": "p",
+          "content": "两端共用 `macos-src/standalone/` 下的 `ui.html`、`ocean.css` 和 `Fish.svg`，Android 构建脚本会把这三份资源同步过去；原生组件分别用 Swift 和 Kotlin 实现。这样改一次界面，两端一起变。"
+        },
+        {
+          "type": "h2",
+          "content": "还没做完的"
+        },
+        {
+          "type": "ul",
+          "content": "v2.5 的安装包还是旧界面，深海 / 晴海主题和月历组件目前只在 `main` 分支上，需要自己编译"
+        },
+        {
+          "type": "ul",
+          "content": "退出 Mac 应用后提醒会停，理想状态是留一个轻量的常驻进程"
+        },
+        {
+          "type": "ul",
+          "content": "iOS 版没做，代码结构上不难，但我还没时间"
+        },
+        {
+          "type": "p",
+          "content": "源码和更新记录都在 [cykx-ok/calendar_helper](https://github.com/cykx-ok/calendar_helper)，遇到问题可以直接开 issue，我会看。"
+        }
+      ],
+      "updatedAt": "2026-12-14T20:10:00+08:00",
+      "cover": "/assets/posts/calendar/ocean.jpg"
+    },
+    {
+      "id": 6,
+      "date": "2026-12-14",
+      "tags": [
+        "开源项目",
+        "macOS",
+        "Swift"
+      ],
+      "draft": true,
+      "color": "#2f7d63",
+      "series": "s3",
+      "seriesOrder": 2,
+      "pinned": false,
+      "title": "面了 22 场之后，我把面试记录做成了看板",
+      "blocks": [
+        {
+          "type": "p",
+          "content": "秋招那阵子我同时跟进七八家公司。Excel 记到第三周就崩了：这家二面到底过没过？那家 HR 说「等通知」是哪天说的？改到最后一版，我已经不敢动任何一个格子，怕覆盖掉某次面试的反馈。"
+        },
+        {
+          "type": "p",
+          "content": "后来干脆自己写了一个：一行一场面试，同公司同部门的几轮自动连起来，能切三种视图。这是菜鱼面试小助手，Swift + WKWebView，本地存储，离线可用。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview/demo.gif",
+          "alt": "切换极简视图、筛选两家公司、展开面试记录、切白天模式并安排下一轮",
+          "caption": "动图用的是当前源码和虚构数据。旧版 1.2 安装包还叫「面试记录小助手」，界面也不是这一版"
+        },
+        {
+          "type": "h2",
+          "content": "三种看法，同一份记录"
+        },
+        {
+          "type": "p",
+          "content": "同一批数据，按当下要干什么，切三种密度："
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "视图",
+              "什么时候用",
+              "显示什么"
+            ],
+            [
+              "极简",
+              "出门前扫一眼日程",
+              "同日同时间合并，只留时间、公司、轮次、结果"
+            ],
+            [
+              "总览（默认）",
+              "对比几家公司的进度",
+              "每场一行，摘要优先展示反馈"
+            ],
+            [
+              "明细",
+              "面完立刻整理笔记",
+              "部门、业务、算法题、面试内容、反馈全展开"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "content": "我不想做「一个视图解决所有问题」的东西。找信息的时候，密度太高反而更慢。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview/minimal.jpg",
+          "alt": "极简视图：一屏装下示例里的 22 条记录",
+          "caption": "同日同时间合并显示，只留必要信息。适合面试当天早上扫一眼"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview/board.jpg",
+          "alt": "总览视图：按日期分组，每场一行",
+          "caption": "摘要优先展示反馈，点公司展开编辑。默认最早优先排序"
+        },
+        {
+          "type": "h2",
+          "content": "表格左边那几根线，是可以改的"
+        },
+        {
+          "type": "p",
+          "content": "面试不是孤立的事件，是一条流程：一面、二面、三面，中间还夹着 HR 沟通和等结果。所以我用连线把同公司同部门的轮次串起来，箭头指向较晚的那个可见轮次。"
+        },
+        {
+          "type": "p",
+          "content": "不同部门可以分开跟进——同一家公司两条业务线，本来就该分开记。分组手动也能调，线可以换颜色和线型，区分「已结束」和「还在走」。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview/lines.jpg",
+          "alt": "展开记录后，可以调整连线的颜色和线型",
+          "caption": "连线默认按公司同部门生成，手动改过的不会被自动覆盖"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview/detail.jpg",
+          "alt": "明细视图：同时看到部门、业务、题目和反馈",
+          "caption": "面完趁记忆还在，直接在这一列里补笔记"
+        },
+        {
+          "type": "h2",
+          "content": "筛选是组合条件，收起面板也看得见"
+        },
+        {
+          "type": "p",
+          "content": "`⌘F` 搜索，或者多选公司、轮次、状态、日期范围。规则是：**同组里满足任一项，不同组同时满足**。"
+        },
+        {
+          "type": "p",
+          "content": "收起面板后，生效的条件仍然显示在标题下面，不会出现「列表怎么只剩两条了」的困惑。点「清除筛选」会保留搜索词，点「全部重置」才回到完整列表。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview/filter.jpg",
+          "alt": "多选公司和轮次，限定日期范围",
+          "caption": "筛选条件会以标签形式留在列表上方"
+        },
+        {
+          "type": "h2",
+          "content": "安排下一轮，别重新填一遍"
+        },
+        {
+          "type": "p",
+          "content": "行尾 `⋯ → 安排下一轮`，会沿用公司、部门、业务，轮次自动 +1，但**不复制上次的题目和反馈**——新的一轮应该从空白开始记。"
+        },
+        {
+          "type": "p",
+          "content": "时间确定后点「下一场」，直接定位到最近的那场面试。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview/next-round.jpg",
+          "alt": "安排下一轮的表单",
+          "caption": "公司、部门、业务自动带过来，轮次递增"
+        },
+        {
+          "type": "h2",
+          "content": "「待反馈」不是「挂了」"
+        },
+        {
+          "type": "p",
+          "content": "这条是我自己踩过的坑。用 Excel 的时候，面试日期一过，那行看起来就像结束了，于是我以为自己挂了，实际上只是还没出结果。"
+        },
+        {
+          "type": "p",
+          "content": "所以这里把「待反馈」做成了一个正式状态：**日期过了也不会自动判定为失败**，只有你手动标记「未通过」才算。统计里的「已面」也只算待反馈、已通过、未通过、谈薪和 Offer 这几种，预约和放弃保留记录但不计入。"
+        },
+        {
+          "type": "p",
+          "content": "示例数据里 22 条记录：已面 12 场，涉及 16 家公司（按全部记录去重）。「通过公司全程」会和进度分类重叠，看的时候别相加。"
+        },
+        {
+          "type": "h2",
+          "content": "外观：跟随系统，也能只改密度"
+        },
+        {
+          "type": "p",
+          "content": "默认深海主题，侧栏一键切白天。同一公司的面试和待办共用底色，可选关闭、柔和或鲜明；极简视图里只保留公司色条。表格密度可调，屏幕小的时候能多塞几行。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview/settings.jpg",
+          "alt": "外观与数据设置：跟随系统、表格密度、公司底色",
+          "caption": "侧栏底部进设置。清空记录前会二次确认，删完还能撤销"
+        },
+        {
+          "type": "h2",
+          "content": "自己构建"
+        },
+        {
+          "type": "p",
+          "content": "在 Mac 上装好 Xcode Command Line Tools，然后："
+        },
+        {
+          "type": "code",
+          "lang": "bash",
+          "content": "git clone https://github.com/cykx-ok/interview-board-mac.git\ncd interview-board-mac\nbash 源码/build.sh\nopen 菜鱼面试小助手.app"
+        },
+        {
+          "type": "p",
+          "content": "构建脚本会替换仓库根目录的同名应用，用本机临时签名，不需要 npm。第一次打开带示例数据，在「设置 → 清空记录，开始使用」确认后清空。"
+        },
+        {
+          "type": "h2",
+          "content": "数据与备份"
+        },
+        {
+          "type": "ul",
+          "content": "为了兼容旧版，数据仍在 `~/Library/Application Support/面试记录小助手/data.json`，新旧应用不要同时编辑"
+        },
+        {
+          "type": "ul",
+          "content": "「数据管理」可以导出 JSON 和 CSV。CSV 导出不受筛选影响"
+        },
+        {
+          "type": "ul",
+          "content": "**导入会覆盖全部面试记录**，不影响待办；删除、导入、清空之后都能在提示消失前撤销"
+        },
+        {
+          "type": "p",
+          "content": "重要操作前先备份那个 json，比什么都可靠。"
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "p",
+          "content": "项目在 [cykx-ok/interview-board-mac](https://github.com/cykx-ok/interview-board-mac)，使用说明写在仓库的 `使用说明.md` 里。目前还没有正式安装包——如果你只想要个能用的版本，从源码构建最省事，我下一步会补签名和 dmg。"
+        }
+      ],
+      "updatedAt": "2026-12-14T20:40:00+08:00",
+      "cover": "/assets/posts/interview/board.jpg"
+    },
+    {
+      "id": 7,
       "date": "2026-12-14",
       "tags": [
         "开源项目",
         "Flutter",
-        "三端"
+        "本地 AI"
       ],
       "draft": false,
       "color": "#1f6f8b",
       "series": "s3",
-      "seriesOrder": 4,
+      "seriesOrder": 3,
       "pinned": false,
-      "title": "三个外壳，一套引擎：照片助手为什么三端都自己写",
-      "updatedAt": "2026-12-14T23:10:00+08:00",
-      "cover": "/assets/posts/photo/grid.jpg",
+      "title": "用票根上的几个字，找回去年的照片",
       "blocks": [
         {
           "type": "p",
-          "content": "界面只有一份（Flutter），但读相册这件事，三个系统给的答案完全不一样。所以三端各写各的壳，共用同一个索引格式。"
+          "content": "手机 128G，相册占 90G，系统每天提醒我清理空间。删？每张都舍不得——孩子的照片、旅行的照片、随手拍的票根。"
+        },
+        {
+          "type": "p",
+          "content": "真正的问题其实不是「删不删」，是「我根本找不到想留的那张」。所以这个项目做了三件事：把照片搬回电脑、把图里的字变成能搜的、把同一个人的照片聚到一起。全部在本机跑，不上传、不注册。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/photo/demo.gif",
+          "alt": "桌面版：按天浏览、平铺、按文件名搜「山野」、打开大图、切换白天主题",
+          "caption": "v0.6.6 三端安装包，深海 / 白天双主题。动图由同一界面的几个状态合成，样片来自公开图库"
+        },
+        {
+          "type": "h2",
+          "content": "三个功能，解决三个不同的「找不到」"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "我遇到的情况",
+              "它的做法"
+            ],
+            [
+              "只记得票根上有「山野」两个字",
+              "离线 OCR，搜图里的文字"
+            ],
+            [
+              "想找孩子三岁那年的照片",
+              "人脸聚类，点开头像按时间翻"
+            ],
+            [
+              "连拍 20 张，只想留一张",
+              "9×8 dHash + 汉明距离去重"
+            ],
+            [
+              "换手机后实况照片不动了",
+              "识别两种实况封装并互转"
+            ]
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/photo/deep-sea.jpg",
+          "alt": "深海主题的欢迎页",
+          "caption": "深海是小鱼、星光和水纹；侧栏的太阳或月亮切换主题"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/photo/daylight.jpg",
+          "alt": "白天主题的欢迎页",
+          "caption": "也可以选「跟随系统」，让界面跟着系统外观走"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/photo/theme.gif",
+          "alt": "深海与白天两套主题之间的切换",
+          "caption": "主题切换：深海 ↔ 白天，布局不变，只换配色；也可以跟随系统"
+        },
+        {
+          "type": "h2",
+          "content": "图上文字：只记得「山野」两个字"
+        },
+        {
+          "type": "p",
+          "content": "OCR 结果会持久化到索引里，不是每次搜索都重新识别。多词默认 AND——同时输入「山野」和「咖啡」，只会出同时命中的照片。命中片段会裁切出来并高亮，不用在大图里自己找。"
+        },
+        {
+          "type": "p",
+          "content": "Mac 用 Vision，Android 用 ML Kit 中文识别，都在本机完成。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/photo/search.jpg",
+          "alt": "搜索「山野」，命中片段裁切并高亮",
+          "caption": "识别一次，之后搜索都是查本地索引"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/photo/search.gif",
+          "alt": "输入关键词后网格收窄到命中的照片",
+          "caption": "输入「山野」，18 张收窄到 6 张；动图为两个状态之间的过渡"
+        },
+        {
+          "type": "h2",
+          "content": "人脸：从 0.83 调到 0.45 的那次事故"
+        },
+        {
+          "type": "p",
+          "content": "第一版有个很尴尬的 bug：**人物页里所有人被并成了一个人**。"
+        },
+        {
+          "type": "p",
+          "content": "排查下来是聚类阈值的问题。链路是 YuNet 检测人脸 → ArcFace R50 取 512 维特征 → 平均链接聚类（UPGMA，最近邻链实现）。阈值 `PHOTOCORE_CLUSTER_CUT` 当时设成了 0.83，平均链接的特性是「链上任何一对够近就连」，结果整片人脸被串成一条。改成 0.45（也就是相似度 0.55）之后正常，实测依据写在仓库的 `docs/FIX-cluster-cut.md` 里。"
+        },
+        {
+          "type": "p",
+          "content": "代价也说清楚：这是轻量层次聚类，人特别多、角度跨度特别大时，仍然可能合错。阈值在 `engine/src/api.cpp` 和 Android 的 `FaceEngine.kt` 里都能改。人物可以命名、可以隐藏，点开头像就按时间轴看这个人的照片。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/photo/people.png",
+          "alt": "示意图：同一个人的照片按人脸自动聚成一组",
+          "caption": "示意图：卡片与头像都是占位图形。真实界面里是你自己的头像网格，只在本机生成，不上传"
+        },
+        {
+          "type": "h2",
+          "content": "相似照片：20 张连拍留一张"
+        },
+        {
+          "type": "p",
+          "content": "9×8 的 dHash 算出 64 位指纹，先按位分桶，再用汉明距离聚类。连拍、重复保存、截图副本会被归到一组，逐组比对清晰度和实况内容后再决定留哪张。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/photo/timeline.jpg",
+          "alt": "时间轴：年 / 月 / 日分组，网格与列表两种密度",
+          "caption": "复用本地索引，第二次打开不用重新扫描"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/photo/grid.jpg",
+          "alt": "平铺视图：同一页里看更多缩略图",
+          "caption": "缩略图有缓存，滑动不重新解码原图"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/photo/viewer.jpg",
+          "alt": "大图预览与信息面板",
+          "caption": "原图、信息面板、实况播放都在这一层"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/photo/viewer.gif",
+          "alt": "从网格点开一张照片，进入全屏预览",
+          "caption": "从网格点开大图；← → 翻页，Esc 退出，底部显示第几张"
+        },
+        {
+          "type": "h2",
+          "content": "实况照片：别把「动的那几秒」弄丢"
+        },
+        {
+          "type": "p",
+          "content": "苹果的 Live Photo 和安卓的动态照片是两种封装。备份的时候如果只拷了 jpg，那几秒就永久丢了。"
+        },
+        {
+          "type": "p",
+          "content": "这里两种都能识别，能播放，也能互转（`motion_lab.dart` 做的是字节级重封装，不重新编码画面）。换手机的时候，按下快门前后的那几秒还在。"
+        },
+        {
+          "type": "h2",
+          "content": "三端怎么分工"
         },
         {
           "type": "table",
@@ -1651,98 +1361,359 @@
               "iOS"
             ],
             [
-              "读相册",
+              "解码 / 缩略图",
               "C++ + ImageIO",
               "MediaStore + Kotlin",
               "PhotoKit"
             ],
             [
-              "人脸",
-              "YuNet + ArcFace（ONNX Runtime）",
-              "ML Kit 检测 + 同参数聚类",
+              "相似哈希",
+              "引擎 `dhash`",
+              "同算法",
+              "同算法"
+            ],
+            [
+              "人脸检测",
+              "YuNet (ONNX Runtime)",
+              "YuNet (onnxruntime-android)",
               "Vision"
             ],
             [
-              "文字",
-              "离线 OCR，中英混排",
-              "ML Kit OCR",
-              "Vision 文本识别"
+              "人脸特征",
+              "ArcFace w600k_r50 512 维",
+              "ArcFace R50 512 维",
+              "Vision（回退像素特征）"
             ],
             [
-              "实况",
-              "HEIC + MOV 解析",
-              "动态照片封装",
-              "Live Photo 资源对"
+              "文字识别",
+              "Vision OCR",
+              "ML Kit 中文",
+              "Vision OCR"
             ]
           ]
         },
         {
-          "type": "carousel",
-          "items": [
-            {
-              "src": "/assets/posts/photo/deep-sea.jpg",
-              "alt": "桌面端深潜主题首屏",
-              "caption": "**macOS**：C++ 读文件比走框架快一截，全量建库才跑得动。"
-            },
-            {
-              "src": "/assets/posts/photo/daylight.jpg",
-              "alt": "桌面端日光主题",
-              "caption": "**同一份界面**：换主题不动布局，人物页也一样。"
-            },
-            {
-              "src": "/assets/posts/photo/mobile.gif",
-              "alt": "手机端深色与浅色界面",
-              "caption": "**Android / iOS**：列表交给系统控件，滑动才跟手。"
-            },
-            {
-              "src": "/assets/posts/photo/grid.jpg",
-              "alt": "网格视图",
-              "caption": "**索引格式一致**：三端存同一套 SQLite 结构，迁移不重扫。"
-            }
-          ]
+          "type": "p",
+          "content": "界面是 Flutter 一套，桌面和移动共用的部分是 `lib/` 下那几个文件；`engine/` 是 C++ 本地引擎，暴露 `pc_create` / `pc_hash_many` / `pc_face_scan` / `pc_ocr_one` 四个 C API；`android/`、`ios/`、`macos/` 各自只做平台通道和窗口。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/photo/mobile.jpg",
+          "alt": "手机端：深海主题的旅行相册",
+          "caption": "移动端五个标签页，OCR 索引键 ocr.index.v1；白天主题同一套布局",
+          "portrait": true
         },
         {
           "type": "h2",
-          "content": "装哪个"
+          "content": "数据放在哪"
         },
         {
           "type": "table",
           "rows": [
             [
-              "平台",
-              "文件",
-              "体积",
-              "要求"
+              "内容",
+              "位置"
             ],
             [
-              "macOS",
-              "dmg（备用 zip）",
-              "182 / 178 MB",
-              "macOS 13+，Apple Silicon"
+              "照片源",
+              "默认 `~/Pictures/相册`，可以改"
             ],
             [
-              "Android",
-              "arm64-v8a / armeabi-v7a / x86_64",
-              "215 / 204 / 220 MB",
-              "Android 8.0+，不确定选 arm64"
+              "索引与缩略图",
+              "`~/Library/Application Support/相册小帮手/`（目录名沿用旧称，改名不丢索引）"
             ],
             [
-              "iOS",
-              "未签名 ipa",
-              "7.8 MB",
-              "iOS 15+，自行签名"
+              "导出副本",
+              "`~/Pictures/相册导出/<时间>/`"
+            ],
+            [
+              "人脸库",
+              "SQLite，默认 `~/Projects/face-arcface.db`"
+            ],
+            [
+              "移动端",
+              "应用私有目录"
             ]
           ]
         },
         {
           "type": "p",
-          "content": "为什么安卓要分三个包：人脸和 OCR 的模型是原生库，打进一个包里接近 640 MB。拆开之后每个包只带自己架构的 so，体积砍到五分之一。"
+          "content": "本地识别不会上传照片或特征。但导出副本存在你自己选的位置，分享前看一眼那里有什么。"
+        },
+        {
+          "type": "h2",
+          "content": "已知限制，先说清楚"
+        },
+        {
+          "type": "ul",
+          "content": "macOS 只支持 Apple Silicon；安装包未签名，首次启动要右键 → 打开"
+        },
+        {
+          "type": "ul",
+          "content": "iOS 只能读「照片」App 的相册，不能指任意目录；IPA 未签名，需要自签"
+        },
+        {
+          "type": "ul",
+          "content": "移动端到电脑靠导出 + 数据线或网盘，应用本身不做局域网直传"
+        },
+        {
+          "type": "ul",
+          "content": "Android release 包沿用 debug 签名，只适合自用"
+        },
+        {
+          "type": "ul",
+          "content": "Android 三个 ABI 的包分别是 215 / 204 / 220 MB，其中 166 MB 是 ArcFace 模型——这是「本机识别人脸」的代价"
+        },
+        {
+          "type": "h2",
+          "content": "自己编译"
         },
         {
           "type": "p",
-          "content": "下载与源码：[cykx-ok/photo-index](https://github.com/cykx-ok/photo-index)。"
+          "content": "模型权重和 ONNX Runtime 不打进仓库，先取模型，再按 `BUILD.md` 编引擎，最后编三端应用："
+        },
+        {
+          "type": "code",
+          "lang": "bash",
+          "content": "./scripts/fetch-models.sh"
+        },
+        {
+          "type": "p",
+          "content": "`BUILD.md` 里记了几个坑：AGP 8 的 `BuildConfig`、macOS `.app` 要手工补引擎、Gradle journal 锁、APK 版本号公式。"
+        },
+        {
+          "type": "quote",
+          "content": "模型许可是分开的：YuNet（MIT）、SFace（Apache-2.0）可商用；ArcFace w600k_r50 是 InsightFace 非商用许可，仅限研究和自用。代码是 MIT，模型不是，用之前看清楚。"
+        },
+        {
+          "type": "hr"
+        },
+        {
+          "type": "p",
+          "content": "v0.6.6 的 macOS / Android / iOS 包都在 [releases](https://github.com/cykx-ok/photo-index/releases)，Android 这次补齐了 armeabi-v7a、arm64-v8a、x86_64 三个架构；README 也拆成中文、English 两章。源码和完整档案在 [cykx-ok/photo-index](https://github.com/cykx-ok/photo-index)，包括引擎、通道、性能基线和已知限制。"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-14T21:40:00+08:00",
+      "cover": "/assets/posts/photo/deep-sea.jpg"
+    },
+    {
+      "id": 8,
+      "date": "2026-12-14",
+      "tags": [
+        "开源项目",
+        "JavaScript",
+        "GitHub Pages"
+      ],
+      "draft": false,
+      "color": "#5b5bd6",
+      "series": "s3",
+      "seriesOrder": 4,
+      "pinned": false,
+      "title": "4470 行 HTML，拆成 28 个文件之后",
+      "blocks": [
+        {
+          "type": "p",
+          "content": "这个博客最早只有一个 `index.html`：4470 行，245 KB。改一行 CSS 要往回滚三分钟找位置，想在手机上改一篇文章更是不可能。"
+        },
+        {
+          "type": "p",
+          "content": "前几天我把它拆了：CSS 九个文件，JS 十九个文件，`index.html` 从 4470 行降到 549 行——现在里面只剩页面骨架和容器。拆完顺手把部署也换成了 GitHub Actions，还加了预渲染的文章页和 RSS。这篇记录一下怎么拆、怎么保证没拆坏，以及还有哪些没解决。"
+        },
+        {
+          "type": "image",
+          "src": "/screenshots/preview.gif",
+          "alt": "首页往下滚一段，再点右上角的月亮切到白天",
+          "caption": "这段动图是本地无头浏览器录的 16 帧，不是拼图。README 里那张演示也是它"
+        },
+        {
+          "type": "h2",
+          "content": "按「改它的频率」分，而不是按页面"
+        },
+        {
+          "type": "p",
+          "content": "拆文件最容易犯的错是按视觉区块分，结果每个文件都被所有页面引用。我按改它的频率分："
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "层",
+              "文件",
+              "什么时候动"
+            ],
+            [
+              "样式",
+              "`css/01-base` … `09-projects`",
+              "调视觉、加组件"
+            ],
+            [
+              "脚本",
+              "`js/00-boot` … `17-projects`",
+              "加交互、修渲染"
+            ],
+            [
+              "内容",
+              "`content/site.json`、`content/projects.json`",
+              "写文章、改项目介绍"
+            ],
+            [
+              "构建",
+              "`tools/build.mjs`、`package-pages.mjs`",
+              "改部署与产物"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "content": "样式里 `01-base` 是变量和重置，越往后越具体；脚本按「先加载核心、后加载交互」排列，`08-lab.js` 那 51 KB 的实验内容干脆延迟注入，首屏不下载。"
+        },
+        {
+          "type": "h2",
+          "content": "怎么证明没拆坏"
+        },
+        {
+          "type": "p",
+          "content": "拆文件最怕「看起来一样，其实少了一段」。所以验证不是靠肉眼："
+        },
+        {
+          "type": "ul",
+          "content": "按行区间切分，拼接回去和原文件**逐字节比对**"
+        },
+        {
+          "type": "ul",
+          "content": "拆的时候 16 个 JS 文件逐个 `node --check`"
+        },
+        {
+          "type": "ul",
+          "content": "无头 Chrome 抓 DOM 文本 166 行，和改造前**零差异**"
+        },
+        {
+          "type": "ul",
+          "content": "26 项交互断言（切页、搜索、收藏、字号、主题、命令面板）逐项走一遍"
+        },
+        {
+          "type": "ul",
+          "content": "移动端截图和改造前**逐字节相同**"
+        },
+        {
+          "type": "p",
+          "content": "后面这一版加了内容层、预渲染和 Actions，每次 `npm run pages` 都会重新校验一遍，产物 3.3 MB，跑完 `git status` 是干净的——构建可重现，这点比「能跑」重要。"
+        },
+        {
+          "type": "h2",
+          "content": "内容是数据，不是 HTML"
+        },
+        {
+          "type": "p",
+          "content": "现在 `content/site.json` 是唯一的内容源，浏览器里的 localStorage 只作为工作副本。站内编辑器改完点「同步到仓库」，走 GitHub Contents API 提交；插图会转成 dataURL，同步时自动落到 `assets/uploads/`，不会把 base64 塞进 JSON 里。"
+        },
+        {
+          "type": "p",
+          "content": "正文拆成 blocks，渲染器很小，预渲染也能直接复用同一套："
+        },
+        {
+          "type": "code",
+          "lang": "json",
+          "content": "{\n  \"type\": \"image\",\n  \"src\": \"/assets/posts/photo/demo.gif\",\n  \"alt\": \"桌面版演示\",\n  \"caption\": \"图注会渲染在图片下方\"\n}"
+        },
+        {
+          "type": "p",
+          "content": "`p` / `h2` / `code` / `image` / `table` / `quote` / `ul` / `mermaid` 这些块类型，写文章够用了。图注就是这次加的，之前图片是裸的 `<img>`，写教程时说不清哪张是哪步。"
+        },
+        {
+          "type": "h2",
+          "content": "代码高亮自己写，因为 CDN 太贵"
+        },
+        {
+          "type": "p",
+          "content": "引一个高亮库要几十 KB，而且样式和主题要额外对齐。最后写了 60 行的单遍词法扫描，只支持 python / js / rust / cpp / json 五种语言。"
+        },
+        {
+          "type": "p",
+          "content": "中间踩了个很隐蔽的坑：一开始用连续 `replace` 给关键字着色，结果注入的 `<span class=\"st\">` 又被后面的规则二次匹配，`#include <memory>` 渲染成了 `class=class=\"st\">\"pp\">...` 这种乱码。改成单遍扫描——每条规则只在原始代码上匹配一次——就彻底好了。"
+        },
+        {
+          "type": "h2",
+          "content": "部署换成 Actions"
+        },
+        {
+          "type": "p",
+          "content": "以前是「推送即上线」，现在是 push 触发 workflow：先抓 GitHub 仓库元数据更新项目页，再跑 `npm run pages` 生成产物，最后 `upload-pages-artifact` + `deploy-pages`。每 6 小时还会定时同步一次 star、版本号这些会变的数据。"
+        },
+        {
+          "type": "p",
+          "content": "顺手加了预渲染：每篇文章生成一个 `/posts/N/index.html`，带 canonical、OG、Twitter 卡片和 JSON-LD 的 BlogPosting；`feed.xml` 是 4 条 RSS，`sitemap.xml` 跟着文章数自动变。文章页现在是干净路径，不再是 `/#post-5`。"
+        },
+        {
+          "type": "image",
+          "src": "/screenshots/06-command.jpg",
+          "alt": "⌘K 命令面板：搜索文章、跳页面、切主题",
+          "caption": "命令面板是原生写的，没有引第三方库"
+        },
+        {
+          "type": "h2",
+          "content": "两个主题，一个还没做好的决定"
+        },
+        {
+          "type": "p",
+          "content": "默认是深海暗夜。有太阳/月亮按钮可以切白天，选择存在 `devblog_v12_prefs` 里。"
+        },
+        {
+          "type": "p",
+          "content": "诚实说一个没做好的地方：**首次访问永远是暗夜，没有跟随系统的 `prefers-color-scheme`**。想做，但还没决定默认该听系统的、还是听我的。这条留给下一版。"
+        },
+        {
+          "type": "image",
+          "src": "/screenshots/02-day.jpg",
+          "alt": "白天模式：同一页，浅色背景",
+          "caption": "白天模式的对比度调过两轮，正文没有再发灰"
+        },
+        {
+          "type": "image",
+          "src": "/screenshots/07-mobile.jpg",
+          "alt": "移动端 390 宽：六个导航项一行排开",
+          "caption": "移动端没有横向溢出，导航折叠成一行",
+          "portrait": true
+        },
+        {
+          "type": "h2",
+          "content": "还没解决的几件事"
+        },
+        {
+          "type": "ul",
+          "content": "预渲染页里现在有 4 个 `<h1>`：站名、页面标题、文章标题都在同一份 HTML 里，SEO 上属于自己稀释自己"
+        },
+        {
+          "type": "ul",
+          "content": "`/projects/`、`/articles/` 只有 `/#projects` 这种 hash 入口，直接敲路径是 404"
+        },
+        {
+          "type": "ul",
+          "content": "首页「作品与学习」四张卡是写死的，和项目页的数据源不一致，加第五个项目时得手动改"
+        },
+        {
+          "type": "ul",
+          "content": "定时同步会用 GitHub 仓库的 description 覆盖 `projects.json` 里手写的介绍"
+        },
+        {
+          "type": "p",
+          "content": "这些我记在自己的清单里，一条条改。"
+        },
+        {
+          "type": "h2",
+          "content": "想订阅的话"
+        },
+        {
+          "type": "p",
+          "content": "文章更新会进 [RSS](https://cykx-ok.github.io/feed.xml)，比刷首页靠谱。源码在 [cykx-ok/cykx-ok.github.io](https://github.com/cykx-ok/cykx-ok.github.io)，`README.md` 里写了目录结构和本地构建方式，`npm run serve` 就能在本地看。"
+        },
+        {
+          "type": "p",
+          "content": "如果你也想把自己的单文件页面拆开，欢迎直接抄这套目录——真正值钱的不是文件怎么分，是那几条「拆完怎么证明没拆坏」的验证。"
+        }
+      ],
+      "updatedAt": "2026-12-14T21:30:00+08:00",
+      "cover": "/screenshots/01-home.jpg"
     }
   ],
   "checkins": [

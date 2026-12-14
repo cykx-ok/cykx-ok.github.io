@@ -112,8 +112,7 @@ function highlight(code, lang) {
 
 /* ═══ Render blocks to HTML (for reading) ═══ */
 var cbId = 0,
-  mmdId = 0,
-  carId = 0;
+  mmdId = 0;
 function renderBlocksHTML(blocks) {
   var html = '';
   var olCount = 0;
@@ -200,21 +199,22 @@ function renderBlocksHTML(blocks) {
         '" onclick="openLightbox(this.src)">' +
         (b.caption ? '<figcaption>' + inlineMd(b.caption) + '</figcaption>' : '') +
         '</figure>';
-    } else if (b.type === 'carousel') {
-      var cid = 'car' + carId++;
-      var carItems = b.items || [];
-      html +=
-        '<div class="car" id="' + cid + '"><div class="car-track">' +
-        carItems.map(function (it) {
-          return '<figure class="car-item"><img loading="lazy" decoding="async" src="' +
-            escText(it.src || '') + '" alt="' + escText(it.alt || '') +
-            '" onclick="openLightbox(this.src)">' +
-            (it.caption ? '<figcaption>' + inlineMd(it.caption) + '</figcaption>' : '') +
+    } else if (b.type === 'gallery') {
+      var items = b.items || [];
+      var count = items.length;
+      html += '<div class="gal' + (b.tall ? ' tall' : '') + '" data-gal>' +
+        (b.title ? '<div class="gal-head"><h4>' + escText(b.title) + '</h4><span class="gal-count">1/' + count + '</span></div>' : '') +
+        '<div class="gal-track">' +
+        items.map(function (item) {
+          return '<figure class="gal-card"><img loading="lazy" decoding="async" src="' + escText(item.src || '') +
+            '" alt="' + escText(item.alt || '') + '" onclick="openLightbox(this.src)">' +
+            (item.caption ? '<figcaption>' + inlineMd(item.caption) + '</figcaption>' : '') +
             '</figure>';
         }).join('') +
-        '</div><div class="car-foot"><div class="car-dots"></div><span class="car-hint">滑动看下一张 →</span></div>' +
-        '<button class="car-arrow prev" aria-label="上一张" onclick="carStep(\'' + cid + '\',-1)">‹</button>' +
-        '<button class="car-arrow next" aria-label="下一张" onclick="carStep(\'' + cid + '\',1)">›</button></div>';
+        '</div>' +
+        '<div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张">\u2039</button>' +
+        '<span class="gal-count">1/' + count + '</span>' +
+        '<button type="button" data-gal-dir="1" aria-label="下一张">\u203a</button></div></div>';
     } else if (b.type === 'table') {
       html += '<div class="table-scroll"><table>';
       (b.rows || []).forEach(function (row, i) {
@@ -233,59 +233,6 @@ function renderBlocksHTML(blocks) {
   });
   return html;
 }
-/* ═══ 横向卡片轮播 ═══ */
-function carStep(id, dir) {
-  var car = document.getElementById(id);
-  if (!car) return;
-  var track = car.querySelector('.car-track');
-  var item = track.querySelector('.car-item');
-  if (!item) return;
-  var gap = parseFloat(getComputedStyle(track).columnGap || '14') || 14;
-  track.scrollBy({ left: dir * (item.getBoundingClientRect().width + gap), behavior: 'smooth' });
-}
-
-function carGo(id, index) {
-  var car = document.getElementById(id);
-  if (!car) return;
-  var track = car.querySelector('.car-track');
-  var item = track.querySelector('.car-item');
-  if (!item) return;
-  var gap = parseFloat(getComputedStyle(track).columnGap || '14') || 14;
-  track.scrollTo({ left: index * (item.getBoundingClientRect().width + gap), behavior: 'smooth' });
-}
-
-function initCarousels(root) {
-  (root || document).querySelectorAll('.car:not([data-ready])').forEach(function (car) {
-    var track = car.querySelector('.car-track');
-    var items = car.querySelectorAll('.car-item');
-    if (!track || !items.length) return;
-    car.setAttribute('data-ready', '1');
-    var dots = car.querySelector('.car-dots');
-    items.forEach(function (_, i) {
-      var dot = document.createElement('button');
-      dot.className = 'car-dot' + (i === 0 ? ' on' : '');
-      dot.setAttribute('aria-label', '第 ' + (i + 1) + ' 张');
-      dot.onclick = function () {
-        carGo(car.id, i);
-      };
-      dots.appendChild(dot);
-    });
-    var update = function () {
-      var item = items[0];
-      var gap = parseFloat(getComputedStyle(track).columnGap || '14') || 14;
-      var step = item.getBoundingClientRect().width + gap;
-      var index = Math.round(track.scrollLeft / step);
-      dots.querySelectorAll('.car-dot').forEach(function (d, i) {
-        d.classList.toggle('on', i === index);
-      });
-      car.classList.toggle('at-end', track.scrollLeft + track.clientWidth >= track.scrollWidth - 4);
-    };
-    track.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update, { passive: true });
-    update();
-  });
-}
-
 function inlineMd(s) {
   s = escText(s || '');
   s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');

@@ -3,7 +3,7 @@ var projectStatus = '正在读取项目…';
 var projectPlatforms = {
   calendar_helper: 'macOS · Android',
   'photo-index': 'macOS · iOS · Android',
-  'interview-board-mac': 'macOS',
+  'interview-board-mac': 'macOS · iOS · Android',
   'cykx-ok.github.io': 'Web',
 };
 
@@ -40,23 +40,32 @@ function followProject(event) {
   goNav(event.currentTarget.hash.slice(1));
 }
 
-function projectIntro(project) {
-  if (project.intro && project.intro.tagline) return escText(project.intro.tagline);
-  return escText(project.description.split(/ [·|] [A-Za-z]/)[0] || project.repo);
+function stripInline(text) {
+  return String(text || '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/[*`>#]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
-function projectIntroBody(project) {
-  var intro = project.intro;
-  if (!intro) return '';
-  var bullets = (intro.bullets || []).map(function (item) {
-    return '<li><strong>' + escText(item.head) + '</strong>' + (item.head && item.body ? '：' : '') +
-      escText(item.body) + '</li>';
-  }).join('');
-  var chips = (intro.chips || []).map(function (chip) { return '<span>' + escText(chip) + '</span>'; }).join('');
-  return '<p class="intro-lead">' + escText(intro.tagline) + '</p>' +
-    '<ul class="intro-list">' + bullets + '</ul>' +
-    (intro.note ? '<p class="intro-note">' + escText(intro.note) + '</p>' : '') +
-    (chips ? '<div class="intro-chips">' + chips + '</div>' : '');
+function articleFor(project) {
+  return (
+    posts.find(function (post) { return post.id === project.postId && !post.draft; }) ||
+    posts.find(function (post) { return !post.draft && post.projectRepo === project.repo; })
+  );
+}
+
+// 项目的一句话介绍直接取文章首段，保证「项目介绍 = 文章介绍」只有一份
+function projectIntro(project) {
+  var article = articleFor(project);
+  if (article) {
+    var first = (article.blocks || []).find(function (block) { return block.type === 'p'; });
+    if (first) {
+      var text = stripInline(first.content);
+      return escText(text.length > 64 ? text.slice(0, 64) + '…' : text);
+    }
+  }
+  return escText((project.description || '').split(/ [·|] [A-Za-z]/)[0] || project.repo);
 }
 
 function projectVersion(project) {
@@ -125,26 +134,36 @@ function notePromo(article) {
 
 function projectDetail(project) {
   var release = project.releases[0];
-  var article = posts.find(function (post) { return post.id === project.postId && !post.draft; });
-  var downloads = release ? release.assets.filter(function (asset) {
-    return /\.(apk|dmg|zip|ipa|pkg|exe|gz)$/i.test(asset.name);
-  }) : [];
-  return '<button class="back" onclick="goNav(\'projects\')">← 全部项目</button>' +
+  var article = articleFor(project);
+  var downloads = release
+    ? release.assets.filter(function (asset) {
+        return /\.(apk|dmg|zip|ipa|pkg|exe|gz)$/i.test(asset.name);
+      })
+    : [];
+  var body = article
+    ? renderBlocksHTML(article.blocks || [])
+    : '<p>' + projectIntro(project) + '</p>';
+  return (
+    '<button class="back" onclick="goNav(\'projects\')">← 全部项目</button>' +
     '<div class="project-detail"><div><h1 class="page-title">' + escText(project.name) + '</h1>' +
-    '<small>' + escText(projectPlatforms[project.repo]) + ' · 仓库更新于 ' + project.updatedAt.slice(0, 10) + '</small>' +
-    (project.intro ? projectIntroBody(project) : '<p>' + projectIntro(project) + '</p>') + projectStats(project) +
+    '<small>' + escText(projectPlatforms[project.repo] || '') + ' · 仓库更新于 ' +
+    project.updatedAt.slice(0, 10) + '</small>' + projectStats(project) +
     '<div class="profile-links"><a href="' + esc(project.url) + '">GitHub 源码 ↗</a>' +
+    (release ? '<a href="' + esc(release.url) + '">' + escText(release.tag) + ' 发布说明 ↗</a>' : '') +
     '</div></div><button class="project-zoom" onclick="openLightbox(this.firstElementChild.src)">' +
-    '<img src="' + esc(project.cover) + '" alt="放大查看' + esc(project.name) + '截图" /></button></div>' +
+    '<img src="' + esc(project.cover) + '" alt="放大查看' + escText(project.name) + '截图" /></button></div>' +
     '<div class="project-topics">' + project.topics.map(function (topic) {
       return '<span>#' + escText(topic) + '</span>';
-    }).join('') + '</div>' + notePromo(article) +
-    (release ? '<h2>最新版本 ' + escText(release.tag) + '</h2><p>' + escText(releaseSummary(release)) +
-      '</p><a href="' + esc(release.url) + '">发布说明 · ' + release.date.slice(0, 10) + ' ↗</a>' +
-      downloads.map(function (asset) {
-        return '<a class="asset-link" href="' + esc(asset.url) + '"><span>↓ ' + escText(asset.name) +
-          '</span><small>' + asset.downloads + ' 次下载</small></a>';
-      }).join('') : '<p>暂无正式 Release，使用方式请查看项目 README。</p>');
+    }).join('') + '</div>' +
+    '<div class="mb project-article">' + body + '</div>' +
+    (downloads.length
+      ? '<div class="project-downloads"><h3>下载 ' + escText(release.tag) + '</h3>' +
+        downloads.map(function (asset) {
+          return '<a class="asset-link" href="' + esc(asset.url) + '"><span>↓ ' + escText(asset.name) +
+            '</span><small>' + asset.downloads + ' 次下载</small></a>';
+        }).join('') + '</div>'
+      : '')
+  );
 }
 
 function renderProjects(repo) {

@@ -13,7 +13,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const CONTENT = path.join(ROOT, 'content', 'site.json');
 const SITE = 'https://cykx-ok.github.io';
 
-const BLOCK_TYPES = new Set(['h1', 'h2', 'h3', 'p', 'quote', 'ul', 'ol', 'hr', 'code', 'math', 'mermaid', 'table', 'image', 'carousel']);
+const BLOCK_TYPES = new Set(['h1', 'h2', 'h3', 'p', 'quote', 'ul', 'ol', 'hr', 'code', 'math', 'mermaid', 'table', 'image', 'gallery']);
 
 function fail(msg) {
   console.error('✗ ' + msg);
@@ -37,16 +37,16 @@ function validate(data) {
     (p.blocks || []).forEach((b, j) => {
       if (!b || !BLOCK_TYPES.has(b.type)) problems.push(`${at} blocks[${j}] 类型不认识: ${b && b.type}`);
       if (b && b.type === 'table' && !Array.isArray(b.rows)) problems.push(`${at} blocks[${j}] table 缺少 rows`);
+      if (b && b.type === 'gallery') {
+        if (!Array.isArray(b.items) || !b.items.length) problems.push(`${at} blocks[${j}] gallery 缺少 items`);
+        (b.items || []).forEach((item, k) => {
+          if (!item || !item.src) problems.push(`${at} blocks[${j}].items[${k}] 缺少 src`);
+          else if (item.src.startsWith('/') && !existsSync(path.join(ROOT, item.src))) problems.push(`${at} blocks[${j}].items[${k}] 图片不存在：${item.src}`);
+        });
+      }
       if (b && b.type === 'image') {
         if (!b.src) problems.push(`${at} blocks[${j}] image 缺少 src`);
         else if (b.src.startsWith('/') && !existsSync(path.join(ROOT, b.src))) problems.push(`${at} blocks[${j}] 图片不存在：${b.src}`);
-      }
-      if (b && b.type === 'carousel') {
-        if (!Array.isArray(b.items) || b.items.length < 2) problems.push(`${at} blocks[${j}] carousel 至少需要 2 张卡片`);
-        (b.items || []).forEach((it, k) => {
-          if (!it || !it.src) problems.push(`${at} blocks[${j}] carousel[${k}] 缺少 src`);
-          else if (it.src.startsWith('/') && !existsSync(path.join(ROOT, it.src))) problems.push(`${at} blocks[${j}] carousel[${k}] 图片不存在：${it.src}`);
-        });
       }
     });
     if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date || '') || !Number.isFinite(Date.parse(p.date)) || new Date(p.date).toISOString().slice(0, 10) !== p.date) problems.push(`${at} 日期格式应为 YYYY-MM-DD`);
