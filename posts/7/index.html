@@ -2,7 +2,7 @@
 <html lang="zh-CN" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="blog-build" content="ebc666f55a5e" />
+    <meta name="blog-build" content="70419e442146" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
@@ -21,7 +21,7 @@
       } catch {}
     </script>
     <link rel="canonical" href="https://cykx-ok.github.io/posts/7/" />
-    <link rel="icon" href="favicon.svg?v=ebc666f55a5e" type="image/svg+xml" />
+    <link rel="icon" href="favicon.svg?v=70419e442146" type="image/svg+xml" />
     <link rel="alternate" type="application/json" title="站点内容" href="content/site.json" />
     <link rel="alternate" type="application/rss+xml" title="菜鱼博客 · 最新文章" href="feed.xml" />
     <meta property="og:type" content="article" />
@@ -34,16 +34,16 @@
     <meta name="twitter:title" content="同一张脸，认成了二十个人：人脸聚类的模型与阈值" />
     <meta name="twitter:description" content="手机上找照片，最难的一句话是「孩子三岁那年那张」。文件名没有答案，时间轴也要翻很久——只有脸能接住这个问题。" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"同一张脸，认成了二十个人：人脸聚类的模型与阈值","url":"https://cykx-ok.github.io/posts/7/","mainEntityOfPage":"https://cykx-ok.github.io/posts/7/","description":"手机上找照片，最难的一句话是「孩子三岁那年那张」。文件名没有答案，时间轴也要翻很久——只有脸能接住这个问题。","datePublished":"2026-12-14","dateModified":"2026-12-14T23:20:00+08:00","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["开源项目","本地 AI","人脸聚类"]}</script>
-    <link rel="stylesheet" href="css/01-base.css?v=ebc666f55a5e" />
-    <link rel="stylesheet" href="css/02-components.css?v=ebc666f55a5e" />
-    <link rel="stylesheet" href="css/03-layout.css?v=ebc666f55a5e" />
-    <link rel="stylesheet" href="css/04-content.css?v=ebc666f55a5e" />
-    <link rel="stylesheet" href="css/05-lab.css?v=ebc666f55a5e" />
-    <link rel="stylesheet" href="css/06-editor.css?v=ebc666f55a5e" />
-    <link rel="stylesheet" href="css/07-overlays.css?v=ebc666f55a5e" />
-    <link rel="stylesheet" href="css/08-journal.css?v=ebc666f55a5e" />
-    <link rel="stylesheet" href="css/09-projects.css?v=ebc666f55a5e" />
-    <link rel="stylesheet" href="css/10-bilingual.css?v=ebc666f55a5e" />
+    <link rel="stylesheet" href="css/01-base.css?v=70419e442146" />
+    <link rel="stylesheet" href="css/02-components.css?v=70419e442146" />
+    <link rel="stylesheet" href="css/03-layout.css?v=70419e442146" />
+    <link rel="stylesheet" href="css/04-content.css?v=70419e442146" />
+    <link rel="stylesheet" href="css/05-lab.css?v=70419e442146" />
+    <link rel="stylesheet" href="css/06-editor.css?v=70419e442146" />
+    <link rel="stylesheet" href="css/07-overlays.css?v=70419e442146" />
+    <link rel="stylesheet" href="css/08-journal.css?v=70419e442146" />
+    <link rel="stylesheet" href="css/09-projects.css?v=70419e442146" />
+    <link rel="stylesheet" href="css/10-bilingual.css?v=70419e442146" />
   </head>
   <body class="visitor">
     <div id="wheel-menu">
@@ -180,7 +180,7 @@
     <nav>
       <div class="ni">
         <button class="logo" aria-label="回到博客首页" onclick="goNav('home')">
-          <img src="favicon.svg?v=ebc666f55a5e" width="30" height="30" alt="" />菜鱼博客
+          <img src="favicon.svg?v=70419e442146" width="30" height="30" alt="" />菜鱼博客
         </button>
         <div class="nl">
           <button class="on" data-page="home" aria-current="page" onclick="goNav('home')">首页</button>
@@ -533,7 +533,7 @@
 <p>代价是阈值敏感：放得太松，聚类会顺着相似链条一路并（A 像 B、B 像 C，最后 A 到 Z 成了一家），整片人脸塌成一个「人」；收得太紧，同一个人被拆成十几个。「<strong>0.45</strong>」是实测下来漏聚和过并之间最稳的点。</p>
 <blockquote>判错的代价不对称：把陌生人并进来，比把同一个人拆开更让人不信任结果。所以阈值宁可略紧。</blockquote>
 <h2>其他功能：左右滑</h2>
-<div class="gal" data-gal><div class="gal-track"><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/photo/search.gif" alt="搜索关键词，结果跳到命中位置"><figcaption><strong>搜字</strong>：票根、菜单、聊天截图里的字都能搜，结果直接跳到那张图。</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/photo/viewer.gif" alt="从网格打开大图，方向键翻页"><figcaption><strong>大图</strong>：网格里点开，方向键连着翻，不用退回列表。</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/photo/mobile-pair.jpg" alt="手机端深色与浅色界面"><figcaption><strong>手机端</strong>：同一套索引，手机上也能翻。</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/photo/demo.gif" alt="桌面端浏览与搜索的连续演示"><figcaption><strong>桌面端</strong>：按天浏览、平铺、搜索，一镜到底。</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张">‹</button><span class="gal-count">1/4</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
+<div class="gal" data-gal><div class="gal-track"><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/photo/search.gif" alt="搜索关键词，结果跳到命中位置"><figcaption><strong>搜字</strong>：票根、菜单、聊天截图里的字都能搜，结果直接跳到那张图。</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/photo/viewer.gif" alt="从网格打开大图，方向键翻页"><figcaption><strong>大图</strong>：网格里点开，方向键连着翻，不用退回列表。</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/photo/mobile.gif" alt="手机端深色与浅色界面"><figcaption><strong>手机端</strong>：同一套索引，手机上也能翻。</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/photo/demo.gif" alt="桌面端浏览与搜索的连续演示"><figcaption><strong>桌面端</strong>：按天浏览、平铺、搜索，一镜到底。</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张">‹</button><span class="gal-count">1/4</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
 <p>连拍去重是 9×8 dHash 加汉明距离，二十张里只留最清楚那张；实况照片按封装识别，安卓和苹果之间能互转。</p>
 <h2>已知限制</h2>
 <ul><li></li></ul>
@@ -544,23 +544,23 @@
 
     <!-- 脚本按依赖顺序加载（defer 保证执行顺序，且在所有 DOM 就绪后执行）
      08-lab.js 不在这里：那 51KB 的实验室代码在第一次点进「实验室」时才下载 -->
-    <script defer src="js/00-boot.js?v=ebc666f55a5e"></script>
-    <script defer src="js/00-libs.js?v=ebc666f55a5e"></script>
-    <script defer src="js/01-data.js?v=ebc666f55a5e"></script>
-    <script defer src="js/02-core.js?v=ebc666f55a5e"></script>
-    <script defer src="js/03-storage.js?v=ebc666f55a5e"></script>
-    <script defer src="js/04-auth.js?v=ebc666f55a5e"></script>
-    <script defer src="js/05-checkins.js?v=ebc666f55a5e"></script>
-    <script defer src="js/06-reader.js?v=ebc666f55a5e"></script>
-    <script defer src="js/07-home.js?v=ebc666f55a5e"></script>
-    <script defer src="js/09-post.js?v=ebc666f55a5e"></script>
-    <script defer src="js/10-editor.js?v=ebc666f55a5e"></script>
-    <script defer src="js/11-command.js?v=ebc666f55a5e"></script>
-    <script defer src="js/12-export.js?v=ebc666f55a5e"></script>
-    <script defer src="js/13-series.js?v=ebc666f55a5e"></script>
-    <script defer src="js/14-nav.js?v=ebc666f55a5e"></script>
-    <script defer src="js/17-projects.js?v=ebc666f55a5e"></script>
-    <script defer src="js/15-app.js?v=ebc666f55a5e"></script>
-    <script defer src="js/16-sync.js?v=ebc666f55a5e"></script>
+    <script defer src="js/00-boot.js?v=70419e442146"></script>
+    <script defer src="js/00-libs.js?v=70419e442146"></script>
+    <script defer src="js/01-data.js?v=70419e442146"></script>
+    <script defer src="js/02-core.js?v=70419e442146"></script>
+    <script defer src="js/03-storage.js?v=70419e442146"></script>
+    <script defer src="js/04-auth.js?v=70419e442146"></script>
+    <script defer src="js/05-checkins.js?v=70419e442146"></script>
+    <script defer src="js/06-reader.js?v=70419e442146"></script>
+    <script defer src="js/07-home.js?v=70419e442146"></script>
+    <script defer src="js/09-post.js?v=70419e442146"></script>
+    <script defer src="js/10-editor.js?v=70419e442146"></script>
+    <script defer src="js/11-command.js?v=70419e442146"></script>
+    <script defer src="js/12-export.js?v=70419e442146"></script>
+    <script defer src="js/13-series.js?v=70419e442146"></script>
+    <script defer src="js/14-nav.js?v=70419e442146"></script>
+    <script defer src="js/17-projects.js?v=70419e442146"></script>
+    <script defer src="js/15-app.js?v=70419e442146"></script>
+    <script defer src="js/16-sync.js?v=70419e442146"></script>
   </body>
 </html>

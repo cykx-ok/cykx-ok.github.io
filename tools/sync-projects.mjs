@@ -7,10 +7,10 @@ const run = promisify(execFile);
 
 const output = new URL('../content/projects.json', import.meta.url);
 const sources = [
-  ['calendar_helper', '菜鱼日历小助手', 9, 'hero-three.jpg', [9]],
-  ['interview-board-mac', '菜鱼面试小助手', 11, '01-看板.jpg', [11]],
-  ['photo-index', '菜鱼照片小助手', 7, 'caiyu-grid.jpg', [7, 12]],
-  ['cykx-ok.github.io', '菜鱼博客', 8, null, [8]],
+  ['calendar_helper', '菜鱼日历小助手', 13, 'hero-three.jpg'],
+  ['interview-board-mac', '菜鱼面试小助手', 11, '01-看板.jpg'],
+  ['photo-index', '菜鱼照片小助手', 7, 'caiyu-grid.jpg'],
+  ['cykx-ok.github.io', '菜鱼博客', 8],
 ];
 
 async function request(repo, path = '') {
@@ -86,7 +86,7 @@ async function introFor(repo) {
   }
 }
 
-async function projectFor(repo, name, postId, cover, postIds) {
+async function projectFor(repo, name, postId, cover) {
   const data = await request(repo);
   if (data.full_name !== `cykx-ok/${repo}` || data.private !== false || !data.html_url ||
       !Array.isArray(data.topics) || !['description', 'language', 'license'].every(key => key in data)) {
@@ -104,7 +104,6 @@ async function projectFor(repo, name, postId, cover, postIds) {
     license: data.license?.spdx_id ?? null,
     updatedAt: date(data.updated_at),
     postId,
-    posts: Array.isArray(postIds) && postIds.length ? postIds : [postId],
     intro: await introFor(repo),
     releases: await releasesFor(repo),
   };
@@ -129,13 +128,13 @@ async function refreshCover(repo, file, cover) {
   if (!image.equals(current || Buffer.alloc(0))) await writeFile(target, image);
 }
 
-const projects = await Promise.all(sources.map(async ([repo, name, postId, image, postIds]) => {
+const projects = await Promise.all(sources.map(async ([repo, name, postId, image]) => {
   const cover = repo === 'cykx-ok.github.io' ? 'screenshots/01-home.jpg' : `screenshots/${repo}.jpg`;
   if (image) {
     await refreshCover(repo, image, cover).catch(error => console.warn(`${repo}: ${error.message}，沿用已有封面`));
   }
   try {
-    return await projectFor(repo, name, postId, cover, postIds);
+    return await projectFor(repo, name, postId, cover);
   } catch (error) {
     const previous = cached.find(project => project.repo === repo && project.postId === postId);
     if (!previous) throw new Error(`${repo}: 无缓存，停止写入`, { cause: error });

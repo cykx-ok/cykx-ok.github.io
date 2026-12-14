@@ -1283,35 +1283,3 @@ body.visitor #ci-form-wrap {
   height: 560px;
   object-fit: cover;
 }
-
-/* 画廊：卡片高度一致 + 拖动更顺手 */
-.mb .gal-track {
-  align-items: flex-start;
-  cursor: grab;
-}
-.mb .gal-track.gal-dragging {
-  cursor: grabbing;
-  scroll-snap-type: none;
-  scroll-behavior: auto;
-}
-.mb .gal-track.gal-dragging .gal-card img {
-  pointer-events: none;
-}
-.mb .gal-card figcaption {
-  min-height: 44px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.mb .gal-nav button:disabled {
-  opacity: 0.32;
-  cursor: default;
-}
-
-/* 画廊：媒体统一 16:10 裁切，不再出现上下黑边 */
-.mb .gal-card img {
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-}
