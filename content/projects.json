@@ -24,10 +24,33 @@
         "widgets"
       ],
       "license": "MIT",
-      "updatedAt": "2026-12-14T16:54:52Z",
+      "updatedAt": "2026-12-14T21:10:00Z",
       "postId": 13,
       "intro": null,
       "releases": [
+        {
+          "tag": "v3.3",
+          "url": "https://github.com/cykx-ok/calendar_helper/releases/tag/v3.3",
+          "date": "2026-12-14T21:10:00Z",
+          "notes": "## 3.3 · 每一行都有日期，装不下就翻页\n\n- 宽卡和大卡每行右侧两行：具体日期 + 「几天后」；小卡压成一行 `12/15 · 今天`。\n- 去掉「还有 N 个」：一页放不下就在底部翻页（`1–3 / 5 · 点这翻下一页`），每一条都看得到。\n- 组件从 4 张扩到 8 张：小卡、横条、大卡、月历，加待办 / 生日 / 纪念日 / 汇总四张整卡。\n- 加完可长按重配；添加时预览就是真卡片，可左右滑。\n- 修掉未来日期显示成「-7 天后」的符号错误、大卡第五行被裁、预览下半张丢失。\n\n## 3.3 · Dates on every row, paging instead of folding\n\n- Two lines per row on wide/large cards: exact date plus days to go; the small card joins them as `12/15 · today`.\n- No more \"还有 N 个\": a full page pages at the footer (`1–3 / 5 · tap for next`), so every row is reachable.\n- Eight widgets instead of four: small, wide, large, month plus ready-made To-do / Birthdays / Anniversaries / Summary cards.\n- Long-press to reconfigure; the picker previews the real card and pages sideways.\n- Fixed future dates showing as \"-7 days\", the clipped fifth row, and previews losing their bottom half.",
+          "assets": [
+            {
+              "name": "calendar-helper-android-v3.3.apk",
+              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-android-v3.3.apk",
+              "downloads": 0
+            },
+            {
+              "name": "calendar-helper-ios-v3.3.ipa",
+              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-ios-v3.3.ipa",
+              "downloads": 0
+            },
+            {
+              "name": "calendar-helper-macos-v3.3.dmg",
+              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-macos-v3.3.dmg",
+              "downloads": 0
+            }
+          ]
+        },
         {
           "tag": "v3.2",
           "url": "https://github.com/cykx-ok/calendar_helper/releases/tag/v3.2",
@@ -115,7 +138,8 @@
             }
           ]
         }
-      ]
+      ],
+      "version": "3.3"
     },
     {
       "repo": "interview-board-mac",
