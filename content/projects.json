@@ -24,30 +24,33 @@
         "widgets"
       ],
       "license": "MIT",
-      "updatedAt": "2026-12-14T15:30:00Z",
-      "postId": 13,
+      "updatedAt": "2026-12-14T12:02:16Z",
+      "postId": 9,
+      "posts": [
+        9
+      ],
       "intro": null,
       "releases": [
         {
           "tag": "v3.1",
           "url": "https://github.com/cykx-ok/calendar_helper/releases/tag/v3.1",
-          "date": "2026-12-14T14:50:00Z",
-          "notes": "## 3.1 · 生日与纪念日装进同一张卡\n\n**中文**\n\n- 生日和纪念日合并成「特殊节点」，按距离今天的天数升序排列，今天到期的排最上面；今天正好是纪念日当天，就算下一个周年还远，也提到第一行。\n- 设置 → 桌面组件新增「生日与纪念日」：1 个 / 2 个（默认）/ 3 个 / 全部。放不下的折成一行「共 N 个 · 还有 M 个」，点这行进应用看全部。\n- 小卡显示最近的一个，两天内的事会盖过待办先露脸；宽卡三行内混排特殊节点与待办；大卡五行混排，空位用待办补上。\n- 月历组件三色圆点：待办薄荷、生日朱砂、纪念日陶土，同一天可以并排打点。\n- 特殊节点用实心圆点（生日）和空心圆圈（纪念日）区分，不再画勾选圈，不怕误点完成。\n- 修掉两处老问题：引导页在部分机型打开即崩（状态栏着色早于窗口挂载），大卡只有一两行内容时上挤下空。\n\n**English**\n\n- Birthdays and anniversaries now merge into one \"special dates\" list, sorted by days from today, with anything landing today on top — an anniversary whose date is today jumps ahead even if the next round is a year away.\n- Settings → Desktop card gained **Birthdays & anniversaries**: 1, 2 (default), 3 or all. Leftovers fold into one line, \"共 N 个 · 还有 M 个\", which opens the full list in the app.\n- The small card shows the nearest special date, and anything within two days outranks todos. The wide card mixes special dates and todos across three rows; the large card uses five rows and fills the rest with todos.\n- The month widget draws three dot colours — mint for todos, terracotta for birthdays, clay for anniversaries — side by side when a day has several.\n- Special dates use a filled dot for birthdays and a hollow ring for anniversaries instead of the completion circle, so they cannot be completed by accident.\n- Two long-standing bugs fixed: the widget guide crashed on some devices because the status bar was tinted before the window attached, and the large card hugged the top when it only had one or two rows.\n\nFull notes: [docs/CHANGELOG.md](https://github.com/cykx-ok/calendar_helper/blob/main/docs/CHANGELOG.md)",
+          "date": "2026-12-14T14:53:13Z",
+          "notes": "## 3.1 · 生日与纪念日装进同一张卡\n\n**中文**\n\n- 生日和纪念日合并成「特殊节点」，按距离今天的天数升序排列，今天到期的排最上面；今天正好是纪念日当天，就算下一个周年还远，也提到第一行。\n- 设置 → 桌面组件新增「生日与纪念日」：1 个 / 2 个（默认）/ 3 个 / 全部。放不下的折成一行「共 N 个 · 还有 M 个」，点这行进应用看全部。\n- 小卡显示最近的一个，两天内的事会盖过待办先露脸；宽卡三行内混排特殊节点与待办；大卡五行混排，空位用待办补上。\n- 月历组件三色圆点：待办薄荷、生日朱砂、纪念日陶土，同一天可以并排打点。\n- 特殊节点用实心圆点（生日）和空心圆圈（纪念日）区分，不再画勾选圈，不怕误点完成。\n- 修掉两处老问题：引导页在部分机型打开即崩（状态栏着色早于窗口挂载），大卡只有一两行内容时上挤下空。\n\n**English**\n\n- Birthdays and anniversaries now merge into one \"special dates\" list, sorted by days from today, with anything landing today on top — an anniversary whose date is today jumps ahead even if the next round is a year away.\n- Settings → Desktop card gained **Birthdays & anniversaries**: 1, 2 (default), 3 or all. Leftovers fold into one line, \"共 N 个 · 还有 M 个\", which opens the full list in the app.\n- The small card shows the nearest special date, and anything within two days outranks todos. The wide card mixes special dates and todos across three rows; the large card uses five rows and fills the rest with todos.\n- The month widget draws three dot colours — mint for todos, terracotta for birthdays, clay for anniversaries — side by side when a day has several.\n- Special dates use a filled dot for birthdays and a hollow ring for anniversaries instead of the completion circle, so they cannot be completed by accident.\n- Two long-standing bugs fixed: the widget guide crashed on some devices because the status bar was tinted before the window attached, and the large card hugged the top when it only had one or two rows.\n\n## 下载 · Downloads\n\n| 平台 | 文件 | 说明 |\n|---|---|---|\n| macOS 14+ · Apple Silicon | `calendar-helper-macos-v3.1.dmg` | 拖进「应用程序」 |\n| Android 8.0+ | `calendar-helper-android-v3.1.apk` | 覆盖安装，数据保留 |\n| iOS 17+ | `calendar-helper-ios-v3.1.ipa` | 未签名，需自签 |",
           "assets": [
-            {
-              "name": "calendar-helper-macos-v3.1.dmg",
-              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.1/calendar-helper-macos-v3.1.dmg",
-              "downloads": 0
-            },
             {
               "name": "calendar-helper-android-v3.1.apk",
               "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.1/calendar-helper-android-v3.1.apk",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "calendar-helper-ios-v3.1.ipa",
               "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.1/calendar-helper-ios-v3.1.ipa",
-              "downloads": 0
+              "downloads": 1
+            },
+            {
+              "name": "calendar-helper-macos-v3.1.dmg",
+              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.1/calendar-helper-macos-v3.1.dmg",
+              "downloads": 1
             }
           ]
         },
@@ -107,6 +110,9 @@
       "license": "MIT",
       "updatedAt": "2026-12-14T12:15:37Z",
       "postId": 11,
+      "posts": [
+        11
+      ],
       "intro": null,
       "releases": [
         {
@@ -182,34 +188,11 @@
       "license": "MIT",
       "updatedAt": "2026-12-14T11:38:59Z",
       "postId": 7,
-      "intro": {
-        "tagline": "手机空间不够了，照片又舍不得删？把照片和视频搬到电脑，实况还能动，找人、搜字也一样方便。",
-        "bullets": [
-          {
-            "head": "安卓原样备份",
-            "body": "一键把照片和视频打包成 ZIP。备份转到电脑或移动硬盘，解压确认完整后再清理手机，腾出空间。"
-          },
-          {
-            "head": "实况照片不用手动配对",
-            "body": "自动识别安卓动态照片和苹果 Live Photo，支持播放和格式互转，换手机也留住按下快门前后的那几秒。"
-          },
-          {
-            "head": "人脸聚类",
-            "body": "同一个人的照片自动归到一组。想看孩子从小到大的照片，点开头像按时间翻。"
-          },
-          {
-            "head": "文字识别（OCR）",
-            "body": "票根、菜单、聊天截图里的字都能搜。只记得一个店名，也能找回那张照片。"
-          }
-        ],
-        "note": "人脸和文字识别都在本机完成，不用注册账号，也不用把相册上传到云端。",
-        "chips": [
-          "安卓原样备份",
-          "实况互转",
-          "人脸聚类",
-          "本机文字搜索"
-        ]
-      },
+      "posts": [
+        7,
+        12
+      ],
+      "intro": null,
       "releases": [
         {
           "tag": "v0.6.6",
@@ -263,7 +246,7 @@
             {
               "name": "photo-index-ios-v0.6.5-unsigned.ipa",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.5/photo-index-ios-v0.6.5-unsigned.ipa",
-              "downloads": 4
+              "downloads": 5
             },
             {
               "name": "photo-index-macos-v0.6.5.dmg",
@@ -302,6 +285,9 @@
       "license": "MIT",
       "updatedAt": "2026-12-14T14:24:23Z",
       "postId": 8,
+      "posts": [
+        8
+      ],
       "intro": null,
       "releases": []
     }
