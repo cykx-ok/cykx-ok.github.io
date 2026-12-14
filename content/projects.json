@@ -3,7 +3,7 @@
     {
       "repo": "calendar_helper",
       "name": "菜鱼日历小助手",
-      "description": "菜鱼日历小助手：macOS 原生菜单栏日历 + Android 桌面小组件 + iPhone 应用。待办、农历生日、纪念日，全部保存在本机。 / Caiyu Calendar Helper — native macOS menu bar calendar, Android home screen widgets and an iPhone app for todos, lunar birthdays and anniversaries. No account, no cloud, everything stays on device.",
+      "description": "菜鱼日历小助手：macOS 原生菜单栏日历 + Android 桌面小组件 + iPhone 应用。待办、农历生日、纪念日，每个组件可选「汇总 / 待办 / 生日 / 纪念日」，全部保存在本机。 / Caiyu Calendar Helper — native macOS menu bar calendar, Android home screens widgets and an iPhone app. Each widget picks overview, todos, birthdays or anniversaries; everything stays on device.",
       "url": "https://github.com/cykx-ok/calendar_helper",
       "cover": "screenshots/calendar_helper.jpg",
       "stars": 0,
@@ -24,10 +24,33 @@
         "widgets"
       ],
       "license": "MIT",
-      "updatedAt": "2026-12-14T12:02:16Z",
+      "updatedAt": "2026-12-14T16:54:52Z",
       "postId": 13,
       "intro": null,
       "releases": [
+        {
+          "tag": "v3.2",
+          "url": "https://github.com/cykx-ok/calendar_helper/releases/tag/v3.2",
+          "date": "2026-12-14T16:54:53Z",
+          "notes": "## 3.2 · 一张卡只讲一件事\n\n组件拆成四种内容，每个组件自己记一种，桌面上可以同时摆几张：\n\n| 汇总 | 待办 | 生日 | 纪念日 |\n|:---:|:---:|:---:|:---:|\n| 生日、纪念日、待办混排，今天在最上面 | 只有清单，逾期标红 | 姓名、岁数、剩余天数 | 已经多少天、还有多少天 |\n\n- 添加组件时先翻页挑内容：每页都是真卡片预览，左右滑或点箭头，选好再放桌面；桌面上的组件右键 →「显示内容」随时改。\n- 版式改成「一行标签 + 两列行」：标签说明这张卡讲什么，每行左边标记、中间标题、右边右对齐天数，底部只留一句统计。待办再也不会被生日挤掉。\n- 四档尺寸重画：小卡 2×2、横条 4×2、概览 4×4、月历 4×4。\n- 修掉：逾期天数算成负数、纪念日超过三个月只写「N 个月后」、月历卡底部被裁。\n- macOS 卡片右键菜单同步四种内容。\n\n## 3.2 · One card, one job\n\nWidgets now come in four contents, stored per instance, so a desktop can hold several cards at once: overview (everything mixed, today first), todos (list only, overdue in red), birthdays and anniversaries (days left on the right).\n\n- When adding a widget you page through the contents — every page is a real card preview — then place it; right-click → \"显示内容\" to change it later.\n- Layout rebuilt as one label line plus two-column rows: a marker, a title, a right-aligned day count, and a single footer summary. Todos are no longer displaced by birthdays.\n- All four sizes redrawn: small 2×2, wide 4×2, large 4×4, month 4×4.\n- Fixed: negative overdue days, anniversaries beyond a quarter labelled \"N 个月后\", clipped last row on the month card.\n- The macOS card menu offers the same four contents.\n\nmacOS 14+ · Android 8.0+ · iOS 17+（IPA 未签名，需 AltStore / Sideloadly 自签）\n",
+          "assets": [
+            {
+              "name": "calendar-helper-android-v3.2.apk",
+              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.2/calendar-helper-android-v3.2.apk",
+              "downloads": 0
+            },
+            {
+              "name": "calendar-helper-ios-v3.2.ipa",
+              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.2/calendar-helper-ios-v3.2.ipa",
+              "downloads": 0
+            },
+            {
+              "name": "calendar-helper-macos-v3.2.dmg",
+              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.2/calendar-helper-macos-v3.2.dmg",
+              "downloads": 0
+            }
+          ]
+        },
         {
           "tag": "v3.1",
           "url": "https://github.com/cykx-ok/calendar_helper/releases/tag/v3.1",
@@ -37,12 +60,12 @@
             {
               "name": "calendar-helper-android-v3.1.apk",
               "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.1/calendar-helper-android-v3.1.apk",
-              "downloads": 1
+              "downloads": 2
             },
             {
               "name": "calendar-helper-ios-v3.1.ipa",
               "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.1/calendar-helper-ios-v3.1.ipa",
-              "downloads": 1
+              "downloads": 2
             },
             {
               "name": "calendar-helper-macos-v3.1.dmg",
@@ -235,7 +258,7 @@
             {
               "name": "photo-index-ios-v0.6.6-unsigned.ipa",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.6/photo-index-ios-v0.6.6-unsigned.ipa",
-              "downloads": 3
+              "downloads": 4
             },
             {
               "name": "photo-index-macos-v0.6.6.dmg",
