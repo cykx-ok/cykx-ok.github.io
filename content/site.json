@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15T05:20:00+08:00",
   "series": [
     {
       "id": "s3",
@@ -1435,7 +1435,7 @@
     },
     {
       "id": 13,
-      "date": "2026-12-14",
+      "date": "2026-12-15",
       "tags": [
         "开源项目",
         "macOS",
@@ -2112,7 +2112,8 @@
           "content": "[Blog post (Chinese): putting lunar birthdays and unfinished tasks back on the desktop](https://cykx-ok.github.io/posts/5/) · [Project page](https://cykx-ok.github.io/#projects)"
         }
       ],
-      "seriesOrder": 1
+      "seriesOrder": 1,
+      "updatedAt": "2026-12-15T05:20:00+08:00"
     },
     {
       "id": 14,
