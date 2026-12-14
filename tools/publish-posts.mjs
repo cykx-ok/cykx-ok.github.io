@@ -101,7 +101,7 @@ function feed(site, posts) {
       <title>${escapeText(post.title)}</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
-      <pubDate>${new Date(post.date).toUTCString()}</pubDate>
+      <pubDate>${new Date(post.updatedAt || post.date).toUTCString()}</pubDate>
       <description>${escapeText(description(post))}</description>
     </item>`;
   });

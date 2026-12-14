@@ -269,7 +269,7 @@
           "content": "源码和更新记录都在 [cykx-ok/calendar_helper](https://github.com/cykx-ok/calendar_helper)，遇到问题可以直接开 issue，我会看。"
         }
       ],
-      "updatedAt": "2026-12-14T21:30:00+08:00",
+      "updatedAt": "2026-12-14T20:10:00+08:00",
       "cover": "/assets/posts/calendar/ocean.jpg"
     },
     {
@@ -485,7 +485,7 @@
           "content": "项目在 [cykx-ok/interview-board-mac](https://github.com/cykx-ok/interview-board-mac)，使用说明写在仓库的 `使用说明.md` 里。目前还没有正式安装包——如果你只想要个能用的版本，从源码构建最省事，我下一步会补签名和 dmg。"
         }
       ],
-      "updatedAt": "2026-12-14T21:30:00+08:00",
+      "updatedAt": "2026-12-14T20:40:00+08:00",
       "cover": "/assets/posts/interview/board.jpg"
     },
     {
@@ -776,7 +776,7 @@
           "content": "v0.6.5 的 macOS / Android / iOS 包都在 [releases](https://github.com/cykx-ok/photo-index/releases)。源码和完整档案在 [cykx-ok/photo-index](https://github.com/cykx-ok/photo-index)，包括引擎、通道、性能基线和已知限制。"
         }
       ],
-      "updatedAt": "2026-12-14T21:30:00+08:00",
+      "updatedAt": "2026-12-14T21:05:00+08:00",
       "cover": "/assets/posts/photo/deep-sea.jpg"
     },
     {
