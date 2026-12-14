@@ -541,7 +541,7 @@
 <p>第一版有个很尴尬的 bug：<strong>人物页里所有人被并成了一个人</strong>。</p>
 <p>排查下来是聚类阈值的问题。链路是 YuNet 检测人脸 → ArcFace R50 取 512 维特征 → 平均链接聚类（UPGMA，最近邻链实现）。阈值 <code>PHOTOCORE_CLUSTER_CUT</code> 当时设成了 0.83，平均链接的特性是「链上任何一对够近就连」，结果整片人脸被串成一条。改成 0.45（也就是相似度 0.55）之后正常，实测依据写在仓库的 <code>docs/FIX-cluster-cut.md</code> 里。</p>
 <p>代价也说清楚：这是轻量层次聚类，人特别多、角度跨度特别大时，仍然可能合错。阈值在 <code>engine/src/api.cpp</code> 和 Android 的 <code>FaceEngine.kt</code> 里都能改。人物可以命名、可以隐藏，点开头像就按时间轴看这个人的照片。</p>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/people.gif" alt="人物页：156 位人物，每人一个头像，下面标注张数"><figcaption>人物页：156 位人物、3,332 张照片；头像按正脸质量挑选，点进去是时间轴</figcaption></figure>
+<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/people.png" alt="示意图：同一个人的照片按人脸自动聚成一组"><figcaption>示意图：卡片与头像都是占位图形。真实界面里是你自己的头像网格，只在本机生成，不上传</figcaption></figure>
 <h2>相似照片：20 张连拍留一张</h2>
 <p>9×8 的 dHash 算出 64 位指纹，先按位分桶，再用汉明距离聚类。连拍、重复保存、截图副本会被归到一组，逐组比对清晰度和实况内容后再决定留哪张。</p>
 <figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/timeline.jpg" alt="时间轴：年 / 月 / 日分组，网格与列表两种密度"><figcaption>复用本地索引，第二次打开不用重新扫描</figcaption></figure>

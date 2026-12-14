@@ -835,9 +835,9 @@
         },
         {
           "type": "image",
-          "src": "/assets/posts/photo/people.gif",
-          "alt": "人物页：156 位人物，每人一个头像，下面标注张数",
-          "caption": "人物页：156 位人物、3,332 张照片；头像按正脸质量挑选，点进去是时间轴"
+          "src": "/assets/posts/photo/people.png",
+          "alt": "示意图：同一个人的照片按人脸自动聚成一组",
+          "caption": "示意图：卡片与头像都是占位图形。真实界面里是你自己的头像网格，只在本机生成，不上传"
         },
         {
           "type": "h2",
