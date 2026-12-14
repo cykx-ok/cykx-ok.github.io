@@ -132,6 +132,25 @@ function notePromo(article) {
     '</span></a>';
 }
 
+function projectIntroBody(project, article) {
+  var intro = project.intro;
+  var bullets = (intro.bullets || []).map(function (item) {
+    return '<li><strong>' + escText(item.head) + '</strong>' + (item.head && item.body ? '：' : '') +
+      escText(item.body) + '</li>';
+  }).join('');
+  var chips = (intro.chips || []).map(function (chip) {
+    return '<span>' + escText(chip) + '</span>';
+  }).join('');
+  var more = article
+    ? '<a class="intro-more" href="' + postUrl(article.id) + '" onclick="handlePostLink(event,' + article.id +
+      ')">功能与参数怎么来的 →</a>'
+    : '';
+  return '<p class="intro-lead">' + escText(intro.tagline) + '</p>' +
+    '<ul class="intro-list">' + bullets + '</ul>' +
+    (intro.note ? '<p class="intro-note">' + escText(intro.note) + '</p>' : '') +
+    (chips ? '<div class="intro-chips">' + chips + '</div>' : '') + more;
+}
+
 function projectDetail(project) {
   var release = project.releases[0];
   var article = articleFor(project);
@@ -140,9 +159,11 @@ function projectDetail(project) {
         return /\.(apk|dmg|zip|ipa|pkg|exe|gz)$/i.test(asset.name);
       })
     : [];
-  var body = article
-    ? renderBlocksHTML(article.blocks || [])
-    : '<p>' + projectIntro(project) + '</p>';
+  var body = project.intro
+    ? projectIntroBody(project, article)
+    : article
+      ? renderBlocksHTML(article.blocks || [])
+      : '<p>' + projectIntro(project) + '</p>';
   return (
     '<button class="back" onclick="goNav(\'projects\')">← 全部项目</button>' +
     '<div class="project-detail"><div><h1 class="page-title">' + escText(project.name) + '</h1>' +

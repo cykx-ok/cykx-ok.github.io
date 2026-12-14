@@ -1221,3 +1221,49 @@ body.visitor #ci-form-wrap {
     justify-content: center;
   }
 }
+
+/* ═══ 项目详情：与 README 同源的介绍块 ═══ */
+.intro-lead {
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 4px 0 14px;
+}
+.intro-list {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  display: grid;
+  gap: 7px;
+}
+.intro-list li {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text3);
+}
+.intro-list strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.intro-note {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  color: var(--text3);
+}
+.intro-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.intro-chips span {
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.intro-more {
+  display: inline-block;
+  font-size: 13.5px;
+  margin-bottom: 22px;
+  color: var(--accent);
+}

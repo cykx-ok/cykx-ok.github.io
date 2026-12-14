@@ -66,6 +66,26 @@ async function releasesFor(repo) {
   return [latest, ...previous.slice(0, 4)].map(releaseRecord);
 }
 
+async function introFor(repo) {
+  try {
+    const response = await fetch(
+      `https://raw.githubusercontent.com/cykx-ok/${repo}/main/content/intro.json`,
+      { cache: 'no-store', signal: AbortSignal.timeout(15000) },
+    );
+    if (!response.ok) return null;
+    const data = await response.json();
+    if (!data.tagline || !Array.isArray(data.bullets) || !data.bullets.length) return null;
+    return {
+      tagline: String(data.tagline),
+      bullets: data.bullets.map(item => ({ head: String(item.head ?? ''), body: String(item.body ?? '') })),
+      note: String(data.note ?? ''),
+      chips: Array.isArray(data.chips) ? data.chips.map(String) : [],
+    };
+  } catch {
+    return null;
+  }
+}
+
 async function projectFor(repo, name, postId, cover) {
   const data = await request(repo);
   if (data.full_name !== `cykx-ok/${repo}` || data.private !== false || !data.html_url ||
@@ -84,6 +104,7 @@ async function projectFor(repo, name, postId, cover) {
     license: data.license?.spdx_id ?? null,
     updatedAt: date(data.updated_at),
     postId,
+    intro: await introFor(repo),
     releases: await releasesFor(repo),
   };
 }
