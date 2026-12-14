@@ -10,6 +10,265 @@
   ],
   "posts": [
     {
+      "id": 11,
+      "date": "2026-12-14",
+      "tags": [
+        "开源项目",
+        "macOS",
+        "iOS",
+        "Android"
+      ],
+      "draft": false,
+      "color": "#5b5bd6",
+      "series": "s3",
+      "seriesOrder": 6,
+      "pinned": false,
+      "title": "一份页面，三个外壳：菜鱼面试小助手 1.3.1",
+      "blocks": [
+        {
+          "type": "p",
+          "content": "上一篇写这个看板的时候，它只在 Mac 上：一个 Swift 窗口套着 `index.html`，表格、抽屉、连线都在页面里。那篇的结尾我说「下一步是手机」。1.3 就是把这句话做完——但做法不是重写一遍界面，而是同一个页面换三个外壳装进去；1.3.1 又补掉了窄屏里露出来的一个小毛病。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview-v13/hero.jpg",
+          "alt": "三端并排：Android、macOS、iPhone 上同一份看板的极简视图",
+          "caption": "左边 Android、中间 macOS、右边 iPhone：同一份 `index.html`，同一套配色，同一根连线",
+          "wide": true
+        },
+        {
+          "type": "p",
+          "content": "三端发同一个版本号这件事，我原本以为会很重。真做下来发现，重的是打包和签名，界面反而是最省的那块——因为它从头到尾只有一份。"
+        },
+        {
+          "type": "h2",
+          "content": "为什么手机上不重写界面"
+        },
+        {
+          "type": "p",
+          "content": "看板的交互其实很窄：一行就是一场面试，点开抽屉改字段，同一家公司的连续面试用虚线箭头串起来，挂了的行划一道横杠。把它重写成 SwiftUI 和 Compose，等于把状态机、配色、导出格式各维护两遍，而我只有一个人。"
+        },
+        {
+          "type": "p",
+          "content": "代价也得说清楚：WebView 里的滚动没有原生那种跟手感，长列表在 iPhone 上会略「钝」。所以我没直接把宽屏页面塞进手机，而是先在 780px 以下把表格重排了一遍，再交给壳。"
+        },
+        {
+          "type": "h2",
+          "content": "窄屏不是缩小的宽屏"
+        },
+        {
+          "type": "p",
+          "content": "780px 以下是一串具体的数字改动：左侧栏从 76px 收到 52px，只留图标；页面 padding 收到 12px；搜索框换行独占一行并排到最后；表格给一个 `min-width: 660px`，外层容器开横向滚动；单元格不换行；抽屉宽度改成 `min(360px, 92vw)`，不然在 iPhone 上会超出屏幕。"
+        },
+        {
+          "type": "code",
+          "lang": "css",
+          "content": "@media (max-width:780px){\n  :root{ --side:52px; --gutter:12px }\n  .page{ padding:12px }\n  h1{ font-size:21px }\n  .actions{ flex-wrap:wrap }\n  #search{ flex:1 1 100%; order:9 }\n  #boardWrap{ overflow-x:auto }\n  #tMain{ min-width:660px }\n  #tMain.minimal{ min-width:520px }\n  th,td{ white-space:nowrap }\n  .drawer{ width:min(360px,92vw) }\n}"
+        },
+        {
+          "type": "p",
+          "content": "还有一行是给首次打开的人准备的：本地没有存储、且窗口窄于 820px 时，默认切到「极简」视图。否则一进手机就是一张要横向拖着看的表，看不出重点。"
+        },
+        {
+          "type": "h2",
+          "content": "三个外壳，三种脾气"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview-v13/shell.jpg",
+          "alt": "架构示意：一份 index.html 分出 macOS、iOS、Android 三个外壳",
+          "caption": "内容源只有一份，外壳各写各的：包体 1.2 MB、2.2 MB、105 KB",
+          "wide": true
+        },
+        {
+          "type": "h3",
+          "content": "macOS：Swift 窗口 + WKWebView"
+        },
+        {
+          "type": "p",
+          "content": "菜单栏、快捷键、导出 JSON 这些留在原生层，页面完全不知道自己在 Mac 里。这部分 1.2 的时候就是这样，1.3 只改了版本号和打包脚本——DMG 的输出名换成 ASCII 的 `CaiyuInterview-1.3.1.dmg`，否则在 Release 页上中文前缀会被截掉。"
+        },
+        {
+          "type": "h3",
+          "content": "iOS：被 UIScene 强制改了命"
+        },
+        {
+          "type": "p",
+          "content": "第一次跑模拟器，点开图标直接回桌面。原因不是代码崩了，是 iOS 26 SDK 起只认 UIScene 生命周期——只写 `AppDelegate` 里建窗口，日志只会给你一句 `UIScene life cycle is required`。"
+        },
+        {
+          "type": "p",
+          "content": "改法是手写 `Info.plist` 里的 `UIApplicationSceneManifest`，把 `UISceneDelegateClassName` 指到自己的 `SceneDelegate`，窗口从 scene 里拿。顺手把约束从 `view` 换成 `view.safeAreaLayoutGuide`，标题才不会被灵动岛压住。"
+        },
+        {
+          "type": "quote",
+          "content": "这不是「适配新系统」，是启动的前提。写错一行，App 连白屏都给你省了。"
+        },
+        {
+          "type": "p",
+          "content": "另外踩了个不值一提但很浪费时间的坑：想给 WKWebView 开 `allowFileAccessFromFileURLs`，用 KVC 塞私有键，结果是启动即崩。本地 HTML 用 `loadFileURL(_:allowingReadAccessTo:)` 就够了，不需要那些键。"
+        },
+        {
+          "type": "h3",
+          "content": "Android：一个 Activity 的 WebView"
+        },
+        {
+          "type": "p",
+          "content": "安卓这侧最简单：一个 `MainActivity`，`domStorageEnabled = true` 让页面走 `localStorage` 分支（桌面版写原生文件，手机版写网页存储，页面自己判断走哪条）。状态栏做成透明、`setDecorFitsSystemWindows(false)` 之后必须自己 `setPadding(0, bars.top, 0, bars.bottom)`，否则标题会被状态栏压住——这一点改了三轮才顺眼。"
+        },
+        {
+          "type": "h2",
+          "content": "没有 Gradle 的 Android 包"
+        },
+        {
+          "type": "p",
+          "content": "这台机器上没有 Android Studio 的工程模板，一开始也没有 Java。与其装一套工具链，不如直接调 SDK 里的命令行：`aapt2` 编资源、`javac` 编一个类、`d8` 出 dex、塞进 zip、`zipalign` 对齐、`apksigner` 签名。六步，跑完 105 KB。"
+        },
+        {
+          "type": "code",
+          "lang": "bash",
+          "content": "# 资源 → 编译后的 flat 文件\naapt2 compile --dir res -o build/res.zip\naapt2 link -o build/base.apk -I $SDK/android.jar \\\n  --manifest AndroidManifest.xml -A assets build/res.zip\n\n# 代码 → dex\njavac -source 17 -target 17 -classpath $SDK/android.jar \\\n  -d build/classes java/com/kasa/caiyu/MainActivity.java\nd8 --lib $SDK/android.jar --output build/dex build/classes/**/*.class\n\n# 合包、对齐、签名\nzip -j build/base.apk build/dex/classes.dex\nzipalign -f 4 build/base.apk build/aligned.apk\napksigner sign --ks caiyu.jks --ks-pass pass:*** \\\n  --out CaiyuInterview-1.3.1.apk build/aligned.apk"
+        },
+        {
+          "type": "p",
+          "content": "签名用的是自签 keystore（`CN=Caiyu Interview`），因为不上架任何商店——签名在这里只解决一件事：让系统允许安装。所以这个 APK 的 SHA-256 指纹以后不会变，除非我换证书。"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "平台",
+              "安装包",
+              "体积",
+              "系统要求"
+            ],
+            [
+              "macOS",
+              "CaiyuInterview-1.3.1.dmg",
+              "1.2 MB",
+              "macOS 13+"
+            ],
+            [
+              "Android",
+              "CaiyuInterview-1.3.1.apk",
+              "105 KB",
+              "Android 7.0+"
+            ],
+            [
+              "iOS",
+              "CaiyuInterview-1.3.1-unsigned.ipa",
+              "2.2 MB",
+              "iOS 15+，需自行签名"
+            ]
+          ]
+        },
+        {
+          "type": "h2",
+          "content": "两个不肯丢的细节"
+        },
+        {
+          "type": "p",
+          "content": "这个看板有两个东西是我自己的用法养出来的，迭代多少版都得留着：一个是**同类箭头**——同一家公司连着面几轮，用一条虚线箭头从上一条串到下一条；另一个是**挂了的横杠**——没过的行，整行划掉。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview-v13/mac.jpg",
+          "alt": "macOS 1.3 看板：同类虚线箭头与挂了行的删除线",
+          "caption": "箭头串着同一家公司的连续面试；挂了的行划横杠——但横杠必须在结果胶囊前停住",
+          "wide": true
+        },
+        {
+          "type": "p",
+          "content": "1.2 的横杠是 `.dead td::after` 绝对定位，贯穿每个单元格——结果把「挂了」的胶囊、行尾的「⋯」菜单一起划掉了，看着像整行作废。1.3 只补了一行：`.dead td.c-status::after{ display:none }`，让线在状态列前收住，胶囊和菜单保持干净。"
+        },
+        {
+          "type": "h2",
+          "content": "顺手把设置补全"
+        },
+        {
+          "type": "p",
+          "content": "这一版把原来散在菜单里的东西收进一个面板：日夜主题、三种视图密度（极简 / 总览 / 明细）、字段显隐、连线编辑、导入导出 JSON、删除确认。设置存在数据里，Mac 和手机共用同一套键名，换端不会突然变回默认。"
+        },
+        {
+          "type": "h3",
+          "content": "1.3.1：图标栏里那条鱼压住了标题"
+        },
+        {
+          "type": "p",
+          "content": "1.3 打完包，我按惯例在 iPhone 上截一张图准备更新 README，才发现问题：52px 宽的图标栏顶部还留着桌面版的品牌位，那条鱼的 SVG 有 `overflow:visible`、宽 46px，横向溢出了四五个像素，正好压在「全部面试」的「全」字左上角。"
+        },
+        {
+          "type": "p",
+          "content": "在 1200px 的窗口里这个品牌位是相称的；收成 52px 之后，它既放不下一整条鱼，也没有任何信息量。所以 1.3.1 就一行：`@media (max-width:780px){ .brand{ display:none } }` —— 图标栏从第一项导航开始，标题左边终于干净了。"
+        },
+        {
+          "type": "p",
+          "content": "顺手把这条改动同步进了三端：DMG、APK、IPA 全部重打，版本号 1.3.1（Android versionCode 14，iOS build 14）。这也是我不想给手机端单独写一套 UI 的原因之一——这种一行的修，在三个端只要改一次。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview-v13/phones.jpg",
+          "alt": "Android 与 iPhone 上的 1.3.1：图标栏收到 52px，标题从图标栏右侧开始",
+          "caption": "1.3.1 修完之后的两端：图标栏只留图标，标题不再被品牌位挤压；表格横向可滑，右侧列拖一下就到",
+          "wide": true
+        },
+        {
+          "type": "p",
+          "content": "左上角那条鱼是 1.3 换掉的图标——上一版是一个蓝底白色的日历方块，放在 Dock 里和系统自带应用撞脸，认不出来。换成深海配色的小鱼之后，至少一眼能找着。"
+        },
+        {
+          "type": "h2",
+          "content": "数据在本机，不在云上"
+        },
+        {
+          "type": "p",
+          "content": "Mac 版把 JSON 写到 `~/Library/Application Support/面试记录小助手/data.json`，手机版走 WebView 的 `localStorage`。没有账号、没有同步、没有后端——换设备就靠导出一份 JSON 再导入。这也是我不做「登录」的原因：面试记录这种东西，放在自己电脑上比放在谁的服务器上都合适。"
+        },
+        {
+          "type": "h2",
+          "content": "下载"
+        },
+        {
+          "type": "ul",
+          "content": "**macOS**：[CaiyuInterview-1.3.1.dmg](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.3.1/CaiyuInterview-1.3.1.dmg) — 拖进「应用程序」，首次右键打开（未公证）。"
+        },
+        {
+          "type": "ul",
+          "content": "**Android**：[CaiyuInterview-1.3.1.apk](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.3.1/CaiyuInterview-1.3.1.apk) — 允许「安装未知来源应用」即可，105 KB。"
+        },
+        {
+          "type": "ul",
+          "content": "**iOS**：[CaiyuInterview-1.3.1-unsigned.ipa](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.3.1/CaiyuInterview-1.3.1-unsigned.ipa) — 未签名，得用你自己的 Apple ID 重签（Sideloadly / Xcode 都行）。"
+        },
+        {
+          "type": "p",
+          "content": "iPhone 那个包是未签名的：这台机器上 `security find-identity` 是 0 个证书，签不出来。真机安装要么用自己的 Apple ID 重签，要么在 Xcode 里换成自己的 Team 直接跑。这一条和日历小助手那篇里的说明是同一件事，短期内也不会变。"
+        },
+        {
+          "type": "h2",
+          "content": "下一步"
+        },
+        {
+          "type": "ul",
+          "content": "手机端补上「面试前一小时提醒」。桌面版已经有通知，手机端还缺一层系统权限流程。"
+        },
+        {
+          "type": "ul",
+          "content": "把三端的壳收成一个共用工程——现在三份 `index.html` 是手动同步的，改一次要记得 copy 三遍，迟早会漂。"
+        },
+        {
+          "type": "ul",
+          "content": "iOS 的主屏组件、Android 的桌面小组件：都想要，但都得先解决签名与 App Group。"
+        },
+        {
+          "type": "p",
+          "content": "仓库在 [cykx-ok/interview-board-mac](https://github.com/cykx-ok/interview-board-mac)，这一版的 Release 在 [v1.3.1](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.3.1)。上一篇写的是这张看板怎么长出来的（[面了 22 场之后](/posts/6/)），这一篇写它怎么从 Mac 爬到了两台手机上。"
+        }
+      ],
+      "updatedAt": "2026-12-14T21:20:00+08:00",
+      "cover": "/assets/posts/interview-v13/hero.jpg"
+    },
+    {
       "id": 10,
       "date": "2026-12-14",
       "title": "菜鱼小助手：把每一次敲击，喂给菜单栏里的一条鱼",

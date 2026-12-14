@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="zh-CN" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="blog-build" content="41b2e6066af2" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <meta name="blog-title" content="菜鱼博客 · 技术笔记与生活碎片" />
+    <meta property="article:published_time" content="2026-12-14" />
+    <title>一份页面，三个外壳：菜鱼面试小助手 1.3.1 · 菜鱼博客</title>
+    <meta name="description" content="上一篇写这个看板的时候，它只在 Mac 上：一个 Swift 窗口套着 index.html，表格、抽屉、连线都在页面里。那篇的结尾我说「下一步是手机」。1.3 就是把这句话做完——但做法不是重写一遍界面，而是同一个页面换三个外壳装进去；1.3.1 又补掉了窄屏里露出来的一个小毛病。" />
+    <meta name="author" content="菜鱼（cykx）" />
+    <meta name="theme-color" content="#0e1529" />
+    <script>
+      try {
+        if (JSON.parse(localStorage.getItem('devblog_v12_prefs'))?.dark === false) {
+          document.documentElement.classList.remove('dark');
+          document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+        }
+      } catch {}
+    </script>
+    <link rel="canonical" href="https://cykx-ok.github.io/posts/11/" />
+    <link rel="icon" href="favicon.svg?v=41b2e6066af2" type="image/svg+xml" />
+    <link rel="alternate" type="application/json" title="站点内容" href="content/site.json" />
+    <link rel="alternate" type="application/rss+xml" title="菜鱼博客 · 最新文章" href="feed.xml" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="菜鱼博客" />
+    <meta property="og:title" content="一份页面，三个外壳：菜鱼面试小助手 1.3.1" />
+    <meta property="og:description" content="上一篇写这个看板的时候，它只在 Mac 上：一个 Swift 窗口套着 index.html，表格、抽屉、连线都在页面里。那篇的结尾我说「下一步是手机」。1.3 就是把这句话做完——但做法不是重写一遍界面，而是同一个页面换三个外壳装进去；1.3.1 又补掉了窄屏里露出来的一个小毛病。" />
+    <meta property="og:url" content="https://cykx-ok.github.io/posts/11/" />
+    <meta property="og:image" content="https://cykx-ok.github.io/og-cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="一份页面，三个外壳：菜鱼面试小助手 1.3.1" />
+    <meta name="twitter:description" content="上一篇写这个看板的时候，它只在 Mac 上：一个 Swift 窗口套着 index.html，表格、抽屉、连线都在页面里。那篇的结尾我说「下一步是手机」。1.3 就是把这句话做完——但做法不是重写一遍界面，而是同一个页面换三个外壳装进去；1.3.1 又补掉了窄屏里露出来的一个小毛病。" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"一份页面，三个外壳：菜鱼面试小助手 1.3.1","url":"https://cykx-ok.github.io/posts/11/","mainEntityOfPage":"https://cykx-ok.github.io/posts/11/","description":"上一篇写这个看板的时候，它只在 Mac 上：一个 Swift 窗口套着 index.html，表格、抽屉、连线都在页面里。那篇的结尾我说「下一步是手机」。1.3 就是把这句话做完——但做法不是重写一遍界面，而是同一个页面换三个外壳装进去；1.3.1 又补掉了窄屏里露出来的一个小毛病。","datePublished":"2026-12-14","dateModified":"2026-12-14T21:20:00+08:00","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["开源项目","macOS","iOS","Android"]}</script>
+    <link rel="stylesheet" href="css/01-base.css?v=41b2e6066af2" />
+    <link rel="stylesheet" href="css/02-components.css?v=41b2e6066af2" />
+    <link rel="stylesheet" href="css/03-layout.css?v=41b2e6066af2" />
+    <link rel="stylesheet" href="css/04-content.css?v=41b2e6066af2" />
+    <link rel="stylesheet" href="css/05-lab.css?v=41b2e6066af2" />
+    <link rel="stylesheet" href="css/06-editor.css?v=41b2e6066af2" />
+    <link rel="stylesheet" href="css/07-overlays.css?v=41b2e6066af2" />
+    <link rel="stylesheet" href="css/08-journal.css?v=41b2e6066af2" />
+    <link rel="stylesheet" href="css/09-projects.css?v=41b2e6066af2" />
+    <link rel="stylesheet" href="css/10-bilingual.css?v=41b2e6066af2" />
+  </head>
+  <body class="visitor">
+    <div id="wheel-menu">
+      <div class="wheel-container">
+        <div class="wheel-center">⚙️</div>
+      </div>
+    </div>
+
+    <div id="update-bar" role="status">
+      <span id="update-message"></span>
+      <button onclick="forceRefresh()">刷新查看</button>
+      <button onclick="this.parentElement.classList.remove('show')">稍后</button>
+    </div>
+    <div id="progress"></div>
+    <div id="toast-stack"></div>
+    <button id="btt" aria-label="返回顶部" data-tip="返回顶部" data-tip-left><i data-lucide="arrow-up"></i></button>
+    <button id="immersive-exit" onclick="exitImmersive()"><i data-lucide="minimize-2" class="icon-sm"></i>退出沉浸模式 <span class="kbd">F</span></button>
+
+    <div id="lightbox" onclick="closeLightbox()">
+      <button
+        class="lb-close"
+        onclick="
+          event.stopPropagation();
+          closeLightbox();
+        "
+      >
+        <i data-lucide="x"></i>
+      </button>
+      <img id="lb-img" src="" />
+    </div>
+
+    <div id="cmd-palette" onclick="if (event.target === this) closeCmd();">
+      <div class="cmd-box" role="dialog" aria-modal="true" aria-label="站内搜索">
+        <div class="cmd-input-wrap">
+          <i data-lucide="search"></i>
+          <input id="cmd-input" class="cmd-input" aria-label="搜索文章、项目、标签或命令" placeholder="搜索文章、项目、标签或命令…" onkeydown="handleCmdKey(event)" />
+          <button class="cmd-close" onclick="closeCmd()">关闭</button>
+        </div>
+        <div class="cmd-results" id="cmd-results"></div>
+        <div class="cmd-footer">
+          <span><span class="kbd">↑</span><span class="kbd">↓</span> 选择</span>
+          <span><span class="kbd">⏎</span> 执行</span>
+          <span><span class="kbd">Esc</span> 关闭</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="slash-menu" class="block-add-menu"></div>
+
+    <div id="series-modal" class="modal" style="display: none">
+      <div class="modal-box" onclick="event.stopPropagation()">
+        <div class="modal-title"><i data-lucide="layers" class="icon-sm"></i>管理系列</div>
+        <div id="series-mgr-list"></div>
+        <div class="series-add-row">
+          <input type="text" id="new-series-name" placeholder="系列名称" class="series-input" />
+          <input type="text" id="new-series-desc" placeholder="简介（可选）" class="series-input" />
+          <button type="button" class="btn btn-primary" id="add-series-btn" style="white-space: nowrap">添加</button>
+        </div>
+        <div class="modal-foot"><button type="button" class="btn btn-ghost" onclick="closeSeriesModal()">完成</button></div>
+      </div>
+    </div>
+
+    <div id="draft-modal" class="modal" style="display: none" onclick="if (event.target === this) closeDraftModal();">
+      <div class="modal-box" style="width: 600px">
+        <div class="modal-title"><i data-lucide="file-text" class="icon-sm"></i>草稿仓库</div>
+        <div id="draft-list-modal"></div>
+        <div class="modal-foot"><button class="btn btn-ghost" onclick="closeDraftModal()">关闭</button></div>
+      </div>
+    </div>
+
+    <div id="series-post-modal" class="modal" style="display: none" onclick="if (event.target === this) closeSeriesPostModal();">
+      <div class="modal-box" style="width: 560px" onclick="event.stopPropagation()">
+        <div class="modal-title"><i data-lucide="settings-2" class="icon-sm"></i><span id="sp-modal-title">管理系列</span></div>
+        <input type="hidden" id="sp-series-id" />
+        <div id="sp-list"></div>
+        <div class="modal-foot"><button class="btn btn-ghost" onclick="closeSeriesPostModal()">完成</button></div>
+      </div>
+    </div>
+
+    <div id="preview-modal" class="modal preview-dlg" style="display: none" onclick="if (event.target === this) closePreview();">
+      <div class="modal-box" style="width: 720px">
+        <div class="modal-title"><i data-lucide="eye" class="icon-sm"></i>发布前预览</div>
+        <div id="preview-content" class="mb"></div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" onclick="closePreview()">返回修改</button>
+          <button
+            class="btn btn-ghost"
+            onclick="
+              closePreview();
+              savePost(true);
+            "
+          >
+            <i data-lucide="save" class="icon-sm"></i>存草稿
+          </button>
+          <button
+            class="btn btn-primary"
+            onclick="
+              closePreview();
+              doPublish();
+            "
+          >
+            <i data-lucide="send" class="icon-sm"></i>确认发布
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ci-detail-modal" class="modal ci-detail-modal" style="display: none" onclick="if (event.target === this) closeCheckinDetail();">
+      <div class="modal-box" style="width: 640px; max-width: 95%" onclick="event.stopPropagation()">
+        <div class="modal-title"><i data-lucide="coffee" class="icon-sm"></i>生活动态</div>
+        <div id="ci-detail-body"></div>
+        <div class="modal-foot"><button class="btn btn-ghost" onclick="closeCheckinDetail()">关闭</button></div>
+      </div>
+    </div>
+
+    <div id="login-modal" class="modal" style="display: none" onclick="if (event.target === this) closeLogin();">
+      <div class="modal-box" style="width: 360px; max-width: 92vw" onclick="event.stopPropagation()">
+        <div class="modal-title"><i data-lucide="lock" class="icon-sm"></i>博主登录</div>
+        <div class="login-box">
+          <input type="password" id="login-pwd" placeholder="请输入博主密码" onkeydown="if (event.key === 'Enter') doLogin();" />
+          <div class="login-hint">仅限博主本人访问 · 密码错误将保持访客模式</div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" onclick="closeLogin()">取消</button>
+          <button class="btn btn-primary" onclick="doLogin()">登录</button>
+        </div>
+      </div>
+    </div>
+
+    <input type="file" id="img-input" accept="image/*" style="display: none" />
+    <input type="file" id="ci-img-input" accept="image/*" style="display: none" onchange="handleCiImg(event)" />
+    <input type="file" id="import-input" accept=".json" style="display: none" onchange="importData(event)" />
+
+    <nav>
+      <div class="ni">
+        <button class="logo" aria-label="回到博客首页" onclick="goNav('home')">
+          <img src="favicon.svg?v=41b2e6066af2" width="30" height="30" alt="" />菜鱼博客
+        </button>
+        <div class="nl">
+          <button class="on" data-page="home" aria-current="page" onclick="goNav('home')">首页</button>
+          <button data-page="articles" onclick="goNav('articles')">文章</button>
+          <button data-page="projects" onclick="goNav('projects')">项目</button>
+          <button data-page="life" onclick="goNav('life')">动态</button>
+          <button data-page="lab" onclick="goNav('lab')">实验室</button>
+          <button data-page="about" onclick="goNav('about')">关于</button>
+        </div>
+        <div class="nav-r">
+          <button class="icon-btn refresh-btn" id="refresh-btn" onclick="forceRefresh()" aria-label="刷新博客" data-tip="刷新博客，获取最新文章" data-tip-left>
+            <svg aria-hidden="true" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10a8 8 0 1 0-1.4 6M20 4v6h-6" />
+            </svg>
+          </button>
+          <button class="cmd-btn" onclick="openCmd()" data-tip="搜索 & 命令面板"><i data-lucide="search" class="icon-sm"></i>搜索<span class="kbd" id="cmd-kbd">⌘K</span></button>
+          <button class="cta-btn admin-only" onclick="goNav('write')" data-tip="开始写作">
+            <i data-lucide="pencil" class="icon-sm"></i>写作<span class="kbd" style="background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.2); color: rgba(255, 255, 255, 0.8)"
+              >N</span
+            >
+          </button>
+          <button class="icon-btn admin-only" id="sync-btn" onclick="openSyncModal()" data-tip="同步到仓库"><i data-lucide="git-branch" class="icon-sm"></i></button>
+          <button class="icon-btn admin-only" id="draft-btn" onclick="openDraftModal()" data-tip="草稿仓库" style="display: none">
+            <i data-lucide="file-text" class="icon-sm"></i
+            ><span
+              id="draft-badge"
+              style="position: absolute; top: -4px; right: -4px; background: #ef4444; color: #fff; font-size: 9px; padding: 1px 5px; border-radius: 99px; font-weight: 600"
+            ></span>
+          </button>
+          <button class="icon-btn admin-only" id="logout-btn" onclick="logout()" data-tip="退出登录" data-tip-left><i data-lucide="log-out" class="icon-sm"></i></button>
+          <button class="icon-btn visitor-only" id="login-btn" onclick="openLogin()" aria-label="博主登录" data-tip="博主登录" data-tip-left><i data-lucide="log-in" class="icon-sm">⇥</i></button>
+          <button class="icon-btn" id="dark-btn" onclick="toggleDark()" aria-label="切换到白天主题" data-tip="切换到白天主题 · D" data-tip-left>
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g class="sun-icon"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+              <path class="moon-icon" d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="wrap">
+      <div id="pg-home" class="pg">
+        <div id="onboard-slot"></div>
+        <header class="blog-heading home-intro">
+          <svg class="sea-scene" viewBox="0 0 1240 340" aria-hidden="true">
+            <defs>
+              <linearGradient id="scale" x2="0.9" y2="0.5">
+                <stop stop-color="#63bbdf"/><stop offset="1" stop-color="#99f6d5"/>
+              </linearGradient>
+              <path id="current" d="M295 396C555 385 611 86 866 211S1210 298 1360 104"/>
+            </defs>
+            <circle cx="963" cy="166" r="130" fill="var(--orb)"/>
+            <g stroke="var(--orbit)" fill="none" opacity=".35">
+              <circle cx="963" cy="166" r="151"/><circle cx="963" cy="166" r="180" stroke-dasharray="3 11"/>
+            </g>
+            <g class="sea-current" fill="none" stroke="var(--current)" stroke-width="2" opacity=".28">
+              <use href="#current" y="-42"/><use href="#current" y="-21"/><use href="#current"/>
+              <use href="#current" y="21"/><use href="#current" y="42"/><use href="#current" y="63"/>
+            </g>
+            <g class="sea-fish" transform="translate(948 173) rotate(-14)">
+              <path fill="#65bddb" d="M-84 0Q-128-48-176-62Q-138-5-176 62Q-125 45-84 0M-41-39Q-43-87 24-88L54-50Z"/>
+              <path fill="url(#scale)" d="M-91 0Q18-132 151 0Q18 132-91 0"/>
+              <path fill="#fff" opacity=".38" d="M-91 0Q18 132 151 0Q34 62-91 0"/>
+              <path stroke="#303866" stroke-width="7" fill="none" d="M48-64Q7 0 48 64"/>
+              <circle cx="94" cy="-10" r="10" fill="#151d39"/><circle cx="97" cy="-13" r="3" fill="white"/>
+              <circle cx="179" cy="-24" r="9" fill="var(--spark)"/><circle cx="209" cy="-51" r="6" fill="var(--spark)"/>
+            </g>
+            <g class="sea-stars" fill="var(--spark)">
+              <path d="M711 44q0 24 24 24-24 0-24 24 0-24-24-24 24 0 24-24"/>
+              <path d="M1150 195q0 18 18 18-18 0-18 18 0-18-18-18 18 0 18-18"/>
+            </g>
+          </svg>
+          <div class="sea-copy">
+            <div class="sea-label">CAIYU JOURNAL</div>
+            <h1>菜鱼博客<span aria-hidden="true">.</span></h1>
+            <p>写代码，<span>做工具，</span>记录生活。</p>
+            <p class="sea-en">Building local-first tools for desktop and mobile.</p>
+            <div class="profile-links">
+              <a href="https://github.com/cykx-ok">GitHub ↗</a>
+              <a href="feed.xml" type="application/rss+xml">订阅 RSS</a>
+            </div>
+          </div>
+        </header>
+        <div class="blog-heading archive-heading">
+          <h1>文章</h1>
+          <div class="profile-links">
+            <button onclick="goNav('tags')">分类</button>
+            <button onclick="goNav('series')">系列专栏</button>
+            <a href="feed.xml">订阅 RSS</a>
+          </div>
+        </div>
+        <section class="showcase" aria-labelledby="showcase-title">
+          <div class="section-heading"><h2 id="showcase-title">作品与学习<span class="h2-en">Projects &amp; Learning</span></h2><button onclick="goNav('projects')">全部项目 →</button></div>
+          <div id="project-picks">
+            <a class="project-pick photo-pick" href="#project-photo-index" onclick="followProject(event)">
+              <div><span>01 / ON-DEVICE AI</span><strong>菜鱼照片小助手<em>Photo Index</em></strong><small>Flutter · C++ · OCR</small></div>
+              <svg viewBox="423 26 152 152" aria-hidden="true">
+                <rect x="451" y="63" width="96" height="78" rx="12"/>
+                <path d="M452 121l28-27 28 27 16-16 22 21"/>
+                <circle cx="518" cy="85" r="9" fill="var(--photo-sun)" stroke="none"/>
+              </svg>
+            </a>
+            <a class="project-pick calendar-pick" href="#project-calendar_helper" onclick="followProject(event)">
+              <div><span>02 / DAILY TOOLS</span><strong>菜鱼日历小助手<em>Calendar Helper</em></strong><small>Kotlin · Swift</small></div>
+              <svg viewBox="423 26 152 152" aria-hidden="true">
+                <rect x="456" y="65" width="86" height="82" rx="12"/>
+                <path d="M456 89h86M478 55v20m42-20v20m-39 40 12 12 24-24"/>
+              </svg>
+            </a>
+            <a class="project-pick board-pick" href="#project-interview-board-mac" onclick="followProject(event)">
+              <div><span>03 / PRODUCTIVITY</span><strong>菜鱼面试小助手<em>Interview Board</em></strong><small>Swift · WebKit</small></div>
+              <svg viewBox="423 26 152 152" aria-hidden="true">
+                <path d="M470 72h42q16 0 16 15v30q0 15-16 15h-42"/>
+                <circle cx="469" cy="72" r="12" fill="var(--disc)"/><circle cx="528" cy="102" r="12" fill="var(--disc)"/>
+                <circle cx="469" cy="132" r="12" fill="currentColor"/>
+              </svg>
+            </a>
+            <a class="project-pick learning-pick" href="https://github.com/cykx-ok/cykx-ok/tree/main/learning">
+              <div><span>04 / LEARNING ARCHIVE</span><strong>学习文件<em>Learning Archive</em></strong><small>C++ · CMake · Git · Shell</small></div>
+              <svg viewBox="423 26 152 152" aria-hidden="true">
+                <path d="M450 132V73q0-8 8-8h27l13 13h40q8 0 8 8v48q0 8-8 8h-80q-8 0-8-10Z"/>
+                <path d="M451 137l12-40h91l-12 42q-1 3-6 3h-78q-6 0-7-5Z" fill="var(--folder)"/>
+              </svg>
+            </a>
+          </div>
+        </section>
+        <div class="home-layout">
+        <section class="article-column" aria-label="博客文章">
+        <div class="section-heading latest-heading"><h2>最新文章<span class="h2-en">Latest Writing</span></h2><button onclick="goNav('articles')">全部文章 →</button></div>
+        <div class="journal-tools">
+          <button id="all-posts" aria-pressed="true" onclick="showCollection(false)">全部文章 <span id="post-count"></span></button>
+          <button id="saved-posts" aria-pressed="false" onclick="showCollection(true)">我的收藏 <span id="saved-count"></span></button>
+          <select class="sort-sel" id="sort-sel" aria-label="文章排序" onchange="refreshHome()">
+            <option value="date">最新发布</option>
+            <option value="date-asc">最早发布</option>
+            <option value="words">长文优先</option>
+            <option value="words-asc">短文优先</option>
+          </select>
+        </div>
+        <div class="list-bar"><div id="tagbar" class="tag-bar"></div></div>
+        <div id="sr-info"></div>
+        <div id="plist"></div>
+        </section>
+        <aside class="home-aside">
+          <div class="section-heading"><h2>最近动态<span class="h2-en">Activity</span></h2><button onclick="goNav('life')">更多 →</button></div>
+          <div id="recent-activity"></div>
+        </aside>
+        </div>
+      </div>
+
+      <div id="pg-projects" class="pg">
+        <div id="project-content" aria-live="polite"></div>
+      </div>
+
+      <div id="pg-life" class="pg">
+        <div class="page-hd">
+          <div>
+            <h1 class="page-title">动态</h1>
+            <div class="page-sub">项目发布、旅行与读书笔记</div>
+          </div>
+          <button class="btn btn-primary" onclick="toggleCiForm()"><i data-lucide="plus" class="icon-sm"></i><span id="ci-btn-text">打卡</span></button>
+        </div>
+        <div id="ci-form-wrap" style="display: none">
+          <div class="checkin-form">
+            <div class="cf-row">
+              <select id="cf-type">
+                <option value="travel">🗺️ 旅行</option>
+                <option value="book">📖 读书</option>
+                <option value="mood">💭 心情</option>
+              </select>
+              <input id="cf-tags" placeholder="标签（逗号分隔）" />
+            </div>
+            <textarea class="cf-textarea" id="cf-content" placeholder="记录这一刻…"></textarea>
+            <div class="cf-img-area" id="ci-drop" onclick="document.getElementById('ci-img-input').click()">
+              <img class="cf-img-preview" id="cf-img-preview" />
+              <i data-lucide="image" class="icon-sm"></i><span id="cf-img-hint">点击或拖入图片（可选）</span>
+            </div>
+            <div class="mood-row">
+              <span class="mood-label">心情：</span>
+              <button class="mood-opt sel" onclick="pickMood('😊', this)">😊</button>
+              <button class="mood-opt" onclick="pickMood('🥰', this)">🥰</button>
+              <button class="mood-opt" onclick="pickMood('😌', this)">😌</button>
+              <button class="mood-opt" onclick="pickMood('🤔', this)">🤔</button>
+              <button class="mood-opt" onclick="pickMood('😴', this)">😴</button>
+              <button class="mood-opt" onclick="pickMood('😤', this)">😤</button>
+              <button class="mood-opt" onclick="pickMood('🥲', this)">🥲</button>
+            </div>
+            <div class="cf-footer">
+              <button class="btn btn-ghost" onclick="toggleCiForm()">取消</button>
+              <button class="btn btn-primary" onclick="submitCheckin()" id="ci-submit-btn">发布 ✓</button>
+            </div>
+          </div>
+        </div>
+        <div class="section-heading"><h2>版本发布</h2><button onclick="goNav('projects')">查看项目 →</button></div>
+        <div id="release-list"></div>
+        <div class="section-heading"><h2>生活碎片</h2></div>
+        <div class="checkin-grid" id="checkin-grid"></div>
+      </div>
+
+      <div id="pg-tags" class="pg">
+        <div class="page-hd">
+          <div>
+            <div class="page-title">分类</div>
+            <div class="page-sub">按主题浏览文章</div>
+          </div>
+        </div>
+        <div class="tags-grid" id="tags-grid"></div>
+      </div>
+
+      <div id="pg-lab" class="pg">
+        <div class="lab-hero">
+          <div class="lab-hero-content">
+            <div class="lab-title">实验室</div>
+            <div class="lab-subtitle">生成艺术 · 视觉实验 · 轻量小游戏</div>
+          </div>
+        </div>
+        <div class="lab-shell">
+          <div class="lab-list" id="lab-list"></div>
+          <div class="lab-stage" id="lab-stage">
+            <div class="lab-stage-inner" id="lab-stage-inner">
+              <div class="lab-placeholder">
+                <div class="lab-ph-icon">✦</div>
+                <div class="lab-ph-text">选择一个实验</div>
+                <div class="lab-ph-sub">悬停卡片预览，点击进入全屏体验</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <canvas id="lab-canvas"></canvas>
+        <button class="lab-close" onclick="stopLabEffect()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" /></svg>退出
+        </button>
+      </div>
+
+      <div id="pg-series" class="pg">
+        <div class="page-hd">
+          <div>
+            <div class="page-title">系列专栏</div>
+            <div class="page-sub">成组的深度内容</div>
+          </div>
+          <button class="btn btn-primary admin-only" onclick="openSeriesModal()"><i data-lucide="plus" class="icon-sm"></i>创建系列</button>
+        </div>
+        <div class="series-list" id="slist"></div>
+      </div>
+
+      <div id="pg-dash" class="pg">
+        <div class="page-hd">
+          <div>
+            <div class="page-title">数据看板</div>
+            <div class="page-sub">博客成长轨迹</div>
+          </div>
+        </div>
+        <div class="dash-grid" id="dash-stats"></div>
+        <div class="chart-wrap">
+          <div class="chart-box">
+            <div class="chart-title">📊 标签分布</div>
+            <div id="chart-tags"></div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">📅 每月发文</div>
+            <div id="chart-months"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="pg-write" class="pg">
+        <div class="page-hd">
+          <div>
+            <div class="page-title" id="write-title">写作</div>
+            <div class="page-sub" id="write-sub">点击空块按「/」唤起菜单 · 每个块可拖拽排序</div>
+          </div>
+        </div>
+        <div class="editor-shell">
+          <div class="editor-meta">
+            <input id="etitle" class="editor-meta-title" placeholder="无标题" />
+            <div class="editor-meta-row">
+              <input type="text" id="etags" placeholder="# 标签（逗号分隔）" />
+              <select id="eseries">
+                <option value="">无系列</option>
+              </select>
+              <button class="mini-btn" onclick="openSeriesModal()" data-tip="管理系列"><i data-lucide="settings" class="icon-sm"></i></button>
+              <div class="cpick"><label>封面色</label><input type="color" id="ecolor" value="#6366f1" /></div>
+            </div>
+          </div>
+          <div class="blocks" id="blocks-area"></div>
+          <div class="block-add-bottom" onclick="addBlockAtEnd()">
+            <i data-lucide="plus" class="icon-sm"></i>
+            <span>添加新块</span>
+            <span class="kbd" style="margin-left: 6px">/</span>
+          </div>
+          <div class="editor-footer">
+            <div class="ef-status">
+              <span id="wc">0 字</span>
+              <span class="autosave-indicator" id="autosave"><i data-lucide="check" class="icon-sm"></i>就绪</span>
+            </div>
+            <div class="ea">
+              <button class="btn btn-ghost" onclick="cancelWrite()">取消</button>
+              <button class="btn btn-ghost" onclick="savePost(true)" data-tip="保存为草稿"><i data-lucide="save" class="icon-sm"></i>草稿</button>
+              <button class="btn btn-ghost" onclick="openPreview()" data-tip="发布前预览"><i data-lucide="eye" class="icon-sm"></i>预览</button>
+              <button class="btn btn-primary" onclick="openPreview()">
+                <i data-lucide="send" class="icon-sm"></i>发布
+                <span class="kbd" style="background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.2); color: rgba(255, 255, 255, 0.8)" id="publish-kbd">⌘⏎</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="pg-about" class="pg about-wrap">
+        <div class="page-hd">
+          <div><div class="page-title">关于</div></div>
+        </div>
+        <div class="abn">你好，我是菜鱼（cykx）。</div>
+        <div class="abb">我喜欢把日常碰到的问题写成小工具：记住家人的农历生日、梳理面试进度，或用票根上的字找回一张照片。这个博客记录了我做这些工具时的取舍，也放着一些旅行和读书笔记。</div>
+        <div class="profile-links"><button onclick="goNav('projects')">我的项目 →</button><a href="feed.xml">订阅 RSS</a><a href="https://github.com/cykx-ok/cykx-ok.github.io/discussions/1">旧版留言板 ↗</a></div>
+        <div class="sl">技术栈</div>
+        <div class="sk"><span>C++</span><span>Python</span><span>Go</span><span>Linux</span><span>Docker</span><span>PostgreSQL</span><span>Redis</span></div>
+        <div class="sl">链接</div>
+        <div class="lk">
+          <a href="https://github.com/cykx-ok"><i data-lucide="github" class="icon-sm"></i> github.com/cykx-ok ↗</a>
+        </div>
+        <div class="sl admin-only" style="margin-top: 32px">数据管理</div>
+        <div class="admin-only" style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button class="btn btn-ghost" onclick="exportData()" data-tip="下载 JSON 到「下载」文件夹"><i data-lucide="download" class="icon-sm"></i>导出数据</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('import-input').click()" data-tip="从 JSON 恢复数据"><i data-lucide="upload" class="icon-sm"></i>导入数据</button>
+          <button class="btn btn-primary" onclick="exportPublicHTML()" data-tip="生成可上传到 GitHub Pages 的静态网站"><i data-lucide="globe" class="icon-sm"></i>导出公开版 HTML</button>
+        </div>
+        <div class="admin-only" style="margin-top: 10px; font-size: 12px; color: var(--text3); max-width: 560px; line-height: 1.6">
+          💡 <strong>导出公开版</strong>：生成一个独立 HTML 文件，包含所有已发布文章（草稿会被过滤）。访客看不到生活板块的编辑、看板的敏感数据、写作按钮。直接上传到 GitHub Pages / Vercel
+          就是你的公开博客。
+        </div>
+      </div>
+
+      <div id="pg-post" class="pg on">
+        <button class="back" onclick="goBack()"><i data-lucide="arrow-left" class="icon-sm"></i>返回</button>
+        <div id="pdetail"><article id="static-post">
+          <a href="/">返回博客首页</a> · <a href="/#articles">全部文章</a> · <a href="/feed.xml">RSS</a>
+          <h1 class="ft">一份页面，三个外壳：菜鱼面试小助手 1.3.1</h1><time datetime="2026-12-14">2026-12-14</time>
+          <div class="mb"><p>上一篇写这个看板的时候，它只在 Mac 上：一个 Swift 窗口套着 <code>index.html</code>，表格、抽屉、连线都在页面里。那篇的结尾我说「下一步是手机」。1.3 就是把这句话做完——但做法不是重写一遍界面，而是同一个页面换三个外壳装进去；1.3.1 又补掉了窄屏里露出来的一个小毛病。</p>
+<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/interview-v13/hero.jpg" alt="三端并排：Android、macOS、iPhone 上同一份看板的极简视图"><figcaption>左边 Android、中间 macOS、右边 iPhone：同一份 <code>index.html</code>，同一套配色，同一根连线</figcaption></figure>
+<p>三端发同一个版本号这件事，我原本以为会很重。真做下来发现，重的是打包和签名，界面反而是最省的那块——因为它从头到尾只有一份。</p>
+<h2>为什么手机上不重写界面</h2>
+<p>看板的交互其实很窄：一行就是一场面试，点开抽屉改字段，同一家公司的连续面试用虚线箭头串起来，挂了的行划一道横杠。把它重写成 SwiftUI 和 Compose，等于把状态机、配色、导出格式各维护两遍，而我只有一个人。</p>
+<p>代价也得说清楚：WebView 里的滚动没有原生那种跟手感，长列表在 iPhone 上会略「钝」。所以我没直接把宽屏页面塞进手机，而是先在 780px 以下把表格重排了一遍，再交给壳。</p>
+<h2>窄屏不是缩小的宽屏</h2>
+<p>780px 以下是一串具体的数字改动：左侧栏从 76px 收到 52px，只留图标；页面 padding 收到 12px；搜索框换行独占一行并排到最后；表格给一个 <code>min-width: 660px</code>，外层容器开横向滚动；单元格不换行；抽屉宽度改成 <code>min(360px, 92vw)</code>，不然在 iPhone 上会超出屏幕。</p>
+<pre><code>@media (max-width:780px){
+  :root{ --side:52px; --gutter:12px }
+  .page{ padding:12px }
+  h1{ font-size:21px }
+  .actions{ flex-wrap:wrap }
+  #search{ flex:1 1 100%; order:9 }
+  #boardWrap{ overflow-x:auto }
+  #tMain{ min-width:660px }
+  #tMain.minimal{ min-width:520px }
+  th,td{ white-space:nowrap }
+  .drawer{ width:min(360px,92vw) }
+}</code></pre>
+<p>还有一行是给首次打开的人准备的：本地没有存储、且窗口窄于 820px 时，默认切到「极简」视图。否则一进手机就是一张要横向拖着看的表，看不出重点。</p>
+<h2>三个外壳，三种脾气</h2>
+<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/interview-v13/shell.jpg" alt="架构示意：一份 index.html 分出 macOS、iOS、Android 三个外壳"><figcaption>内容源只有一份，外壳各写各的：包体 1.2 MB、2.2 MB、105 KB</figcaption></figure>
+<h3>macOS：Swift 窗口 + WKWebView</h3>
+<p>菜单栏、快捷键、导出 JSON 这些留在原生层，页面完全不知道自己在 Mac 里。这部分 1.2 的时候就是这样，1.3 只改了版本号和打包脚本——DMG 的输出名换成 ASCII 的 <code>CaiyuInterview-1.3.1.dmg</code>，否则在 Release 页上中文前缀会被截掉。</p>
+<h3>iOS：被 UIScene 强制改了命</h3>
+<p>第一次跑模拟器，点开图标直接回桌面。原因不是代码崩了，是 iOS 26 SDK 起只认 UIScene 生命周期——只写 <code>AppDelegate</code> 里建窗口，日志只会给你一句 <code>UIScene life cycle is required</code>。</p>
+<p>改法是手写 <code>Info.plist</code> 里的 <code>UIApplicationSceneManifest</code>，把 <code>UISceneDelegateClassName</code> 指到自己的 <code>SceneDelegate</code>，窗口从 scene 里拿。顺手把约束从 <code>view</code> 换成 <code>view.safeAreaLayoutGuide</code>，标题才不会被灵动岛压住。</p>
+<blockquote>这不是「适配新系统」，是启动的前提。写错一行，App 连白屏都给你省了。</blockquote>
+<p>另外踩了个不值一提但很浪费时间的坑：想给 WKWebView 开 <code>allowFileAccessFromFileURLs</code>，用 KVC 塞私有键，结果是启动即崩。本地 HTML 用 <code>loadFileURL(_:allowingReadAccessTo:)</code> 就够了，不需要那些键。</p>
+<h3>Android：一个 Activity 的 WebView</h3>
+<p>安卓这侧最简单：一个 <code>MainActivity</code>，<code>domStorageEnabled = true</code> 让页面走 <code>localStorage</code> 分支（桌面版写原生文件，手机版写网页存储，页面自己判断走哪条）。状态栏做成透明、<code>setDecorFitsSystemWindows(false)</code> 之后必须自己 <code>setPadding(0, bars.top, 0, bars.bottom)</code>，否则标题会被状态栏压住——这一点改了三轮才顺眼。</p>
+<h2>没有 Gradle 的 Android 包</h2>
+<p>这台机器上没有 Android Studio 的工程模板，一开始也没有 Java。与其装一套工具链，不如直接调 SDK 里的命令行：<code>aapt2</code> 编资源、<code>javac</code> 编一个类、<code>d8</code> 出 dex、塞进 zip、<code>zipalign</code> 对齐、<code>apksigner</code> 签名。六步，跑完 105 KB。</p>
+<pre><code># 资源 → 编译后的 flat 文件
+aapt2 compile --dir res -o build/res.zip
+aapt2 link -o build/base.apk -I $SDK/android.jar \
+  --manifest AndroidManifest.xml -A assets build/res.zip
+
+# 代码 → dex
+javac -source 17 -target 17 -classpath $SDK/android.jar \
+  -d build/classes java/com/kasa/caiyu/MainActivity.java
+d8 --lib $SDK/android.jar --output build/dex build/classes/**/*.class
+
+# 合包、对齐、签名
+zip -j build/base.apk build/dex/classes.dex
+zipalign -f 4 build/base.apk build/aligned.apk
+apksigner sign --ks caiyu.jks --ks-pass pass:*** \
+  --out CaiyuInterview-1.3.1.apk build/aligned.apk</code></pre>
+<p>签名用的是自签 keystore（<code>CN=Caiyu Interview</code>），因为不上架任何商店——签名在这里只解决一件事：让系统允许安装。所以这个 APK 的 SHA-256 指纹以后不会变，除非我换证书。</p>
+<div class="table-scroll"><table><tr><th>平台</th><th>安装包</th><th>体积</th><th>系统要求</th></tr>
+<tr><td>macOS</td><td>CaiyuInterview-1.3.1.dmg</td><td>1.2 MB</td><td>macOS 13+</td></tr>
+<tr><td>Android</td><td>CaiyuInterview-1.3.1.apk</td><td>105 KB</td><td>Android 7.0+</td></tr>
+<tr><td>iOS</td><td>CaiyuInterview-1.3.1-unsigned.ipa</td><td>2.2 MB</td><td>iOS 15+，需自行签名</td></tr></table></div>
+<h2>两个不肯丢的细节</h2>
+<p>这个看板有两个东西是我自己的用法养出来的，迭代多少版都得留着：一个是<strong>同类箭头</strong>——同一家公司连着面几轮，用一条虚线箭头从上一条串到下一条；另一个是<strong>挂了的横杠</strong>——没过的行，整行划掉。</p>
+<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/interview-v13/mac.jpg" alt="macOS 1.3 看板：同类虚线箭头与挂了行的删除线"><figcaption>箭头串着同一家公司的连续面试；挂了的行划横杠——但横杠必须在结果胶囊前停住</figcaption></figure>
+<p>1.2 的横杠是 <code>.dead td::after</code> 绝对定位，贯穿每个单元格——结果把「挂了」的胶囊、行尾的「⋯」菜单一起划掉了，看着像整行作废。1.3 只补了一行：<code>.dead td.c-status::after{ display:none }</code>，让线在状态列前收住，胶囊和菜单保持干净。</p>
+<h2>顺手把设置补全</h2>
+<p>这一版把原来散在菜单里的东西收进一个面板：日夜主题、三种视图密度（极简 / 总览 / 明细）、字段显隐、连线编辑、导入导出 JSON、删除确认。设置存在数据里，Mac 和手机共用同一套键名，换端不会突然变回默认。</p>
+<h3>1.3.1：图标栏里那条鱼压住了标题</h3>
+<p>1.3 打完包，我按惯例在 iPhone 上截一张图准备更新 README，才发现问题：52px 宽的图标栏顶部还留着桌面版的品牌位，那条鱼的 SVG 有 <code>overflow:visible</code>、宽 46px，横向溢出了四五个像素，正好压在「全部面试」的「全」字左上角。</p>
+<p>在 1200px 的窗口里这个品牌位是相称的；收成 52px 之后，它既放不下一整条鱼，也没有任何信息量。所以 1.3.1 就一行：<code>@media (max-width:780px){ .brand{ display:none } }</code> —— 图标栏从第一项导航开始，标题左边终于干净了。</p>
+<p>顺手把这条改动同步进了三端：DMG、APK、IPA 全部重打，版本号 1.3.1（Android versionCode 14，iOS build 14）。这也是我不想给手机端单独写一套 UI 的原因之一——这种一行的修，在三个端只要改一次。</p>
+<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/interview-v13/phones.jpg" alt="Android 与 iPhone 上的 1.3.1：图标栏收到 52px，标题从图标栏右侧开始"><figcaption>1.3.1 修完之后的两端：图标栏只留图标，标题不再被品牌位挤压；表格横向可滑，右侧列拖一下就到</figcaption></figure>
+<p>左上角那条鱼是 1.3 换掉的图标——上一版是一个蓝底白色的日历方块，放在 Dock 里和系统自带应用撞脸，认不出来。换成深海配色的小鱼之后，至少一眼能找着。</p>
+<h2>数据在本机，不在云上</h2>
+<p>Mac 版把 JSON 写到 <code>~/Library/Application Support/面试记录小助手/data.json</code>，手机版走 WebView 的 <code>localStorage</code>。没有账号、没有同步、没有后端——换设备就靠导出一份 JSON 再导入。这也是我不做「登录」的原因：面试记录这种东西，放在自己电脑上比放在谁的服务器上都合适。</p>
+<h2>下载</h2>
+<ul><li><strong>macOS</strong>：<a href="https://github.com/cykx-ok/interview-board-mac/releases/download/v1.3.1/CaiyuInterview-1.3.1.dmg">CaiyuInterview-1.3.1.dmg</a> — 拖进「应用程序」，首次右键打开（未公证）。</li>
+<li><strong>Android</strong>：<a href="https://github.com/cykx-ok/interview-board-mac/releases/download/v1.3.1/CaiyuInterview-1.3.1.apk">CaiyuInterview-1.3.1.apk</a> — 允许「安装未知来源应用」即可，105 KB。</li>
+<li><strong>iOS</strong>：<a href="https://github.com/cykx-ok/interview-board-mac/releases/download/v1.3.1/CaiyuInterview-1.3.1-unsigned.ipa">CaiyuInterview-1.3.1-unsigned.ipa</a> — 未签名，得用你自己的 Apple ID 重签（Sideloadly / Xcode 都行）。</li></ul>
+<p>iPhone 那个包是未签名的：这台机器上 <code>security find-identity</code> 是 0 个证书，签不出来。真机安装要么用自己的 Apple ID 重签，要么在 Xcode 里换成自己的 Team 直接跑。这一条和日历小助手那篇里的说明是同一件事，短期内也不会变。</p>
+<h2>下一步</h2>
+<ul><li>手机端补上「面试前一小时提醒」。桌面版已经有通知，手机端还缺一层系统权限流程。</li>
+<li>把三端的壳收成一个共用工程——现在三份 <code>index.html</code> 是手动同步的，改一次要记得 copy 三遍，迟早会漂。</li>
+<li>iOS 的主屏组件、Android 的桌面小组件：都想要，但都得先解决签名与 App Group。</li></ul>
+<p>仓库在 <a href="https://github.com/cykx-ok/interview-board-mac">cykx-ok/interview-board-mac</a>，这一版的 Release 在 <a href="https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.3.1">v1.3.1</a>。上一篇写的是这张看板怎么长出来的（<a href="/posts/6/">面了 22 场之后</a>），这一篇写它怎么从 Mac 爬到了两台手机上。</p></div>
+        </article></div>
+      </div>
+    </div>
+
+    <!-- 脚本按依赖顺序加载（defer 保证执行顺序，且在所有 DOM 就绪后执行）
+     08-lab.js 不在这里：那 51KB 的实验室代码在第一次点进「实验室」时才下载 -->
+    <script defer src="js/00-boot.js?v=41b2e6066af2"></script>
+    <script defer src="js/00-libs.js?v=41b2e6066af2"></script>
+    <script defer src="js/01-data.js?v=41b2e6066af2"></script>
+    <script defer src="js/02-core.js?v=41b2e6066af2"></script>
+    <script defer src="js/03-storage.js?v=41b2e6066af2"></script>
+    <script defer src="js/04-auth.js?v=41b2e6066af2"></script>
+    <script defer src="js/05-checkins.js?v=41b2e6066af2"></script>
+    <script defer src="js/06-reader.js?v=41b2e6066af2"></script>
+    <script defer src="js/07-home.js?v=41b2e6066af2"></script>
+    <script defer src="js/09-post.js?v=41b2e6066af2"></script>
+    <script defer src="js/10-editor.js?v=41b2e6066af2"></script>
+    <script defer src="js/11-command.js?v=41b2e6066af2"></script>
+    <script defer src="js/12-export.js?v=41b2e6066af2"></script>
+    <script defer src="js/13-series.js?v=41b2e6066af2"></script>
+    <script defer src="js/14-nav.js?v=41b2e6066af2"></script>
+    <script defer src="js/17-projects.js?v=41b2e6066af2"></script>
+    <script defer src="js/15-app.js?v=41b2e6066af2"></script>
+    <script defer src="js/16-sync.js?v=41b2e6066af2"></script>
+  </body>
+</html>
