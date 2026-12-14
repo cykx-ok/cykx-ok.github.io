@@ -1308,3 +1308,10 @@ body.visitor #ci-form-wrap {
   opacity: 0.32;
   cursor: default;
 }
+
+/* 画廊：媒体统一 16:10 裁切，不再出现上下黑边 */
+.mb .gal-card img {
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
