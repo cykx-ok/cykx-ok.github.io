@@ -90,6 +90,24 @@ function projectCard(project) {
     projectStats(project) + '</div>', 'project-card');
 }
 
+function notePromo(article) {
+  if (!article) return '';
+  var teaser = excerptFromBlocks(article.blocks || []).replace(/\s+/g, ' ').trim();
+  if (teaser.length > 76) teaser = teaser.slice(0, 76) + '…';
+  return '<a class="note-promo" href="' + postUrl(article.id) + '" onclick="handlePostLink(event,' + article.id + ')">' +
+    '<span class="np-copy">' +
+    '<span class="np-er">详情介绍 <em>DEV NOTE</em></span>' +
+    '<strong class="np-title">' + escText(article.title) + '</strong>' +
+    '<span class="np-teaser">' + escText(teaser) + '</span>' +
+    '<span class="np-cta">点进去看完整过程<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"/></svg></span>' +
+    '</span>' +
+    '<span class="np-art" aria-hidden="true">' +
+    '<span class="np-sheet"><i></i><i></i><i></i><b>打开</b></span>' +
+    '<span class="np-ring"></span>' +
+    '<svg class="np-cursor" viewBox="0 0 24 24"><path d="M5.5 3.2 19 11.4l-6.1 1.7-2.4 5.9z"/></svg>' +
+    '</span></a>';
+}
+
 function projectDetail(project) {
   var release = project.releases[0];
   var article = posts.find(function (post) { return post.id === project.postId && !post.draft; });
@@ -101,12 +119,11 @@ function projectDetail(project) {
     '<small>' + escText(projectPlatforms[project.repo]) + ' · 仓库更新于 ' + project.updatedAt.slice(0, 10) + '</small>' +
     '<p>' + projectIntro(project) + '</p>' + projectStats(project) +
     '<div class="profile-links"><a href="' + esc(project.url) + '">GitHub 源码 ↗</a>' +
-    (article ? '<a href="' + postUrl(article.id) + '" onclick="handlePostLink(event,' + article.id + ')">阅读开发笔记 →</a>' : '') +
     '</div></div><button class="project-zoom" onclick="openLightbox(this.firstElementChild.src)">' +
     '<img src="' + esc(project.cover) + '" alt="放大查看' + esc(project.name) + '截图" /></button></div>' +
     '<div class="project-topics">' + project.topics.map(function (topic) {
       return '<span>#' + escText(topic) + '</span>';
-    }).join('') + '</div>' +
+    }).join('') + '</div>' + notePromo(article) +
     (release ? '<h2>最新版本 ' + escText(release.tag) + '</h2><p>' + escText(releaseSummary(release)) +
       '</p><a href="' + esc(release.url) + '">发布说明 · ' + release.date.slice(0, 10) + ' ↗</a>' +
       downloads.map(function (asset) {
