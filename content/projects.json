@@ -62,7 +62,7 @@
     },
     {
       "repo": "photo-index",
-      "name": "相册小帮手",
+      "name": "菜鱼照片小助手",
       "description": "本地优先的多端相册：人脸聚类 / 图中文字搜索 / 相似去重 / 实况照片互转，全部本机运行。 · Local-first photo library for macOS, Android & iOS — face clustering, OCR text search, duplicate cleanup, Live Photos. No server, no account, no upload.",
       "url": "https://github.com/cykx-ok/photo-index",
       "cover": "screenshots/photo-index.jpg",

@@ -9,7 +9,7 @@ const output = new URL('../content/projects.json', import.meta.url);
 const sources = [
   ['calendar_helper', '日历小帮手', 5, 'mac-02-桌面卡片-宽.jpg'],
   ['interview-board-mac', '面试记录小助手', 6, '01-看板.jpg'],
-  ['photo-index', '相册小帮手', 7, 'mac-01-照片页.jpg'],
+  ['photo-index', '菜鱼照片小助手', 7, 'caiyu-people.jpg'],
   ['cykx-ok.github.io', '菜鱼博客', 8],
 ];
 
