@@ -42,11 +42,11 @@
       <description>一台 Mac、一部安卓、一台 iPhone，界面长得一样，数据各存各的。三端不是三个 App，是一份界面文件加三个原生外壳。</description>
     </item>
     <item>
-      <title>菜鱼小助手：把每一次敲击，喂给菜单栏里的一条鱼</title>
+      <title>菜鱼小助手 v0.5.0：把每一次敲击，喂给菜单栏里的一条鱼</title>
       <link>https://cykx-ok.github.io/posts/10/</link>
       <guid isPermaLink="true">https://cykx-ok.github.io/posts/10/</guid>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-      <description>菜单栏里的工具越来越多：电池、剪贴板、桌面卡片、风扇、温度。它们都很有用，但都是「你问它才回答」。我想加一个不打扰的反馈：不用点开什么报表，只要知道今天也在认真敲键盘，就有一条小鱼慢慢长大。于是有了菜鱼小助手，以及它最新的第六页——键盘鱼塘。</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>菜鱼小助手把电池、剪贴板、风扇和温度收进 macOS 菜单栏，也在桌面留了四张可以拖走的小卡片。最不像工具的是键盘鱼塘：敲一下键，喂一粒鱼粮。v0.5.0 给它加了每日目标，不用打开报表，也能看见今天的小鱼吃了多少。</description>
     </item>
     <item>
       <title>三端一起发：菜鱼日历小助手 v3.0</title>

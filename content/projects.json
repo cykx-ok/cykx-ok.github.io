@@ -403,7 +403,7 @@
     {
       "repo": "caiyu-mac",
       "name": "菜鱼小助手",
-      "description": "菜鱼小助手 · Caiyu Assistant — macOS 菜单栏本地工具箱：电池 / 剪贴板 / 桌面卡片 / 风扇 / 温度 / 键盘鱼塘 | Local-first menu bar toolkit with a keyboard pond that grows as you type. SwiftUI, offline, no account.",
+      "description": "macOS 菜单栏里的本地工具箱：电池、剪贴板、风扇、温度、四个桌面组件，还有一条靠敲键盘长大的鱼。 | Local-first macOS toolkit with four desktop widgets and a fish that grows as you type.",
       "url": "https://github.com/cykx-ok/caiyu-mac",
       "cover": "screenshots/caiyu-mac.jpg",
       "stars": 0,
@@ -425,7 +425,7 @@
           "tag": "v0.5.0",
           "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.5.0",
           "date": "2026-12-15T06:13:12Z",
-          "notes": "每日敲击目标与桌面鱼塘同步，新增风扇转速趋势、组件全部开启或收起，以及剪贴板搜索高亮与清空。",
+          "notes": "每日敲击目标同步到桌面鱼塘，达标有杏色勾章；新增风扇转速趋势、组件批量显隐和剪贴板搜索高亮。DMG / ZIP 需要 macOS 13+、Apple Silicon（arm64）。",
           "assets": [
             { "name": "CaiyuAssistant-0.5.0.dmg", "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.5.0/CaiyuAssistant-0.5.0.dmg", "downloads": 0 },
             { "name": "CaiyuAssistant-0.5.0.zip", "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.5.0/CaiyuAssistant-0.5.0.zip", "downloads": 0 }
@@ -435,7 +435,7 @@
           "tag": "v0.4.0",
           "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.4.0",
           "date": "2026-12-15T05:46:28Z",
-          "notes": "## v0.4.0 — 柔光界面与四个桌面小组件\n\n### 界面与体验\n- 全新柔光卡片设计系统：日间 / 深海双主题、渐变画布、水纹背景、玻璃卡片、悬停与按压反馈。\n- 自绘开关、分段选择器、转速滑杆与圆角进度条，交互与视觉统一。\n- 页面切换过渡、键盘快捷键 ⌘1–⌘6 与完整辅助功能标签。\n\n### 四个桌面小组件（默认开启）\n- 系统资源卡片：CPU / 内存 / 磁盘三环、网络速率、电量与负载状态提示。\n- 今日鱼塘：等级进度、今日敲击、连击与 24 小时节奏。\n- 桌面时钟（新）：大号时间、日期问候与今日进度环。\n- 桌面鱼缸：跟随主题与等级的场景动画。\n- 「组件」页统一开关、置顶、重置位置；菜单栏右键快捷菜单。\n\n### 页面增强\n- 剪贴板：置顶、搜索、回车复制第一条、单条删除、悬停反馈，记录仍仅存内存。\n- 电池：养护建议卡片、充电上限按钮辅助反馈。\n- 风扇：安静 / 均衡 / 强劲 / 最高预设、自绘滑杆、临时加速说明与旋转图标。\n- 温度：2 秒刷新、温度状态建议卡片。\n- 鱼塘：自绘分段控件、统一卡片风格、报告页重排；备份 / 恢复与键盘布局保持不变。\n\n### 其他\n- 设置页新增界面主题切换，布局收紧以适配弹窗高度。\n- 新增 `tools/slideshow.swift`，用 `--check` 真实截图生成 README 轮播 GIF。\n- README 与全部截图更新至 v0.4.0。\n\n### English\nA refreshed soft-glass design system, custom controls, four desktop widgets (resource card, today's pond, desktop clock, aquarium), clipboard pinning, battery/temperature guidance, fan presets & custom slider, restyled pond views, right-click menu bar shortcuts and updated docs/screenshots.\n\nFull changelog: https://github.com/cykx-ok/caiyu-mac/compare/v0.3.0...v0.4.0",
+          "notes": "v0.4.0 带来日间 / 深海双主题、四个桌面组件、新组件中心、风扇预设和剪贴板置顶。历史安装包为 macOS 13+、Apple Silicon（arm64）。",
           "assets": [
             {
               "name": "CaiyuAssistant-0.4.0.dmg",
@@ -453,7 +453,7 @@
           "tag": "v0.3.0",
           "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.3.0",
           "date": "2026-12-15T04:13:34Z",
-          "notes": "菜鱼小助手 0.3.0 · Caiyu Assistant\n\n- 顶栏新增设置入口（⌘,）：开机自动启动、桌面卡片 / 桌面鱼缸 / 置顶集中控制\n- 鱼塘数据支持导出 JSON 备份与合并恢复（只含统计数字，只增不减）\n- 弹窗或鱼缸不可见时暂停场景动画；没有可见组件时停止资源采样，降低后台耗电\n- 新增设置页双主题截图，更新双语 README 与全部界面截图\n\n安装：打开 dmg，把「菜鱼小助手」拖到 Applications。首次启动如提示「未验证的开发者」，右键 → 打开。\nInstall: open the dmg and drag the app to Applications. On first launch, right-click → Open if macOS asks.\n\nmacOS 13+ · Apple Silicon / Intel · 本地存储，不联网",
+          "notes": "v0.3.0 新增设置中心、开机启动、鱼塘 JSON 备份与合并恢复，并在不可见时减少资源采样和动画。历史安装包为 macOS 13+、Apple Silicon（arm64）。",
           "assets": [
             {
               "name": "CaiyuAssistant-0.3.0.dmg",
@@ -471,7 +471,7 @@
           "tag": "v0.2.0",
           "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.2.0",
           "date": "2026-12-14T13:01:51Z",
-          "notes": "菜鱼小助手 0.2.0 · Caiyu Assistant\n\n- 六个页面：电池、剪贴板、桌面卡片、风扇、温度、键盘鱼塘\n- 鱼塘：热力图（Mac / Windows 键盘布局）、17 项成就、14 种鱼图鉴、键盘习惯报告、可分享周报图片、桌面鱼缸、百万次进化\n- 剪贴板记录与桌面鱼缸默认开启；键盘统计授权一次后自动续上\n- 修复激活时弹出空 Settings 窗口；新增 --open-window、--demo、--check\n\n安装：打开 dmg，拖到 Applications。首次启动如提示「未验证的开发者」，右键 → 打开。\nInstall: open the dmg and drag the app to Applications. On first launch, right-click → Open if macOS asks.\n\nmacOS 13+ · Apple Silicon / Intel · 本地存储，不联网",
+          "notes": "v0.2.0 带来键盘鱼塘、Mac / Windows 键位热力图、成就、图鉴、习惯报告和桌面鱼缸。历史安装包为 macOS 13+、Apple Silicon（arm64）。",
           "assets": [
             {
               "name": "CaiyuAssistant-0.2.0.dmg",

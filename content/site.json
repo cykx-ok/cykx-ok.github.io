@@ -1400,7 +1400,7 @@
     {
       "id": 10,
       "date": "2026-12-14",
-      "title": "菜鱼小助手：把每一次敲击，喂给菜单栏里的一条鱼",
+      "title": "菜鱼小助手 v0.5.0：把每一次敲击，喂给菜单栏里的一条鱼",
       "tags": [
         "开源项目",
         "macOS",
@@ -1413,38 +1413,58 @@
       "pinned": false,
       "blocks": [
         {
-          "id": "b17972546406540",
+          "id": "caiyu-intro",
           "type": "p",
-          "content": "菜单栏里的工具越来越多：电池、剪贴板、桌面卡片、风扇、温度。它们都很有用，但都是「你问它才回答」。我想加一个不打扰的反馈：不用点开什么报表，只要知道今天也在认真敲键盘，就有一条小鱼慢慢长大。于是有了菜鱼小助手，以及它最新的第六页——键盘鱼塘。"
+          "content": "菜鱼小助手把电池、剪贴板、风扇和温度收进 macOS 菜单栏，也在桌面留了四张可以拖走的小卡片。最不像工具的是键盘鱼塘：敲一下键，喂一粒鱼粮。v0.5.0 给它加了每日目标，不用打开报表，也能看见今天的小鱼吃了多少。"
         },
         {
+          "id": "caiyu-download",
           "type": "p",
-          "content": "第一次使用不必打开所有功能：常找刚复制的文字，就先试剪贴板；想看系统状态，就从电池或温度开始。真想养鱼，再开启键盘统计。鱼塘记录的是敲击次数，不是对工作效率的评分。"
+          "content": "**v0.5.0 · macOS 13+ · Apple Silicon（arm64）**：[DMG 下载](https://github.com/cykx-ok/caiyu-mac/releases/download/v0.5.0/CaiyuAssistant-0.5.0.dmg) · [ZIP 下载](https://github.com/cykx-ok/caiyu-mac/releases/download/v0.5.0/CaiyuAssistant-0.5.0.zip) · [发布说明](https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.5.0) · [双语说明与源码](https://github.com/cykx-ok/caiyu-mac)。"
         },
         {
-          "id": "b17972546406541",
+          "id": "caiyu-overview-demo",
           "type": "image",
           "src": "/assets/posts/caiyu-mac/demo-v05.gif",
           "poster": "/assets/posts/caiyu-mac/demo-v05.jpg",
           "width": 640,
           "height": 960,
-          "alt": "菜鱼小助手 v0.5 演示：菜单栏工具、键盘鱼塘和四个桌面组件",
-          "caption": "v0.5 实际界面演示，使用模拟数据。"
+          "portrait": true,
+          "alt": "v0.5.0 的电池、剪贴板、桌面组件、风扇、温度和键盘鱼塘界面轮播",
+          "caption": "应用界面轮播：用示例数据渲染，静态封面可读，按播放才加载 GIF。"
         },
         {
-          "id": "b17972546406542",
-          "type": "p",
-          "content": "**v0.5.0 · macOS 13+（Apple Silicon / Intel）**：[下载 DMG](https://github.com/cykx-ok/caiyu-mac/releases/download/v0.5.0/CaiyuAssistant-0.5.0.dmg) · [下载 ZIP](https://github.com/cykx-ok/caiyu-mac/releases/download/v0.5.0/CaiyuAssistant-0.5.0.zip) · [源码与安装说明](https://github.com/cykx-ok/caiyu-mac)。启动后从菜单栏打开；只在需要统计敲击时开启「输入监控」。"
-        },
-        {
+          "id": "caiyu-goal-heading",
           "type": "h2",
-          "content": "v0.5：桌面上就能看进度"
+          "content": "今日目标：桌面上就能看进度"
         },
         {
+          "id": "caiyu-goal",
           "type": "p",
-          "content": "每日敲击目标在面板和「今日鱼塘」间同步，达标后变为杏色。四个组件可单独开关或一键收起；风扇页新增转速趋势，剪贴板搜索新增匹配高亮和清空入口。"
+          "content": "到「鱼塘」进化卡的「今日目标」里选 5,000、8,000、12,000 或 20,000 次，默认是 8,000。桌面的「今日鱼塘」用同一个目标，达标后亮起杏色环和勾章。看近 7 天或累计时，目标仍然只算今天。累计等级也不会因为休息而倒退。"
         },
         {
+          "id": "caiyu-goal-demo",
+          "type": "image",
+          "src": "/assets/posts/caiyu-mac/goal-v05.gif",
+          "poster": "/assets/posts/caiyu-mac/goal-v05.jpg",
+          "width": 760,
+          "height": 350,
+          "alt": "今日鱼塘从薄荷色进行中进度环切换到杏色达标进度环与勾章",
+          "caption": "同一份敲击示例、两档目标：除了颜色，还有达标勾章和实际次数。"
+        },
+        {
+          "id": "caiyu-widgets-heading",
+          "type": "h2",
+          "content": "四张桌面卡片，不必每次打开面板"
+        },
+        {
+          "id": "caiyu-widgets",
+          "type": "p",
+          "content": "资源卡看 CPU、内存、磁盘、网速和电量，今日鱼塘看敲击节奏，时钟看时间和一天走了多久，鱼缸就留给小鱼。这些是应用自己的独立小窗，可以拖动并记住位置，不用去系统小组件库添加。新装默认开启四张卡，置顶默认关；「组件」页和菜单栏右键都能逐张开关、一键显隐或重置位置。"
+        },
+        {
+          "id": "caiyu-widgets-gallery",
           "type": "gallery",
           "title": "四个桌面小组件",
           "items": [
@@ -1471,261 +1491,121 @@
           ]
         },
         {
-          "id": "b17972546406543",
+          "id": "caiyu-tools-heading",
           "type": "h2",
-          "content": "先是一只工具箱，再是一条鱼"
+          "content": "六个页面，各做一件日常小事"
         },
         {
-          "id": "b17972546406544",
-          "type": "p",
-          "content": "应用是原生 SwiftUI 写的菜单栏工具，没有 Dock 图标，点菜单栏上的剪贴板图标打开面板。前五个页面解决的是日常小事：电池在充还是在放、刚复制的那段文字去哪了、桌面上的资源卡片、风扇转速和传感器温度。"
-        },
-        {
-          "id": "b17972546406545",
+          "id": "caiyu-tools",
           "type": "table",
           "rows": [
-            [
-              "页面",
-              "回答的问题",
-              "默认状态"
-            ],
-            [
-              "电池",
-              "现在充电还是放电，健康度还剩多少",
-              "开"
-            ],
-            [
-              "剪贴板",
-              "最近复制的 50 条文本，可搜索、置顶、回填",
-              "记录开启"
-            ],
-            [
-              "桌面",
-              "CPU、内存、磁盘、网络的一张小卡片",
-              "卡片开启"
-            ],
-            [
-              "风扇",
-              "当前转速；手动调速是实验功能",
-              "系统自动"
-            ],
-            [
-              "温度",
-              "CPU、电池、GPU、闪存现在多少度",
-              "开"
-            ],
-            [
-              "鱼塘",
-              "我今天是怎么敲键盘的",
-              "授权一次后自动续上"
-            ]
+            ["页面", "可以做什么"],
+            ["电池", "看充放电、健康度与循环次数。系统支持充电上限时，可在助手里选 80%–100% 的五档设置。"],
+            ["剪贴板", "找最近 50 条复制的文本；置顶、删除，或用搜索高亮、结果数和回车快速复制。"],
+            ["组件", "开关四个桌面小窗，调整位置和置顶；批量收起保留位置。"],
+            ["风扇", "看当前转速和最近最多 40 个采样点；支持的单风扇机型可以临时加速，默认仍由系统控制。"],
+            ["温度", "查看可读的 CPU、GPU、电池和闪存温度；没有独立键盘测点时显示 `—`。"],
+            ["鱼塘", "看成长、目标、热力图、成就、图鉴与习惯报告，按需开启统计。"]
           ]
         },
         {
-          "id": "b17972546406546",
-          "type": "p",
-          "content": "这一版把「每次都要先开一遍」的步骤去掉了：剪贴板记录和桌面鱼缸默认开启，键盘统计授权一次后，之后启动自动续上。「置顶」仍然默认关，因为它会挡住别的窗口，应该由你决定。"
+          "id": "caiyu-tools-gallery",
+          "type": "gallery",
+          "title": "工具面板与设置",
+          "tall": true,
+          "items": [
+            { "src": "/assets/posts/caiyu-mac/clipboard.jpg", "alt": "剪贴板面板，分开显示置顶与最近记录", "caption": "剪贴板 · 找到上一次复制的文字" },
+            { "src": "/assets/posts/caiyu-mac/fan.jpg", "alt": "风扇面板，显示转速趋势和临时加速预设", "caption": "风扇 · 看短时趋势，默认系统自动" },
+            { "src": "/assets/posts/caiyu-mac/settings.jpg", "alt": "设置页，包含启动、主题、组件开关和鱼塘备份", "caption": "设置 · 日间 / 深海、开机启动与备份" }
+          ]
         },
         {
-          "id": "b17972546406547",
+          "id": "caiyu-pond-heading",
           "type": "h2",
-          "content": "鱼塘：等级不是目的，是回头看的刻度"
+          "content": "从一条鱼，回头看看自己怎么打字"
         },
         {
-          "id": "b17972546406548",
+          "id": "caiyu-pond",
           "type": "p",
-          "content": "每按一次键，喂一粒鱼粮；按住不放只算一次。累计 100、500、2,000、5,000、15,000、50,000、100,000、300,000、1,000,000 次分别进化，从泡泡鱼苗一路长到百万星海鲸。休息不会掉级，经验也不会清零。"
+          "content": "小鱼从泡泡鱼苗一路长成百万星海鲸，水草、珊瑚、月亮和常用键小鱼也慢慢出现。热力图让习惯有了形状：最常用的键是杏色，旁边能看到键位覆盖、左右手偏好和常用键排行。接 Windows 键盘，也能切换热力图布局和修饰键标注；应用本身只在 macOS 运行。"
         },
         {
-          "id": "b17972546406549",
+          "id": "caiyu-heatmap-demo",
           "type": "image",
-          "src": "assets/uploads/caiyu-pond.gif",
-          "alt": "鱼塘场景：小鱼随等级长大，水草、珊瑚、海星和常用键小鱼一起游动"
+          "src": "/assets/posts/caiyu-mac/heatmap-v05.gif",
+          "poster": "/assets/posts/caiyu-mac/heatmap-v05.jpg",
+          "width": 660,
+          "height": 940,
+          "portrait": true,
+          "alt": "同一份敲击示例在 Mac 和 Windows 两套键盘热力图中的展示",
+          "caption": "Mac / Windows 布局对照。切换布局不会重新统计计数。"
         },
         {
-          "id": "b179725464065410",
+          "id": "caiyu-report",
           "type": "p",
-          "content": "场景跟着等级长：Lv.3 起有水草，Lv.4 有珊瑚，Lv.5 有气泡，Lv.6 有海星，Lv.7 有月亮，Lv.8 有星海。最常用的三个键会变成跟游的小鱼，所以你的鱼塘和别人的不会长得一样。等级下面是更朴素的几行字：今天敲了多少次、连续几天、最忙是几点。"
+          "content": "17 项成就和 14 种鱼给累计数据一些惊喜：空格多会引来空格鳐，连续七天敲键会引来连击海豚。报告把七天的节奏、常用键和修正比例放在一起，能导出周报图片。它讲的是「我怎么用键盘」，不是效率分数；分享前可以先看看是否愿意公开自己的作息。"
         },
         {
-          "id": "b179725464065411",
+          "id": "caiyu-pond-gallery",
+          "type": "gallery",
+          "title": "日间、深海与鱼塘记录",
+          "tall": true,
+          "items": [
+            { "src": "/assets/posts/caiyu-mac/pond-day.jpg", "alt": "日间主题的鱼塘成长卡、今日目标和敲击节奏", "caption": "日间 · 小鱼与今日目标" },
+            { "src": "/assets/posts/caiyu-mac/pond-night.jpg", "alt": "深海主题的鱼塘成长卡、今日目标和敲击节奏", "caption": "深海 · 相同数据，另一套配色" },
+            { "src": "/assets/posts/caiyu-mac/achievements.jpg", "alt": "鱼塘成就及进度列表", "caption": "成就 · 按累计统计解锁" },
+            { "src": "/assets/posts/caiyu-mac/species.jpg", "alt": "鱼种图鉴，展示小鱼及解锁条件", "caption": "图鉴 · 14 种鱼" },
+            { "src": "/assets/posts/caiyu-mac/report-poster.jpg", "alt": "导出的示例周报图片，包含敲击总数、常用键和作息", "caption": "周报 · 汇总数字，不含输入文本" }
+          ]
+        },
+        {
+          "id": "caiyu-install-heading",
           "type": "h2",
-          "content": "热力图：让习惯有形状"
+          "content": "第一次用：先打开，再决定要不要授权"
         },
         {
-          "id": "b179725464065412",
+          "id": "caiyu-install",
           "type": "p",
-          "content": "按键排行只能说明「哪个键最多」，热力图能说明「手到底放在哪」。整块键盘按次数点亮，最热的键换成杏色，按得越少越接近底色。"
+          "content": "把 App 放进「应用程序」，再点菜单栏的剪贴板图标；它没有 Dock 图标。当前安装包只提供 Apple Silicon（arm64），未做 Apple 公证。若 macOS 拦截，确认来自上面的官方 Release 后，按 [Apple 的说明](https://support.apple.com/102445)为这一个 App 允许打开。Intel 不是现成安装包的支持范围。"
         },
         {
-          "id": "b179725464065413",
-          "type": "image",
-          "src": "assets/uploads/caiyu-heatmap.gif",
-          "alt": "键盘热力图：按次数点亮，下方给出覆盖、左右手和前五名键位"
-        },
-        {
-          "id": "b179725464065414",
-          "type": "p",
-          "content": "外接 Windows 键盘的人也可以看：右上角切换 Mac / Windows 布局，底行在 `fn ⌃ ⌥ ⌘` 和 `Ctrl Win Alt` 之间变化，统计和报告里的键名跟着改。"
-        },
-        {
-          "id": "b179725464065415",
-          "type": "image",
-          "src": "assets/uploads/caiyu-heatmap-mac.png",
-          "alt": "Mac 键盘布局的热力图"
-        },
-        {
-          "id": "b179725464065416",
-          "type": "image",
-          "src": "assets/uploads/caiyu-heatmap-windows.png",
-          "alt": "Windows 键盘布局的热力图"
-        },
-        {
-          "id": "b179725464065417",
-          "type": "p",
-          "content": "热力图下面还放着覆盖键位数、左手 / 右手 / 共用比例、偏爱的行排和前五名键位。这里有一个诚实的限制：macOS 给左右 Command 的是同一个键位码，所以图上没法区分左右，界面里写明了。"
-        },
-        {
-          "id": "b179725464065418",
-          "type": "h2",
-          "content": "成就和图鉴：给长期记录一个理由"
-        },
-        {
-          "id": "b179725464065419",
-          "type": "p",
-          "content": "如果只有等级，记录很快就会变成一条无聊的进度条。所以加了 17 项成就和 14 种鱼：万次敲击、快捷键大师、深夜码农、七日连击、左右开弓；空格多了会引来空格鳐，0–5 点还在敲会引来夜光水母，连续七天有敲击会引来连击海豚。"
-        },
-        {
-          "id": "b179725464065420",
-          "type": "image",
-          "src": "assets/uploads/caiyu-collection.gif",
-          "alt": "成就列表和鱼种图鉴：按累计记录解锁，未解锁的显示条件和进度"
-        },
-        {
-          "id": "b179725464065421",
-          "type": "p",
-          "content": "它们都按累计记录解锁，不随七天窗口清零。没解锁的鱼只显示轮廓，点卡片能看到条件和当前进度——这比直接送一条鱼更有意思。"
-        },
-        {
-          "id": "b179725464065422",
-          "type": "h2",
-          "content": "每周一次结算：不只是敲得多"
-        },
-        {
-          "id": "b179725464065423",
-          "type": "p",
-          "content": "「报告」页是这次最花心思的地方。它不问你敲得多不多，而是回答「你是怎么敲的」：文字创作者、快捷键达人、精雕细琢型、导航探索者、数字猎手、均衡全能型。判断依据是字母、空格、回车、组合键、删除、方向键和数字键各占多少。"
-        },
-        {
-          "id": "b179725464065424",
-          "type": "image",
-          "src": "assets/uploads/caiyu-report.gif",
-          "alt": "键盘习惯报告：今日结算、习惯画像、作息与左右手偏好、敲击构成"
-        },
-        {
-          "id": "b179725464065425",
-          "type": "p",
-          "content": "报告里还有今日结算（和昨天比）、近七天汇总、连续打卡、作息类型、左右手与行排偏好、键位覆盖率和修正率。最后可以导出一张周报图片，保存到桌面或直接分享。"
-        },
-        {
-          "id": "b179725464065426",
-          "type": "image",
-          "src": "assets/uploads/caiyu-report-poster.png",
-          "alt": "可分享的键盘周报图片"
-        },
-        {
-          "id": "b179725464065427",
-          "type": "p",
-          "content": "这张图片只含汇总数字，不含任何输入内容，所以可以放心发给别人。"
-        },
-        {
-          "id": "b179725464065428",
-          "type": "h2",
-          "content": "桌面鱼缸：不看面板的时候也在"
-        },
-        {
-          "id": "b179725464065429",
-          "type": "p",
-          "content": "小鱼不应该只在弹窗里活着。打开「桌面鱼缸」，会有一个独立的小面板贴在桌面上，鱼在里面慢慢游，水草轻轻摆。可以拖到任意位置，下次启动还在那里；跟随日间 / 深海主题，系统开启「减少动态效果」时会静下来。"
-        },
-        {
-          "id": "b179725464065430",
-          "type": "image",
-          "src": "assets/uploads/caiyu-aquarium.gif",
-          "alt": "桌面鱼缸：独立浮动面板，小鱼、水草和气泡在桌面上游动"
-        },
-        {
-          "id": "b179725464065431",
-          "type": "p",
-          "content": "它默认不置顶，免得挡住工作窗口；需要一直看到时，再打开「置于其他窗口上方」。"
-        },
-        {
-          "id": "b179725464065432",
-          "type": "h2",
-          "content": "工程上怎么落地"
-        },
-        {
-          "id": "b179725464065433",
-          "type": "p",
-          "content": "整个项目没有第三方依赖，数据也不出本机。做这类工具，边界比功能更重要："
-        },
-        {
-          "id": "b179725464065434",
+          "id": "caiyu-input-privacy",
           "type": "ul",
-          "content": "剪贴板只记录新复制的文本，最多 50 条，只存内存，退出即清；密码管理器标记和敏感类型跳过。"
+          "content": "**鱼塘**：主动开启后才需要输入监控。记录键位计数、小时汇总、活跃与解锁信息，不存输入文本、顺序、逐键时间戳或应用名称；系统安全输入期间跳过。近 7 天明细与累计统计留在本机，随时可以暂停。"
         },
         {
-          "id": "b179725464065435",
+          "id": "caiyu-clipboard-privacy",
           "type": "ul",
-          "content": "鱼塘只记录键位次数、每小时总数、累计经验、活跃天数和解锁日期；不记字符、输入顺序、逐次时间戳和应用名称。"
+          "content": "**剪贴板**：新装默认记录新复制的文本；历史和置顶都只在内存里，退出就清。会跳过已知的敏感标记，但不能识别所有敏感文本，可以随时暂停或清空。"
         },
         {
-          "id": "b179725464065436",
+          "id": "caiyu-hardware-limits",
           "type": "ul",
-          "content": "每日明细保留 7 个自然日，累计计数留在本机偏好设置；系统安全输入（比如密码框）期间自动跳过。"
+          "content": "**硬件功能**：调整充电上限需要辅助功能权限和对应的系统选项。手动风扇只在支持的单风扇机型可用，需要管理员确认，最长 5 分钟，可提前「恢复自动」。无风扇机型不支持调速。"
         },
         {
-          "id": "b179725464065437",
-          "type": "ul",
-          "content": "风扇和温度只读传感器；手动风扇需要管理员权限，随时可以恢复系统自动。"
-        },
-        {
-          "id": "b179725464065438",
+          "id": "caiyu-backup",
           "type": "p",
-          "content": "构建和自检也保持简单："
+          "content": "换机或重装前，在「设置 → 鱼塘数据」导出 JSON；导入时与本机统计合并。日间 / 深海主题和开机启动也在设置里。打开系统「减少动态效果」后，鱼塘与鱼缸可以静看。"
         },
         {
-          "id": "b179725464065439",
-          "type": "code",
-          "lang": "bash",
-          "content": "bash build.sh\nopen build/菜鱼小助手.app\n./build/菜鱼小助手.app/Contents/MacOS/Caiyu --check"
-        },
-        {
-          "id": "b179725464065440",
-          "type": "p",
-          "content": "`--check` 会跑数据模型断言，并用模拟数据渲染日间、深海两套截图，包括 Mac 和 Windows 两种键盘布局。文章的 GIF 则用 `--demo` 录屏：它把模拟数据放进一个固定位置的独立窗口，自动轮播五个子视图，再用 `tools/makegif.swift` 抽帧、裁剪、写成 GIF。这样演示既好看，也不用拿真实输入冒险。"
-        },
-        {
-          "id": "b179725464065441",
+          "id": "caiyu-close-heading",
           "type": "h2",
-          "content": "我放弃了什么"
+          "content": "结项：小工具保留自己的边界"
         },
         {
-          "id": "b179725464065442",
+          "id": "caiyu-close",
           "type": "p",
-          "content": "没有做云端排行，没有做「专注时长」这种容易误判的指标，也没有为了热闹记录每一次输入的内容。键盘统计一旦需要解释「为什么它知道这些」，就已经做错了。"
+          "content": "最后留下的是一只原生 SwiftUI / AppKit 工具：不用账号，也不靠云。没有云端排行，没有用敲击数给专注打分。图片和三段 GIF 都来自 v0.5.0 的应用界面与示例数据；GIF 是截图轮播，不是实机录屏。源码自检也使用示例数据，不需要拿真实输入做演示。"
         },
         {
-          "id": "b179725464065443",
+          "id": "caiyu-links",
           "type": "p",
-          "content": "左右 Command 不区分，是因为系统不给；风扇手动调速标成实验功能，是因为它需要管理员权限，也应该随时可以退回系统自动。工具可以小，但不能含糊。"
-        },
-        {
-          "id": "b179725464065444",
-          "type": "p",
-          "content": "如果你也想在菜单栏养一条鱼，源码、双语 README 和安装包都在 [cykx-ok/caiyu-mac](https://github.com/cykx-ok/caiyu-mac)。macOS 13+ 可以直接[下载 v0.2.0](https://github.com/cykx-ok/caiyu-mac/releases/latest)，拖进 Applications 就能用。"
+          "content": "[博客项目页](/#project-caiyu-mac) · [GitHub 双语说明与完整截图](https://github.com/cykx-ok/caiyu-mac) · [v0.5.0 下载与版本记录](https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.5.0) · [反馈问题](https://github.com/cykx-ok/caiyu-mac/issues)。"
         }
-      ]
+      ],
+      "updatedAt": "2026-12-15",
+      "cover": "/screenshots/caiyu-mac.jpg"
     },
     {
       "id": 9,
