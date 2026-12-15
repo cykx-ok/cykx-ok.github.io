@@ -16,6 +16,7 @@ function hasUnsavedWork() {
 var siteTitle = document.querySelector('meta[name="blog-title"]')?.content || document.title;
 var standaloneBlog = location.protocol === 'file:' || !!window.__PUBLIC_DATA__;
 var publicRoute = /^(home|articles|projects|project-[\w.-]+|life|tags|series|about|lab)$/;
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 if (!standaloneBlog && !document.querySelector('base')) {
   var blogBase = document.createElement('base');
   blogBase.href = '/';
@@ -40,8 +41,10 @@ function saveListState() {
 }
 function showPg(id) {
   stopArticleMedia();
+  closeLightbox();
   document.getElementById('tryout')?.close();
   if (id !== 'post') {
+    if (tocObserver) tocObserver.disconnect();
     document.getElementById('giscus-container')?.replaceChildren();
     exitImmersive();
     document.title = siteTitle;
@@ -163,11 +166,14 @@ function goBack() {
 function restoreReader(event) {
   if (!isVisitorMode && event && !publicRoute.test(currentRoute()) && currentRoute() !== 'post') return;
   var route = location.hash.slice(1);
-  var match = route.match(/^post-(\d+)$/) || (!publicRoute.test(route) && location.pathname.match(/^\/posts\/(\d+)(?:\/index\.html|\/)?$/));
+  var postHash = route.match(/^post-(\d+)(?:-(chapter-\d+))?$/);
+  var chapter = postHash?.[2] || (/^chapter-\d+$/.test(route) ? route : '');
+  var match = postHash || (!publicRoute.test(route) && location.pathname.match(/^\/posts\/(\d+)(?:\/index\.html|\/)?$/));
   if (match) {
     if (typeof repoContentError !== 'undefined' && repoContentError && document.getElementById('static-post')) return;
-    if (!standaloneBlog && route.startsWith('post-')) history.replaceState(history.state, '', postUrl(match[1]) + location.search);
+    if (!standaloneBlog && postHash) history.replaceState(history.state, '', postUrl(match[1]) + location.search + (chapter ? '#' + chapter : ''));
     openPost(Number(match[1]), true);
+    if (chapter) scrollToChapter(chapter, false);
     return;
   }
   var state = history.state;

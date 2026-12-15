@@ -160,8 +160,8 @@ function projectStory(article) {
   if (!article) return '';
   var gallery = article.blocks.find(block => block.type === 'gallery');
   var frames = (gallery?.items || []).slice(0, 3).map(function (item, index) {
-    return '<button class="story-frame" onclick="openLightbox(this.firstElementChild.src)">' +
-      '<img loading="lazy" src="' + esc(item.src) + '" alt="' + escText(item.alt || item.label) + '">' +
+    return '<button class="story-frame" onclick="openLightbox(this.firstElementChild.src,this.firstElementChild.alt)">' +
+      '<img loading="lazy" src="' + esc(item.src) + '" alt="' + esc(item.alt || item.label) + '">' +
       '<span>0' + (index + 1) + '　' + escText(item.label) + '</span></button>';
   });
   return '<a class="story-launch" href="' + postUrl(article.id) + '" onclick="handlePostLink(event,' + article.id + ')">' +
@@ -189,8 +189,8 @@ function projectDetail(project) {
     (article ? escText(stripInline(article.blocks[0].content)) : projectIntro(project)) + '</p>' +
     '<div class="project-meta">' + projectVersion(project) +
     (trialProjects.has(project.repo) ? '<button class="try-link" aria-haspopup="dialog" data-try="' + esc(project.repo) + '">体验示例 ↗</button>' : '') +
-    '</div></div><button class="project-zoom" onclick="openLightbox(this.firstElementChild.src)">' +
-    '<img src="' + esc(project.cover) + '" alt="放大查看' + escText(project.name) + '截图" /></button></div>' +
+    '</div></div><button class="project-zoom" onclick="openLightbox(this.firstElementChild.src,this.firstElementChild.alt)">' +
+    '<img src="' + esc(project.cover) + '" alt="放大查看' + esc(project.name) + '截图" /></button></div>' +
     projectStory(article) +
     '<div class="project-facts"><p>' + projectIntro(project) + '</p>' + projectStats(project) +
     '<div class="profile-links"><a href="' + esc(project.url) + '">GitHub 源码 ↗</a>' +

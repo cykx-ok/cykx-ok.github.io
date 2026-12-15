@@ -19,14 +19,15 @@ function inline(text) {
     });
 }
 
-function renderBlock({ type, content, rows, items, title, tall, src, poster, alt, caption, width, height, wide, portrait }, index, blocks) {
+function renderBlock({ type, content, rows, items, title, tall, src, poster, alt, caption, width, height, wide, portrait }, index, blocks, chapterId) {
   const text = escapeText(content);
   switch (type) {
     case 'hr': return '<hr>';
     case 'image': {
       const size = Number.isSafeInteger(width) && width > 0 && Number.isSafeInteger(height) && height > 0
         ? ` width="${width}" height="${height}"` : '';
-      const fig = `<img loading="lazy" decoding="async" src="${escapeText(poster || src)}" alt="${escapeText(alt)}"${size}>` +
+      const source = escapeText(poster || src);
+      const fig = `<a class="image-zoom" data-image-zoom href="${source}"><img loading="lazy" decoding="async" src="${source}" alt="${escapeText(alt || '放大图片')}"${size}></a>` +
         (caption ? `<figcaption>${inline(caption)}</figcaption>` : '') +
         (poster ? `<div class="media-actions"><button hidden type="button" data-media-play="${escapeText(src)}" data-media-poster="${escapeText(poster)}" aria-pressed="false">播放 GIF</button><a href="${escapeText(src)}">打开原图</a></div>` : '');
       return `<figure class="fig${wide ? ' fig-wide' : ''}${portrait ? ' fig-portrait' : ''}">${fig}</figure>`;
@@ -34,7 +35,7 @@ function renderBlock({ type, content, rows, items, title, tall, src, poster, alt
     case 'gallery': {
       const list0 = Array.isArray(items) ? items : [];
       const list = list0.map(item =>
-        `<figure class="gal-card"><img loading="lazy" decoding="async" src="${escapeText(item.src)}" data-label="${escapeText(item.label)}" alt="${escapeText(item.alt)}" onclick="openLightbox(this.src)">` +
+        `<figure class="gal-card"><a class="image-zoom" data-image-zoom href="${escapeText(item.src)}"><img loading="lazy" decoding="async" src="${escapeText(item.src)}" data-label="${escapeText(item.label)}" alt="${escapeText(item.alt || '放大图片')}"></a>` +
         (item.caption ? `<figcaption>${inline(item.caption)}</figcaption>` : '') + '</figure>').join('');
       const nav = `<div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张" disabled>\u2039</button>` +
         `<span class="gal-count">1/${list0.length}</span>` +
@@ -45,6 +46,8 @@ function renderBlock({ type, content, rows, items, title, tall, src, poster, alt
     }
     case 'quote': return `<blockquote>${inline(content)}</blockquote>`;
     case 'p': return `<p>${inline(content)}</p>`;
+    case 'h2':
+    case 'h3': return `<${type} id="${chapterId}" tabindex="-1">${text}</${type}>`;
     case 'ul':
     case 'ol': {
       const start = blocks[index - 1]?.type !== type ? `<${type}>` : '';
@@ -85,11 +88,21 @@ function articlePage(template, site, post) {
     'og:title': post.title, 'og:description': summary,
     'twitter:title': post.title, 'twitter:description': summary,
   };
+  const chapters = [];
+  const body = post.blocks.map((block, index) => {
+    let chapterId;
+    if (block.type === 'h2' || block.type === 'h3') {
+      chapterId = `chapter-${chapters.length + 1}`;
+      chapters.push(`<a class="${block.type}" href="${postLink('', post)}#${chapterId}">${escapeText(block.content)}</a>`);
+    }
+    return renderBlock(block, index, post.blocks, chapterId);
+  }).join('\n');
   const article = `<article id="static-post">
           <a href="/">返回博客首页</a> · <a href="/#articles">全部文章</a> · <a href="/feed.xml">RSS</a>
           ${post.cover?.startsWith('/assets/stories/') ? `<img class="story-opening" width="1200" height="400" src="${escapeText(post.cover)}" alt="">` : ''}
           <h1 class="ft">${title}</h1><time datetime="${post.date}">${post.date}</time>
-          <div class="mb">${post.blocks.map(renderBlock).join('\n')}</div>
+          ${chapters.length > 1 ? `<details class="chapter-index"><summary>文章目录 <span>${chapters.length} 节</span></summary>${chapters.join('')}</details>` : ''}
+          <div class="mb">${body}</div>
         </article>`;
   const html = template
     .replace(/<title>(.*?)<\/title>/, (_, homeTitle) => `<base href="/" />

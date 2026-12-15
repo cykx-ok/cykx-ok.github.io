@@ -929,7 +929,9 @@ function syncLabMotion() {
     else __labScenes[id].stop();
   });
   if (__labOv) {
-    if (document.hidden) __labOv.scene.stop();
+    var enabled = __labOv.motionOverride ?? !labMotion.matches;
+    document.getElementById('lab-ov-motion').setAttribute('aria-pressed', String(enabled));
+    if (document.hidden || !enabled) __labOv.scene.stop();
     else __labOv.scene.start();
   }
 }
@@ -1012,7 +1014,8 @@ function openLabOverlay(id) {
   ov.showModal();
   stage.innerHTML = '';
   var scene = new LabScene(stage, def, {});
-  __labOv = { id: id, scene: scene, def: def, params: scene.params };
+  __labOv = { id: id, scene: scene, def: def, params: scene.params, motionOverride: null };
+  document.getElementById('lab-ov-motion').hidden = !scene.inst.frame;
   __labPrevOverflow = document.body.style.overflow;
   document.body.style.overflow = 'hidden';
   ov.classList.add('on');
@@ -1058,6 +1061,11 @@ function labBindOnce() {
   if (ov) {
     var btn = document.getElementById('lab-ov-close');
     if (btn) btn.addEventListener('click', closeLabOverlay);
+    document.getElementById('lab-ov-motion').addEventListener('click', function () {
+      if (!__labOv) return;
+      __labOv.motionOverride = !(__labOv.motionOverride ?? !labMotion.matches);
+      syncLabMotion();
+    });
     var reset = document.getElementById('lab-ov-reset');
     if (reset) {
       reset.addEventListener('click', function () {

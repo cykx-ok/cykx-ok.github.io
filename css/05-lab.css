@@ -120,6 +120,10 @@
   background: rgb(255 255 255 / 0.07);
   border-color: rgb(255 255 255 / 0.14);
 }
+#lab-ov-motion[aria-pressed='true'] {
+  color: #9ff3dd;
+  border-color: #9ff3dd80;
+}
 .lab-ov-stage {
   position: relative;
   flex: 1;

@@ -38,7 +38,7 @@
         {
           "type": "image",
           "src": "/assets/posts/films/dates.gif",
-          "poster": "/assets/posts/films/dates.png",
+          "poster": "/assets/posts/films/dates.webp",
           "alt": "同一张桌面卡片，显示今天的生日和相伴天数。",
           "caption": "同一张桌面卡片，显示今天的生日和相伴天数。",
           "wide": true,
@@ -104,7 +104,7 @@
         {
           "type": "image",
           "src": "/assets/posts/films/desktop.gif",
-          "poster": "/assets/posts/films/desktop.png",
+          "poster": "/assets/posts/films/desktop.webp",
           "alt": "小卡、宽卡和月历，按桌面空间选一种。",
           "caption": "小卡、宽卡和月历，按桌面空间选一种。",
           "wide": true,
@@ -169,7 +169,7 @@
         {
           "type": "image",
           "src": "/assets/posts/films/lines.gif",
-          "poster": "/assets/posts/films/lines.png",
+          "poster": "/assets/posts/films/lines.webp",
           "alt": "沿着虚线箭头，从第一轮看到第三轮。",
           "caption": "沿着虚线箭头，从第一轮看到第三轮。",
           "wide": true,
@@ -195,7 +195,7 @@
         {
           "type": "image",
           "src": "/assets/posts/films/filter.gif",
-          "poster": "/assets/posts/films/filter.png",
+          "poster": "/assets/posts/films/filter.webp",
           "alt": "同时选中两家公司和前两轮，再限定面试日期。",
           "caption": "同时选中两家公司和前两轮，再限定面试日期。",
           "wide": true,
@@ -330,7 +330,7 @@
         {
           "type": "image",
           "src": "/assets/posts/films/resource.gif",
-          "poster": "/assets/posts/films/resource.png",
+          "poster": "/assets/posts/films/resource.webp",
           "alt": "一张资源卡，依次看 CPU、内存和磁盘占用。",
           "caption": "一张资源卡，依次看 CPU、内存和磁盘占用。",
           "wide": true,
@@ -348,7 +348,7 @@
         {
           "type": "image",
           "src": "/assets/posts/films/pond.gif",
-          "poster": "/assets/posts/films/pond.png",
+          "poster": "/assets/posts/films/pond.webp",
           "alt": "键盘鱼塘的白天与夜晚。",
           "caption": "鱼塘需主动开启输入监控；统计留在本机，不记录输入文本、顺序、逐键时间戳或应用名称。",
           "wide": true,
@@ -418,7 +418,7 @@
         {
           "type": "image",
           "src": "/assets/posts/films/live.gif",
-          "poster": "/assets/posts/films/live.png",
+          "poster": "/assets/posts/films/live.webp",
           "alt": "格式示意：Apple Live Photo 与 Android Motion Photo 双向转换。",
           "caption": "格式示意：Apple Live Photo 与 Android Motion Photo 双向转换。",
           "wide": true,
@@ -464,7 +464,7 @@
         {
           "type": "image",
           "src": "/assets/posts/films/faces.gif",
-          "poster": "/assets/posts/films/faces.png",
+          "poster": "/assets/posts/films/faces.webp",
           "alt": "聚类示意：把不同日期的相似人脸归在一起，再由你命名。",
           "caption": "聚类示意：把不同日期的相似人脸归在一起，再由你命名。",
           "wide": true,
@@ -618,7 +618,7 @@
         {
           "type": "image",
           "src": "/assets/posts/films/theme.gif",
-          "poster": "/assets/posts/films/theme.png",
+          "poster": "/assets/posts/films/theme.webp",
           "alt": "切换深海与白天主题，看同一条鱼游过两种光线。",
           "caption": "切换深海与白天主题，看同一条鱼游过两种光线。",
           "wide": true,

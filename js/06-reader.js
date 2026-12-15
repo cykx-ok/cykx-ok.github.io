@@ -1,11 +1,21 @@
 /* ═══ Lightbox ═══ */
-function openLightbox(src) {
-  document.getElementById('lb-img').src = src;
-  document.getElementById('lightbox').classList.add('on');
+function openLightbox(src, alt) {
+  var dialog = document.getElementById('lightbox');
+  var image = document.getElementById('lb-img');
+  image.alt = alt || '';
+  image.src = src;
+  if (!dialog.open) dialog.showModal();
 }
 function closeLightbox() {
-  document.getElementById('lightbox').classList.remove('on');
+  document.getElementById('lightbox').close();
 }
+var lightbox = document.getElementById('lightbox');
+lightbox.addEventListener('click', function (event) {
+  if (event.target === lightbox) closeLightbox();
+});
+lightbox.addEventListener('close', function () {
+  if (!lightbox.open) document.getElementById('lb-img').removeAttribute('src');
+});
 
 /* ═══ Syntax highlight ═══ */
 /* 单遍词法扫描：每条规则只在原始代码上匹配一次，已注入的 <span> 不会被后续规则二次匹配。
@@ -122,10 +132,12 @@ function renderBlocksHTML(blocks) {
       b._num = olCount;
     } else olCount = 0;
   });
+  var chapter = 0;
   blocks.forEach(function (b) {
-    if (b.type === 'h1') html += '<h1 id="h-' + escText(b.content) + '">' + escText(b.content) + '</h1>';
-    else if (b.type === 'h2') html += '<h2 id="h-' + escText(b.content) + '">' + escText(b.content) + '</h2>';
-    else if (b.type === 'h3') html += '<h3 id="h-' + escText(b.content) + '">' + escText(b.content) + '</h3>';
+    if (b.type === 'h1') html += '<h1>' + escText(b.content) + '</h1>';
+    else if (b.type === 'h2' || b.type === 'h3') {
+      html += '<' + b.type + ' id="chapter-' + (++chapter) + '" tabindex="-1">' + escText(b.content) + '</' + b.type + '>';
+    }
     else if (b.type === 'p') html += '<p>' + inlineMd(b.content) + '</p>';
     else if (b.type === 'quote') html += '<blockquote>' + inlineMd(b.content) + '</blockquote>';
     else if (b.type === 'ul') html += '<ul><li>' + inlineMd(b.content) + '</li></ul>';
@@ -188,18 +200,18 @@ function renderBlocksHTML(blocks) {
         escText(b.content) +
         '</div></div>';
     } else if (b.type === 'image') {
-      var imageSrc = escText(b.poster || b.src || '');
+      var imageSrc = esc(b.poster || b.src || '');
       var imageSize = Number.isSafeInteger(b.width) && b.width > 0 && Number.isSafeInteger(b.height) && b.height > 0
         ? ' width="' + b.width + '" height="' + b.height + '"' : '';
       html +=
         '<figure class="fig' +
         (b.wide ? ' fig-wide' : '') +
         (b.portrait ? ' fig-portrait' : '') +
-        '"><img loading="lazy" decoding="async" src="' +
+        '"><a class="image-zoom" data-image-zoom href="' + imageSrc + '"><img loading="lazy" decoding="async" src="' +
         imageSrc +
         '" alt="' +
-        escText(b.alt || '') +
-        '"' + imageSize + ' onclick="openLightbox(this.src)">' +
+        esc(b.alt || '放大图片') +
+        '"' + imageSize + '></a>' +
         (b.caption ? '<figcaption>' + inlineMd(b.caption) + '</figcaption>' : '') +
         (b.poster ? '<div class="media-actions"><button type="button" data-media-play="' + escText(b.src) +
           '" data-media-poster="' + imageSrc + '" aria-pressed="false">播放 GIF</button><a href="' + escText(b.src) + '">打开原图</a></div>' : '') +
@@ -211,8 +223,9 @@ function renderBlocksHTML(blocks) {
         (b.title ? '<div class="gal-head"><h4>' + escText(b.title) + '</h4><span class="gal-count">1/' + count + '</span></div>' : '') +
         '<div class="gal-track" tabindex="0" role="region" aria-label="' + escText(b.title || '文章图片') + '，可用方向键浏览">' +
         items.map(function (item) {
-          return '<figure class="gal-card"><img loading="lazy" decoding="async" src="' + escText(item.src || '') +
-            '" data-label="' + escText(item.label || '') + '" alt="' + escText(item.alt || '') + '" onclick="openLightbox(this.src)">' +
+          var source = esc(item.src || '');
+          return '<figure class="gal-card"><a class="image-zoom" data-image-zoom href="' + source + '"><img loading="lazy" decoding="async" src="' + source +
+            '" data-label="' + esc(item.label || '') + '" alt="' + esc(item.alt || '放大图片') + '"></a>' +
             (item.caption ? '<figcaption>' + inlineMd(item.caption) + '</figcaption>' : '') +
             '</figure>';
         }).join('') +
@@ -305,61 +318,54 @@ function runJS(id) {
   out.style.display = 'block';
 }
 
-function buildToc(blocks) {
-  var toc = [];
-  blocks.forEach(function (b) {
-    if (b.type === 'h2' || b.type === 'h3') toc.push({ level: b.type === 'h2' ? 2 : 3, text: b.content });
-  });
-  if (toc.length < 2) return '';
-  return (
-    '<div class="toc"><div class="toc-title">文章目录</div>' +
-    toc
-      .map(function (h) {
-        return (
-          '<a class="' +
-          (h.level === 3 ? 'h3' : '') +
-          '" data-target="h-' +
-          escText(h.text) +
-          '" data-id="' +
-          escText(h.text) +
-          '" onclick="tocClick(this,event)" href="#">' +
-          escText(h.text) +
-          '</a>'
-        );
-      })
-      .join('') +
-    '</div>'
-  );
+function buildToc(blocks, postId) {
+  var headings = blocks.filter(function (block) { return block.type === 'h2' || block.type === 'h3'; });
+  if (headings.length < 2) return null;
+  var prefix = standaloneBlog ? postUrl(postId) + '-' : postUrl(postId) + location.search + '#';
+  var links = headings.map(function (heading, index) {
+    var target = 'chapter-' + (index + 1);
+    return '<a class="' + heading.type + '" data-chapter="' + target + '" href="' +
+      esc(prefix + target) + '" onclick="tocClick(this,event)">' + escText(heading.content) + '</a>';
+  }).join('');
+  return {
+    mobile: '<details class="chapter-index"><summary>文章目录 <span>' + headings.length + ' 节</span></summary>' + links + '</details>',
+    desktop: '<nav class="toc" aria-label="文章目录"><div class="toc-title">文章目录</div>' + links + '</nav>',
+  };
 }
-function tocClick(a, e) {
-  e.preventDefault();
-  var id = a.getAttribute('data-id');
-  var el = document.getElementById('h-' + id);
-  if (el) el.scrollIntoView({ behavior: 'smooth' });
+function scrollToChapter(id, focus) {
+  var heading = document.getElementById(id);
+  if (!heading) return;
+  if (focus) heading.focus({ preventScroll: true });
+  heading.scrollIntoView({ behavior: 'instant', block: 'start' });
+}
+function tocClick(link, event) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  var disclosure = link.closest('details');
+  if (disclosure) disclosure.open = false;
+  if (isVisitorMode || standaloneBlog) history.replaceState(history.state, '', link.getAttribute('href'));
+  scrollToChapter(link.dataset.chapter, true);
 }
 function setupTocObserver() {
   if (tocObserver) tocObserver.disconnect();
-  var links = {};
-  document.querySelectorAll('.toc a').forEach(function (a) {
-    links[a.getAttribute('data-target')] = a;
-  });
-  if (!Object.keys(links).length) return;
+  var links = document.querySelectorAll('#pdetail [data-chapter]');
+  if (!links.length || !window.IntersectionObserver) return;
   tocObserver = new IntersectionObserver(
     function (entries) {
       entries.forEach(function (e) {
-        var link = links[e.target.id];
-        if (!link) return;
         if (e.isIntersecting) {
-          document.querySelectorAll('.toc a').forEach(function (a) {
-            a.classList.remove('active');
+          links.forEach(function (link) {
+            var active = link.dataset.chapter === e.target.id;
+            link.classList.toggle('active', active);
+            if (active) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
           });
-          link.classList.add('active');
         }
       });
     },
     { rootMargin: '-80px 0px -60% 0px' }
   );
-  document.querySelectorAll('.mb h1,.mb h2,.mb h3').forEach(function (h) {
+  document.querySelectorAll('#pdetail .mb [id^="chapter-"]').forEach(function (h) {
     tocObserver.observe(h);
   });
 }

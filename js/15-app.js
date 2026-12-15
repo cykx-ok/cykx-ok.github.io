@@ -7,6 +7,8 @@ function setArticleMedia(button, playing) {
   var image = button.closest('figure')?.querySelector('img');
   if (!image) return;
   image.src = playing ? button.dataset.mediaPlay : button.dataset.mediaPoster;
+  var link = image.closest('[data-image-zoom]');
+  if (link) link.href = image.src;
   button.setAttribute('aria-pressed', String(playing));
   button.textContent = playing ? '停止 GIF' : '播放 GIF';
 }
@@ -69,11 +71,6 @@ function initCarousels(root) {
           track.scrollTo({ left: position * (track.querySelector('.gal-card').getBoundingClientRect().width + 12) });
         };
         jumps.appendChild(button);
-        image.tabIndex = 0;
-        image.setAttribute('role', 'button');
-        image.onkeydown = function (event) {
-          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); image.click(); }
-        };
       });
       track.before(jumps);
     }
@@ -100,6 +97,21 @@ document.addEventListener('compositionend', function () {
   isComposing = false;
 });
 document.addEventListener('click', function (e) {
+  var imageLink = e.target.closest('[data-image-zoom]');
+  if (imageLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+    e.preventDefault();
+    var source = imageLink.href;
+    stopArticleMedia();
+    openLightbox(source, imageLink.querySelector('img').alt);
+    return;
+  }
+  var commentsButton = e.target.closest('[data-post-comments]');
+  if (commentsButton) {
+    var commentsHost = commentsButton.parentElement;
+    loadGiscus(commentsHost.id, 'posts/' + commentsButton.dataset.postComments + '/');
+    commentsHost.focus({ preventScroll: true });
+    return;
+  }
   var downloadLink = e.target.closest('[data-project-download]');
   if (downloadLink) {
     e.preventDefault();
@@ -150,7 +162,7 @@ document.addEventListener('keydown', function (event) {
   if (button && !button.disabled) button.click();
 });
 
-window.addEventListener('load', async function () {
+document.addEventListener('DOMContentLoaded', async function () {
   document.querySelectorAll('[data-media-play][hidden]').forEach(function (button) { button.hidden = false; });
   // Update kbd display for platform
   document.getElementById('cmd-kbd').textContent = MOD_KEY + 'K';
@@ -160,8 +172,8 @@ window.addEventListener('load', async function () {
   refreshIcons();
   ensureLib('lucide');
 
-  await loadStorage();
   loadProjects();
+  await loadStorage();
   updateSeriesSelect();
   renderTagBar();
   refreshHome();
@@ -208,9 +220,11 @@ function watchForUpdates() {
   if (window.__PUBLIC_DATA__ || !/^https?:$/.test(location.protocol)) return;
   document.addEventListener('visibilitychange', checkForUpdates);
   window.addEventListener('online', checkForUpdates);
-  window.addEventListener('pageshow', checkForUpdates);
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) checkForUpdates();
+  });
   setInterval(checkForUpdates, 5 * 60 * 1000);
-  checkForUpdates();
+  setTimeout(checkForUpdates, 30000);
 }
 
 async function checkForUpdates() {

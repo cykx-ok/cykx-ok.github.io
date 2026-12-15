@@ -21,7 +21,7 @@ function openPost(id, restoring) {
   }
   document.title = p.title + ' · 菜鱼博客';
   var blocks = p.blocks || [];
-  var toc = buildToc(blocks),
+  var toc = buildToc(blocks, p.id),
     html = renderBlocksHTML(blocks);
   var ser = p.series ? getSeries(p.series) : null;
   var detail =
@@ -57,7 +57,7 @@ function openPost(id, restoring) {
     p.id +
     ')" data-tip="删除"><i data-lucide="trash-2" class="icon-sm"></i></button>' +
     '</span></div>';
-  if (toc) detail += '<div class="post-layout"><div class="mb">' + html + '</div>' + toc + '</div>';
+  if (toc) detail += toc.mobile + '<div class="post-layout"><div class="mb">' + html + '</div>' + toc.desktop + '</div>';
   else detail += '<div class="mb">' + html + '</div>';
   if (p.series) {
     var sib = posts
@@ -126,7 +126,7 @@ function openPost(id, restoring) {
   // 添加评论区域
   if (GISCUS_CONFIG.enabled && !p.draft) {
     detail +=
-      '<div class="comments-section"><div class="comments-title"><i data-lucide="message-circle"></i>评论</div><div class="giscus-container" id="giscus-container"></div></div>';
+      '<div class="comments-section"><div class="comments-title"><i data-lucide="message-circle"></i>评论</div><div class="giscus-container" id="giscus-container" tabindex="-1"><button type="button" class="comments-load" data-post-comments="' + p.id + '">加载 GitHub 评论</button></div></div>';
   }
   document.getElementById('pdetail').innerHTML = detail;
   showPg('post');
@@ -139,10 +139,6 @@ function openPost(id, restoring) {
   setupTocObserver();
   initCarousels(document.getElementById('pdetail'));
   enhanceArticle(document.querySelector('#pdetail .mb'), blocks);
-  // 加载 Giscus 评论
-  if (GISCUS_CONFIG.enabled && !p.draft) {
-    loadGiscus('giscus-container', 'posts/' + p.id + '/');
-  }
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 

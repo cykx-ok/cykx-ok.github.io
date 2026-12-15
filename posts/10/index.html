@@ -2,7 +2,7 @@
 <html lang="zh-CN" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="blog-build" content="89e3c7b557a4" />
+    <meta name="blog-build" content="6cd83633fdfe" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
@@ -21,7 +21,7 @@
       } catch {}
     </script>
     <link rel="canonical" href="https://cykx-ok.github.io/posts/10/" />
-    <link rel="icon" href="favicon.svg?v=89e3c7b557a4" type="image/svg+xml" />
+    <link rel="icon" href="favicon.svg?v=6cd83633fdfe" type="image/svg+xml" />
     <link rel="alternate" type="application/json" title="站点内容" href="content/site.json" />
     <link rel="alternate" type="application/rss+xml" title="菜鱼博客 · 最新文章" href="feed.xml" />
     <meta property="og:type" content="article" />
@@ -34,17 +34,17 @@
     <meta name="twitter:title" content="屏幕上沿有一条鱼：菜鱼 Mac 小助手" />
     <meta name="twitter:description" content="光标还停在半句话中间。我想粘贴刚才复制的链接，按下粘贴键，出来的却是后来复制的那行字。" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"屏幕上沿有一条鱼：菜鱼 Mac 小助手","url":"https://cykx-ok.github.io/posts/10/","mainEntityOfPage":"https://cykx-ok.github.io/posts/10/","description":"光标还停在半句话中间。我想粘贴刚才复制的链接，按下粘贴键，出来的却是后来复制的那行字。","datePublished":"2026-12-14","dateModified":"2026-12-15","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["macOS","独立开发","效率工具"]}</script>
-    <link rel="stylesheet" href="css/01-base.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/02-components.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/03-layout.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/04-content.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/05-lab.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/06-editor.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/07-overlays.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/08-journal.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/09-projects.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/10-bilingual.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/11-playground.css?v=89e3c7b557a4" />
+    <link rel="stylesheet" href="css/01-base.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/02-components.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/03-layout.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/04-content.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/05-lab.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/06-editor.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/07-overlays.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/08-journal.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/09-projects.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/10-bilingual.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/11-playground.css?v=6cd83633fdfe" />
   </head>
   <body class="visitor">
     <div id="wheel-menu">
@@ -63,18 +63,10 @@
     <button id="btt" aria-label="返回顶部" data-tip="返回顶部" data-tip-left><i data-lucide="arrow-up"></i></button>
     <button id="immersive-exit" onclick="exitImmersive()"><i data-lucide="minimize-2" class="icon-sm"></i>退出沉浸模式 <span class="kbd">F</span></button>
 
-    <div id="lightbox" onclick="closeLightbox()">
-      <button
-        class="lb-close"
-        onclick="
-          event.stopPropagation();
-          closeLightbox();
-        "
-      >
-        <i data-lucide="x"></i>
-      </button>
-      <img id="lb-img" src="" />
-    </div>
+    <dialog id="lightbox" aria-label="图片预览">
+      <button type="button" class="lb-close" autofocus aria-label="关闭图片预览" onclick="closeLightbox()">×</button>
+      <img id="lb-img" alt="" />
+    </dialog>
 
     <div id="cmd-palette" onclick="if (event.target === this) closeCmd();">
       <div class="cmd-box" role="dialog" aria-modal="true" aria-label="站内搜索">
@@ -181,7 +173,7 @@
     <nav>
       <div class="ni">
         <button class="logo" aria-label="回到博客首页" onclick="goNav('home')">
-          <img src="favicon.svg?v=89e3c7b557a4" width="30" height="30" alt="" />菜鱼博客
+          <img src="favicon.svg?v=6cd83633fdfe" width="30" height="30" alt="" />菜鱼博客
         </button>
         <div class="nl">
           <button class="on" data-page="home" aria-current="page" onclick="goNav('home')">首页</button>
@@ -410,7 +402,7 @@
             <div class="lab-ov-actions"><button class="lab-btn lab-btn-ghost" id="lab-ov-reset">重置</button><button class="lab-btn" id="lab-ov-close">退出</button></div>
           </header>
           <div class="lab-ov-stage" id="lab-ov-stage"></div>
-          <footer class="lab-ov-foot"><div class="lab-ov-controls" id="lab-ov-controls"></div><div class="lab-ov-tech" id="lab-ov-tech"></div></footer>
+          <footer class="lab-ov-foot"><div class="lab-ov-controls" id="lab-ov-controls"></div><button type="button" class="lab-btn lab-btn-ghost" id="lab-ov-motion" aria-pressed="false" hidden>播放动画</button><div class="lab-ov-tech" id="lab-ov-tech"></div></footer>
         </dialog>
       </div>
 
@@ -519,20 +511,21 @@
           <a href="/">返回博客首页</a> · <a href="/#articles">全部文章</a> · <a href="/feed.xml">RSS</a>
           <img class="story-opening" width="1200" height="400" src="/assets/stories/10.svg" alt="">
           <h1 class="ft">屏幕上沿有一条鱼：菜鱼 Mac 小助手</h1><time datetime="2026-12-14">2026-12-14</time>
+          <details class="chapter-index"><summary>文章目录 <span>4 节</span></summary><a class="h2" href="/posts/10/#chapter-1">把上一条找回来</a><a class="h2" href="/posts/10/#chapter-2">哪些东西值得留在桌面</a><a class="h2" href="/posts/10/#chapter-3">把一天画成水面</a><a class="h2" href="/posts/10/#chapter-4">哪些内容会留下</a></details>
           <div class="mb"><p>光标还停在半句话中间。我想粘贴刚才复制的链接，按下粘贴键，出来的却是后来复制的那行字。</p>
-<h2>把上一条找回来</h2>
+<h2 id="chapter-1" tabindex="-1">把上一条找回来</h2>
 <p>看屏幕右上角。菜鱼 Mac 小助手在菜单栏有个剪贴板图标，左键展开面板，右键打开快捷菜单。它没有 Dock 图标。</p>
-<div class="gal" data-gal><div class="gal-head"><h4>一眼进入，一步展开</h4><span class="gal-count">1/3</span></div><div class="gal-track" tabindex="0" role="region" aria-label="一眼进入，一步展开，可用方向键浏览"><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/demo-v05.jpg" data-label="面板" alt="菜鱼 Mac 小助手面板总览，展示本地工具与鱼塘页面" onclick="openLightbox(this.src)"><figcaption>菜单栏点开主面板，电池、剪贴板和鱼塘各自独立。</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/widget-resource.jpg" data-label="资源卡" alt="macOS 桌面上的系统资源卡片" onclick="openLightbox(this.src)"><figcaption>资源卡放在桌面上，不必先打开主面板。</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/clipboard.jpg" data-label="剪贴板" alt="本机剪贴板历史列表" onclick="openLightbox(this.src)"><figcaption>剪贴板只保存在内存；退出应用后历史清空。</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张" disabled>‹</button><span class="gal-count">1/3</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
+<div class="gal" data-gal><div class="gal-head"><h4>一眼进入，一步展开</h4><span class="gal-count">1/3</span></div><div class="gal-track" tabindex="0" role="region" aria-label="一眼进入，一步展开，可用方向键浏览"><figure class="gal-card"><a class="image-zoom" data-image-zoom href="/assets/posts/caiyu-mac/demo-v05.jpg"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/demo-v05.jpg" data-label="面板" alt="菜鱼 Mac 小助手面板总览，展示本地工具与鱼塘页面"></a><figcaption>菜单栏点开主面板，电池、剪贴板和鱼塘各自独立。</figcaption></figure><figure class="gal-card"><a class="image-zoom" data-image-zoom href="/assets/posts/caiyu-mac/widget-resource.jpg"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/widget-resource.jpg" data-label="资源卡" alt="macOS 桌面上的系统资源卡片"></a><figcaption>资源卡放在桌面上，不必先打开主面板。</figcaption></figure><figure class="gal-card"><a class="image-zoom" data-image-zoom href="/assets/posts/caiyu-mac/clipboard.jpg"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/clipboard.jpg" data-label="剪贴板" alt="本机剪贴板历史列表"></a><figcaption>剪贴板只保存在内存；退出应用后历史清空。</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张" disabled>‹</button><span class="gal-count">1/3</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
 <p>输入网址里还记得的几个字母，结果中的匹配位置会亮起来。回车取第一条，常用的文字可以置顶。面板收起，光标回到原处，刚才那句话可以写完了。</p>
-<h2>哪些东西值得留在桌面</h2>
+<h2 id="chapter-2" tabindex="-1">哪些东西值得留在桌面</h2>
 <p>电脑忙起来，先看资源卡。三个圆环分别是 CPU、内存和磁盘。偶尔要查电池和温度，打开面板就好。没有独立键盘测点的机器上，键盘温度显示一条横线。</p>
-<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/films/resource.png" alt="一张资源卡，依次看 CPU、内存和磁盘占用。" width="1280" height="720"><figcaption>一张资源卡，依次看 CPU、内存和磁盘占用。</figcaption><div class="media-actions"><button hidden type="button" data-media-play="/assets/posts/films/resource.gif" data-media-poster="/assets/posts/films/resource.png" aria-pressed="false">播放 GIF</button><a href="/assets/posts/films/resource.gif">打开原图</a></div></figure>
+<figure class="fig fig-wide"><a class="image-zoom" data-image-zoom href="/assets/posts/films/resource.webp"><img loading="lazy" decoding="async" src="/assets/posts/films/resource.webp" alt="一张资源卡，依次看 CPU、内存和磁盘占用。" width="1280" height="720"></a><figcaption>一张资源卡，依次看 CPU、内存和磁盘占用。</figcaption><div class="media-actions"><button hidden type="button" data-media-play="/assets/posts/films/resource.gif" data-media-poster="/assets/posts/films/resource.webp" aria-pressed="false">播放 GIF</button><a href="/assets/posts/films/resource.gif">打开原图</a></div></figure>
 <p>资源、时钟、鱼塘和每日目标可以按需摆放。要一张空桌面，从快捷菜单收起组件；再打开时，还在原来的位置。</p>
-<h2>把一天画成水面</h2>
-<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/films/pond.png" alt="键盘鱼塘的白天与夜晚。" width="1280" height="720"><figcaption>鱼塘需主动开启输入监控；统计留在本机，不记录输入文本、顺序、逐键时间戳或应用名称。</figcaption><div class="media-actions"><button hidden type="button" data-media-play="/assets/posts/films/pond.gif" data-media-poster="/assets/posts/films/pond.png" aria-pressed="false">播放 GIF</button><a href="/assets/posts/films/pond.gif">打开原图</a></div></figure>
+<h2 id="chapter-3" tabindex="-1">把一天画成水面</h2>
+<figure class="fig fig-wide"><a class="image-zoom" data-image-zoom href="/assets/posts/films/pond.webp"><img loading="lazy" decoding="async" src="/assets/posts/films/pond.webp" alt="键盘鱼塘的白天与夜晚。" width="1280" height="720"></a><figcaption>鱼塘需主动开启输入监控；统计留在本机，不记录输入文本、顺序、逐键时间戳或应用名称。</figcaption><div class="media-actions"><button hidden type="button" data-media-play="/assets/posts/films/pond.gif" data-media-poster="/assets/posts/films/pond.webp" aria-pressed="false">播放 GIF</button><a href="/assets/posts/films/pond.gif">打开原图</a></div></figure>
 <p>鱼塘的柱子按小时排开。高的一段，手一直在动。中间空了两格，可能在开会，也可能只是坐着想事。热力图可以切换 Mac 和 Windows 键位布局，次数不会跟着变。</p>
 <blockquote>安静的那两个小时，图上什么也没有。它们照样属于这一天。</blockquote>
-<h2>哪些内容会留下</h2>
+<h2 id="chapter-4" tabindex="-1">哪些内容会留下</h2>
 <p>鱼塘需要单独开启输入监控。它统计键位次数，不保存输入的句子、按键顺序和逐键时间。只用电池、卡片和剪贴板，可以不开这项权限。</p>
 <p>剪贴板则会接触文字。最近 50 条文本和置顶项保存在内存里，退出即清。未被标记的敏感内容仍可能进入历史，复制前可以先暂停记录。</p>
 <p>应用提供 macOS 13 及以上的 Apple Silicon 安装包。Windows 只是热力图的一种排列方式。</p>
@@ -543,28 +536,28 @@
 
     <!-- 脚本按依赖顺序加载（defer 保证执行顺序，且在所有 DOM 就绪后执行）
      08-lab.js 不在这里：那 51KB 的实验室代码在第一次点进「实验室」时才下载 -->
-    <script defer src="js/00-boot.js?v=89e3c7b557a4"></script>
-    <script defer src="js/00-libs.js?v=89e3c7b557a4"></script>
-    <script defer src="js/01-data.js?v=89e3c7b557a4"></script>
-    <script defer src="js/02-core.js?v=89e3c7b557a4"></script>
-    <script defer src="js/03-storage.js?v=89e3c7b557a4"></script>
-    <script defer src="js/04-auth.js?v=89e3c7b557a4"></script>
-    <script defer src="js/05-checkins.js?v=89e3c7b557a4"></script>
-    <script defer src="js/06-reader.js?v=89e3c7b557a4"></script>
-    <script defer src="js/07-home.js?v=89e3c7b557a4"></script>
-    <script defer src="js/09-post.js?v=89e3c7b557a4"></script>
-    <script defer src="js/10-editor.js?v=89e3c7b557a4"></script>
-    <script defer src="js/11-command.js?v=89e3c7b557a4"></script>
-    <script defer src="js/12-export.js?v=89e3c7b557a4"></script>
-    <script defer src="js/13-series.js?v=89e3c7b557a4"></script>
-    <script defer src="js/14-nav.js?v=89e3c7b557a4"></script>
+    <script defer src="js/00-boot.js?v=6cd83633fdfe"></script>
+    <script defer src="js/00-libs.js?v=6cd83633fdfe"></script>
+    <script defer src="js/01-data.js?v=6cd83633fdfe"></script>
+    <script defer src="js/02-core.js?v=6cd83633fdfe"></script>
+    <script defer src="js/03-storage.js?v=6cd83633fdfe"></script>
+    <script defer src="js/04-auth.js?v=6cd83633fdfe"></script>
+    <script defer src="js/05-checkins.js?v=6cd83633fdfe"></script>
+    <script defer src="js/06-reader.js?v=6cd83633fdfe"></script>
+    <script defer src="js/07-home.js?v=6cd83633fdfe"></script>
+    <script defer src="js/09-post.js?v=6cd83633fdfe"></script>
+    <script defer src="js/10-editor.js?v=6cd83633fdfe"></script>
+    <script defer src="js/11-command.js?v=6cd83633fdfe"></script>
+    <script defer src="js/12-export.js?v=6cd83633fdfe"></script>
+    <script defer src="js/13-series.js?v=6cd83633fdfe"></script>
+    <script defer src="js/14-nav.js?v=6cd83633fdfe"></script>
     <dialog id="tryout" aria-labelledby="trial-title">
       <header class="trial-head"><div><small>交互样片 · 示例数据</small><h2 id="trial-title"></h2></div>
         <button type="button" data-reset>重置</button><button type="button" data-dismiss>关闭</button></header>
       <div class="try-stage"></div>
     </dialog>
-    <script defer src="js/17-projects.js?v=89e3c7b557a4"></script>
-    <script defer src="js/15-app.js?v=89e3c7b557a4"></script>
-    <script defer src="js/16-sync.js?v=89e3c7b557a4"></script>
+    <script defer src="js/17-projects.js?v=6cd83633fdfe"></script>
+    <script defer src="js/15-app.js?v=6cd83633fdfe"></script>
+    <script defer src="js/16-sync.js?v=6cd83633fdfe"></script>
   </body>
 </html>

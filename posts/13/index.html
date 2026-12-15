@@ -2,7 +2,7 @@
 <html lang="zh-CN" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="blog-build" content="89e3c7b557a4" />
+    <meta name="blog-build" content="6cd83633fdfe" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
@@ -21,7 +21,7 @@
       } catch {}
     </script>
     <link rel="canonical" href="https://cykx-ok.github.io/posts/13/" />
-    <link rel="icon" href="favicon.svg?v=89e3c7b557a4" type="image/svg+xml" />
+    <link rel="icon" href="favicon.svg?v=6cd83633fdfe" type="image/svg+xml" />
     <link rel="alternate" type="application/json" title="站点内容" href="content/site.json" />
     <link rel="alternate" type="application/rss+xml" title="菜鱼博客 · 最新文章" href="feed.xml" />
     <meta property="og:type" content="article" />
@@ -34,17 +34,17 @@
     <meta name="twitter:title" content="妈妈的生日，每年落在不同的一格" />
     <meta name="twitter:description" content="妈妈按农历过生日。去年圈过的那个公历日期，今年翻到同一页，往往还得往前或往后找几格。" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"妈妈的生日，每年落在不同的一格","url":"https://cykx-ok.github.io/posts/13/","mainEntityOfPage":"https://cykx-ok.github.io/posts/13/","description":"妈妈按农历过生日。去年圈过的那个公历日期，今年翻到同一页，往往还得往前或往后找几格。","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["macOS","生日提醒","桌面组件"]}</script>
-    <link rel="stylesheet" href="css/01-base.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/02-components.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/03-layout.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/04-content.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/05-lab.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/06-editor.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/07-overlays.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/08-journal.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/09-projects.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/10-bilingual.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/11-playground.css?v=89e3c7b557a4" />
+    <link rel="stylesheet" href="css/01-base.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/02-components.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/03-layout.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/04-content.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/05-lab.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/06-editor.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/07-overlays.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/08-journal.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/09-projects.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/10-bilingual.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/11-playground.css?v=6cd83633fdfe" />
   </head>
   <body class="visitor">
     <div id="wheel-menu">
@@ -63,18 +63,10 @@
     <button id="btt" aria-label="返回顶部" data-tip="返回顶部" data-tip-left><i data-lucide="arrow-up"></i></button>
     <button id="immersive-exit" onclick="exitImmersive()"><i data-lucide="minimize-2" class="icon-sm"></i>退出沉浸模式 <span class="kbd">F</span></button>
 
-    <div id="lightbox" onclick="closeLightbox()">
-      <button
-        class="lb-close"
-        onclick="
-          event.stopPropagation();
-          closeLightbox();
-        "
-      >
-        <i data-lucide="x"></i>
-      </button>
-      <img id="lb-img" src="" />
-    </div>
+    <dialog id="lightbox" aria-label="图片预览">
+      <button type="button" class="lb-close" autofocus aria-label="关闭图片预览" onclick="closeLightbox()">×</button>
+      <img id="lb-img" alt="" />
+    </dialog>
 
     <div id="cmd-palette" onclick="if (event.target === this) closeCmd();">
       <div class="cmd-box" role="dialog" aria-modal="true" aria-label="站内搜索">
@@ -181,7 +173,7 @@
     <nav>
       <div class="ni">
         <button class="logo" aria-label="回到博客首页" onclick="goNav('home')">
-          <img src="favicon.svg?v=89e3c7b557a4" width="30" height="30" alt="" />菜鱼博客
+          <img src="favicon.svg?v=6cd83633fdfe" width="30" height="30" alt="" />菜鱼博客
         </button>
         <div class="nl">
           <button class="on" data-page="home" aria-current="page" onclick="goNav('home')">首页</button>
@@ -410,7 +402,7 @@
             <div class="lab-ov-actions"><button class="lab-btn lab-btn-ghost" id="lab-ov-reset">重置</button><button class="lab-btn" id="lab-ov-close">退出</button></div>
           </header>
           <div class="lab-ov-stage" id="lab-ov-stage"></div>
-          <footer class="lab-ov-foot"><div class="lab-ov-controls" id="lab-ov-controls"></div><div class="lab-ov-tech" id="lab-ov-tech"></div></footer>
+          <footer class="lab-ov-foot"><div class="lab-ov-controls" id="lab-ov-controls"></div><button type="button" class="lab-btn lab-btn-ghost" id="lab-ov-motion" aria-pressed="false" hidden>播放动画</button><div class="lab-ov-tech" id="lab-ov-tech"></div></footer>
         </dialog>
       </div>
 
@@ -519,20 +511,21 @@
           <a href="/">返回博客首页</a> · <a href="/#articles">全部文章</a> · <a href="/feed.xml">RSS</a>
           <img class="story-opening" width="1200" height="400" src="/assets/stories/13.svg" alt="">
           <h1 class="ft">妈妈的生日，每年落在不同的一格</h1><time datetime="2026-12-15">2026-12-15</time>
+          <details class="chapter-index"><summary>文章目录 <span>3 节</span></summary><a class="h2" href="/posts/13/#chapter-1">日历翻过一年</a><a class="h2" href="/posts/13/#chapter-2">屏幕上沿，留一个位置</a><a class="h2" href="/posts/13/#chapter-3">即使关掉通知</a></details>
           <div class="mb"><p>妈妈按农历过生日。去年圈过的那个公历日期，今年翻到同一页，往往还得往前或往后找几格。</p>
-<h2>日历翻过一年</h2>
+<h2 id="chapter-1" tabindex="-1">日历翻过一年</h2>
 <p>我最先想解决的，是明年不用再查一遍。新建生日时，选农历，留下家里一直用的那个月和日子。到了下一年，日历去找它落在哪一天。按公历过生日的人，照常填就好。</p>
-<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/films/dates.png" alt="同一张桌面卡片，显示今天的生日和相伴天数。" width="1280" height="720"><figcaption>同一张桌面卡片，显示今天的生日和相伴天数。</figcaption><div class="media-actions"><button hidden type="button" data-media-play="/assets/posts/films/dates.gif" data-media-poster="/assets/posts/films/dates.png" aria-pressed="false">播放 GIF</button><a href="/assets/posts/films/dates.gif">打开原图</a></div></figure>
+<figure class="fig fig-wide"><a class="image-zoom" data-image-zoom href="/assets/posts/films/dates.webp"><img loading="lazy" decoding="async" src="/assets/posts/films/dates.webp" alt="同一张桌面卡片，显示今天的生日和相伴天数。" width="1280" height="720"></a><figcaption>同一张桌面卡片，显示今天的生日和相伴天数。</figcaption><div class="media-actions"><button hidden type="button" data-media-play="/assets/posts/films/dates.gif" data-media-poster="/assets/posts/films/dates.webp" aria-pressed="false">播放 GIF</button><a href="/assets/posts/films/dates.gif">打开原图</a></div></figure>
 <p>看看示例卡片的右边。第一行写着“小满 7 岁”，下面那一行是“在一起，已经 2557 天”。两行挤在同一天里，时间却朝两个方向走。</p>
 <blockquote>生日让人往前数，还有几天。纪念日让人回头看，已经这么久了。</blockquote>
-<h2>屏幕上沿，留一个位置</h2>
+<h2 id="chapter-2" tabindex="-1">屏幕上沿，留一个位置</h2>
 <p>写东西的时候，我不想切走窗口。点一下 Mac 顶部菜单栏的日历图标，今天是星期几、农历几月、手上还剩几件事，都能在下拉面板里看到。再点一下，回到刚才那一行。</p>
-<div class="gal" data-gal><div class="gal-head"><h4>菜单栏一点开，桌面卡片一直在</h4><span class="gal-count">1/5</span></div><div class="gal-track" tabindex="0" role="region" aria-label="菜单栏一点开，桌面卡片一直在，可用方向键浏览"><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v3/mac-menubar.svg" data-label="菜单栏" alt="macOS 顶部菜单栏的菜鱼日历图标与展开面板示意" onclick="openLightbox(this.src)"><figcaption>顶部菜单栏图标展开即可查看日期、农历与待办。</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v3/mac-card-specials.png" data-label="生日与纪念日" alt="Mac 桌面日历卡片同时显示生日和纪念日计数" onclick="openLightbox(this.src)"><figcaption>生日显示当天提示，纪念日显示已经走过的天数。</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v3/mac-widget-small.png" data-label="小卡" alt="macOS 桌面小组件显示日期、农历和待办" onclick="openLightbox(this.src)"><figcaption>小卡留在桌面，待办可直接勾选。</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v3/mac-widget-wide.png" data-label="宽卡" alt="macOS 桌面宽卡展示待办与分页" onclick="openLightbox(this.src)"><figcaption>宽卡空间更大，内容多时可以翻页。</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v3/mac-widget-month.png" data-label="月历" alt="Mac 月历卡片" onclick="openLightbox(this.src)"><figcaption>翻月找日期，点「今」回到本月。</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张" disabled>‹</button><span class="gal-count">1/5</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
+<div class="gal" data-gal><div class="gal-head"><h4>菜单栏一点开，桌面卡片一直在</h4><span class="gal-count">1/5</span></div><div class="gal-track" tabindex="0" role="region" aria-label="菜单栏一点开，桌面卡片一直在，可用方向键浏览"><figure class="gal-card"><a class="image-zoom" data-image-zoom href="/assets/posts/calendar-v3/mac-menubar.svg"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v3/mac-menubar.svg" data-label="菜单栏" alt="macOS 顶部菜单栏的菜鱼日历图标与展开面板示意"></a><figcaption>顶部菜单栏图标展开即可查看日期、农历与待办。</figcaption></figure><figure class="gal-card"><a class="image-zoom" data-image-zoom href="/assets/posts/calendar-v3/mac-card-specials.png"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v3/mac-card-specials.png" data-label="生日与纪念日" alt="Mac 桌面日历卡片同时显示生日和纪念日计数"></a><figcaption>生日显示当天提示，纪念日显示已经走过的天数。</figcaption></figure><figure class="gal-card"><a class="image-zoom" data-image-zoom href="/assets/posts/calendar-v3/mac-widget-small.png"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v3/mac-widget-small.png" data-label="小卡" alt="macOS 桌面小组件显示日期、农历和待办"></a><figcaption>小卡留在桌面，待办可直接勾选。</figcaption></figure><figure class="gal-card"><a class="image-zoom" data-image-zoom href="/assets/posts/calendar-v3/mac-widget-wide.png"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v3/mac-widget-wide.png" data-label="宽卡" alt="macOS 桌面宽卡展示待办与分页"></a><figcaption>宽卡空间更大，内容多时可以翻页。</figcaption></figure><figure class="gal-card"><a class="image-zoom" data-image-zoom href="/assets/posts/calendar-v3/mac-widget-month.png"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v3/mac-widget-month.png" data-label="月历" alt="Mac 月历卡片"></a><figcaption>翻月找日期，点「今」回到本月。</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张" disabled>‹</button><span class="gal-count">1/5</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
 <p>如果那件事值得每天看一眼，就把它留在桌面。小卡能直接勾掉待办，宽卡可以翻页。想看看下个月的周末，换到月历，点日期打开当天的安排。</p>
-<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/films/desktop.png" alt="小卡、宽卡和月历，按桌面空间选一种。" width="1280" height="720"><figcaption>小卡、宽卡和月历，按桌面空间选一种。</figcaption><div class="media-actions"><button hidden type="button" data-media-play="/assets/posts/films/desktop.gif" data-media-poster="/assets/posts/films/desktop.png" aria-pressed="false">播放 GIF</button><a href="/assets/posts/films/desktop.gif">打开原图</a></div></figure>
-<h2>即使关掉通知</h2>
+<figure class="fig fig-wide"><a class="image-zoom" data-image-zoom href="/assets/posts/films/desktop.webp"><img loading="lazy" decoding="async" src="/assets/posts/films/desktop.webp" alt="小卡、宽卡和月历，按桌面空间选一种。" width="1280" height="720"></a><figcaption>小卡、宽卡和月历，按桌面空间选一种。</figcaption><div class="media-actions"><button hidden type="button" data-media-play="/assets/posts/films/desktop.gif" data-media-poster="/assets/posts/films/desktop.webp" aria-pressed="false">播放 GIF</button><a href="/assets/posts/films/desktop.gif">打开原图</a></div></figure>
+<h2 id="chapter-3" tabindex="-1">即使关掉通知</h2>
 <p>Mac 的卡片由应用自己绘制。到设置里的「桌面组件」添加，右键选「显示内容」。不想让日常待办挤掉生日，就给生日和纪念日各留一张卡。</p>
-<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v3/mac-window.jpg" alt="菜鱼日历 macOS 主界面，带日历和待办"><figcaption>本地日程不需要账号；通知和数据备份都由用户控制。</figcaption></figure>
+<figure class="fig fig-wide"><a class="image-zoom" data-image-zoom href="/assets/posts/calendar-v3/mac-window.jpg"><img loading="lazy" decoding="async" src="/assets/posts/calendar-v3/mac-window.jpg" alt="菜鱼日历 macOS 主界面，带日历和待办"></a><figcaption>本地日程不需要账号；通知和数据备份都由用户控制。</figcaption></figure>
 <p>关掉通知，日子还在。记录保存在设备本地，换机要先导出、再导入，三端不会自动同步。真正要做的最后一步，日历帮不了忙：那天记得打电话。</p>
 <p><a href="/#project-calendar_helper">菜鱼日历小助手 · 查看项目与下载 →</a></p></div>
         </article></div>
@@ -541,28 +534,28 @@
 
     <!-- 脚本按依赖顺序加载（defer 保证执行顺序，且在所有 DOM 就绪后执行）
      08-lab.js 不在这里：那 51KB 的实验室代码在第一次点进「实验室」时才下载 -->
-    <script defer src="js/00-boot.js?v=89e3c7b557a4"></script>
-    <script defer src="js/00-libs.js?v=89e3c7b557a4"></script>
-    <script defer src="js/01-data.js?v=89e3c7b557a4"></script>
-    <script defer src="js/02-core.js?v=89e3c7b557a4"></script>
-    <script defer src="js/03-storage.js?v=89e3c7b557a4"></script>
-    <script defer src="js/04-auth.js?v=89e3c7b557a4"></script>
-    <script defer src="js/05-checkins.js?v=89e3c7b557a4"></script>
-    <script defer src="js/06-reader.js?v=89e3c7b557a4"></script>
-    <script defer src="js/07-home.js?v=89e3c7b557a4"></script>
-    <script defer src="js/09-post.js?v=89e3c7b557a4"></script>
-    <script defer src="js/10-editor.js?v=89e3c7b557a4"></script>
-    <script defer src="js/11-command.js?v=89e3c7b557a4"></script>
-    <script defer src="js/12-export.js?v=89e3c7b557a4"></script>
-    <script defer src="js/13-series.js?v=89e3c7b557a4"></script>
-    <script defer src="js/14-nav.js?v=89e3c7b557a4"></script>
+    <script defer src="js/00-boot.js?v=6cd83633fdfe"></script>
+    <script defer src="js/00-libs.js?v=6cd83633fdfe"></script>
+    <script defer src="js/01-data.js?v=6cd83633fdfe"></script>
+    <script defer src="js/02-core.js?v=6cd83633fdfe"></script>
+    <script defer src="js/03-storage.js?v=6cd83633fdfe"></script>
+    <script defer src="js/04-auth.js?v=6cd83633fdfe"></script>
+    <script defer src="js/05-checkins.js?v=6cd83633fdfe"></script>
+    <script defer src="js/06-reader.js?v=6cd83633fdfe"></script>
+    <script defer src="js/07-home.js?v=6cd83633fdfe"></script>
+    <script defer src="js/09-post.js?v=6cd83633fdfe"></script>
+    <script defer src="js/10-editor.js?v=6cd83633fdfe"></script>
+    <script defer src="js/11-command.js?v=6cd83633fdfe"></script>
+    <script defer src="js/12-export.js?v=6cd83633fdfe"></script>
+    <script defer src="js/13-series.js?v=6cd83633fdfe"></script>
+    <script defer src="js/14-nav.js?v=6cd83633fdfe"></script>
     <dialog id="tryout" aria-labelledby="trial-title">
       <header class="trial-head"><div><small>交互样片 · 示例数据</small><h2 id="trial-title"></h2></div>
         <button type="button" data-reset>重置</button><button type="button" data-dismiss>关闭</button></header>
       <div class="try-stage"></div>
     </dialog>
-    <script defer src="js/17-projects.js?v=89e3c7b557a4"></script>
-    <script defer src="js/15-app.js?v=89e3c7b557a4"></script>
-    <script defer src="js/16-sync.js?v=89e3c7b557a4"></script>
+    <script defer src="js/17-projects.js?v=6cd83633fdfe"></script>
+    <script defer src="js/15-app.js?v=6cd83633fdfe"></script>
+    <script defer src="js/16-sync.js?v=6cd83633fdfe"></script>
   </body>
 </html>

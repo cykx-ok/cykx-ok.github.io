@@ -321,7 +321,7 @@ function scrollCmdFocus() {
 
 /* ═══ Global keys (cross-platform) ═══ */
 function handleGlobalKey(e) {
-  if (document.getElementById('tryout')?.open) return;
+  if (document.getElementById('tryout')?.open || document.getElementById('lightbox').open) return;
   if (e.isComposing || e.keyCode === 229) return;
   var inInput =
     /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) ||
@@ -342,10 +342,6 @@ function handleGlobalKey(e) {
   if (e.key === 'Escape') {
     if (window.labCanvas && labCanvas.classList.contains('on')) {
       stopLabEffect();
-      return;
-    }
-    if (document.getElementById('lightbox').classList.contains('on')) {
-      closeLightbox();
       return;
     }
     if (document.body.classList.contains('immersive')) {

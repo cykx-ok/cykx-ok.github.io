@@ -2,7 +2,7 @@
 <html lang="zh-CN" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="blog-build" content="89e3c7b557a4" />
+    <meta name="blog-build" content="6cd83633fdfe" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
@@ -21,7 +21,7 @@
       } catch {}
     </script>
     <link rel="canonical" href="https://cykx-ok.github.io/posts/8/" />
-    <link rel="icon" href="favicon.svg?v=89e3c7b557a4" type="image/svg+xml" />
+    <link rel="icon" href="favicon.svg?v=6cd83633fdfe" type="image/svg+xml" />
     <link rel="alternate" type="application/json" title="站点内容" href="content/site.json" />
     <link rel="alternate" type="application/rss+xml" title="菜鱼博客 · 最新文章" href="feed.xml" />
     <meta property="og:type" content="article" />
@@ -34,17 +34,17 @@
     <meta name="twitter:title" content="把首页上最亮的那个按钮拿掉" />
     <meta name="twitter:description" content="以前，四张项目卡片都在邀请你“一键体验”。如果你只想知道这款工具会不会保存输入的文字，点进去，先看到的却是一条鱼。" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"把首页上最亮的那个按钮拿掉","url":"https://cykx-ok.github.io/posts/8/","mainEntityOfPage":"https://cykx-ok.github.io/posts/8/","description":"以前，四张项目卡片都在邀请你“一键体验”。如果你只想知道这款工具会不会保存输入的文字，点进去，先看到的却是一条鱼。","datePublished":"2026-12-14","dateModified":"2026-12-15","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["博客","独立开发","开源"]}</script>
-    <link rel="stylesheet" href="css/01-base.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/02-components.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/03-layout.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/04-content.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/05-lab.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/06-editor.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/07-overlays.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/08-journal.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/09-projects.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/10-bilingual.css?v=89e3c7b557a4" />
-    <link rel="stylesheet" href="css/11-playground.css?v=89e3c7b557a4" />
+    <link rel="stylesheet" href="css/01-base.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/02-components.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/03-layout.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/04-content.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/05-lab.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/06-editor.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/07-overlays.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/08-journal.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/09-projects.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/10-bilingual.css?v=6cd83633fdfe" />
+    <link rel="stylesheet" href="css/11-playground.css?v=6cd83633fdfe" />
   </head>
   <body class="visitor">
     <div id="wheel-menu">
@@ -63,18 +63,10 @@
     <button id="btt" aria-label="返回顶部" data-tip="返回顶部" data-tip-left><i data-lucide="arrow-up"></i></button>
     <button id="immersive-exit" onclick="exitImmersive()"><i data-lucide="minimize-2" class="icon-sm"></i>退出沉浸模式 <span class="kbd">F</span></button>
 
-    <div id="lightbox" onclick="closeLightbox()">
-      <button
-        class="lb-close"
-        onclick="
-          event.stopPropagation();
-          closeLightbox();
-        "
-      >
-        <i data-lucide="x"></i>
-      </button>
-      <img id="lb-img" src="" />
-    </div>
+    <dialog id="lightbox" aria-label="图片预览">
+      <button type="button" class="lb-close" autofocus aria-label="关闭图片预览" onclick="closeLightbox()">×</button>
+      <img id="lb-img" alt="" />
+    </dialog>
 
     <div id="cmd-palette" onclick="if (event.target === this) closeCmd();">
       <div class="cmd-box" role="dialog" aria-modal="true" aria-label="站内搜索">
@@ -181,7 +173,7 @@
     <nav>
       <div class="ni">
         <button class="logo" aria-label="回到博客首页" onclick="goNav('home')">
-          <img src="favicon.svg?v=89e3c7b557a4" width="30" height="30" alt="" />菜鱼博客
+          <img src="favicon.svg?v=6cd83633fdfe" width="30" height="30" alt="" />菜鱼博客
         </button>
         <div class="nl">
           <button class="on" data-page="home" aria-current="page" onclick="goNav('home')">首页</button>
@@ -410,7 +402,7 @@
             <div class="lab-ov-actions"><button class="lab-btn lab-btn-ghost" id="lab-ov-reset">重置</button><button class="lab-btn" id="lab-ov-close">退出</button></div>
           </header>
           <div class="lab-ov-stage" id="lab-ov-stage"></div>
-          <footer class="lab-ov-foot"><div class="lab-ov-controls" id="lab-ov-controls"></div><div class="lab-ov-tech" id="lab-ov-tech"></div></footer>
+          <footer class="lab-ov-foot"><div class="lab-ov-controls" id="lab-ov-controls"></div><button type="button" class="lab-btn lab-btn-ghost" id="lab-ov-motion" aria-pressed="false" hidden>播放动画</button><div class="lab-ov-tech" id="lab-ov-tech"></div></footer>
         </dialog>
       </div>
 
@@ -519,17 +511,18 @@
           <a href="/">返回博客首页</a> · <a href="/#articles">全部文章</a> · <a href="/feed.xml">RSS</a>
           <img class="story-opening" width="1200" height="400" src="/assets/stories/8.svg" alt="">
           <h1 class="ft">把首页上最亮的那个按钮拿掉</h1><time datetime="2026-12-14">2026-12-14</time>
+          <details class="chapter-index"><summary>文章目录 <span>4 节</span></summary><a class="h2" href="/posts/8/#chapter-1">从一张卡片开始</a><a class="h2" href="/posts/8/#chapter-2">给演示留一扇小窗</a><a class="h2" href="/posts/8/#chapter-3">同一张桌子，换一盏灯</a><a class="h2" href="/posts/8/#chapter-4">留下一条回去的路</a></details>
           <div class="mb"><p>以前，四张项目卡片都在邀请你“一键体验”。如果你只想知道这款工具会不会保存输入的文字，点进去，先看到的却是一条鱼。</p>
-<h2>从一张卡片开始</h2>
+<h2 id="chapter-1" tabindex="-1">从一张卡片开始</h2>
 <p>现在，点卡片的标题、图标或空白处，去的是同一个地方：项目详情。第一屏给出平台、用途和界面。想知道那条鱼为什么住在菜单栏，就从作品手记接着读。</p>
-<div class="gal" data-gal><div class="gal-head"><h4>从深海切到白天</h4><span class="gal-count">1/3</span></div><div class="gal-track" tabindex="0" role="region" aria-label="从深海切到白天，可用方向键浏览"><figure class="gal-card"><img loading="lazy" decoding="async" src="/screenshots/01-home.jpg" data-label="深海" alt="深海首页" onclick="openLightbox(this.src)"><figcaption>深海首页</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/screenshots/02-day.jpg" data-label="白天" alt="白天首页" onclick="openLightbox(this.src)"><figcaption>白天首页</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/screenshots/07-mobile.jpg" data-label="手机" alt="手机布局" onclick="openLightbox(this.src)"><figcaption>手机布局</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张" disabled>‹</button><span class="gal-count">1/3</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
-<h2>给演示留一扇小窗</h2>
+<div class="gal" data-gal><div class="gal-head"><h4>从深海切到白天</h4><span class="gal-count">1/3</span></div><div class="gal-track" tabindex="0" role="region" aria-label="从深海切到白天，可用方向键浏览"><figure class="gal-card"><a class="image-zoom" data-image-zoom href="/screenshots/01-home.jpg"><img loading="lazy" decoding="async" src="/screenshots/01-home.jpg" data-label="深海" alt="深海首页"></a><figcaption>深海首页</figcaption></figure><figure class="gal-card"><a class="image-zoom" data-image-zoom href="/screenshots/02-day.jpg"><img loading="lazy" decoding="async" src="/screenshots/02-day.jpg" data-label="白天" alt="白天首页"></a><figcaption>白天首页</figcaption></figure><figure class="gal-card"><a class="image-zoom" data-image-zoom href="/screenshots/07-mobile.jpg"><img loading="lazy" decoding="async" src="/screenshots/07-mobile.jpg" data-label="手机" alt="手机布局"></a><figcaption>手机布局</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张" disabled>‹</button><span class="gal-count">1/3</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
+<h2 id="chapter-2" tabindex="-1">给演示留一扇小窗</h2>
 <p>我把演示挪进了项目详情。点「体验示例」，才会打开一个小窗口。你可以在里面整理几个人物，或者试着把面试记录筛到只剩一家公司。关掉窗口，阅读位置还在。</p>
 <p>演示只用预设数据。它看不到你的系统剪贴板，不会扫描相册，也不会把几下模拟敲击算进真实的鱼塘。要核对功能边界，回到正文和发布说明。</p>
-<h2>同一张桌子，换一盏灯</h2>
-<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/films/theme.png" alt="切换深海与白天主题，看同一条鱼游过两种光线。" width="1280" height="720"><figcaption>切换深海与白天主题，看同一条鱼游过两种光线。</figcaption><div class="media-actions"><button hidden type="button" data-media-play="/assets/posts/films/theme.gif" data-media-poster="/assets/posts/films/theme.png" aria-pressed="false">播放 GIF</button><a href="/assets/posts/films/theme.gif">打开原图</a></div></figure>
+<h2 id="chapter-3" tabindex="-1">同一张桌子，换一盏灯</h2>
+<figure class="fig fig-wide"><a class="image-zoom" data-image-zoom href="/assets/posts/films/theme.webp"><img loading="lazy" decoding="async" src="/assets/posts/films/theme.webp" alt="切换深海与白天主题，看同一条鱼游过两种光线。" width="1280" height="720"></a><figcaption>切换深海与白天主题，看同一条鱼游过两种光线。</figcaption><div class="media-actions"><button hidden type="button" data-media-play="/assets/posts/films/theme.gif" data-media-poster="/assets/posts/films/theme.webp" aria-pressed="false">播放 GIF</button><a href="/assets/posts/films/theme.gif">打开原图</a></div></figure>
 <p>白天模式换掉底色，标题、照片和入口还在原位。图组可以横滑，也能用方向键逐张看。动图停在海报这一帧，等你准备好再播放。</p>
-<h2>留下一条回去的路</h2>
+<h2 id="chapter-4" tabindex="-1">留下一条回去的路</h2>
 <p>五个项目，各有一篇持续更新的手记。版本和安装包留在项目页，文章末尾的链接再把人带回去。这样，从 GitHub 进来的读者和从一篇旧文章进来的读者，最后都能找到同一份发布记录。</p>
 <p><a href="/#project-cykx-ok.github.io">菜鱼博客 · 查看项目 →</a></p></div>
         </article></div>
@@ -538,28 +531,28 @@
 
     <!-- 脚本按依赖顺序加载（defer 保证执行顺序，且在所有 DOM 就绪后执行）
      08-lab.js 不在这里：那 51KB 的实验室代码在第一次点进「实验室」时才下载 -->
-    <script defer src="js/00-boot.js?v=89e3c7b557a4"></script>
-    <script defer src="js/00-libs.js?v=89e3c7b557a4"></script>
-    <script defer src="js/01-data.js?v=89e3c7b557a4"></script>
-    <script defer src="js/02-core.js?v=89e3c7b557a4"></script>
-    <script defer src="js/03-storage.js?v=89e3c7b557a4"></script>
-    <script defer src="js/04-auth.js?v=89e3c7b557a4"></script>
-    <script defer src="js/05-checkins.js?v=89e3c7b557a4"></script>
-    <script defer src="js/06-reader.js?v=89e3c7b557a4"></script>
-    <script defer src="js/07-home.js?v=89e3c7b557a4"></script>
-    <script defer src="js/09-post.js?v=89e3c7b557a4"></script>
-    <script defer src="js/10-editor.js?v=89e3c7b557a4"></script>
-    <script defer src="js/11-command.js?v=89e3c7b557a4"></script>
-    <script defer src="js/12-export.js?v=89e3c7b557a4"></script>
-    <script defer src="js/13-series.js?v=89e3c7b557a4"></script>
-    <script defer src="js/14-nav.js?v=89e3c7b557a4"></script>
+    <script defer src="js/00-boot.js?v=6cd83633fdfe"></script>
+    <script defer src="js/00-libs.js?v=6cd83633fdfe"></script>
+    <script defer src="js/01-data.js?v=6cd83633fdfe"></script>
+    <script defer src="js/02-core.js?v=6cd83633fdfe"></script>
+    <script defer src="js/03-storage.js?v=6cd83633fdfe"></script>
+    <script defer src="js/04-auth.js?v=6cd83633fdfe"></script>
+    <script defer src="js/05-checkins.js?v=6cd83633fdfe"></script>
+    <script defer src="js/06-reader.js?v=6cd83633fdfe"></script>
+    <script defer src="js/07-home.js?v=6cd83633fdfe"></script>
+    <script defer src="js/09-post.js?v=6cd83633fdfe"></script>
+    <script defer src="js/10-editor.js?v=6cd83633fdfe"></script>
+    <script defer src="js/11-command.js?v=6cd83633fdfe"></script>
+    <script defer src="js/12-export.js?v=6cd83633fdfe"></script>
+    <script defer src="js/13-series.js?v=6cd83633fdfe"></script>
+    <script defer src="js/14-nav.js?v=6cd83633fdfe"></script>
     <dialog id="tryout" aria-labelledby="trial-title">
       <header class="trial-head"><div><small>交互样片 · 示例数据</small><h2 id="trial-title"></h2></div>
         <button type="button" data-reset>重置</button><button type="button" data-dismiss>关闭</button></header>
       <div class="try-stage"></div>
     </dialog>
-    <script defer src="js/17-projects.js?v=89e3c7b557a4"></script>
-    <script defer src="js/15-app.js?v=89e3c7b557a4"></script>
-    <script defer src="js/16-sync.js?v=89e3c7b557a4"></script>
+    <script defer src="js/17-projects.js?v=6cd83633fdfe"></script>
+    <script defer src="js/15-app.js?v=6cd83633fdfe"></script>
+    <script defer src="js/16-sync.js?v=6cd83633fdfe"></script>
   </body>
 </html>

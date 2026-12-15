@@ -721,6 +721,17 @@ body.visitor .pi-quick-actions {
   color: var(--accent);
   padding: 8px;
 }
+.comments-load {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text2);
+}
+.comments-load:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
 
 .toc {
   position: sticky;

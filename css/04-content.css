@@ -71,6 +71,8 @@
 .mb figure.fig {
   margin: 26px 0;
 }
+.mb .image-zoom { display: block; border-radius: 12px; }
+.mb .image-zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
 .mb figure.fig img {
   width: 100%;
   height: auto;
