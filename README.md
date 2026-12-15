@@ -1,13 +1,13 @@
 # 菜鱼博客 🐟
 
-[打开博客](https://cykx-ok.github.io/) · [四篇项目故事](https://cykx-ok.github.io/#articles) · [项目与版本](https://cykx-ok.github.io/#projects) · [订阅 RSS](https://cykx-ok.github.io/feed.xml)
+[打开博客](https://cykx-ok.github.io/) · [项目故事](https://cykx-ok.github.io/#articles) · [五个项目与版本](https://cykx-ok.github.io/#projects) · [订阅 RSS](https://cykx-ok.github.io/feed.xml)
 
 从农历生日提醒，到在本地相册里找一张票根。这里记录我为什么做这些工具、怎么做，以及最后放弃了哪些设计。
 
 [![菜鱼博客演示：小鱼游过星光与水纹，首页从暗夜切换到白天](screenshots/preview.gif)](https://cykx-ok.github.io/)
 
 - **看文章**：按 ⌘K 搜索，按 F 沉浸阅读。每篇文章都有独立网址和 Giscus 评论区。
-- **看作品**：项目卡片直达介绍、源码和版本记录。GitHub Actions 每六小时检查四个仓库的公开更新。
+- **看作品**：五个项目各有介绍、源码与版本记录；没有安装包的博客项目直接在线使用。
 - **换主题**：首次访问是暗夜。点右上角的太阳，或按 D 切换白天。偏好保存在本机；启用减少动态效果时，插画保持静止。
 
 Built with plain HTML, CSS and JavaScript. GitHub Pages serves the blog, project notes and RSS feed. No frontend framework or bundler required.

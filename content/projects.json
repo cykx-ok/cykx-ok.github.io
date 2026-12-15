@@ -418,9 +418,19 @@
         "typing-stats"
       ],
       "license": "MIT",
-      "updatedAt": "2026-12-14T13:01:53Z",
+      "updatedAt": "2026-12-15T06:13:12Z",
       "postId": 10,
       "releases": [
+        {
+          "tag": "v0.5.0",
+          "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.5.0",
+          "date": "2026-12-15T06:13:12Z",
+          "notes": "每日敲击目标与桌面鱼塘同步，新增风扇转速趋势、组件全部开启或收起，以及剪贴板搜索高亮与清空。",
+          "assets": [
+            { "name": "CaiyuAssistant-0.5.0.dmg", "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.5.0/CaiyuAssistant-0.5.0.dmg", "downloads": 0 },
+            { "name": "CaiyuAssistant-0.5.0.zip", "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.5.0/CaiyuAssistant-0.5.0.zip", "downloads": 0 }
+          ]
+        },
         {
           "tag": "v0.4.0",
           "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.4.0",

@@ -1370,36 +1370,11 @@
         },
         {
           "type": "h2",
-          "content": "下载"
-        },
-        {
-          "type": "table",
-          "rows": [
-            [
-              "平台",
-              "文件",
-              "说明"
-            ],
-            [
-              "macOS",
-              "CaiyuInterview-1.6.0.dmg",
-              "1.1 MB，拖进「应用程序」，首次右键打开"
-            ],
-            [
-              "Android",
-              "CaiyuInterview-1.6.0.apk",
-              "113 KB，允许未知来源，可覆盖 1.5.0"
-            ],
-            [
-              "iOS",
-              "CaiyuInterview-1.6.0-unsigned.ipa",
-              "2.2 MB，未签名，需自行重签"
-            ]
-          ]
+          "content": "源码与版本记录"
         },
         {
           "type": "p",
-          "content": "[下载页](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.6.0) · [源码](https://github.com/cykx-ok/interview-board-mac) · [更新说明](https://github.com/cykx-ok/interview-board-mac/blob/main/发布说明-1.6.0.md)"
+          "content": "[1.7.0 发布说明与附件](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.7.0) · [源码](https://github.com/cykx-ok/interview-board-mac) · [1.6.0 界面存档说明](https://github.com/cykx-ok/interview-board-mac/blob/main/发布说明-1.6.0.md)"
         }
       ],
       "updatedAt": "2026-12-15T06:00:00+08:00",
@@ -1432,13 +1407,35 @@
         {
           "id": "b17972546406541",
           "type": "image",
-          "src": "assets/uploads/caiyu-demo.gif",
-          "alt": "菜鱼小助手演示：鱼塘、热力图、成就、图鉴、报告轮播，中途从日间切到深海主题"
+          "src": "/assets/posts/caiyu-mac/demo-v05.gif",
+          "poster": "/assets/posts/caiyu-mac/demo-v05.jpg",
+          "width": 640,
+          "height": 960,
+          "alt": "菜鱼小助手 v0.5 演示：菜单栏工具、键盘鱼塘和四个桌面组件",
+          "caption": "v0.5 实际界面演示，使用模拟数据。"
         },
         {
           "id": "b17972546406542",
           "type": "p",
-          "content": "这篇文章里的 GIF 都用模拟数据录制，不涉及真实输入。源码和安装包在 [cykx-ok/caiyu-mac](https://github.com/cykx-ok/caiyu-mac)，也可以直接[下载 v0.2.0](https://github.com/cykx-ok/caiyu-mac/releases/latest)。"
+          "content": "**v0.5.0 · macOS 13+（Apple Silicon / Intel）**：[下载 DMG](https://github.com/cykx-ok/caiyu-mac/releases/download/v0.5.0/CaiyuAssistant-0.5.0.dmg) · [下载 ZIP](https://github.com/cykx-ok/caiyu-mac/releases/download/v0.5.0/CaiyuAssistant-0.5.0.zip) · [源码与安装说明](https://github.com/cykx-ok/caiyu-mac)。启动后从菜单栏打开；只在需要统计敲击时开启「输入监控」。"
+        },
+        {
+          "type": "h2",
+          "content": "v0.5：桌面上就能看进度"
+        },
+        {
+          "type": "p",
+          "content": "每日敲击目标在面板和「今日鱼塘」间同步，达标后变为杏色。四个组件可单独开关或一键收起；风扇页新增转速趋势，剪贴板搜索新增匹配高亮和清空入口。"
+        },
+        {
+          "type": "gallery",
+          "title": "四个桌面小组件",
+          "items": [
+            { "src": "/assets/posts/caiyu-mac/widget-resource.jpg", "alt": "显示 CPU、内存、磁盘、网络与电量的资源卡片", "caption": "系统资源" },
+            { "src": "/assets/posts/caiyu-mac/widget-pond-goal.jpg", "alt": "显示杏色进度环和达标徽章的今日鱼塘", "caption": "今日鱼塘 · 目标已达成" },
+            { "src": "/assets/posts/caiyu-mac/widget-clock.jpg", "alt": "显示时间、日期和今日进度的桌面时钟", "caption": "桌面时钟" },
+            { "src": "/assets/posts/caiyu-mac/aquarium.jpg", "alt": "有小鱼和水草的桌面鱼缸", "caption": "桌面鱼缸" }
+          ]
         },
         {
           "id": "b17972546406543",
