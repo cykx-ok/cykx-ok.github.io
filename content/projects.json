@@ -284,7 +284,7 @@
     {
       "repo": "photo-index",
       "name": "菜鱼照片小助手",
-      "description": "🐟 菜鱼照片小助手 · 手机空间不够？安卓原样备份，转存电脑再清理；实况照片自动配对、播放与互转，本地人脸聚类和文字搜索。公开安装包仍为 v0.6.6，实况批处理和新版备份流程已进入源码。macOS · Android · iOS | Local-first photo backup, Live Photo conversion, face clustering and OCR. No account or upload.",
+      "description": "菜鱼照片小助手 · 在本机整理照片：按人找照片、搜图片里的字、互转实况照片，或将安卓原件备份到电脑。v0.6.7 改进了图库搜索和任务进度反馈，扫描、实况批处理与安卓备份可暂停后继续。无需账号，不上传照片。",
       "url": "https://github.com/cykx-ok/photo-index",
       "cover": "screenshots/photo-index.jpg",
       "stars": 0,
