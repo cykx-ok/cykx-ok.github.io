@@ -481,7 +481,7 @@
         },
         {
           "type": "p",
-          "content": "三端都能用，不代表照片已经自动出现在另一台设备上。导出、传送、在目标端检查，这几步还得自己做。v0.6.7 里，扫描相册、分析相似照片和处理实况都能暂停、继续或停止。"
+          "content": "还记得是哪次旅行？在 Mac 照片页选好日期范围，再切到实况照片。想找票根上的连续文字，可以开启图中文字搜索，用英文双引号圈住短语。任务中心能一次暂停正在运行的索引和导出。"
         },
         {
           "type": "h2",
@@ -493,7 +493,7 @@
         },
         {
           "type": "p",
-          "content": "[下载正式发布版](https://github.com/cykx-ok/photo-index/releases/latest) · [浏览源码](https://github.com/cykx-ok/photo-index)。macOS 上首次创建人脸索引失败及重试的问题已在 v0.6.9 源码中修复，安装包版本以发布页为准。"
+          "content": "[下载正式发布版](https://github.com/cykx-ok/photo-index/releases/latest) · [浏览源码](https://github.com/cykx-ok/photo-index) · [竞品对照与功能取舍](https://github.com/cykx-ok/photo-index/blob/main/docs/competitive-review.md)。v0.6.11 包含 Mac 人脸分析启动和失败重试修复，安装包版本以发布页为准。"
         },
         {
           "type": "image",
