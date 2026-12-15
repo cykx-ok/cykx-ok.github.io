@@ -2347,10 +2347,57 @@
           "content": "真正的问题其实不是「删不删」，是「我根本找不到想留的那张」。所以这个项目做了三件事：把照片搬回电脑、把图里的字变成能搜的、把同一个人的照片聚到一起。全部在本机跑，不上传、不注册。"
         },
         {
+          "type": "h2",
+          "content": "五支高清演示，先看再下载"
+        },
+        {
+          "type": "p",
+          "content": "[下载 v0.6.7](https://github.com/cykx-ok/photo-index/releases/tag/v0.6.7) · [浏览源码](https://github.com/cykx-ok/photo-index)。下方 GIF 均为 1440 × 1000，点击播放。画面由真实应用界面与示例数据合成，并非设备录屏。"
+        },
+        {
           "type": "image",
-          "src": "/assets/posts/photo/demo.gif",
-          "alt": "桌面版：按天浏览、平铺、按文件名搜「山野」、打开大图、切换白天主题",
-          "caption": "v0.6.6 三端安装包，深海 / 白天双主题。动图由同一界面的几个状态合成，样片来自公开图库"
+          "src": "/assets/photo-index/promo/library.gif",
+          "poster": "/assets/photo-index/promo/library.webp",
+          "width": 1440,
+          "height": 1000,
+          "alt": "桌面照片图库从按天浏览切换为平铺，再打开大图",
+          "caption": "01 · 图库｜按天翻相册，切换平铺，双击看大图。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/photo-index/promo/search.gif",
+          "poster": "/assets/photo-index/promo/search.webp",
+          "width": 1440,
+          "height": 1000,
+          "alt": "按文件名搜索山野，筛选命中的照片并打开大图",
+          "caption": "02 · 查找｜输入「山野」按文件名筛选。这支演示不涉及 OCR。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/photo-index/promo/tasks.gif",
+          "poster": "/assets/photo-index/promo/tasks.webp",
+          "width": 1440,
+          "height": 1000,
+          "alt": "桌面任务中心暂停目录扫描，保留进度后继续",
+          "caption": "03 · 任务｜扫描进行中 → 暂停 → 继续。使用示例任务，不代表实际处理速度。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/photo-index/promo/themes.gif",
+          "poster": "/assets/photo-index/promo/themes.webp",
+          "width": 1440,
+          "height": 1000,
+          "alt": "同一套桌面图库的深海和白天主题",
+          "caption": "04 · 外观｜深海和白天两套主题，同一相册，两种观感。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/photo-index/promo/mobile.gif",
+          "poster": "/assets/photo-index/promo/mobile.webp",
+          "width": 1440,
+          "height": 1000,
+          "alt": "手机相册按天浏览，点击左上角小鱼切换主题",
+          "caption": "05 · 手机｜按天浏览照片，点击左上角的小鱼切换主题。"
         },
         {
           "type": "h2",
@@ -2394,12 +2441,6 @@
           "caption": "也可以选「跟随系统」，让界面跟着系统外观走"
         },
         {
-          "type": "image",
-          "src": "/assets/posts/photo/theme.gif",
-          "alt": "深海与白天两套主题之间的切换",
-          "caption": "主题切换：深海 ↔ 白天，布局不变，只换配色；也可以跟随系统"
-        },
-        {
           "type": "h2",
           "content": "图上文字：只记得「山野」两个字"
         },
@@ -2416,12 +2457,6 @@
           "src": "/assets/posts/photo/search.jpg",
           "alt": "搜索「山野」，命中片段裁切并高亮",
           "caption": "识别一次，之后搜索都是查本地索引"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/photo/search.gif",
-          "alt": "输入关键词后网格收窄到命中的照片",
-          "caption": "输入「山野」，18 张收窄到 6 张；动图为两个状态之间的过渡"
         },
         {
           "type": "h2",
@@ -2470,12 +2505,6 @@
           "src": "/assets/posts/photo/viewer.jpg",
           "alt": "大图预览与信息面板",
           "caption": "原图、信息面板、实况播放都在这一层"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/photo/viewer.gif",
-          "alt": "从网格点开一张照片，进入全屏预览",
-          "caption": "从网格点开大图；← → 翻页，Esc 退出，底部显示第几张"
         },
         {
           "type": "h2",
@@ -2632,17 +2661,10 @@
         },
         {
           "type": "p",
-          "content": "结项时，Mac、Android 和 iOS 的公开下载仍是 [v0.6.6（build 12）](https://github.com/cykx-ok/photo-index/releases/tag/v0.6.6)。实况批量转换可暂停、继续或重试，Android 原样 ZIP 备份和 Mac 导出校验已进入[最新源码](https://github.com/cykx-ok/photo-index)，未包含在现有安装包内。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/photo-index/demo.gif",
-          "poster": "/assets/photo-index/demo-poster.jpg",
-          "alt": "菜鱼照片小助手桌面版：浏览相册、按文件名搜索、预览和切换日间主题",
-          "caption": "桌面版操作演示（公开样片）；点击播放。"
+          "content": "Mac、Android 和 iOS 现已发布 [v0.6.7（build 14）](https://github.com/cykx-ok/photo-index/releases/tag/v0.6.7)。目录扫描、相似分析、实况处理与 Android ZIP 备份支持暂停和继续；桌面扫描中断保留上一次完整索引。"
         }
       ],
-      "updatedAt": "2026-12-14T21:40:00+08:00",
+      "updatedAt": "2026-12-15T21:20:00+08:00",
       "cover": "/assets/posts/photo/deep-sea.jpg"
     },
     {
