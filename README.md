@@ -110,7 +110,7 @@ js/                   经典脚本 + defer，按编号顺序执行
   15-app.js           启动流程
   16-sync.js          同步到 GitHub（Contents API）
   17-projects.js      项目列表、详情、下载与版本动态
-content/projects.json 四个公开仓库的项目快照，和文章分开维护
+content/projects.json 五个公开仓库的项目快照，和文章分开维护
 posts/ feed.xml       由构建生成的文章页面和 RSS，不直接编辑
 content/site.json     文章 / 动态 / 系列——内容以这里为准
 screenshots/          README 用的截图
@@ -168,11 +168,11 @@ npm run check      # 校验内容、更新 index.html 资源版本和 sitemap.xm
 
 ## 部署
 
-使用 Node.js 22。首次启用前，在仓库 Settings → Pages → Build and deployment → Source 选择 **GitHub Actions**。不要同时启用分支发布。获授权后将 `.github/workflows/pages.yml` 与源码、四个项目的快照及封面一起推到 `main`，确认 Actions 部署成功。工作流不会向博客分支写入任何提交。
+使用 Node.js 22。本仓库的 GitHub Pages 从 `main` 根目录发布；构建后将源码和生成的文章页、RSS、站点地图一起提交，保留 `.nojekyll`。
 
-`main` 推送、手动运行和每 6 小时（UTC 00:09、06:09、12:09、18:09，可能延迟）都会同步项目并构建。定时任务对比线上 `build.sha256`，内容无变化则跳过部署。匿名 API 限流或故障时，按项目回退到线上快照，再回退到仓库内快照。封面抓取失败则保留仓库图片。项目更新不自动改写手写文章，动态从正式 Release 生成，最多展示每个项目五个版本。
+发布前可用 `npm run sync:projects -- --gh` 刷新 GitHub 仓库简介、正式 Release 和下载数据。API 或封面请求失败时沿用本地快照，不改写手写文章。
 
-个人主页 `cykx-ok/cykx-ok` 的独立工作流每 6 小时从公开站点读取最新五篇文章和项目版本，只改 README 的 `posts`、`projects` 标记区。先上线博客，验证 `/content/projects.json`、`/posts/5/`、`/feed.xml`，再启用主页与其他项目 README 的链接。无需个人令牌。仓库为公开仓库，请勿提交私密草稿或个人数据。
+个人主页 `cykx-ok/cykx-ok` 的独立工作流每 6 小时从公开站点同步已发布文章和项目版本，只改 README 的 `posts`、`projects` 标记区。先验证博客的项目快照、文章和 RSS，再同步个人主页。仓库为公开仓库，请勿提交私密草稿或个人数据。
 
 ```bash
 git status -sb

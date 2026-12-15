@@ -1,10 +1,11 @@
 var projectList = [];
 var projectStatus = '正在读取项目…';
 var projectPlatforms = {
-  calendar_helper: 'macOS · Android',
+  calendar_helper: 'macOS · iOS · Android',
   'photo-index': 'macOS · iOS · Android',
   'interview-board-mac': 'macOS · iOS · Android',
   'cykx-ok.github.io': 'Web',
+  'caiyu-mac': 'macOS',
 };
 
 async function fetchProjects() {
@@ -55,8 +56,9 @@ function articleFor(project) {
   );
 }
 
-// 项目的一句话介绍直接取文章首段，保证「项目介绍 = 文章介绍」只有一份
 function projectIntro(project) {
+  var description = (project.description || '').trim().split(/\s*[·|/]\s+(?=Local-first\b|Caiyu Calendar Helper\b)/i)[0];
+  if (description) return escText(description);
   var article = articleFor(project);
   if (article) {
     var first = (article.blocks || []).find(function (block) { return block.type === 'p'; });
@@ -65,7 +67,7 @@ function projectIntro(project) {
       return escText(text.length > 64 ? text.slice(0, 64) + '…' : text);
     }
   }
-  return escText((project.description || '').split(/ [·|] [A-Za-z]/)[0] || project.repo);
+  return escText(project.repo);
 }
 
 function projectVersion(project) {
