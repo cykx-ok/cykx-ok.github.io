@@ -1186,7 +1186,11 @@
       "blocks": [
         {
           "type": "p",
-          "content": "菜鱼面试小助手把面试时间、轮次和反馈放在一起。Mac 用宽表与连线回看完整流程；手机用紧凑列表和底部面板做记录。下面是 Mac 开发版实录和已发布的 1.6 手机界面。"
+          "content": "菜鱼面试小助手把面试时间、轮次和反馈放在一起。Mac 用宽表与连线回看完整流程；手机用紧凑列表和底部面板做记录。下面是新版 Mac 实录和 1.6 手机界面存档。"
+        },
+        {
+          "type": "p",
+          "content": "**1.7.0 下载：** [macOS 通用版 DMG](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0.dmg) · [Android 体验 APK](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0-Android-preview.apk) · [iOS 未签名 IPA](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0-unsigned.ipa)。Android 体验包可与 [1.6.0 正式包](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.6.0/CaiyuInterview-1.6.0.apk) 并存，不覆盖旧数据；iOS 需自行签名。"
         },
         {
           "type": "h2",
