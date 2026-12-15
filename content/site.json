@@ -437,7 +437,7 @@
         },
         {
           "type": "p",
-          "content": "[下载 v0.6.7](https://github.com/cykx-ok/photo-index/releases/tag/v0.6.7) · [浏览源码](https://github.com/cykx-ok/photo-index)。下方 GIF 均为 1440 × 1000，点击播放。画面由真实应用界面与示例数据合成，并非设备录屏。"
+          "content": "[下载正式发布版](https://github.com/cykx-ok/photo-index/releases/latest) · [浏览源码](https://github.com/cykx-ok/photo-index)。macOS 人脸索引首次创建失败及重试问题已在 v0.6.9 源码中修复，安装包版本以发布页为准。下方 GIF 均为 1440 × 1000，由真实应用界面与示例数据合成。"
         },
         {
           "type": "image",
