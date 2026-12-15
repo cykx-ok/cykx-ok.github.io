@@ -403,7 +403,7 @@
         },
         {
           "type": "p",
-          "content": "**版本说明：** 当前公开安装包仍是 v0.6.6；批量互转和备份校验已进入仓库源码，还没有包含在这批安装包里。先别把源码功能当作已发布能力。"
+          "content": "**v0.6.7 更新：** 扫描相册、分析相似照片和处理实况时，可以暂停、继续或停止任务。备份后先抽查原图和动态片段，再清理手机原件。"
         },
         {
           "type": "h2",
@@ -432,11 +432,64 @@
           "content": "Mac、Android 和 iOS 都有对应应用。跨平台指格式可以转换、照片能在目标平台打开，不代表账号云同步；转移时仍需由你备份并传送文件。"
         },
         {
+          "type": "h2",
+          "content": "五支高清演示，先看再下载"
+        },
+        {
+          "type": "p",
+          "content": "[下载 v0.6.7](https://github.com/cykx-ok/photo-index/releases/tag/v0.6.7) · [浏览源码](https://github.com/cykx-ok/photo-index)。下方 GIF 均为 1440 × 1000，点击播放。画面由真实应用界面与示例数据合成，并非设备录屏。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/photo-index/promo/library.gif",
+          "poster": "/assets/photo-index/promo/library.webp",
+          "width": 1440,
+          "height": 1000,
+          "alt": "桌面照片图库从按天浏览切换为平铺，再打开大图",
+          "caption": "01 · 图库｜按天翻相册，切换平铺，双击看大图。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/photo-index/promo/search.gif",
+          "poster": "/assets/photo-index/promo/search.webp",
+          "width": 1440,
+          "height": 1000,
+          "alt": "按文件名搜索山野，筛选命中的照片并打开大图",
+          "caption": "02 · 查找｜输入「山野」按文件名筛选。这支演示不涉及 OCR。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/photo-index/promo/tasks.gif",
+          "poster": "/assets/photo-index/promo/tasks.webp",
+          "width": 1440,
+          "height": 1000,
+          "alt": "桌面任务中心暂停目录扫描，保留进度后继续",
+          "caption": "03 · 任务｜扫描进行中 → 暂停 → 继续。使用示例任务，不代表实际处理速度。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/photo-index/promo/themes.gif",
+          "poster": "/assets/photo-index/promo/themes.webp",
+          "width": 1440,
+          "height": 1000,
+          "alt": "同一套桌面图库的深海和白天主题",
+          "caption": "04 · 外观｜深海和白天两套主题，同一相册，两种观感。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/photo-index/promo/mobile.gif",
+          "poster": "/assets/photo-index/promo/mobile.webp",
+          "width": 1440,
+          "height": 1000,
+          "alt": "手机相册按天浏览，点击左上角小鱼切换主题",
+          "caption": "05 · 手机｜按天浏览照片，点击左上角的小鱼切换主题。"
+        },
+        {
           "type": "p",
           "content": "[菜鱼照片小助手 · 查看项目与下载 →](/#project-photo-index)"
         }
       ],
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-15T21:20:00+08:00",
       "cover": "/screenshots/photo-index.jpg"
     },
     {

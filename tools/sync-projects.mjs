@@ -21,7 +21,13 @@ async function request(repo, path = '') {
     return JSON.parse(stdout);
   }
   const response = await fetch(`https://api.github.com/${endpoint}`, {
-    headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'cykx-ok-projects' },
+    headers: {
+      Accept: 'application/vnd.github+json',
+      'User-Agent': 'cykx-ok-projects',
+      ...(process.env.GITHUB_TOKEN || process.env.GH_TOKEN
+        ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN || process.env.GH_TOKEN}` }
+        : {}),
+    },
     signal: AbortSignal.timeout(15000),
   });
   if (!response.ok) throw new Error(`${path || '/'} HTTP ${response.status}`);
@@ -94,6 +100,11 @@ const original = await readFile(output, 'utf8').catch(error => {
   return null;
 });
 const cached = original === null ? [] : JSON.parse(original).projects;
+const repoFilter = process.argv.find(argument => argument.startsWith('--repo='))?.slice(7);
+if (repoFilter && !sources.some(([repo]) => repo === repoFilter)) {
+  throw new Error(`未知项目：${repoFilter}`);
+}
+const selectedSources = repoFilter ? sources.filter(([repo]) => repo === repoFilter) : sources;
 async function refreshCover(repo, file, cover) {
   const target = new URL('../' + cover, import.meta.url);
   const response = await fetch(`https://raw.githubusercontent.com/cykx-ok/${repo}/main/screenshots/${encodeURIComponent(file)}`, {
@@ -108,7 +119,7 @@ async function refreshCover(repo, file, cover) {
   if (!image.equals(current || Buffer.alloc(0))) await writeFile(target, image);
 }
 
-const projects = await Promise.all(sources.map(async ([repo, name, postId, image]) => {
+const updatedProjects = await Promise.all(selectedSources.map(async ([repo, name, postId, image]) => {
   const cover = repo === 'cykx-ok.github.io' ? 'screenshots/01-home.jpg' : `screenshots/${repo}.jpg`;
   if (image) {
     await refreshCover(repo, image, cover).catch(error => console.warn(`${repo}: ${error.message}，沿用已有封面`));
@@ -122,6 +133,10 @@ const projects = await Promise.all(sources.map(async ([repo, name, postId, image
     return { ...previous, name, postId, cover };
   }
 }));
+const updatedByRepo = new Map(updatedProjects.map(project => [project.repo, project]));
+const projects = repoFilter
+  ? cached.map(project => updatedByRepo.get(project.repo) || project)
+  : updatedProjects;
 
 const content = JSON.stringify({ projects }, null, 2) + '\n';
 if (content !== original) {
