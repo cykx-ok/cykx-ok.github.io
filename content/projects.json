@@ -88,7 +88,24 @@
           "tag": "v1.6.0",
           "url": "https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.6.0",
           "date": "2026-12-15T05:20:00Z",
-          "notes": "## 1.6.0 · 手机端第二轮\n\n| 平台 | 文件 | 说明 |\n| --- | --- | --- |\n| macOS 13+ | `CaiyuInterview-1.6.0.dmg` | 拖进「应用程序」，首次右键打开 |\n| Android 7+ | `CaiyuInterview-1.6.0.apk` | 115 KB，允许未知来源 |\n| iOS 15+ | `CaiyuInterview-1.6.0-unsigned.ipa` | 未签名，需自行重签 |\n\n设置、筛选、状态、行菜单四类面板统一沉底；行分隔线只画内容列；极简 28dp、一屏 24 场；修掉整页右移、FAB 被标题劫持、深色下分段控件不可见等 30 处细节。"
+          "notes": "## 1.6.0 · 手机端第二轮\n\n| 平台 | 文件 | 说明 |\n| --- | --- | --- |\n| macOS 13+ | `CaiyuInterview-1.6.0.dmg` | 拖进「应用程序」，首次右键打开 |\n| Android 7+ | `CaiyuInterview-1.6.0.apk` | 115 KB，允许未知来源 |\n| iOS 15+ | `CaiyuInterview-1.6.0-unsigned.ipa` | 未签名，需自行重签 |\n\n设置、筛选、状态、行菜单四类面板统一沉底；行分隔线只画内容列；极简 28dp、一屏 24 场；修掉整页右移、FAB 被标题劫持、深色下分段控件不可见等 30 处细节。",
+          "assets": [
+            {
+              "name": "CaiyuInterview-1.6.0.dmg",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.6.0/CaiyuInterview-1.6.0.dmg",
+              "downloads": 1
+            },
+            {
+              "name": "CaiyuInterview-1.6.0.apk",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.6.0/CaiyuInterview-1.6.0.apk",
+              "downloads": 2
+            },
+            {
+              "name": "CaiyuInterview-1.6.0-unsigned.ipa",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.6.0/CaiyuInterview-1.6.0-unsigned.ipa",
+              "downloads": 4
+            }
+          ]
         }
       ]
     },

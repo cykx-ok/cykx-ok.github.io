@@ -47,6 +47,12 @@ function validate(data) {
       if (b && b.type === 'image') {
         if (!b.src) problems.push(`${at} blocks[${j}] image 缺少 src`);
         else if (b.src.startsWith('/') && !existsSync(path.join(ROOT, b.src))) problems.push(`${at} blocks[${j}] 图片不存在：${b.src}`);
+        if (b.poster !== undefined && (typeof b.poster !== 'string' || !b.poster.startsWith('/assets/') || !existsSync(path.join(ROOT, b.poster)))) {
+          problems.push(`${at} blocks[${j}] poster 必须指向本地 assets 中的图片`);
+        }
+        if ((b.width !== undefined || b.height !== undefined) && ![b.width, b.height].every(size => Number.isSafeInteger(size) && size > 0)) {
+          problems.push(`${at} blocks[${j}] 图片宽高必须为正整数`);
+        }
       }
     });
     if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date || '') || !Number.isFinite(Date.parse(p.date)) || new Date(p.date).toISOString().slice(0, 10) !== p.date) problems.push(`${at} 日期格式应为 YYYY-MM-DD`);

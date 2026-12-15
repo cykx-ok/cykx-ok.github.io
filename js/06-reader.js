@@ -188,16 +188,21 @@ function renderBlocksHTML(blocks) {
         escText(b.content) +
         '</div></div>';
     } else if (b.type === 'image') {
+      var imageSrc = escText(b.poster || b.src || '');
+      var imageSize = Number.isSafeInteger(b.width) && b.width > 0 && Number.isSafeInteger(b.height) && b.height > 0
+        ? ' width="' + b.width + '" height="' + b.height + '"' : '';
       html +=
         '<figure class="fig' +
         (b.wide ? ' fig-wide' : '') +
         (b.portrait ? ' fig-portrait' : '') +
         '"><img loading="lazy" decoding="async" src="' +
-        escText(b.src || '') +
+        imageSrc +
         '" alt="' +
         escText(b.alt || '') +
-        '" onclick="openLightbox(this.src)">' +
+        '"' + imageSize + ' onclick="openLightbox(this.src)">' +
         (b.caption ? '<figcaption>' + inlineMd(b.caption) + '</figcaption>' : '') +
+        (b.poster ? '<div class="media-actions"><button type="button" data-media-play="' + escText(b.src) +
+          '" data-media-poster="' + imageSrc + '" aria-pressed="false">播放 GIF</button><a href="' + escText(b.src) + '">打开原图</a></div>' : '') +
         '</figure>';
     } else if (b.type === 'gallery') {
       var items = b.items || [];

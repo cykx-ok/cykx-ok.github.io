@@ -8,7 +8,7 @@ const run = promisify(execFile);
 const output = new URL('../content/projects.json', import.meta.url);
 const sources = [
   ['calendar_helper', '菜鱼日历小助手', 9, 'hero-three.jpg'],
-  ['interview-board-mac', '菜鱼面试小助手', 11, '01-看板.jpg'],
+  ['interview-board-mac', '菜鱼面试小助手', 11, 'mac-overview.jpg'],
   ['photo-index', '菜鱼照片小助手', 7, 'caiyu-grid.jpg'],
   ['cykx-ok.github.io', '菜鱼博客', 8],
 ];

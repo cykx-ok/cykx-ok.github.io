@@ -7,11 +7,39 @@
     <description>技术笔记与生活碎片</description>
     <language>zh-CN</language>
     <item>
+      <title>菜鱼日历小助手</title>
+      <link>https://cykx-ok.github.io/posts/13/</link>
+      <guid isPermaLink="true">https://cykx-ok.github.io/posts/13/</guid>
+      <pubDate>Mon, 14 Dec 2026 21:20:00 GMT</pubDate>
+      <description>macOS 原生菜单栏日历 · Android 桌面小组件 · iPhone 应用</description>
+    </item>
+    <item>
+      <title>桌面卡片 3.3：每一行都有日期，装不下就翻页</title>
+      <link>https://cykx-ok.github.io/posts/14/</link>
+      <guid isPermaLink="true">https://cykx-ok.github.io/posts/14/</guid>
+      <pubDate>Mon, 14 Dec 2026 21:10:00 GMT</pubDate>
+      <description>3.2 的卡片有个偷懒的写法：放不下就折成一行「共 6 个 · 还有 4 个」。等于承认这张卡没把事说清。3.3 把这行字删了——每一行都写日期和天数，装不下就翻页。</description>
+    </item>
+    <item>
       <title>菜鱼面试小助手：手机端第二轮，面板沉底、极简 28dp</title>
       <link>https://cykx-ok.github.io/posts/11/</link>
       <guid isPermaLink="true">https://cykx-ok.github.io/posts/11/</guid>
       <pubDate>Mon, 14 Dec 2026 22:00:00 GMT</pubDate>
-      <description>22 场面试之后，我把结果都记在了同一张表里。现在是 1.6：一张看板、三种看法、三台设备。手机端在 1.5 推倒重做，1.6 又磨了一遍——面板全部沉到底部，日期不再浮在两行中间，极简一行 28dp。</description>
+      <description>菜鱼面试小助手把面试时间、轮次和反馈放在一起。Mac 用宽表与连线回看完整流程；手机用紧凑列表和底部面板做记录。下面是 Mac 开发版实录和已发布的 1.6 手机界面。</description>
+    </item>
+    <item>
+      <title>三个外壳，一套引擎：照片助手为什么三端都自己写</title>
+      <link>https://cykx-ok.github.io/posts/12/</link>
+      <guid isPermaLink="true">https://cykx-ok.github.io/posts/12/</guid>
+      <pubDate>Mon, 14 Dec 2026 15:20:00 GMT</pubDate>
+      <description>界面只有一份（Flutter），但读相册这件事，三个系统给的答案完全不一样。所以三端各写各的壳，共用同一个索引格式。</description>
+    </item>
+    <item>
+      <title>一套界面，三个平台：菜鱼日历小助手为什么三端都自己做</title>
+      <link>https://cykx-ok.github.io/posts/15/</link>
+      <guid isPermaLink="true">https://cykx-ok.github.io/posts/15/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>一台 Mac、一部安卓、一台 iPhone，界面长得一样，数据各存各的。三端不是三个 App，是一份界面文件加三个原生外壳。</description>
     </item>
     <item>
       <title>菜鱼小助手：把每一次敲击，喂给菜单栏里的一条鱼</title>

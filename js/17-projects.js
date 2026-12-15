@@ -135,7 +135,7 @@ function notePromo(article) {
 function projectDetail(project) {
   var release = project.releases[0];
   var article = articleFor(project);
-  var downloads = release
+  var downloads = release && Array.isArray(release.assets)
     ? release.assets.filter(function (asset) {
         return /\.(apk|dmg|zip|ipa|pkg|exe|gz)$/i.test(asset.name);
       })
@@ -147,8 +147,9 @@ function projectDetail(project) {
     '<button class="back" onclick="goNav(\'projects\')">← 全部项目</button>' +
     '<div class="project-detail"><div><h1 class="page-title">' + escText(project.name) + '</h1>' +
     '<small>' + escText(projectPlatforms[project.repo] || '') + ' · 仓库更新于 ' +
-    project.updatedAt.slice(0, 10) + '</small>' + projectStats(project) +
+    project.updatedAt.slice(0, 10) + '</small><p>' + projectIntro(project) + '</p>' + projectStats(project) +
     '<div class="profile-links"><a href="' + esc(project.url) + '">GitHub 源码 ↗</a>' +
+    (downloads.length ? '<a href="#project-downloads" data-project-download>下载 ' + escText(release.tag) + ' ↓</a>' : '') +
     (release ? '<a href="' + esc(release.url) + '">' + escText(release.tag) + ' 发布说明 ↗</a>' : '') +
     '</div></div><button class="project-zoom" onclick="openLightbox(this.firstElementChild.src)">' +
     '<img src="' + esc(project.cover) + '" alt="放大查看' + escText(project.name) + '截图" /></button></div>' +
@@ -157,7 +158,7 @@ function projectDetail(project) {
     }).join('') + '</div>' +
     '<div class="mb project-article">' + body + '</div>' +
     (downloads.length
-      ? '<div class="project-downloads"><h3>下载 ' + escText(release.tag) + '</h3>' +
+      ? '<div class="project-downloads" id="project-downloads" tabindex="-1"><h3>下载 ' + escText(release.tag) + '</h3>' +
         downloads.map(function (asset) {
           return '<a class="asset-link" href="' + esc(asset.url) + '"><span>↓ ' + escText(asset.name) +
             '</span><small>' + asset.downloads + ' 次下载</small></a>';

@@ -46,6 +46,25 @@ document.addEventListener('compositionend', function () {
   isComposing = false;
 });
 document.addEventListener('click', function (e) {
+  var downloadLink = e.target.closest('[data-project-download]');
+  if (downloadLink) {
+    e.preventDefault();
+    var downloads = document.getElementById('project-downloads');
+    downloads?.focus({ preventScroll: true });
+    downloads?.scrollIntoView({ block: 'start' });
+    return;
+  }
+  var mediaButton = e.target.closest('[data-media-play]');
+  if (mediaButton) {
+    var playing = mediaButton.getAttribute('aria-pressed') === 'true';
+    var image = mediaButton.closest('figure')?.querySelector('img');
+    if (image) {
+      image.src = playing ? mediaButton.dataset.mediaPoster : mediaButton.dataset.mediaPlay;
+      mediaButton.setAttribute('aria-pressed', String(!playing));
+      mediaButton.textContent = playing ? '播放 GIF' : '停止 GIF';
+    }
+    return;
+  }
   var galBtn = e.target.closest('[data-gal-dir]');
   if (galBtn) {
     var gal = galBtn.closest('.gal');
@@ -53,7 +72,8 @@ document.addEventListener('click', function (e) {
     if (track) {
       var card = track.querySelector('.gal-card');
       var step = card ? card.getBoundingClientRect().width + 12 : track.clientWidth * 0.8;
-      track.scrollBy({ left: step * Number(galBtn.dataset.galDir), behavior: 'smooth' });
+      var reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollBy({ left: step * Number(galBtn.dataset.galDir), behavior: reducedMotion ? 'instant' : 'smooth' });
     }
     return;
   }
@@ -72,6 +92,7 @@ document.addEventListener('click', function (e) {
 });
 
 window.addEventListener('load', async function () {
+  document.querySelectorAll('[data-media-play][hidden]').forEach(function (button) { button.hidden = false; });
   // Update kbd display for platform
   document.getElementById('cmd-kbd').textContent = MOD_KEY + 'K';
   document.getElementById('publish-kbd').textContent = MOD_KEY + '⏎';

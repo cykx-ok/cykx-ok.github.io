@@ -2,14 +2,14 @@
 <html lang="zh-CN" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="blog-build" content="8f4ce5b21184" />
+    <meta name="blog-build" content="e5e2187aa00d" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
     <meta name="blog-title" content="菜鱼博客 · 技术笔记与生活碎片" />
     <meta property="article:published_time" content="2026-12-15" />
     <title>菜鱼面试小助手：手机端第二轮，面板沉底、极简 28dp · 菜鱼博客</title>
-    <meta name="description" content="22 场面试之后，我把结果都记在了同一张表里。现在是 1.6：一张看板、三种看法、三台设备。手机端在 1.5 推倒重做，1.6 又磨了一遍——面板全部沉到底部，日期不再浮在两行中间，极简一行 28dp。" />
+    <meta name="description" content="菜鱼面试小助手把面试时间、轮次和反馈放在一起。Mac 用宽表与连线回看完整流程；手机用紧凑列表和底部面板做记录。下面是 Mac 开发版实录和已发布的 1.6 手机界面。" />
     <meta name="author" content="菜鱼（cykx）" />
     <meta name="theme-color" content="#0e1529" />
     <script>
@@ -21,29 +21,29 @@
       } catch {}
     </script>
     <link rel="canonical" href="https://cykx-ok.github.io/posts/11/" />
-    <link rel="icon" href="favicon.svg?v=8f4ce5b21184" type="image/svg+xml" />
+    <link rel="icon" href="favicon.svg?v=e5e2187aa00d" type="image/svg+xml" />
     <link rel="alternate" type="application/json" title="站点内容" href="content/site.json" />
     <link rel="alternate" type="application/rss+xml" title="菜鱼博客 · 最新文章" href="feed.xml" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="菜鱼博客" />
     <meta property="og:title" content="菜鱼面试小助手：手机端第二轮，面板沉底、极简 28dp" />
-    <meta property="og:description" content="22 场面试之后，我把结果都记在了同一张表里。现在是 1.6：一张看板、三种看法、三台设备。手机端在 1.5 推倒重做，1.6 又磨了一遍——面板全部沉到底部，日期不再浮在两行中间，极简一行 28dp。" />
+    <meta property="og:description" content="菜鱼面试小助手把面试时间、轮次和反馈放在一起。Mac 用宽表与连线回看完整流程；手机用紧凑列表和底部面板做记录。下面是 Mac 开发版实录和已发布的 1.6 手机界面。" />
     <meta property="og:url" content="https://cykx-ok.github.io/posts/11/" />
     <meta property="og:image" content="https://cykx-ok.github.io/og-cover.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="菜鱼面试小助手：手机端第二轮，面板沉底、极简 28dp" />
-    <meta name="twitter:description" content="22 场面试之后，我把结果都记在了同一张表里。现在是 1.6：一张看板、三种看法、三台设备。手机端在 1.5 推倒重做，1.6 又磨了一遍——面板全部沉到底部，日期不再浮在两行中间，极简一行 28dp。" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"菜鱼面试小助手：手机端第二轮，面板沉底、极简 28dp","url":"https://cykx-ok.github.io/posts/11/","mainEntityOfPage":"https://cykx-ok.github.io/posts/11/","description":"22 场面试之后，我把结果都记在了同一张表里。现在是 1.6：一张看板、三种看法、三台设备。手机端在 1.5 推倒重做，1.6 又磨了一遍——面板全部沉到底部，日期不再浮在两行中间，极简一行 28dp。","datePublished":"2026-12-15","dateModified":"2026-12-15T06:00:00+08:00","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["开源项目","macOS","iOS","Android","面试"]}</script>
-    <link rel="stylesheet" href="css/01-base.css?v=8f4ce5b21184" />
-    <link rel="stylesheet" href="css/02-components.css?v=8f4ce5b21184" />
-    <link rel="stylesheet" href="css/03-layout.css?v=8f4ce5b21184" />
-    <link rel="stylesheet" href="css/04-content.css?v=8f4ce5b21184" />
-    <link rel="stylesheet" href="css/05-lab.css?v=8f4ce5b21184" />
-    <link rel="stylesheet" href="css/06-editor.css?v=8f4ce5b21184" />
-    <link rel="stylesheet" href="css/07-overlays.css?v=8f4ce5b21184" />
-    <link rel="stylesheet" href="css/08-journal.css?v=8f4ce5b21184" />
-    <link rel="stylesheet" href="css/09-projects.css?v=8f4ce5b21184" />
-    <link rel="stylesheet" href="css/10-bilingual.css?v=8f4ce5b21184" />
+    <meta name="twitter:description" content="菜鱼面试小助手把面试时间、轮次和反馈放在一起。Mac 用宽表与连线回看完整流程；手机用紧凑列表和底部面板做记录。下面是 Mac 开发版实录和已发布的 1.6 手机界面。" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"菜鱼面试小助手：手机端第二轮，面板沉底、极简 28dp","url":"https://cykx-ok.github.io/posts/11/","mainEntityOfPage":"https://cykx-ok.github.io/posts/11/","description":"菜鱼面试小助手把面试时间、轮次和反馈放在一起。Mac 用宽表与连线回看完整流程；手机用紧凑列表和底部面板做记录。下面是 Mac 开发版实录和已发布的 1.6 手机界面。","datePublished":"2026-12-15","dateModified":"2026-12-15T06:00:00+08:00","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["开源项目","macOS","iOS","Android","面试"]}</script>
+    <link rel="stylesheet" href="css/01-base.css?v=e5e2187aa00d" />
+    <link rel="stylesheet" href="css/02-components.css?v=e5e2187aa00d" />
+    <link rel="stylesheet" href="css/03-layout.css?v=e5e2187aa00d" />
+    <link rel="stylesheet" href="css/04-content.css?v=e5e2187aa00d" />
+    <link rel="stylesheet" href="css/05-lab.css?v=e5e2187aa00d" />
+    <link rel="stylesheet" href="css/06-editor.css?v=e5e2187aa00d" />
+    <link rel="stylesheet" href="css/07-overlays.css?v=e5e2187aa00d" />
+    <link rel="stylesheet" href="css/08-journal.css?v=e5e2187aa00d" />
+    <link rel="stylesheet" href="css/09-projects.css?v=e5e2187aa00d" />
+    <link rel="stylesheet" href="css/10-bilingual.css?v=e5e2187aa00d" />
   </head>
   <body class="visitor">
     <div id="wheel-menu">
@@ -180,7 +180,7 @@
     <nav>
       <div class="ni">
         <button class="logo" aria-label="回到博客首页" onclick="goNav('home')">
-          <img src="favicon.svg?v=8f4ce5b21184" width="30" height="30" alt="" />菜鱼博客
+          <img src="favicon.svg?v=e5e2187aa00d" width="30" height="30" alt="" />菜鱼博客
         </button>
         <div class="nl">
           <button class="on" data-page="home" aria-current="page" onclick="goNav('home')">首页</button>
@@ -520,16 +520,20 @@
         <div id="pdetail"><article id="static-post">
           <a href="/">返回博客首页</a> · <a href="/#articles">全部文章</a> · <a href="/feed.xml">RSS</a>
           <h1 class="ft">菜鱼面试小助手：手机端第二轮，面板沉底、极简 28dp</h1><time datetime="2026-12-15">2026-12-15</time>
-          <div class="mb"><p>22 场面试之后，我把结果都记在了同一张表里。现在是 1.6：<strong>一张看板、三种看法、三台设备</strong>。手机端在 1.5 推倒重做，1.6 又磨了一遍——面板全部沉到底部，日期不再浮在两行中间，极简一行 28dp。</p>
+          <div class="mb"><p>菜鱼面试小助手把面试时间、轮次和反馈放在一起。Mac 用宽表与连线回看完整流程；手机用紧凑列表和底部面板做记录。下面是 Mac 开发版实录和已发布的 1.6 手机界面。</p>
+<h2>macOS：看清整段面试流程</h2>
+<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/interview/mac-overview.jpg" alt="Mac 深海总览：左侧为导航，右侧按日期分组，同公司的多轮面试用线相连" width="1440" height="900"><figcaption>Mac 总览 · 日期、公司、结果在同一张表，截图使用虚构数据。</figcaption></figure>
+<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/interview/mac-demo-poster.jpg" alt="Mac 操作演示：切换极简、多选公司、展开反馈、安排下一轮" width="1080" height="675"><figcaption>Mac 操作演示 · 约 14 秒，使用虚构数据。</figcaption><div class="media-actions"><button hidden type="button" data-media-play="/assets/posts/interview/mac-demo.gif" data-media-poster="/assets/posts/interview/mac-demo-poster.jpg" aria-pressed="false">播放 GIF</button><a href="/assets/posts/interview/mac-demo.gif">打开原图</a></div></figure>
+<h2>手机端：一眼看下场，单手做记录</h2>
 <p>第一次上手，可以用一条虚构记录走完流程：新增一面，面完标为「待反馈」，收到二面通知后，再从原记录安排下一轮。先分清哪些字段会继承、哪些要重新填，再录入真实投递和面试笔记。</p>
-<div class="gal" data-gal><div class="gal-track"><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/interview-v16/demo.gif" alt="极简切总览、展开详情、打开设置与筛选的循环演示"><figcaption>5 秒：极简 → 总览 → 详情 → 设置 → 筛选</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/interview-v16/minimal-dark.jpg" alt="极简视图：日期星期、公司、时间、结果同处一行"><figcaption>极简 · 28dp 一行，一屏 24 场</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/interview-v16/overview-dark.jpg" alt="总览视图：公司、时间、一行摘要、结果"><figcaption>总览 · 50dp 一行，摘要收成一句</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/interview-v16/overview-light.jpg" alt="浅色模式下的总览列表"><figcaption>白天 · 同一个列表，换一层皮</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张">‹</button><span class="gal-count">1/4</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
+<div class="gal" data-gal><div class="gal-head"><h4>手机端 1.6 · 视图和操作</h4><span class="gal-count">1/4</span></div><div class="gal-track"><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/interview-v16/demo.gif" alt="极简切总览、展开详情、打开设置与筛选的循环演示"><figcaption>5 秒：极简 → 总览 → 详情 → 设置 → 筛选</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/interview-v16/minimal-dark.jpg" alt="极简视图：日期星期、公司、时间、结果同处一行"><figcaption>极简 · 28dp 一行，一屏 24 场</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/interview-v16/overview-dark.jpg" alt="总览视图：公司、时间、一行摘要、结果"><figcaption>总览 · 50dp 一行，摘要收成一句</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/interview-v16/overview-light.jpg" alt="浅色模式下的总览列表"><figcaption>白天 · 同一个列表，换一层皮</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张">‹</button><span class="gal-count">1/4</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
 <p>极简只留日期、公司、时间和结果；总览多一行部门·轮次·摘要；明细把题目、反馈全铺开。标题下一键切，选中项是主色实心，切完还停在原来的位置。</p>
 <h2>手机端重新做了一遍，又磨平一次</h2>
 <p>1.5 把左侧 52px 图标栏换成了<strong>底部五个页签</strong>：全部、待办、待进行、已通过、未通过，列表吃满整屏。1.6 继续往下压：卡片、阴影、胶囊早没了，这回连面板都不再「浮」在页面上，全部贴着底边滑出。</p>
 <ul><li></li></ul>
 <h2>1.6：四类面板都沉到底部</h2>
 <p>设置、筛选、改结果、长按行菜单——原来四种不同形态，现在共用一个底部面板：圆角、抓手、遮罩、内部滚动。拇指够得着，页面也不再被撑成左右两栏。</p>
-<div class="gal" data-gal><div class="gal-track"><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/interview-v16/settings.jpg" alt="设置面板：主题、密度、公司底色三组全宽分段控件"><figcaption>设置 · 标签在上、控件在下，窄屏不再裁「跟随系统」</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/interview-v16/filters.jpg" alt="筛选面板：公司、轮次、状态多选与日期范围，底部有完成按钮"><figcaption>筛选 · 底部吸附「完成」，条件即时生效</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/interview-v16/rowmenu.jpg" alt="长按行菜单：连线、公司颜色两列、复制与删除"><figcaption>长按 · 公司颜色两列，整单压到 560px</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张">‹</button><span class="gal-count">1/3</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
+<div class="gal" data-gal><div class="gal-head"><h4>面板 / Sheets</h4><span class="gal-count">1/3</span></div><div class="gal-track"><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/interview-v16/settings.jpg" alt="设置面板：主题、密度、公司底色三组全宽分段控件"><figcaption>设置 · 标签在上、控件在下，窄屏不再裁「跟随系统」</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/interview-v16/filters.jpg" alt="筛选面板：公司、轮次、状态多选与日期范围，底部有完成按钮"><figcaption>筛选 · 底部吸附「完成」，条件即时生效</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/interview-v16/rowmenu.jpg" alt="长按行菜单：连线、公司颜色两列、复制与删除"><figcaption>长按 · 公司颜色两列，整单压到 560px</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张">‹</button><span class="gal-count">1/3</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
 <ul><li></li></ul>
 <p>顺手修掉三个老毛病：筛选面板被桌面端的 <code>flex</code> 撑成一行、悬浮按钮被 <code>backdrop-filter</code> 劫持到标题右上角、以及整页向右偏 52px。现在 <code>scrollWidth</code> 和屏幕宽度在 360 / 412dp 上都是相等的。</p>
 <h2>两个不肯丢的标记</h2>
@@ -539,8 +543,7 @@
 <h2>筛选项</h2>
 <ul><li></li></ul>
 <p>三个能叠着用：先按状态收窄，再按公司定位，最后拿关键词捞题目。收起来之后还能看到生效条件。</p>
-<h2>三个平台</h2>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/interview-v13/mac.jpg" alt="macOS 端的看板与连线"></figure>
+<h2>三个平台的原生外壳</h2>
 <p>三端共用同一份 <code>index.html</code>：macOS 是 Swift 窗口 + WKWebView，iOS 是 WKWebView，Android 是一个 Activity。桌面端保留侧栏、箭头和逐格编辑；手机端换成底部导航，长按出菜单，其余一模一样。</p>
 <figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/interview-v13/shell.jpg" alt="三个平台的原生外壳"></figure>
 <h2>下载</h2>
@@ -555,23 +558,23 @@
 
     <!-- 脚本按依赖顺序加载（defer 保证执行顺序，且在所有 DOM 就绪后执行）
      08-lab.js 不在这里：那 51KB 的实验室代码在第一次点进「实验室」时才下载 -->
-    <script defer src="js/00-boot.js?v=8f4ce5b21184"></script>
-    <script defer src="js/00-libs.js?v=8f4ce5b21184"></script>
-    <script defer src="js/01-data.js?v=8f4ce5b21184"></script>
-    <script defer src="js/02-core.js?v=8f4ce5b21184"></script>
-    <script defer src="js/03-storage.js?v=8f4ce5b21184"></script>
-    <script defer src="js/04-auth.js?v=8f4ce5b21184"></script>
-    <script defer src="js/05-checkins.js?v=8f4ce5b21184"></script>
-    <script defer src="js/06-reader.js?v=8f4ce5b21184"></script>
-    <script defer src="js/07-home.js?v=8f4ce5b21184"></script>
-    <script defer src="js/09-post.js?v=8f4ce5b21184"></script>
-    <script defer src="js/10-editor.js?v=8f4ce5b21184"></script>
-    <script defer src="js/11-command.js?v=8f4ce5b21184"></script>
-    <script defer src="js/12-export.js?v=8f4ce5b21184"></script>
-    <script defer src="js/13-series.js?v=8f4ce5b21184"></script>
-    <script defer src="js/14-nav.js?v=8f4ce5b21184"></script>
-    <script defer src="js/17-projects.js?v=8f4ce5b21184"></script>
-    <script defer src="js/15-app.js?v=8f4ce5b21184"></script>
-    <script defer src="js/16-sync.js?v=8f4ce5b21184"></script>
+    <script defer src="js/00-boot.js?v=e5e2187aa00d"></script>
+    <script defer src="js/00-libs.js?v=e5e2187aa00d"></script>
+    <script defer src="js/01-data.js?v=e5e2187aa00d"></script>
+    <script defer src="js/02-core.js?v=e5e2187aa00d"></script>
+    <script defer src="js/03-storage.js?v=e5e2187aa00d"></script>
+    <script defer src="js/04-auth.js?v=e5e2187aa00d"></script>
+    <script defer src="js/05-checkins.js?v=e5e2187aa00d"></script>
+    <script defer src="js/06-reader.js?v=e5e2187aa00d"></script>
+    <script defer src="js/07-home.js?v=e5e2187aa00d"></script>
+    <script defer src="js/09-post.js?v=e5e2187aa00d"></script>
+    <script defer src="js/10-editor.js?v=e5e2187aa00d"></script>
+    <script defer src="js/11-command.js?v=e5e2187aa00d"></script>
+    <script defer src="js/12-export.js?v=e5e2187aa00d"></script>
+    <script defer src="js/13-series.js?v=e5e2187aa00d"></script>
+    <script defer src="js/14-nav.js?v=e5e2187aa00d"></script>
+    <script defer src="js/17-projects.js?v=e5e2187aa00d"></script>
+    <script defer src="js/15-app.js?v=e5e2187aa00d"></script>
+    <script defer src="js/16-sync.js?v=e5e2187aa00d"></script>
   </body>
 </html>

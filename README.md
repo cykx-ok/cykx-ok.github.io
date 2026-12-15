@@ -60,6 +60,8 @@ node tools/build.mjs
 
 </details>
 
+面试助手的 [项目介绍](https://cykx-ok.github.io/#project-interview-board-mac) 收录 Mac 看板截图和可点播的操作 GIF；首屏只加载静态封面。
+
 ## 功能
 
 | 功能 | 说明 |

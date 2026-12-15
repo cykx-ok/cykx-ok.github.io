@@ -19,13 +19,16 @@ function inline(text) {
     });
 }
 
-function renderBlock({ type, content, rows, items, tall, src, alt, caption, wide, portrait }, index, blocks) {
+function renderBlock({ type, content, rows, items, title, tall, src, poster, alt, caption, width, height, wide, portrait }, index, blocks) {
   const text = escapeText(content);
   switch (type) {
     case 'hr': return '<hr>';
     case 'image': {
-      const fig = `<img loading="lazy" decoding="async" src="${escapeText(src)}" alt="${escapeText(alt)}">` +
-        (caption ? `<figcaption>${inline(caption)}</figcaption>` : '');
+      const size = Number.isSafeInteger(width) && width > 0 && Number.isSafeInteger(height) && height > 0
+        ? ` width="${width}" height="${height}"` : '';
+      const fig = `<img loading="lazy" decoding="async" src="${escapeText(poster || src)}" alt="${escapeText(alt)}"${size}>` +
+        (caption ? `<figcaption>${inline(caption)}</figcaption>` : '') +
+        (poster ? `<div class="media-actions"><button hidden type="button" data-media-play="${escapeText(src)}" data-media-poster="${escapeText(poster)}" aria-pressed="false">播放 GIF</button><a href="${escapeText(src)}">打开原图</a></div>` : '');
       return `<figure class="fig${wide ? ' fig-wide' : ''}${portrait ? ' fig-portrait' : ''}">${fig}</figure>`;
     }
     case 'gallery': {
@@ -37,7 +40,7 @@ function renderBlock({ type, content, rows, items, tall, src, alt, caption, wide
         `<span class="gal-count">1/${list0.length}</span>` +
         `<button type="button" data-gal-dir="1" aria-label="下一张">\u203a</button></div>`;
       return `<div class="gal${tall ? ' tall' : ''}" data-gal>` +
-        (content ? `<div class="gal-head"><h4>${escapeText(content)}</h4><span class="gal-count">1/${list0.length}</span></div>` : '') +
+        (title || content ? `<div class="gal-head"><h4>${escapeText(title || content)}</h4><span class="gal-count">1/${list0.length}</span></div>` : '') +
         `<div class="gal-track">${list}</div>${nav}</div>`;
     }
     case 'quote': return `<blockquote>${inline(content)}</blockquote>`;
