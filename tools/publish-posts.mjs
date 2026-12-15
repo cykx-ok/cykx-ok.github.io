@@ -87,6 +87,7 @@ function articlePage(template, site, post) {
   };
   const article = `<article id="static-post">
           <a href="/">返回博客首页</a> · <a href="/#articles">全部文章</a> · <a href="/feed.xml">RSS</a>
+          ${post.cover?.startsWith('/assets/stories/') ? `<img class="story-opening" width="1200" height="400" src="${escapeText(post.cover)}" alt="">` : ''}
           <h1 class="ft">${title}</h1><time datetime="${post.date}">${post.date}</time>
           <div class="mb">${post.blocks.map(renderBlock).join('\n')}</div>
         </article>`;

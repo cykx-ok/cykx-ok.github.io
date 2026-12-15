@@ -39,6 +39,8 @@ function saveListState() {
   history.replaceState({ list: list, top: scrollY, tag: atag, savedOnly: savedOnly, sort: document.getElementById('sort-sel').value }, '');
 }
 function showPg(id) {
+  stopArticleMedia();
+  document.getElementById('tryout')?.close();
   if (id !== 'post') {
     document.getElementById('giscus-container')?.replaceChildren();
     exitImmersive();

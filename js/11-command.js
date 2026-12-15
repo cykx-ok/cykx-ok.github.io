@@ -321,6 +321,7 @@ function scrollCmdFocus() {
 
 /* ═══ Global keys (cross-platform) ═══ */
 function handleGlobalKey(e) {
+  if (document.getElementById('tryout')?.open) return;
   if (e.isComposing || e.keyCode === 229) return;
   var inInput =
     /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) ||

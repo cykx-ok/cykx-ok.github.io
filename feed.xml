@@ -7,39 +7,39 @@
     <description>技术笔记与生活碎片</description>
     <language>zh-CN</language>
     <item>
-      <title>生日和纪念日，就该抬眼看见：菜鱼日历小助手</title>
+      <title>妈妈的生日，每年落在不同的一格</title>
       <link>https://cykx-ok.github.io/posts/13/</link>
       <guid isPermaLink="true">https://cykx-ok.github.io/posts/13/</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-      <description>妈妈按农历过生日，纪念日也总是隔很久才想起来。把日期写进完整日历当然可以，但我更想要一个轻一点的入口：顶部菜单栏一点就知道今天，桌面上抬眼就看见下一次生日和还有几天。</description>
+      <description>妈妈按农历过生日。去年圈过的那个公历日期，今年翻到同一页，往往还得往前或往后找几格。</description>
     </item>
     <item>
-      <title>用箭头看清面试流程，用筛选找到下一步</title>
+      <title>周三那场二面，从周一伸出一条线</title>
       <link>https://cykx-ok.github.io/posts/11/</link>
       <guid isPermaLink="true">https://cykx-ok.github.io/posts/11/</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-      <description>周一一面，周三收到二面邀请。如果把周一那条直接改到周五，日历看起来没错，第一次聊了什么却消失了。面试记录需要同时回答两个问题：这家公司面到哪一轮？现在我该跟进哪件事？</description>
+      <description>周一，极目科技一面。周二，另一家公司打来电话。周三，再见到极目科技的名字，中间已经隔了好几条记录。</description>
     </item>
     <item>
-      <title>菜鱼 Mac 小助手：把菜单栏、桌面卡片和键盘鱼塘放在一起</title>
+      <title>屏幕上沿有一条鱼：菜鱼 Mac 小助手</title>
       <link>https://cykx-ok.github.io/posts/10/</link>
       <guid isPermaLink="true">https://cykx-ok.github.io/posts/10/</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-      <description>我想找刚复制的链接，不想为此打开一整套管理软件；我想看看今天的键盘节奏，也不想让一个数字替我评价工作。菜鱼 Mac 小助手把这些小事放进菜单栏，需要时再展开。</description>
+      <description>光标还停在半句话中间。我想粘贴刚才复制的链接，按下粘贴键，出来的却是后来复制的那行字。</description>
     </item>
     <item>
-      <title>Live Photo 和动态照片互转，人物按脸聚类：菜鱼照片小助手</title>
+      <title>换了手机，那几秒还在吗？</title>
       <link>https://cykx-ok.github.io/posts/7/</link>
       <guid isPermaLink="true">https://cykx-ok.github.io/posts/7/</guid>
       <pubDate>Tue, 15 Dec 2026 13:20:00 GMT</pubDate>
-      <description>换手机后，最怕照片只剩一张静止画面：iPhone 的 Live Photo 和 Android 的 Motion Photo 用了不同封装。另一种麻烦是相册里照片太多，记得是谁，却不知道文件名。菜鱼照片小助手把格式处理、人物归组和搜索放在本地做。</description>
+      <description>湖边的小屋没变，山也没变。按住照片，等水面动起来，才知道这次换手机有没有把整张实况带走。</description>
     </item>
     <item>
-      <title>一个项目，一篇文章：把作品、故事和下载对齐</title>
+      <title>把首页上最亮的那个按钮拿掉</title>
       <link>https://cykx-ok.github.io/posts/8/</link>
       <guid isPermaLink="true">https://cykx-ok.github.io/posts/8/</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-      <description>作品入口不该让人猜：从 GitHub 主页点进来，应该看见项目；从博客读完故事，应该能到源码和下载；发布版本变化，文章也不该留下过期的安装包链接。</description>
+      <description>以前，四张项目卡片都在邀请你“一键体验”。如果你只想知道这款工具会不会保存输入的文字，点进去，先看到的却是一条鱼。</description>
     </item>
   </channel>
 </rss>

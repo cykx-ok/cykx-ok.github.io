@@ -38,6 +38,8 @@
 
 @container (max-width: 610px) {
   .home-intro p.sea-en {
+    max-width: 48cqi;
+    text-wrap: balance;
     font-size: clamp(10px, 2.7cqi, 13px);
   }
 }

@@ -3,6 +3,21 @@
    所以以前那一长串 window.xxx = xxx 已经删掉，不再维护两份清单。
    实验室（js/08-lab.js）是按需加载的，它的函数在脚本加载时自动成为全局。 */
 
+function setArticleMedia(button, playing) {
+  var image = button.closest('figure')?.querySelector('img');
+  if (!image) return;
+  image.src = playing ? button.dataset.mediaPlay : button.dataset.mediaPoster;
+  button.setAttribute('aria-pressed', String(playing));
+  button.textContent = playing ? '停止 GIF' : '播放 GIF';
+}
+
+function stopArticleMedia() {
+  var active = document.querySelector('[data-media-play][aria-pressed="true"]');
+  if (active) setArticleMedia(active, false);
+}
+
+window.addEventListener('pagehide', stopArticleMedia);
+
 /* ═══ Init ═══ */
 applyTheme();
 window.addEventListener('beforeunload', function (e) {
@@ -96,12 +111,8 @@ document.addEventListener('click', function (e) {
   var mediaButton = e.target.closest('[data-media-play]');
   if (mediaButton) {
     var playing = mediaButton.getAttribute('aria-pressed') === 'true';
-    var image = mediaButton.closest('figure')?.querySelector('img');
-    if (image) {
-      image.src = playing ? mediaButton.dataset.mediaPoster : mediaButton.dataset.mediaPlay;
-      mediaButton.setAttribute('aria-pressed', String(!playing));
-      mediaButton.textContent = playing ? '播放 GIF' : '停止 GIF';
-    }
+    stopArticleMedia();
+    if (!playing) setArticleMedia(mediaButton, true);
     return;
   }
   var galBtn = e.target.closest('[data-gal-dir]');

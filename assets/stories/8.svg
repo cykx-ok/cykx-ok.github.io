@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <title>黎明的灯塔与潮汐</title>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#102247"/><stop offset="1" stop-color="#45778e"/></linearGradient></defs>
+  <path fill="url(#sky)" d="M0 0h1200v400H0z"/>
+  <path fill="#9be9db" d="M136 59l4 12 12 4-12 4-4 12-4-12-12-4 12-4zm909 100 4 13 12 4-12 4-4 12-4-12-12-4 12-4zM391 39l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+  <path d="M755 114L145 8v174Z" fill="#ffdda6" opacity=".17"/><path d="M720 252l18-129h40l18 129" fill="#e1f3e7"/><path d="M732 103h52v27h-52z" fill="#ffe2a1"/><path d="M718 103l40-28 40 28zM731 171h53l4 27h-61z" fill="#ff9b6b"/><path d="M460 283l280-66 122 14 108 54z" fill="#142841"/>
+  <path d="M0 240Q290 196 600 253T1200 225V400H0Z" fill="#102a43" opacity=".82"/>
+  <path d="M0 306Q210 214 543 283T1200 270V400H0Z" fill="#0b1c35"/>
+  <g fill="none" stroke="#9be9db" stroke-width="1.5" opacity=".42">
+    <path d="M0 289Q290 362 605 304T1200 301"/>
+    <path d="M0 299Q290 367 605 312T1200 314"/>
+    <path d="M0 309Q290 372 605 320T1200 327"/>
+    <path d="M0 319Q290 377 605 328T1200 340"/>
+    <path d="M0 329Q290 382 605 336T1200 353"/>
+    <path d="M0 339Q290 387 605 344T1200 366"/>
+    <path d="M0 349Q290 392 605 352T1200 379"/>
+    <path d="M0 359Q290 397 605 360T1200 392"/>
+  </g>
+</svg>

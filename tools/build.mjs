@@ -89,7 +89,7 @@ async function versionAssets() {
   const template = original.replace(marker, '$1dev"').replace(assets, '$1$2"');
   const hash = createHash('sha256').update(template);
   const files = Array.from(template.matchAll(assets), (match) => match[2]);
-  for (const file of [...files, 'js/08-lab.js']) {
+  for (const file of [...files, 'js/08-lab.js', 'js/18-trials.js']) {
     hash.update(file).update(await readFile(path.join(ROOT, file)));
   }
   const build = hash.digest('hex').slice(0, 12);

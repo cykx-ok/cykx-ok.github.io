@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <title>相隔数日的三轮面试</title>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#202048"/><stop offset="1" stop-color="#6c609f"/></linearGradient></defs>
+  <path fill="url(#sky)" d="M0 0h1200v400H0z"/>
+  <path fill="#dbc7ff" d="M136 59l4 12 12 4-12 4-4 12-4-12-12-4 12-4zm909 100 4 13 12 4-12 4-4 12-4-12-12-4 12-4zM391 39l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+  <path d="M130 238C265 238 280 103 448 125S718 235 768 204S920 93 1040 91" fill="none" stroke="#b1faec" stroke-width="4" stroke-dasharray="8 10"/><path d="M1009 73L1046 91 1011 113" fill="none" stroke="#aaf7e9" stroke-width="5"/><g fill="#ffe2ac"><g transform="translate(287 183)"><circle r="48" opacity=".12"/><circle r="28"/><text y="7" font-family="monospace" text-anchor="middle" font-size="20" fill="#202040">01</text></g><g transform="translate(554 150)"><circle r="48" opacity=".12"/><circle r="28"/><text y="7" font-family="monospace" text-anchor="middle" font-size="20" fill="#202040">02</text></g><g transform="translate(832 165)"><circle r="48" opacity=".12"/><circle r="28"/><text y="7" font-family="monospace" text-anchor="middle" font-size="20" fill="#202040">03</text></g></g>
+  <path d="M0 240Q290 196 600 253T1200 225V400H0Z" fill="#102a43" opacity=".82"/>
+  <path d="M0 306Q210 214 543 283T1200 270V400H0Z" fill="#0b1c35"/>
+  <g fill="none" stroke="#dbc7ff" stroke-width="1.5" opacity=".42">
+    <path d="M0 289Q290 362 605 304T1200 301"/>
+    <path d="M0 299Q290 367 605 312T1200 314"/>
+    <path d="M0 309Q290 372 605 320T1200 327"/>
+    <path d="M0 319Q290 377 605 328T1200 340"/>
+    <path d="M0 329Q290 382 605 336T1200 353"/>
+    <path d="M0 339Q290 387 605 344T1200 366"/>
+    <path d="M0 349Q290 392 605 352T1200 379"/>
+    <path d="M0 359Q290 397 605 360T1200 392"/>
+  </g>
+</svg>

@@ -239,12 +239,12 @@ body:not(.visitor) .visitor-only {
 }
 @supports (animation-timeline: view()) and (animation-range: entry 0% cover 18%) {
   @media (prefers-reduced-motion: no-preference) {
-    :is(.lab-card, .project-pick, .assistant-pick, .project-card, .mb .fig, .mb .gal, .article-column .pi) {
+    :is(.lab-card, .project-pick, .project-card, .mb .fig, .mb .gal, .article-column .pi) {
       animation: tide-in linear both;
       animation-timeline: view(block);
       animation-range: entry 0% cover 18%;
     }
-    :is(.lab-card, .project-pick, .assistant-pick, .project-card, .mb .fig, .mb .gal, .article-column .pi):focus-within {
+    :is(.lab-card, .project-pick, .project-card, .mb .fig, .mb .gal, .article-column .pi):focus-within {
       animation: none;
     }
   }

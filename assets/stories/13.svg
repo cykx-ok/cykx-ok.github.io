@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <title>一个月里的月相和生日</title>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#362c50"/><stop offset="1" stop-color="#bf775f"/></linearGradient></defs>
+  <path fill="url(#sky)" d="M0 0h1200v400H0z"/>
+  <path fill="#ffe4bc" d="M136 59l4 12 12 4-12 4-4 12-4-12-12-4 12-4zm909 100 4 13 12 4-12 4-4 12-4-12-12-4 12-4zM391 39l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+  <g fill="#ffe5bb"><g transform="translate(246 171)"><circle r="28" opacity=".17"/><path d="M0-28A28 28 0 0 1 0 28Q-48 0 0-28" transform="scale(1 1)"/></g><g transform="translate(364 147)"><circle r="28" opacity=".17"/><path d="M0-28A28 28 0 0 1 0 28Q-32 0 0-28" transform="scale(1 1)"/></g><g transform="translate(482 129.43078061834694)"><circle r="28" opacity=".17"/><path d="M0-28A28 28 0 0 1 0 28Q-16 0 0-28" transform="scale(1 1)"/></g><g transform="translate(600 123)"><circle r="52" opacity=".17"/><path d="M0-28A28 28 0 0 1 0 28Q0 0 0-28" transform="scale(-1 1)"/></g><g transform="translate(718 129.43078061834694)"><circle r="28" opacity=".17"/><path d="M0-28A28 28 0 0 1 0 28Q16 0 0-28" transform="scale(-1 1)"/></g><g transform="translate(836 147)"><circle r="28" opacity=".17"/><path d="M0-28A28 28 0 0 1 0 28Q32 0 0-28" transform="scale(-1 1)"/></g><g transform="translate(954 171)"><circle r="28" opacity=".17"/><path d="M0-28A28 28 0 0 1 0 28Q48 0 0-28" transform="scale(-1 1)"/></g><circle cx="600" cy="123" r="36"/><path d="M600 187v86" stroke="#ffe5bb" stroke-dasharray="2 9" stroke-width="2"/></g>
+  <path d="M0 240Q290 196 600 253T1200 225V400H0Z" fill="#102a43" opacity=".82"/>
+  <path d="M0 306Q210 214 543 283T1200 270V400H0Z" fill="#0b1c35"/>
+  <g fill="none" stroke="#ffe4bc" stroke-width="1.5" opacity=".42">
+    <path d="M0 289Q290 362 605 304T1200 301"/>
+    <path d="M0 299Q290 367 605 312T1200 314"/>
+    <path d="M0 309Q290 372 605 320T1200 327"/>
+    <path d="M0 319Q290 377 605 328T1200 340"/>
+    <path d="M0 329Q290 382 605 336T1200 353"/>
+    <path d="M0 339Q290 387 605 344T1200 366"/>
+    <path d="M0 349Q290 392 605 352T1200 379"/>
+    <path d="M0 359Q290 397 605 360T1200 392"/>
+  </g>
+</svg>

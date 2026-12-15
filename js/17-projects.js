@@ -1,5 +1,43 @@
 var projectList = [];
 var projectStatus = '正在读取项目…';
+var trialProjects = new Set(['caiyu-mac', 'calendar_helper', 'interview-board-mac', 'photo-index']);
+var trialRequest;
+
+function loadProjectTrials() {
+  if (typeof showTrial === 'function') return Promise.resolve();
+  if (!trialRequest) {
+    trialRequest = new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = 'js/18-trials.js?v=' + blogBuild;
+      script.dataset.trialModule = '';
+      script.onload = resolve;
+      script.onerror = function () { script.remove(); reject(new Error('演示加载失败')); };
+      document.head.append(script);
+    }).catch(function (error) {
+      trialRequest = null;
+      throw error;
+    });
+  }
+  return trialRequest;
+}
+
+document.addEventListener('click', async function (event) {
+  var trigger = event.target.closest('.project-meta [data-try]');
+  if (!trigger || !trialProjects.has(trigger.dataset.try)) return;
+  var dialog = document.getElementById('tryout');
+  if (!dialog || dialog.open || trigger.getAttribute('aria-busy') === 'true') return;
+  trigger.setAttribute('aria-busy', 'true');
+  try {
+    await loadProjectTrials();
+    if (!trigger.isConnected || !trigger.closest('.pg.on') || dialog.open) return;
+    showTrial(trigger.dataset.try);
+    dialog.showModal();
+  } catch (error) {
+    if (trigger.isConnected) toast('演示暂时无法加载，请重试', 'err');
+  } finally {
+    trigger.removeAttribute('aria-busy');
+  }
+});
 var projectPlatforms = {
   calendar_helper: 'macOS · iOS · Android',
   'photo-index': 'macOS · iOS · Android',
@@ -110,28 +148,25 @@ function projectStats(project) {
 }
 
 function projectCard(project) {
+  var article = articleFor(project);
+  var opening = article?.blocks.find(block => block.type === 'p')?.content;
   return projectLink(project, '<img loading="lazy" src="' + esc(project.cover) + '" alt="" />' +
-    '<div class="project-copy"><h2>' + escText(project.name) + projectVersion(project) + '</h2>' +
-    '<small>' + escText(projectPlatforms[project.repo]) + '</small><p>' + projectIntro(project) + '</p>' +
-    projectStats(project) + '</div>', project.repo === 'caiyu-mac' ? 'project-card featured' : 'project-card');
+    '<div class="project-copy"><small>' + escText(projectPlatforms[project.repo]) + '</small><h2>' +
+    escText(project.name) + '</h2><p>' + (opening ? escText(stripInline(opening)) : projectIntro(project)) +
+    '</p><b>项目详情 →</b></div>', 'project-card');
 }
 
-function notePromo(article) {
+function projectStory(article) {
   if (!article) return '';
-  var teaser = excerptFromBlocks(article.blocks || []).replace(/\s+/g, ' ').trim();
-  if (teaser.length > 76) teaser = teaser.slice(0, 76) + '…';
-  return '<a class="note-promo" href="' + postUrl(article.id) + '" onclick="handlePostLink(event,' + article.id + ')">' +
-    '<span class="np-copy">' +
-    '<span class="np-er">详情介绍 <em>DEV NOTE</em></span>' +
-    '<strong class="np-title">' + escText(article.title) + '</strong>' +
-    '<span class="np-teaser">' + escText(teaser) + '</span>' +
-    '<span class="np-cta">点进去看完整过程<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"/></svg></span>' +
-    '</span>' +
-    '<span class="np-art" aria-hidden="true">' +
-    '<span class="np-sheet"><i></i><i></i><i></i><b>打开</b></span>' +
-    '<span class="np-ring"></span>' +
-    '<svg class="np-cursor" viewBox="0 0 24 24"><path d="M5.5 3.2 19 11.4l-6.1 1.7-2.4 5.9z"/></svg>' +
-    '</span></a>';
+  var gallery = article.blocks.find(block => block.type === 'gallery');
+  var frames = (gallery?.items || []).slice(0, 3).map(function (item, index) {
+    return '<button class="story-frame" onclick="openLightbox(this.firstElementChild.src)">' +
+      '<img loading="lazy" src="' + esc(item.src) + '" alt="' + escText(item.alt || item.label) + '">' +
+      '<span>0' + (index + 1) + '　' + escText(item.label) + '</span></button>';
+  });
+  return '<a class="story-launch" href="' + postUrl(article.id) + '" onclick="handlePostLink(event,' + article.id + ')">' +
+    '<small>作品手记　/　' + escText(article.date) + '</small><strong>' + escText(article.title) +
+    '</strong><span>阅读全文 →</span></a><div class="story-strip">' + frames.join('') + '</div>';
 }
 
 function projectDetail(project) {
@@ -149,20 +184,19 @@ function projectDetail(project) {
   }
   return (
     '<button class="back" onclick="goNav(\'projects\')">← 全部项目</button>' +
-    '<div class="project-detail"><div><h1 class="page-title">' + escText(project.name) + '</h1>' +
-    '<small>' + escText(projectPlatforms[project.repo] || '') + ' · 仓库更新于 ' +
-    project.updatedAt.slice(0, 10) + '</small><p>' + projectIntro(project) + '</p>' + projectStats(project) +
-    '<div class="profile-links">' +
-    (Object.hasOwn(projectTrials, project.repo) ? '<button class="try-link" data-try="' + esc(project.repo) + '">在线体验 ↗</button>' : '') +
-    '<a href="' + esc(project.url) + '">GitHub 源码 ↗</a>' +
-    (downloads.length ? '<a href="#project-downloads" data-project-download>按平台下载 ↓</a>' : '') +
-    (release ? '<a href="' + esc(release.url) + '">' + escText(release.tag) + ' 发布说明 ↗</a>' : '') +
+    '<div class="project-detail"><div><small>' + escText(projectPlatforms[project.repo] || '') + '</small>' +
+    '<h1 class="page-title">' + escText(project.name) + '</h1><p>' +
+    (article ? escText(stripInline(article.blocks[0].content)) : projectIntro(project)) + '</p>' +
+    '<div class="project-meta">' + projectVersion(project) +
+    (trialProjects.has(project.repo) ? '<button class="try-link" aria-haspopup="dialog" data-try="' + esc(project.repo) + '">体验示例 ↗</button>' : '') +
     '</div></div><button class="project-zoom" onclick="openLightbox(this.firstElementChild.src)">' +
     '<img src="' + esc(project.cover) + '" alt="放大查看' + escText(project.name) + '截图" /></button></div>' +
-    '<div class="project-topics">' + project.topics.map(function (topic) {
-      return '<span>#' + escText(topic) + '</span>';
-    }).join('') + '</div>' +
-    (article ? '<a class="journal-pick" href="/posts/' + article.id + '/">开发故事 · ' + escText(article.title) + ' →</a>' : '') +
+    projectStory(article) +
+    '<div class="project-facts"><p>' + projectIntro(project) + '</p>' + projectStats(project) +
+    '<div class="profile-links"><a href="' + esc(project.url) + '">GitHub 源码 ↗</a>' +
+    (downloads.length ? '<a href="#project-downloads" data-project-download>按平台下载 ↓</a>' : '') +
+    (release ? '<a href="' + esc(release.url) + '">' + escText(release.tag) + ' 发布说明 ↗</a>' : '') +
+    '</div></div>' +
     (downloads.length
       ? '<div class="project-downloads" id="project-downloads" tabindex="-1"><h3>按平台下载 · 版本见文件名</h3>' +
         downloads.map(function (asset) {

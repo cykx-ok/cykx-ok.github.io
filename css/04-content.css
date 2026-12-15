@@ -1227,7 +1227,7 @@ body.visitor #ci-form-wrap {
 #pdetail .gal-card img:focus-visible { outline:3px solid var(--accent); outline-offset:-4px; }
 @media (prefers-reduced-motion: reduce) {
   .mb .gal-track { scroll-behavior:auto; }
-  #project-picks .assistant-pick { transition:none; transform:none; }
+  #project-picks .project-pick { transition:none; transform:none; }
 }
 .mb .gal-track:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 14px; }
 .mb .gal { padding: 16px; margin-block: 30px 38px; border: 1px solid var(--border); border-radius: 20px; background: var(--panel); }

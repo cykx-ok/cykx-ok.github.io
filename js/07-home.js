@@ -475,7 +475,6 @@ function addToSeries(seriesId, postId) {
 /* 实验室整页依赖一个 51KB 的模块（十来个 canvas 实验 + 小游戏），
    首屏不需要，第一次进来才下载，下载完再渲染列表。 */
 function renderLab() {
-  if (!document.querySelector('.try-stage').children.length) showTrial('caiyu-mac');
   if (window.__LAB_LOADED__) {
     if (typeof stopLabEffect === 'function') stopLabEffect();
     renderLabShell();

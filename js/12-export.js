@@ -110,6 +110,13 @@ async function exportPublicHTML() {
     if (labNav) labNav.remove();
     var labPg = clone.querySelector('#pg-lab');
     if (labPg) labPg.remove();
+    clone.querySelectorAll('script[data-trial-module]').forEach(function (script) { script.remove(); });
+    var trialDialogCopy = clone.querySelector('#tryout');
+    trialDialogCopy.removeAttribute('open');
+    trialDialogCopy.querySelector('.try-stage').replaceChildren();
+    var trialScript = document.createElement('script');
+    trialScript.src = 'js/18-trials.js?v=' + blogBuild;
+    trialDialogCopy.after(trialScript);
     // 把 css/ 与 js/ 外部文件内联，导出结果仍是「一个文件就能跑」
     var failedCount = await inlineLocalAssets(clone);
     var htmlOut = '<!DOCTYPE html>\n<html lang="zh-CN" class="dark">' + clone.innerHTML + '</html>';

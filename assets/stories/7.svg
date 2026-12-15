@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <title>山湖之间，快门前后</title>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#193549"/><stop offset="1" stop-color="#db916c"/></linearGradient></defs>
+  <path fill="url(#sky)" d="M0 0h1200v400H0z"/>
+  <path fill="#ffd29b" d="M136 59l4 12 12 4-12 4-4 12-4-12-12-4 12-4zm909 100 4 13 12 4-12 4-4 12-4-12-12-4 12-4zM391 39l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+  <circle cx="714" cy="146" r="90" fill="#ffe0aa" opacity=".16"/><circle cx="714" cy="146" r="53" fill="#ffe0aa"/><path fill="#344661" d="M0 213L246 36 393 174 529 98 771 249 967 101 1200 195V320H0Z"/><path d="M0 250L305 132 610 242 821 199 1200 42V310H0Z" fill="#203950"/><path fill="#0c263e" d="M865 229v-55l55-32 60 32v55z"/><path d="M882 181h18v18h-18zm34 0h18v18h-18z" fill="#ffd495"/>
+  <path d="M0 240Q290 196 600 253T1200 225V400H0Z" fill="#102a43" opacity=".82"/>
+  <path d="M0 306Q210 214 543 283T1200 270V400H0Z" fill="#0b1c35"/>
+  <g fill="none" stroke="#ffd29b" stroke-width="1.5" opacity=".42">
+    <path d="M0 289Q290 362 605 304T1200 301"/>
+    <path d="M0 299Q290 367 605 312T1200 314"/>
+    <path d="M0 309Q290 372 605 320T1200 327"/>
+    <path d="M0 319Q290 377 605 328T1200 340"/>
+    <path d="M0 329Q290 382 605 336T1200 353"/>
+    <path d="M0 339Q290 387 605 344T1200 366"/>
+    <path d="M0 349Q290 392 605 352T1200 379"/>
+    <path d="M0 359Q290 397 605 360T1200 392"/>
+  </g>
+</svg>

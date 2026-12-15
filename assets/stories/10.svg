@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <title>夜里的按键与鱼群</title>
+  <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#122444"/><stop offset="1" stop-color="#2b8086"/></linearGradient></defs>
+  <path fill="url(#sky)" d="M0 0h1200v400H0z"/>
+  <path fill="#8deed6" d="M136 59l4 12 12 4-12 4-4 12-4-12-12-4 12-4zm909 100 4 13 12 4-12 4-4 12-4-12-12-4 12-4zM391 39l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+  <g fill="#98e8db" opacity=".33"><rect x="94" y="330" width="16" height="120" rx="8"/><rect x="124" y="293" width="16" height="120" rx="8"/><rect x="154" y="256" width="16" height="120" rx="8"/><rect x="184" y="319" width="16" height="120" rx="8"/><rect x="214" y="282" width="16" height="120" rx="8"/><rect x="244" y="245" width="16" height="120" rx="8"/><rect x="274" y="308" width="16" height="120" rx="8"/><rect x="304" y="271" width="16" height="120" rx="8"/><rect x="334" y="234" width="16" height="120" rx="8"/><rect x="364" y="297" width="16" height="120" rx="8"/><rect x="394" y="260" width="16" height="120" rx="8"/><rect x="424" y="323" width="16" height="120" rx="8"/><rect x="454" y="286" width="16" height="120" rx="8"/><rect x="484" y="249" width="16" height="120" rx="8"/><rect x="514" y="312" width="16" height="120" rx="8"/><rect x="544" y="275" width="16" height="120" rx="8"/><rect x="574" y="238" width="16" height="120" rx="8"/><rect x="604" y="301" width="16" height="120" rx="8"/><rect x="634" y="264" width="16" height="120" rx="8"/><rect x="664" y="327" width="16" height="120" rx="8"/><rect x="694" y="290" width="16" height="120" rx="8"/><rect x="724" y="253" width="16" height="120" rx="8"/><rect x="754" y="316" width="16" height="120" rx="8"/><rect x="784" y="279" width="16" height="120" rx="8"/><rect x="814" y="242" width="16" height="120" rx="8"/><rect x="844" y="305" width="16" height="120" rx="8"/><rect x="874" y="268" width="16" height="120" rx="8"/><rect x="904" y="231" width="16" height="120" rx="8"/><rect x="934" y="294" width="16" height="120" rx="8"/><rect x="964" y="257" width="16" height="120" rx="8"/><rect x="994" y="320" width="16" height="120" rx="8"/><rect x="1024" y="283" width="16" height="120" rx="8"/><rect x="1054" y="246" width="16" height="120" rx="8"/><rect x="1084" y="309" width="16" height="120" rx="8"/></g>
+<g transform="translate(585 162) rotate(-9)"><path d="M-87 0L-168-53Q-145 0-168 53Z" fill="#61bdd7"/><path d="M-92 0Q6-115 127 0Q6 115-92 0" fill="#a7f8d8"/><path d="M-92 0Q6 115 127 0Q50 39-92 0" fill="#6ad3ca"/><path d="M50-44Q15 0 50 44" fill="none" stroke="#256477" stroke-width="6"/><circle cx="83" cy="-7" r="8" fill="#12354c"/></g><g fill="#ffdaa5"><circle cx="745" cy="111" r="8"/><circle cx="774" cy="78" r="5"/></g>
+  <path d="M0 240Q290 196 600 253T1200 225V400H0Z" fill="#102a43" opacity=".82"/>
+  <path d="M0 306Q210 214 543 283T1200 270V400H0Z" fill="#0b1c35"/>
+  <g fill="none" stroke="#8deed6" stroke-width="1.5" opacity=".42">
+    <path d="M0 289Q290 362 605 304T1200 301"/>
+    <path d="M0 299Q290 367 605 312T1200 314"/>
+    <path d="M0 309Q290 372 605 320T1200 327"/>
+    <path d="M0 319Q290 377 605 328T1200 340"/>
+    <path d="M0 329Q290 382 605 336T1200 353"/>
+    <path d="M0 339Q290 387 605 344T1200 366"/>
+    <path d="M0 349Q290 392 605 352T1200 379"/>
+    <path d="M0 359Q290 397 605 360T1200 392"/>
+  </g>
+</svg>
