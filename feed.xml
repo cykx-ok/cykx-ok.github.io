@@ -7,78 +7,39 @@
     <description>技术笔记与生活碎片</description>
     <language>zh-CN</language>
     <item>
-      <title>菜鱼日历小助手</title>
+      <title>生日和纪念日，就该抬眼看见：菜鱼日历小助手</title>
       <link>https://cykx-ok.github.io/posts/13/</link>
       <guid isPermaLink="true">https://cykx-ok.github.io/posts/13/</guid>
-      <pubDate>Mon, 14 Dec 2026 21:20:00 GMT</pubDate>
-      <description>macOS 原生菜单栏日历 · Android 桌面小组件 · iPhone 应用</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>妈妈按农历过生日，纪念日也总是隔很久才想起来。把日期写进完整日历当然可以，但我更想要一个轻一点的入口：顶部菜单栏一点就知道今天，桌面上抬眼就看见下一次生日和还有几天。</description>
     </item>
     <item>
-      <title>桌面卡片 3.3：每一行都有日期，装不下就翻页</title>
-      <link>https://cykx-ok.github.io/posts/14/</link>
-      <guid isPermaLink="true">https://cykx-ok.github.io/posts/14/</guid>
-      <pubDate>Mon, 14 Dec 2026 21:10:00 GMT</pubDate>
-      <description>3.2 的卡片有个偷懒的写法：放不下就折成一行「共 6 个 · 还有 4 个」。等于承认这张卡没把事说清。3.3 把这行字删了——每一行都写日期和天数，装不下就翻页。</description>
-    </item>
-    <item>
-      <title>菜鱼面试小助手 1.7：从预约、跟进到复盘</title>
+      <title>用箭头看清面试流程，用筛选找到下一步</title>
       <link>https://cykx-ok.github.io/posts/11/</link>
       <guid isPermaLink="true">https://cykx-ok.github.io/posts/11/</guid>
-      <pubDate>Mon, 14 Dec 2026 22:00:00 GMT</pubDate>
-      <description>菜鱼面试小助手把每一场的时间、轮次和反馈放在一起。Mac 用三种视图和连线回看完整流程；手机端点公司就能编辑，再从行尾菜单安排下一轮。默认按日期从早到晚，不注册、不自动跨设备同步。</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>周一一面，周三收到二面邀请。如果把周一那条直接改到周五，日历看起来没错，第一次聊了什么却消失了。面试记录需要同时回答两个问题：这家公司面到哪一轮？现在我该跟进哪件事？</description>
     </item>
     <item>
-      <title>三个外壳，一套引擎：照片助手为什么三端都自己写</title>
-      <link>https://cykx-ok.github.io/posts/12/</link>
-      <guid isPermaLink="true">https://cykx-ok.github.io/posts/12/</guid>
-      <pubDate>Mon, 14 Dec 2026 15:20:00 GMT</pubDate>
-      <description>界面只有一份（Flutter），但读相册这件事，三个系统给的答案完全不一样。所以三端各写各的壳，共用同一个索引格式。</description>
-    </item>
-    <item>
-      <title>一套界面，三个平台：菜鱼日历小助手为什么三端都自己做</title>
-      <link>https://cykx-ok.github.io/posts/15/</link>
-      <guid isPermaLink="true">https://cykx-ok.github.io/posts/15/</guid>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-      <description>一台 Mac、一部安卓、一台 iPhone，界面长得一样，数据各存各的。三端不是三个 App，是一份界面文件加三个原生外壳。</description>
-    </item>
-    <item>
-      <title>菜鱼小助手 v0.5.0：把每一次敲击，喂给菜单栏里的一条鱼</title>
+      <title>菜鱼 Mac 小助手：把菜单栏、桌面卡片和键盘鱼塘放在一起</title>
       <link>https://cykx-ok.github.io/posts/10/</link>
       <guid isPermaLink="true">https://cykx-ok.github.io/posts/10/</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-      <description>菜鱼小助手把电池、剪贴板、风扇和温度收进 macOS 菜单栏，也在桌面留了四张可以拖走的小卡片。最不像工具的是键盘鱼塘：敲一下键，喂一粒鱼粮。v0.5.0 给它加了每日目标，不用打开报表，也能看见今天的小鱼吃了多少。</description>
+      <description>我想找刚复制的链接，不想为此打开一整套管理软件；我想看看今天的键盘节奏，也不想让一个数字替我评价工作。菜鱼 Mac 小助手把这些小事放进菜单栏，需要时再展开。</description>
     </item>
     <item>
-      <title>三端一起发：菜鱼日历小助手 v3.0</title>
-      <link>https://cykx-ok.github.io/posts/9/</link>
-      <guid isPermaLink="true">https://cykx-ok.github.io/posts/9/</guid>
-      <pubDate>Mon, 14 Dec 2026 12:55:00 GMT</pubDate>
-      <description>历史版本：v3.0 三端首发。 新安装或升级请到日历小助手项目页。
-
-上一篇写日历小帮手的时候，版本号还是 2.5，只有 Mac 和 Android 两个安装包。发完那天我自己用了一整天，发现两件小事：卡片终于能选「总在最前 / 总在最后」了，但这个选项只在桌面电脑上有意义；出门之后，这件事就断了——iPhone 上没</description>
-    </item>
-    <item>
-      <title>给农历生日做一张桌面卡片：菜鱼日历小帮手 v2.5</title>
-      <link>https://cykx-ok.github.io/posts/5/</link>
-      <guid isPermaLink="true">https://cykx-ok.github.io/posts/5/</guid>
-      <pubDate>Mon, 14 Dec 2026 12:10:00 GMT</pubDate>
-      <description>历史版本：v2.5。 新安装或升级请到日历小助手项目页。
-
-我妈的生日按农历过。每年到了那几天，我都得先打开日历翻农历，算还有几天、是不是已经过了。算完这件事就结束了——没有提醒，没有倒计时，全靠记性。</description>
-    </item>
-    <item>
-      <title>用票根上的几个字，找回去年的照片</title>
+      <title>Live Photo 和动态照片互转，人物按脸聚类：菜鱼照片小助手</title>
       <link>https://cykx-ok.github.io/posts/7/</link>
       <guid isPermaLink="true">https://cykx-ok.github.io/posts/7/</guid>
-      <pubDate>Mon, 14 Dec 2026 13:40:00 GMT</pubDate>
-      <description>手机 128G，相册占 90G，系统每天提醒我清理空间。删？每张都舍不得——孩子的照片、旅行的照片、随手拍的票根。</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>换手机后，最怕照片只剩一张静止画面：iPhone 的 Live Photo 和 Android 的 Motion Photo 用了不同封装。另一种麻烦是相册里照片太多，记得是谁，却不知道文件名。菜鱼照片小助手把格式处理、人物归组和搜索放在本地做。</description>
     </item>
     <item>
-      <title>4470 行 HTML，拆成 28 个文件之后</title>
+      <title>一个项目，一篇文章：把作品、故事和下载对齐</title>
       <link>https://cykx-ok.github.io/posts/8/</link>
       <guid isPermaLink="true">https://cykx-ok.github.io/posts/8/</guid>
-      <pubDate>Mon, 14 Dec 2026 13:30:00 GMT</pubDate>
-      <description>这个博客最早只有一个 index.html：4470 行，245 KB。改一行 CSS 要往回滚三分钟找位置，想在手机上改一篇文章更是不可能。</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>作品入口不该让人猜：从 GitHub 主页点进来，应该看见项目；从博客读完故事，应该能到源码和下载；发布版本变化，文章也不该留下过期的安装包链接。</description>
     </item>
   </channel>
 </rss>

@@ -1,3 +1,6 @@
+#pg-post .mb > p { max-width: 40em; line-height: 1.95; text-wrap: pretty; }
+#pg-post .mb > p:first-child { font-size: 1.1em; padding-inline-start: 1em; border-inline-start: 3px solid var(--accent); }
+#pg-post .mb > h2 { margin-block: 2em .7em; text-wrap: balance; }
 .mb {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -1215,6 +1218,22 @@ body.visitor #ci-form-wrap {
   border-color: var(--border2);
   background: var(--bg-hover);
 }
+.mb .gal-nav button:disabled { opacity: .38; cursor: default; }
+.mb .gal-jump { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+.mb .gal-jump button { min-height:40px; padding:0 14px; border-radius:24px; background:var(--bg); color:var(--text2); }
+.mb .gal-jump button[aria-pressed=true] { background:var(--accent); color:var(--bg); }
+#pdetail .gal-card { flex:0 0 100%; }
+#pdetail .gal-card img { height:clamp(210px,42vw,460px); object-fit:contain; }
+#pdetail .gal-card img:focus-visible { outline:3px solid var(--accent); outline-offset:-4px; }
+@media (prefers-reduced-motion: reduce) {
+  .mb .gal-track { scroll-behavior:auto; }
+  #project-picks .assistant-pick { transition:none; transform:none; }
+}
+.mb .gal-track:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 14px; }
+.mb .gal { padding: 16px; margin-block: 30px 38px; border: 1px solid var(--border); border-radius: 20px; background: var(--panel); }
+.mb .gal-card { flex-basis: min(82%, 640px); border-radius: 16px; }
+.mb .gal-nav button { width: 40px; height: 40px; font-size: 22px; color: var(--accent); }
+.mb .gal-count { min-width: 48px; text-align: center; }
 .mb .gal-count {
   font-size: 12px;
   color: var(--text4);

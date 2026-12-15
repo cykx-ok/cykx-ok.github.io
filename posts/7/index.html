@@ -2,14 +2,14 @@
 <html lang="zh-CN" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="blog-build" content="6335d543f1c3" />
+    <meta name="blog-build" content="cb162673f3ee" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
     <meta name="blog-title" content="菜鱼博客 · 技术笔记与生活碎片" />
     <meta property="article:published_time" content="2026-12-14" />
-    <title>用票根上的几个字，找回去年的照片 · 菜鱼博客</title>
-    <meta name="description" content="手机 128G，相册占 90G，系统每天提醒我清理空间。删？每张都舍不得——孩子的照片、旅行的照片、随手拍的票根。" />
+    <title>Live Photo 和动态照片互转，人物按脸聚类：菜鱼照片小助手 · 菜鱼博客</title>
+    <meta name="description" content="换手机后，最怕照片只剩一张静止画面：iPhone 的 Live Photo 和 Android 的 Motion Photo 用了不同封装。另一种麻烦是相册里照片太多，记得是谁，却不知道文件名。菜鱼照片小助手把格式处理、人物归组和搜索放在本地做。" />
     <meta name="author" content="菜鱼（cykx）" />
     <meta name="theme-color" content="#0e1529" />
     <script>
@@ -21,29 +21,30 @@
       } catch {}
     </script>
     <link rel="canonical" href="https://cykx-ok.github.io/posts/7/" />
-    <link rel="icon" href="favicon.svg?v=6335d543f1c3" type="image/svg+xml" />
+    <link rel="icon" href="favicon.svg?v=cb162673f3ee" type="image/svg+xml" />
     <link rel="alternate" type="application/json" title="站点内容" href="content/site.json" />
     <link rel="alternate" type="application/rss+xml" title="菜鱼博客 · 最新文章" href="feed.xml" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="菜鱼博客" />
-    <meta property="og:title" content="用票根上的几个字，找回去年的照片" />
-    <meta property="og:description" content="手机 128G，相册占 90G，系统每天提醒我清理空间。删？每张都舍不得——孩子的照片、旅行的照片、随手拍的票根。" />
+    <meta property="og:title" content="Live Photo 和动态照片互转，人物按脸聚类：菜鱼照片小助手" />
+    <meta property="og:description" content="换手机后，最怕照片只剩一张静止画面：iPhone 的 Live Photo 和 Android 的 Motion Photo 用了不同封装。另一种麻烦是相册里照片太多，记得是谁，却不知道文件名。菜鱼照片小助手把格式处理、人物归组和搜索放在本地做。" />
     <meta property="og:url" content="https://cykx-ok.github.io/posts/7/" />
     <meta property="og:image" content="https://cykx-ok.github.io/og-cover.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="用票根上的几个字，找回去年的照片" />
-    <meta name="twitter:description" content="手机 128G，相册占 90G，系统每天提醒我清理空间。删？每张都舍不得——孩子的照片、旅行的照片、随手拍的票根。" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"用票根上的几个字，找回去年的照片","url":"https://cykx-ok.github.io/posts/7/","mainEntityOfPage":"https://cykx-ok.github.io/posts/7/","description":"手机 128G，相册占 90G，系统每天提醒我清理空间。删？每张都舍不得——孩子的照片、旅行的照片、随手拍的票根。","datePublished":"2026-12-14","dateModified":"2026-12-14T21:40:00+08:00","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["开源项目","Flutter","本地 AI"]}</script>
-    <link rel="stylesheet" href="css/01-base.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/02-components.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/03-layout.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/04-content.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/05-lab.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/06-editor.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/07-overlays.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/08-journal.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/09-projects.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/10-bilingual.css?v=6335d543f1c3" />
+    <meta name="twitter:title" content="Live Photo 和动态照片互转，人物按脸聚类：菜鱼照片小助手" />
+    <meta name="twitter:description" content="换手机后，最怕照片只剩一张静止画面：iPhone 的 Live Photo 和 Android 的 Motion Photo 用了不同封装。另一种麻烦是相册里照片太多，记得是谁，却不知道文件名。菜鱼照片小助手把格式处理、人物归组和搜索放在本地做。" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Live Photo 和动态照片互转，人物按脸聚类：菜鱼照片小助手","url":"https://cykx-ok.github.io/posts/7/","mainEntityOfPage":"https://cykx-ok.github.io/posts/7/","description":"换手机后，最怕照片只剩一张静止画面：iPhone 的 Live Photo 和 Android 的 Motion Photo 用了不同封装。另一种麻烦是相册里照片太多，记得是谁，却不知道文件名。菜鱼照片小助手把格式处理、人物归组和搜索放在本地做。","datePublished":"2026-12-14","dateModified":"2026-12-15","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["macOS","Android","iOS","照片管理"]}</script>
+    <link rel="stylesheet" href="css/01-base.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/02-components.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/03-layout.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/04-content.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/05-lab.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/06-editor.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/07-overlays.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/08-journal.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/09-projects.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/10-bilingual.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/11-playground.css?v=cb162673f3ee" />
   </head>
   <body class="visitor">
     <div id="wheel-menu">
@@ -180,7 +181,7 @@
     <nav>
       <div class="ni">
         <button class="logo" aria-label="回到博客首页" onclick="goNav('home')">
-          <img src="favicon.svg?v=6335d543f1c3" width="30" height="30" alt="" />菜鱼博客
+          <img src="favicon.svg?v=cb162673f3ee" width="30" height="30" alt="" />菜鱼博客
         </button>
         <div class="nl">
           <button class="on" data-page="home" aria-current="page" onclick="goNav('home')">首页</button>
@@ -276,29 +277,33 @@
         <section class="showcase" aria-labelledby="showcase-title">
           <div class="section-heading"><h2 id="showcase-title">作品与学习<span class="h2-en">Projects &amp; Learning</span></h2><button onclick="goNav('projects')">全部项目 →</button></div>
           <div id="project-picks">
-            <a class="project-pick photo-pick" href="#project-photo-index" onclick="followProject(event)">
-              <div><span>01 / ON-DEVICE AI</span><strong>菜鱼照片小助手<em>Photo Index</em></strong><small>Flutter · C++ · OCR</small></div>
+            <article class="project-pick assistant-pick">
+              <div><span>01 / macOS TOOLS</span><strong>菜鱼 Mac 小助手</strong><small>菜单栏 · 桌面组件 · 键盘鱼塘</small><div class="pick-actions"><a href="#project-caiyu-mac" onclick="followProject(event)">项目详情</a><button data-try="caiyu-mac">一键体验</button></div></div>
+              <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 61q22-32 60-13l21-17-4 27 5 25-24-17Q43 85 20 61l-12 20 2-20-2-19Z"/><circle cx="70" cy="54" r="3" fill="currentColor"/></svg>
+            </article>
+            <article class="project-pick photo-pick">
+              <div><span>02 / ON-DEVICE AI</span><strong>菜鱼照片小助手<em>Photo Index</em></strong><small>Flutter · C++ · OCR</small><div class="pick-actions"><a href="#project-photo-index" onclick="followProject(event)">项目详情</a><button data-try="photo-index">一键体验</button></div></div>
               <svg viewBox="423 26 152 152" aria-hidden="true">
                 <rect x="451" y="63" width="96" height="78" rx="12"/>
                 <path d="M452 121l28-27 28 27 16-16 22 21"/>
                 <circle cx="518" cy="85" r="9" fill="var(--photo-sun)" stroke="none"/>
               </svg>
-            </a>
-            <a class="project-pick calendar-pick" href="#project-calendar_helper" onclick="followProject(event)">
-              <div><span>02 / DAILY TOOLS</span><strong>菜鱼日历小助手<em>Calendar Helper</em></strong><small>Kotlin · Swift</small></div>
+            </article>
+            <article class="project-pick calendar-pick">
+              <div><span>03 / DAILY TOOLS</span><strong>菜鱼日历小助手<em>Calendar Helper</em></strong><small>Kotlin · Swift</small><div class="pick-actions"><a href="#project-calendar_helper" onclick="followProject(event)">项目详情</a><button data-try="calendar_helper">一键体验</button></div></div>
               <svg viewBox="423 26 152 152" aria-hidden="true">
                 <rect x="456" y="65" width="86" height="82" rx="12"/>
                 <path d="M456 89h86M478 55v20m42-20v20m-39 40 12 12 24-24"/>
               </svg>
-            </a>
-            <a class="project-pick board-pick" href="#project-interview-board-mac" onclick="followProject(event)">
-              <div><span>03 / PRODUCTIVITY</span><strong>菜鱼面试小助手<em>Interview Board</em></strong><small>Swift · WebKit</small></div>
+            </article>
+            <article class="project-pick board-pick">
+              <div><span>04 / PRODUCTIVITY</span><strong>菜鱼面试小助手<em>Interview Board</em></strong><small>Swift · WebKit</small><div class="pick-actions"><a href="#project-interview-board-mac" onclick="followProject(event)">项目详情</a><button data-try="interview-board-mac">一键体验</button></div></div>
               <svg viewBox="423 26 152 152" aria-hidden="true">
                 <path d="M470 72h42q16 0 16 15v30q0 15-16 15h-42"/>
                 <circle cx="469" cy="72" r="12" fill="var(--disc)"/><circle cx="528" cy="102" r="12" fill="var(--disc)"/>
                 <circle cx="469" cy="132" r="12" fill="currentColor"/>
               </svg>
-            </a>
+            </article>
             <a class="project-pick learning-pick" href="https://github.com/cykx-ok/cykx-ok/tree/main/learning">
               <div><span>04 / LEARNING ARCHIVE</span><strong>学习文件<em>Learning Archive</em></strong><small>C++ · CMake · Git · Shell</small></div>
               <svg viewBox="423 26 152 152" aria-hidden="true">
@@ -307,6 +312,7 @@
               </svg>
             </a>
           </div>
+          <a class="journal-pick" href="#project-cykx-ok.github.io" onclick="followProject(event)">05 / JOURNAL　菜鱼博客 · 本站的设计与源码 →</a>
         </section>
         <div class="home-layout">
         <section class="article-column" aria-label="博客文章">
@@ -392,28 +398,27 @@
       </div>
 
       <div id="pg-lab" class="pg">
-        <div class="lab-hero">
-          <div class="lab-hero-content">
-            <div class="lab-title">实验室</div>
-            <div class="lab-subtitle">生成艺术 · 视觉实验 · 轻量小游戏</div>
+        <header class="lab-head">
+          <div><div class="lab-kicker">CAIYU / PLAYGROUND</div><h1>交互实验室</h1></div>
+          <button onclick="document.getElementById('lab-effects').scrollIntoView()">浏览视觉实验 ↓</button>
+        </header>
+        <section id="tryout" aria-label="项目在线体验">
+          <div class="try-nav" role="group" aria-label="选择项目">
+            <button data-try="caiyu-mac">键盘鱼塘</button><button data-try="calendar_helper">日历组件</button>
+            <button data-try="interview-board-mac">面试看板</button><button data-try="photo-index">实况照片</button>
           </div>
-        </div>
-        <div class="lab-shell">
-          <div class="lab-list" id="lab-list"></div>
-          <div class="lab-stage" id="lab-stage">
-            <div class="lab-stage-inner" id="lab-stage-inner">
-              <div class="lab-placeholder">
-                <div class="lab-ph-icon">✦</div>
-                <div class="lab-ph-text">选择一个实验</div>
-                <div class="lab-ph-sub">悬停卡片预览，点击进入全屏体验</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <canvas id="lab-canvas"></canvas>
-        <button class="lab-close" onclick="stopLabEffect()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" /></svg>退出
-        </button>
+          <div class="try-stage"></div>
+        </section>
+        <div id="lab-effects"><h2>视觉实验</h2><div class="lab-count"></div></div>
+        <div class="lab-grid" id="lab-list"></div>
+        <dialog class="lab-overlay" id="lab-overlay" aria-labelledby="lab-ov-title" aria-hidden="true">
+          <header class="lab-ov-bar">
+            <div class="lab-ov-meta"><span class="lab-ov-kind" id="lab-ov-kind"></span><h2 id="lab-ov-title"></h2><p id="lab-ov-sub"></p></div>
+            <div class="lab-ov-actions"><button class="lab-btn lab-btn-ghost" id="lab-ov-reset">重置</button><button class="lab-btn" id="lab-ov-close">退出</button></div>
+          </header>
+          <div class="lab-ov-stage" id="lab-ov-stage"></div>
+          <footer class="lab-ov-foot"><div class="lab-ov-controls" id="lab-ov-controls"></div><div class="lab-ov-tech" id="lab-ov-tech"></div></footer>
+        </dialog>
       </div>
 
       <div id="pg-series" class="pg">
@@ -519,93 +524,43 @@
         <button class="back" onclick="goBack()"><i data-lucide="arrow-left" class="icon-sm"></i>返回</button>
         <div id="pdetail"><article id="static-post">
           <a href="/">返回博客首页</a> · <a href="/#articles">全部文章</a> · <a href="/feed.xml">RSS</a>
-          <h1 class="ft">用票根上的几个字，找回去年的照片</h1><time datetime="2026-12-14">2026-12-14</time>
-          <div class="mb"><p>手机 128G，相册占 90G，系统每天提醒我清理空间。删？每张都舍不得——孩子的照片、旅行的照片、随手拍的票根。</p>
-<p>第一次备份，建议先选少量普通照片和动态照片试跑。把备份转到电脑，抽查原图是否能打开、动态部分是否能播放，再决定是否清理手机里的原件。想找票根时，再给目标相册建立 OCR 索引，不必一上来扫描整个相册。</p>
-<p>真正的问题其实不是「删不删」，是「我根本找不到想留的那张」。所以这个项目做了三件事：把照片搬回电脑、把图里的字变成能搜的、把同一个人的照片聚到一起。全部在本机跑，不上传、不注册。</p>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/demo.gif" alt="桌面版：按天浏览、平铺、按文件名搜「山野」、打开大图、切换白天主题"><figcaption>v0.6.6 三端安装包，深海 / 白天双主题。动图由同一界面的几个状态合成，样片来自公开图库</figcaption></figure>
-<h2>三个功能，解决三个不同的「找不到」</h2>
-<div class="table-scroll"><table><tr><th>我遇到的情况</th><th>它的做法</th></tr>
-<tr><td>只记得票根上有「山野」两个字</td><td>离线 OCR，搜图里的文字</td></tr>
-<tr><td>想找孩子三岁那年的照片</td><td>人脸聚类，点开头像按时间翻</td></tr>
-<tr><td>连拍 20 张，只想留一张</td><td>9×8 dHash + 汉明距离去重</td></tr>
-<tr><td>换手机后实况照片不动了</td><td>识别两种实况封装并互转</td></tr></table></div>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/deep-sea.jpg" alt="深海主题的欢迎页"><figcaption>深海是小鱼、星光和水纹；侧栏的太阳或月亮切换主题</figcaption></figure>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/daylight.jpg" alt="白天主题的欢迎页"><figcaption>也可以选「跟随系统」，让界面跟着系统外观走</figcaption></figure>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/theme.gif" alt="深海与白天两套主题之间的切换"><figcaption>主题切换：深海 ↔ 白天，布局不变，只换配色；也可以跟随系统</figcaption></figure>
-<h2>图上文字：只记得「山野」两个字</h2>
-<p>OCR 结果会持久化到索引里，不是每次搜索都重新识别。多词默认 AND——同时输入「山野」和「咖啡」，只会出同时命中的照片。命中片段会裁切出来并高亮，不用在大图里自己找。</p>
-<p>Mac 用 Vision，Android 用 ML Kit 中文识别，都在本机完成。</p>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/search.jpg" alt="搜索「山野」，命中片段裁切并高亮"><figcaption>识别一次，之后搜索都是查本地索引</figcaption></figure>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/search.gif" alt="输入关键词后网格收窄到命中的照片"><figcaption>输入「山野」，18 张收窄到 6 张；动图为两个状态之间的过渡</figcaption></figure>
-<h2>人脸：从 0.83 调到 0.45 的那次事故</h2>
-<p>第一版有个很尴尬的 bug：<strong>人物页里所有人被并成了一个人</strong>。</p>
-<p>排查下来是聚类阈值的问题。链路是 YuNet 检测人脸 → ArcFace R50 取 512 维特征 → 平均链接聚类（UPGMA，最近邻链实现）。阈值 <code>PHOTOCORE_CLUSTER_CUT</code> 当时设成了 0.83，平均链接的特性是「链上任何一对够近就连」，结果整片人脸被串成一条。改成 0.45（也就是相似度 0.55）之后正常，实测依据写在仓库的 <code>docs/FIX-cluster-cut.md</code> 里。</p>
-<p>代价也说清楚：这是轻量层次聚类，人特别多、角度跨度特别大时，仍然可能合错。阈值在 <code>engine/src/api.cpp</code> 和 Android 的 <code>FaceEngine.kt</code> 里都能改。人物可以命名、可以隐藏，点开头像就按时间轴看这个人的照片。</p>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/people.png" alt="示意图：同一个人的照片按人脸自动聚成一组"><figcaption>示意图：卡片与头像都是占位图形。真实界面里是你自己的头像网格，只在本机生成，不上传</figcaption></figure>
-<h2>相似照片：20 张连拍留一张</h2>
-<p>9×8 的 dHash 算出 64 位指纹，先按位分桶，再用汉明距离聚类。连拍、重复保存、截图副本会被归到一组，逐组比对清晰度和实况内容后再决定留哪张。</p>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/timeline.jpg" alt="时间轴：年 / 月 / 日分组，网格与列表两种密度"><figcaption>复用本地索引，第二次打开不用重新扫描</figcaption></figure>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/grid.jpg" alt="平铺视图：同一页里看更多缩略图"><figcaption>缩略图有缓存，滑动不重新解码原图</figcaption></figure>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/viewer.jpg" alt="大图预览与信息面板"><figcaption>原图、信息面板、实况播放都在这一层</figcaption></figure>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/photo/viewer.gif" alt="从网格点开一张照片，进入全屏预览"><figcaption>从网格点开大图；← → 翻页，Esc 退出，底部显示第几张</figcaption></figure>
-<h2>实况照片：别把「动的那几秒」弄丢</h2>
-<p>苹果的 Live Photo 和安卓的动态照片是两种封装。备份的时候如果只拷了 jpg，那几秒就永久丢了。</p>
-<p>这里两种都能识别，能播放，也能互转（<code>motion_lab.dart</code> 做的是字节级重封装，不重新编码画面）。换手机的时候，按下快门前后的那几秒还在。</p>
-<h2>三端怎么分工</h2>
-<div class="table-scroll"><table><tr><th>能力</th><th>macOS</th><th>Android</th><th>iOS</th></tr>
-<tr><td>解码 / 缩略图</td><td>C++ + ImageIO</td><td>MediaStore + Kotlin</td><td>PhotoKit</td></tr>
-<tr><td>相似哈希</td><td>引擎 <code>dhash</code></td><td>同算法</td><td>同算法</td></tr>
-<tr><td>人脸检测</td><td>YuNet (ONNX Runtime)</td><td>YuNet (onnxruntime-android)</td><td>Vision</td></tr>
-<tr><td>人脸特征</td><td>ArcFace w600k_r50 512 维</td><td>ArcFace R50 512 维</td><td>Vision（回退像素特征）</td></tr>
-<tr><td>文字识别</td><td>Vision OCR</td><td>ML Kit 中文</td><td>Vision OCR</td></tr></table></div>
-<p>界面是 Flutter 一套，桌面和移动共用的部分是 <code>lib/</code> 下那几个文件；<code>engine/</code> 是 C++ 本地引擎，暴露 <code>pc_create</code> / <code>pc_hash_many</code> / <code>pc_face_scan</code> / <code>pc_ocr_one</code> 四个 C API；<code>android/</code>、<code>ios/</code>、<code>macos/</code> 各自只做平台通道和窗口。</p>
-<figure class="fig fig-portrait"><img loading="lazy" decoding="async" src="/assets/posts/photo/mobile.jpg" alt="手机端：深海主题的旅行相册"><figcaption>移动端五个标签页，OCR 索引键 ocr.index.v1；白天主题同一套布局</figcaption></figure>
-<h2>数据放在哪</h2>
-<div class="table-scroll"><table><tr><th>内容</th><th>位置</th></tr>
-<tr><td>照片源</td><td>默认 <code>~/Pictures/相册</code>，可以改</td></tr>
-<tr><td>索引与缩略图</td><td><code>~/Library/Application Support/相册小帮手/</code>（目录名沿用旧称，改名不丢索引）</td></tr>
-<tr><td>导出副本</td><td><code>~/Pictures/相册导出/&lt;时间&gt;/</code></td></tr>
-<tr><td>人脸库</td><td>SQLite，默认 <code>~/Projects/face-arcface.db</code></td></tr>
-<tr><td>移动端</td><td>应用私有目录</td></tr></table></div>
-<p>本地识别不会上传照片或特征。但导出副本存在你自己选的位置，分享前看一眼那里有什么。</p>
-<h2>已知限制，先说清楚</h2>
-<ul><li>macOS 只支持 Apple Silicon；安装包未签名，首次启动要右键 → 打开</li>
-<li>iOS 只能读「照片」App 的相册，不能指任意目录；IPA 未签名，需要自签</li>
-<li>移动端到电脑靠导出 + 数据线或网盘，应用本身不做局域网直传</li>
-<li>Android release 包沿用 debug 签名，只适合自用</li>
-<li>Android 三个 ABI 的包分别是 215 / 204 / 220 MB，其中 166 MB 是 ArcFace 模型——这是「本机识别人脸」的代价</li></ul>
-<h2>自己编译</h2>
-<p>模型权重和 ONNX Runtime 不打进仓库，先取模型，再按 <code>BUILD.md</code> 编引擎，最后编三端应用：</p>
-<pre><code>./scripts/fetch-models.sh</code></pre>
-<p><code>BUILD.md</code> 里记了几个坑：AGP 8 的 <code>BuildConfig</code>、macOS <code>.app</code> 要手工补引擎、Gradle journal 锁、APK 版本号公式。</p>
-<blockquote>模型许可是分开的：YuNet（MIT）、SFace（Apache-2.0）可商用；ArcFace w600k_r50 是 InsightFace 非商用许可，仅限研究和自用。代码是 MIT，模型不是，用之前看清楚。</blockquote>
-<hr>
-<p>结项时，Mac、Android 和 iOS 的公开下载仍是 <a href="https://github.com/cykx-ok/photo-index/releases/tag/v0.6.6">v0.6.6（build 12）</a>。实况批量转换可暂停、继续或重试，Android 原样 ZIP 备份和 Mac 导出校验已进入<a href="https://github.com/cykx-ok/photo-index">最新源码</a>，未包含在现有安装包内。</p>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/photo-index/demo-poster.jpg" alt="菜鱼照片小助手桌面版：浏览相册、按文件名搜索、预览和切换日间主题"><figcaption>桌面版操作演示（公开样片）；点击播放。</figcaption><div class="media-actions"><button hidden type="button" data-media-play="/assets/photo-index/demo.gif" data-media-poster="/assets/photo-index/demo-poster.jpg" aria-pressed="false">播放 GIF</button><a href="/assets/photo-index/demo.gif">打开原图</a></div></figure></div>
+          <h1 class="ft">Live Photo 和动态照片互转，人物按脸聚类：菜鱼照片小助手</h1><time datetime="2026-12-14">2026-12-14</time>
+          <div class="mb"><p>换手机后，最怕照片只剩一张静止画面：iPhone 的 Live Photo 和 Android 的 Motion Photo 用了不同封装。另一种麻烦是相册里照片太多，记得是谁，却不知道文件名。菜鱼照片小助手把格式处理、人物归组和搜索放在本地做。</p>
+<div class="gal" data-gal><div class="gal-head"><h4>不同设备的照片格式，也能接着看</h4><span class="gal-count">1/3</span></div><div class="gal-track" tabindex="0" role="region" aria-label="不同设备的照片格式，也能接着看，可用方向键浏览"><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/photo/mobile-pair.jpg" data-label="手机相册" alt="照片助手手机端界面对照" onclick="openLightbox(this.src)"><figcaption>手机端相册界面。</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/photo/viewer.jpg" data-label="大图" alt="照片查看器展示照片与视频预览" onclick="openLightbox(this.src)"><figcaption>照片和视频在统一图库中查看。</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/photo/search.jpg" data-label="搜文字" alt="照片文字搜索命中票根并高亮关键词" onclick="openLightbox(this.src)"><figcaption>文字识别结果写入本地索引，之后直接搜索。</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张" disabled>‹</button><span class="gal-count">1/3</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
+<h2>Live Photo ↔ Motion Photo，保留按下快门前后的片段</h2>
+<p>程序识别 Apple Live Photo 和 Android Motion Photo 两种封装，能播放，也能在格式之间转换。备份时不只保留 JPEG 静态画面，相关视频片段也要一起核对；转换目标是在另一平台继续打开，而不是把动态部分压成一张图。</p>
+<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/films/live.png" alt="格式示意：Apple Live Photo 与 Android Motion Photo 双向转换。" width="1280" height="720"><figcaption>格式示意：Apple Live Photo 与 Android Motion Photo 双向转换。</figcaption><div class="media-actions"><button hidden type="button" data-media-play="/assets/posts/films/live.gif" data-media-poster="/assets/posts/films/live.png" aria-pressed="false">播放 GIF</button><a href="/assets/posts/films/live.gif">打开原图</a></div></figure>
+<p><strong>版本说明：</strong> 当前公开安装包仍是 v0.6.6；批量互转和备份校验已进入仓库源码，还没有包含在这批安装包里。先别把源码功能当作已发布能力。</p>
+<h2>人脸聚类把“这个人是谁”变成可整理的相册</h2>
+<p>本地检测人脸、提取特征，再按相似程度聚类。人物页会把相似的人脸放到一起，方便从一堆旅行照片里找出同一个人。自动分组不是身份认证：光线、侧脸和遮挡都可能让人脸被拆开或误并，用户可以检查、改名或拆分。</p>
+<p>照片搜索还可以找票根上的字。Mac 用 Vision，Android 用 ML Kit 做 OCR；识别结果保存在本机索引。人物脸部和文字都不需要上传云端。</p>
+<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/films/faces.png" alt="聚类示意：把不同日期的相似人脸归在一起，再由你命名。" width="1280" height="720"><figcaption>聚类示意：把不同日期的相似人脸归在一起，再由你命名。</figcaption><div class="media-actions"><button hidden type="button" data-media-play="/assets/posts/films/faces.gif" data-media-poster="/assets/posts/films/faces.png" aria-pressed="false">播放 GIF</button><a href="/assets/posts/films/faces.gif">打开原图</a></div></figure>
+<p>Mac、Android 和 iOS 都有对应应用。跨平台指格式可以转换、照片能在目标平台打开，不代表账号云同步；转移时仍需由你备份并传送文件。</p>
+<p><a href="/#project-photo-index">菜鱼照片小助手 · 查看项目与下载 →</a></p></div>
         </article></div>
       </div>
     </div>
 
     <!-- 脚本按依赖顺序加载（defer 保证执行顺序，且在所有 DOM 就绪后执行）
      08-lab.js 不在这里：那 51KB 的实验室代码在第一次点进「实验室」时才下载 -->
-    <script defer src="js/00-boot.js?v=6335d543f1c3"></script>
-    <script defer src="js/00-libs.js?v=6335d543f1c3"></script>
-    <script defer src="js/01-data.js?v=6335d543f1c3"></script>
-    <script defer src="js/02-core.js?v=6335d543f1c3"></script>
-    <script defer src="js/03-storage.js?v=6335d543f1c3"></script>
-    <script defer src="js/04-auth.js?v=6335d543f1c3"></script>
-    <script defer src="js/05-checkins.js?v=6335d543f1c3"></script>
-    <script defer src="js/06-reader.js?v=6335d543f1c3"></script>
-    <script defer src="js/07-home.js?v=6335d543f1c3"></script>
-    <script defer src="js/09-post.js?v=6335d543f1c3"></script>
-    <script defer src="js/10-editor.js?v=6335d543f1c3"></script>
-    <script defer src="js/11-command.js?v=6335d543f1c3"></script>
-    <script defer src="js/12-export.js?v=6335d543f1c3"></script>
-    <script defer src="js/13-series.js?v=6335d543f1c3"></script>
-    <script defer src="js/14-nav.js?v=6335d543f1c3"></script>
-    <script defer src="js/17-projects.js?v=6335d543f1c3"></script>
-    <script defer src="js/15-app.js?v=6335d543f1c3"></script>
-    <script defer src="js/16-sync.js?v=6335d543f1c3"></script>
+    <script defer src="js/00-boot.js?v=cb162673f3ee"></script>
+    <script defer src="js/00-libs.js?v=cb162673f3ee"></script>
+    <script defer src="js/01-data.js?v=cb162673f3ee"></script>
+    <script defer src="js/02-core.js?v=cb162673f3ee"></script>
+    <script defer src="js/03-storage.js?v=cb162673f3ee"></script>
+    <script defer src="js/04-auth.js?v=cb162673f3ee"></script>
+    <script defer src="js/05-checkins.js?v=cb162673f3ee"></script>
+    <script defer src="js/06-reader.js?v=cb162673f3ee"></script>
+    <script defer src="js/07-home.js?v=cb162673f3ee"></script>
+    <script defer src="js/09-post.js?v=cb162673f3ee"></script>
+    <script defer src="js/10-editor.js?v=cb162673f3ee"></script>
+    <script defer src="js/11-command.js?v=cb162673f3ee"></script>
+    <script defer src="js/12-export.js?v=cb162673f3ee"></script>
+    <script defer src="js/13-series.js?v=cb162673f3ee"></script>
+    <script defer src="js/14-nav.js?v=cb162673f3ee"></script>
+    <script defer src="js/18-trials.js?v=cb162673f3ee"></script>
+    <script defer src="js/17-projects.js?v=cb162673f3ee"></script>
+    <script defer src="js/15-app.js?v=cb162673f3ee"></script>
+    <script defer src="js/16-sync.js?v=cb162673f3ee"></script>
   </body>
 </html>

@@ -220,15 +220,37 @@ body:not(.visitor) .visitor-only {
 }
 .pg.on {
   display: block;
-  animation: pg-in 0.3s var(--ease) forwards;
+  opacity: 1;
+  animation: pg-in .36s cubic-bezier(.22, 1, .36, 1);
 }
 @keyframes pg-in {
   from {
-    opacity: 0;
+    opacity: .35;
+    translate: 0 10px;
   }
   to {
     opacity: 1;
   }
+}
+
+@keyframes tide-in {
+  from { opacity: .48; translate: 0 24px; scale: .978; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@supports (animation-timeline: view()) and (animation-range: entry 0% cover 18%) {
+  @media (prefers-reduced-motion: no-preference) {
+    :is(.lab-card, .project-pick, .assistant-pick, .project-card, .mb .fig, .mb .gal, .article-column .pi) {
+      animation: tide-in linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 18%;
+    }
+    :is(.lab-card, .project-pick, .assistant-pick, .project-card, .mb .fig, .mb .gal, .article-column .pi):focus-within {
+      animation: none;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pg.on { animation: none; }
 }
 
 .page-hd {

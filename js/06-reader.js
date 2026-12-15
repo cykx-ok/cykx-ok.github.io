@@ -209,15 +209,15 @@ function renderBlocksHTML(blocks) {
       var count = items.length;
       html += '<div class="gal' + (b.tall ? ' tall' : '') + '" data-gal>' +
         (b.title ? '<div class="gal-head"><h4>' + escText(b.title) + '</h4><span class="gal-count">1/' + count + '</span></div>' : '') +
-        '<div class="gal-track">' +
+        '<div class="gal-track" tabindex="0" role="region" aria-label="' + escText(b.title || '文章图片') + '，可用方向键浏览">' +
         items.map(function (item) {
           return '<figure class="gal-card"><img loading="lazy" decoding="async" src="' + escText(item.src || '') +
-            '" alt="' + escText(item.alt || '') + '" onclick="openLightbox(this.src)">' +
+            '" data-label="' + escText(item.label || '') + '" alt="' + escText(item.alt || '') + '" onclick="openLightbox(this.src)">' +
             (item.caption ? '<figcaption>' + inlineMd(item.caption) + '</figcaption>' : '') +
             '</figure>';
         }).join('') +
         '</div>' +
-        '<div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张">\u2039</button>' +
+        '<div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张" disabled>\u2039</button>' +
         '<span class="gal-count">1/' + count + '</span>' +
         '<button type="button" data-gal-dir="1" aria-label="下一张">\u203a</button></div></div>';
     } else if (b.type === 'table') {
@@ -366,13 +366,15 @@ function setupTocObserver() {
 
 function updateProgress() {
   var isPost = document.getElementById('pg-post').classList.contains('on');
-  var sc = document.documentElement.scrollTop,
-    h = document.documentElement.scrollHeight - window.innerHeight;
-  document.getElementById('progress').style.width =
-    (isPost && h > 0 ? Math.min(100, (sc / h) * 100) : 0) + '%';
+  var sc = Math.max(0, window.scrollY);
+  var height = isPost ? document.documentElement.scrollHeight - window.innerHeight : 0;
+  var progress = document.getElementById('progress');
+  var transform = 'scaleX(' + (height > 0 ? Math.min(1, sc / height) : 0) + ')';
+  if (progress.style.transform !== transform) progress.style.transform = transform;
   document.getElementById('btt').classList.toggle('on', sc > 320);
 }
-window.addEventListener('scroll', updateProgress);
+window.addEventListener('scroll', updateProgress, { passive: true });
+window.addEventListener('resize', updateProgress);
 document.getElementById('btt').addEventListener('click', function () {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });

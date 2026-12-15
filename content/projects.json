@@ -1,6 +1,195 @@
 {
   "projects": [
     {
+      "repo": "caiyu-mac",
+      "name": "菜鱼 Mac 小助手",
+      "description": "macOS 菜单栏本地工具箱：剪贴板、系统状态、桌面卡片与键盘鱼塘。鱼塘统计本地保存，主动开启。 | Local-first macOS menu bar toolkit with clipboard, system status, desktop widgets and a keyboard pond.",
+      "url": "https://github.com/cykx-ok/caiyu-mac",
+      "cover": "screenshots/caiyu-mac.jpg",
+      "stars": 0,
+      "forks": 0,
+      "language": "Swift",
+      "topics": [
+        "keyboard",
+        "local-first",
+        "macos",
+        "menu-bar",
+        "swiftui",
+        "typing-stats"
+      ],
+      "license": "MIT",
+      "updatedAt": "2026-12-15T06:13:12Z",
+      "postId": 10,
+      "releases": [
+        {
+          "tag": "v0.5.0",
+          "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.5.0",
+          "date": "2026-12-15T06:13:12Z",
+          "notes": "每日敲击目标同步到桌面鱼塘，达标有杏色勾章；新增风扇转速趋势、组件批量显隐和剪贴板搜索高亮。DMG / ZIP 需要 macOS 13+、Apple Silicon（arm64）。",
+          "assets": [
+            {
+              "name": "CaiyuAssistant-0.5.0.dmg",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.5.0/CaiyuAssistant-0.5.0.dmg",
+              "downloads": 0
+            },
+            {
+              "name": "CaiyuAssistant-0.5.0.zip",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.5.0/CaiyuAssistant-0.5.0.zip",
+              "downloads": 0
+            }
+          ]
+        },
+        {
+          "tag": "v0.4.0",
+          "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.4.0",
+          "date": "2026-12-15T05:46:28Z",
+          "notes": "v0.4.0 带来日间 / 深海双主题、四个桌面组件、新组件中心、风扇预设和剪贴板置顶。历史安装包为 macOS 13+、Apple Silicon（arm64）。",
+          "assets": [
+            {
+              "name": "CaiyuAssistant-0.4.0.dmg",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.4.0/CaiyuAssistant-0.4.0.dmg",
+              "downloads": 1
+            },
+            {
+              "name": "CaiyuAssistant-0.4.0.zip",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.4.0/CaiyuAssistant-0.4.0.zip",
+              "downloads": 1
+            }
+          ]
+        },
+        {
+          "tag": "v0.3.0",
+          "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.3.0",
+          "date": "2026-12-15T04:13:34Z",
+          "notes": "v0.3.0 新增设置中心、开机启动、鱼塘 JSON 备份与合并恢复，并在不可见时减少资源采样和动画。历史安装包为 macOS 13+、Apple Silicon（arm64）。",
+          "assets": [
+            {
+              "name": "CaiyuAssistant-0.3.0.dmg",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.3.0/CaiyuAssistant-0.3.0.dmg",
+              "downloads": 1
+            },
+            {
+              "name": "CaiyuAssistant-0.3.0.zip",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.3.0/CaiyuAssistant-0.3.0.zip",
+              "downloads": 1
+            }
+          ]
+        },
+        {
+          "tag": "v0.2.0",
+          "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.2.0",
+          "date": "2026-12-14T13:01:51Z",
+          "notes": "v0.2.0 带来键盘鱼塘、Mac / Windows 键位热力图、成就、图鉴、习惯报告和桌面鱼缸。历史安装包为 macOS 13+、Apple Silicon（arm64）。",
+          "assets": [
+            {
+              "name": "CaiyuAssistant-0.2.0.dmg",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.2.0/CaiyuAssistant-0.2.0.dmg",
+              "downloads": 1
+            },
+            {
+              "name": "CaiyuAssistant-0.2.0.zip",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.2.0/CaiyuAssistant-0.2.0.zip",
+              "downloads": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "photo-index",
+      "name": "菜鱼照片小助手",
+      "description": "🐟 菜鱼照片小助手 · 手机空间不够？安卓原样备份，转存电脑再清理；实况照片自动配对、播放与互转，本地人脸聚类和文字搜索。公开安装包仍为 v0.6.6，实况批处理和新版备份流程已进入源码。macOS · Android · iOS | Local-first photo backup, Live Photo conversion, face clustering and OCR. No account or upload.",
+      "url": "https://github.com/cykx-ok/photo-index",
+      "cover": "screenshots/photo-index.jpg",
+      "stars": 0,
+      "forks": 0,
+      "language": "Dart",
+      "topics": [
+        "android",
+        "cpp",
+        "dart",
+        "face-recognition",
+        "flutter",
+        "ios",
+        "local-first",
+        "macos",
+        "ocr",
+        "onnxruntime",
+        "photo-gallery"
+      ],
+      "license": "MIT",
+      "updatedAt": "2026-12-14T11:38:59Z",
+      "postId": 7,
+      "releases": [
+        {
+          "tag": "v0.6.6",
+          "url": "https://github.com/cykx-ok/photo-index/releases/tag/v0.6.6",
+          "date": "2026-12-14T12:14:21Z",
+          "notes": "## 中文\n\n> **项目结项说明 · 2026-12-15**：本页仍提供 **v0.6.6（build 12）** 的原安装包。`main` 上的实况双向批处理（可暂停、继续、重试）、Android 原样 ZIP 备份和 Mac 导出校验尚未打进此版本。查看[源码与演示](https://github.com/cykx-ok/photo-index)或[变更记录](https://github.com/cykx-ok/photo-index/blob/main/docs/CHANGELOG.md)。备份转到电脑并确认可打开后，再清理手机原件。\n\n> **0.6.6 · 2026-12-14**\n> 这一版没有功能改动，是把 12-14 重新编译的三端产物按正式版本号发一次：版本统一到 **0.6.6（build 12）**，Android 补齐 **armeabi-v7a / arm64-v8a / x86_64** 三个 ABI，iOS 仍是未签名 ipa，macOS 出 dmg 与 zip。功能与 0.6.5 一致 —— 深海 / 白天双主题、侧栏导航与搜索、全屏预览 `←`/`→` 翻页。\n\n### 下载\n\n| 平台 | 文件 | 大小 | 适用 |\n|---|---|---|---|\n| **macOS** | `photo-index-macos-v0.6.6.dmg` | 182.4 MB | Apple Silicon（M1 及以后），macOS 13+，推荐 |\n| **macOS** | `photo-index-macos-v0.6.6.zip` | 177.7 MB | 同上，dmg 打不开时用 |\n| **Android** | `photo-index-android-arm64-v0.6.6.apk` | 214.7 MB | 绝大多数手机（arm64-v8a） |\n| **Android** | `photo-index-android-armeabi-v7a-v0.6.6.apk` | 204.0 MB | 老机型 / 32 位（armeabi-v7a） |\n| **Android** | `photo-index-android-x86_64-v0.6.6.apk` | 219.5 MB | 模拟器（x86_64） |\n| **iOS** | `photo-index-ios-v0.6.6-unsigned.ipa` | 7.8 MB | iOS 15+，未签名，需自签或 Xcode 侧载 |\n\n### 安装\n\n- **macOS** —— 打开 dmg，把「菜鱼照片小助手」拖进「应用程序」；第一次启动被系统拦下时，在图标上**右键 → 打开**，之后正常双击。zip 版解压后同样拖进「应用程序」。\n- **Android** —— 先看机型架构再选 APK：不确定就用 `arm64-v8a` 那个。覆盖安装：`adb install -r`。**换 ABI 要先卸载**（三个包的 versionCode 分别是 2012 / 1012 / 4012，互相覆盖会被判成降级）。\n- **iOS** —— 未签名 ipa，用 AltStore / Sideloadly 自签，或按 [BUILD.md](https://github.com/cykx-ok/photo-index/blob/main/BUILD.md) 自己编。\n\n### 升级会怎样\n\n- 索引目录不变：`~/Library/Application Support/相册小帮手/`（macOS）、应用私有目录（移动端），升级不重建索引、不重跑 OCR。\n- 设置里 `root` 若指向不存在的目录（例如演示用的 `/demo`），请改成真实照片文件夹，否则「索引建立于 / 最近更新」会一直显示 `—`。\n\n### 已知问题\n\n- macOS 包只支持 Apple Silicon，暂不提供 Intel 版；`.app` 里的 `core/` 是编译时手工补进去的引擎与模型。\n- 安装包体积主要来自 166 MB 的 ArcFace R50 模型；想瘦身可删掉模型回退到 128 维 SFace（精度会降）。\n- 人脸聚类要求同一人出现 ≥3 次，照片少时人物页为空属正常。\n\n---\n\n## English\n\n> **Project wrap-up · 2026-12-15**: This page still hosts the original **v0.6.6 (build 12)** installers. The current source adds two-way batch conversion with pause, resume and retry, original-file Android ZIP backups, and Mac export verification. These changes are not in the installers on this page. See the [source and demo](https://github.com/cykx-ok/photo-index) or [changelog](https://github.com/cykx-ok/photo-index/blob/main/docs/CHANGELOG.md). Verify your copies on a computer before deleting originals from your phone.\n\n> **0.6.6 · 2026-12-14**\n> No feature changes in this release. It re-publishes the installers rebuilt on 12-14 under a proper version number: everything is now **0.6.6 (build 12)**, Android ships **armeabi-v7a / arm64-v8a / x86_64**, iOS is still an unsigned ipa, and macOS comes as dmg and zip. Features are the same as 0.6.5 — Deep Sea / Daylight themes, the sidebar navigation and search, and `←`/`→` paging in the full-screen viewer.\n\n### Downloads\n\n| Platform | File | Size | For |\n|---|---|---|---|\n| **macOS** | `photo-index-macos-v0.6.6.dmg` | 182.4 MB | Apple Silicon (M1 or later), macOS 13+, recommended |\n| **macOS** | `photo-index-macos-v0.6.6.zip` | 177.7 MB | Same, if the dmg will not open |\n| **Android** | `photo-index-android-arm64-v0.6.6.apk` | 214.7 MB | Almost every phone (arm64-v8a) |\n| **Android** | `photo-index-android-armeabi-v7a-v0.6.6.apk` | 204.0 MB | Older 32-bit devices (armeabi-v7a) |\n| **Android** | `photo-index-android-x86_64-v0.6.6.apk` | 219.5 MB | Emulators (x86_64) |\n| **iOS** | `photo-index-ios-v0.6.6-unsigned.ipa` | 7.8 MB | iOS 15+, unsigned, sign it yourself or sideload via Xcode |\n\n### Install\n\n- **macOS** — open the dmg and drag 菜鱼照片小助手 into Applications. On first launch, right-click the icon → Open if Gatekeeper blocks it; after that a normal double-click works. The zip build: unzip and drag into Applications the same way.\n- **Android** — match the APK to your CPU: if unsure, take `arm64-v8a`. To upgrade in place use `adb install -r`. **Uninstall first when switching ABI** — the three packages carry versionCodes 2012 / 1012 / 4012, so installing one over another is treated as a downgrade.\n- **iOS** — unsigned ipa; sign it with AltStore / Sideloadly, or build it yourself following [BUILD.md](https://github.com/cykx-ok/photo-index/blob/main/BUILD.md).\n\n### What upgrading does\n\n- Index locations are unchanged: `~/Library/Application Support/相册小帮手/` on macOS, the app's private directory on mobile. Upgrading rebuilds no index and re-runs no OCR.\n- If `root` in settings still points at a folder that does not exist (for example the demo path `/demo`), point it at your real photo folder — otherwise 「索引建立于 / 最近更新」 keeps showing `—`.\n\n### Known issues\n\n- The macOS build is Apple Silicon only; no Intel build yet. `core/` inside the `.app` is the engine and models copied in at build time.\n- Package size comes mostly from the 166 MB ArcFace R50 model; drop it to fall back to the 128-d SFace (lower accuracy).\n- Face clustering needs the same person to appear at least 3 times, so an empty People page on a small library is expected.",
+          "assets": [
+            {
+              "name": "photo-index-android-arm64-v0.6.6.apk",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.6/photo-index-android-arm64-v0.6.6.apk",
+              "downloads": 2
+            },
+            {
+              "name": "photo-index-android-armeabi-v7a-v0.6.6.apk",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.6/photo-index-android-armeabi-v7a-v0.6.6.apk",
+              "downloads": 2
+            },
+            {
+              "name": "photo-index-android-x86_64-v0.6.6.apk",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.6/photo-index-android-x86_64-v0.6.6.apk",
+              "downloads": 2
+            },
+            {
+              "name": "photo-index-ios-v0.6.6-unsigned.ipa",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.6/photo-index-ios-v0.6.6-unsigned.ipa",
+              "downloads": 4
+            },
+            {
+              "name": "photo-index-macos-v0.6.6.dmg",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.6/photo-index-macos-v0.6.6.dmg",
+              "downloads": 2
+            },
+            {
+              "name": "photo-index-macos-v0.6.6.zip",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.6/photo-index-macos-v0.6.6.zip",
+              "downloads": 1
+            }
+          ]
+        },
+        {
+          "tag": "v0.6.5",
+          "url": "https://github.com/cykx-ok/photo-index/releases/tag/v0.6.5",
+          "date": "2026-12-10T08:33:53Z",
+          "notes": "## 中文\n\n> **2026-12-14 三端重新打包**\n>\n> - macOS `dmg` / `zip`、Android `apk`、iOS `ipa` 全部换成新版「菜鱼照片小助手」：深海 / 白天双主题、新的侧栏导航与搜索、预览翻页快捷键。体积：182.5 MB / 177.7 MB / 214.8 MB / 7.8 MB。\n> - 索引目录沿用 `~/Library/Application Support/相册小帮手/`，升级不会重建索引。\n> - 2026-12-10 的人脸聚类阈值修复（0.83 → 0.45）仍包含在内，详见 [docs/FIX-cluster-cut.md](https://github.com/cykx-ok/photo-index/blob/main/docs/FIX-cluster-cut.md)。\n\n### 0.6.5 修了什么\n\n这一版修的是「图中文字搜得到，但候选只剩几条」，同时把三端的调试代码全部收进 Debug 开关。\n\n找到的是三个叠在一起的根因，只修其中一个都还会复现：\n\n1. **识别结果只存在内存里** —— 移动端重开就要重跑 OCR，跑到一半时能被搜的只有已认完的那几张。现在结果落盘（kv 键 `ocr.index.v1`，每 8 张落一次、结束再落一次），启动时读回，识别改成「只补没认的」，按钮文案改成「识别剩余」，副标题显示 `已认 x / y 张`。\n2. **Mac 冷启动落在文字页时不触发识别** —— 恢复分区走的是直接赋值，绕过了 `goTo`，`ensureOcr()` 从来没被调用。恢复分区后补一次 `ensureOcr()`。\n3. **Mac 文字页渲染用错了列表** —— 页面用未过滤的 `state.files`、顶栏计数用 `visible`，文字匹配还挂在一个默认关闭的开关上。现在统一用 `visible`，文字分区恒搜 OCR 文本；有搜索词时网格换成「缩略图 + 命中片段」列表，片段裁到命中词前后 ±16 字并高亮。\n\n顺带：搜索支持空格分词 AND。\n\n### 顺手清掉的调试痕迹\n\n- iOS 18 处 `NSLog` 收敛到 `piLog()`，只在 `#if DEBUG` 输出。\n- Android 打开 `buildConfig = true`，`MainActivity`、`FaceEngine` 的日志用 `BuildConfig.DEBUG` 门禁。\n- macOS 窗口尺寸调试块包进 `#if DEBUG`。\n- `PHOTO_HOME`、`START_TAB`、`AUTORUN`、`AUTO_OPEN`、`START_QUERY` 在 release 包里全部失效。\n- 清掉 Gradle 脚本里的两处模板 TODO。\n\n### 实测\n\n| 端 | 结果 |\n|---|---|\n| Android（AVD px34 / API 34） | 38 张认完 37 张；搜 `2026` → 找到 2 张，片段 `…预计2026年8月完工` 高亮；`am force-stop` 重开仍 37 张；正式包覆盖安装后仍 37 张，`AUTORUN` 无效 |\n| iOS（iPhone 16 Pro 模拟器 / iOS 27.2） | 35 张 → `已认 28 / 35`；重开立刻 28 张，后台补 7 张（进度 6/7） |\n| macOS | 冷启动直接进文字页显示 13,182 张（修复前 0 张） |\n\n### 安装\n\n- `photo-index-macos-v0.6.5.dmg` —— 打开后拖进「应用程序」，首次启动右键 → 打开（推荐）\n- `photo-index-macos-v0.6.5.zip` —— 解压后拖进「应用程序」，同上（备用）\n- `photo-index-android-arm64-v0.6.5.apk` —— arm64-v8a，覆盖旧版用 `adb install -r -d`（版本号 2011）\n- `photo-index-ios-v0.6.5-unsigned.ipa` —— 未签名，需自签或 Xcode 侧载\n\n### 已知问题\n\n- macOS 包只支持 Apple Silicon；`.app` 内的 `core/` 是手工补进去的引擎与模型。\n- 移动端 OCR 与安装包体积主要来自 166 MB 的 ArcFace 模型；不想用可删掉回退到 128 维 SFace。\n- 人脸聚类要求同一人出现 ≥3 次，照片少时人物页为空属正常。\n\n完整源码与编译说明见本仓库 README / BUILD.md。\n\n---\n\n## English\n\n> **All three installers rebuilt on 2026-12-14**\n>\n> - macOS `dmg` / `zip`, Android `apk` and iOS `ipa` are now the new *Caiyu Photo Index* (菜鱼照片小助手): Deep Sea and Daylight themes, the new sidebar navigation and search, arrow-key paging in the viewer. Sizes: 182.5 MB / 177.7 MB / 214.8 MB / 7.8 MB.\n> - The index directory (`~/Library/Application Support/相册小帮手/`) is unchanged, so upgrading does not trigger a rescan.\n> - The 2026-12-10 face-clustering threshold fix (0.83 → 0.45) is still included; see [docs/FIX-cluster-cut.md](https://github.com/cykx-ok/photo-index/blob/main/docs/FIX-cluster-cut.md).\n\n### What 0.6.5 fixes\n\nThis release fixes \"searching text in photos finds the photo, but only a handful of hits\", and moves every debug hook on all three platforms behind a Debug switch.\n\nThere were three root causes stacked on top of each other; fixing only one of them still reproduced the bug:\n\n1. **OCR results lived in memory only.** On mobile, reopening the app meant re-running OCR, and mid-run only the already-recognised photos were searchable. Results are now persisted (kv key `ocr.index.v1`, flushed every 8 photos and again at the end) and read back at launch; recognition only fills in what is missing, the button reads 「识别剩余」, and the subtitle shows `已认 x / y 张`.\n2. **On macOS, a cold start that landed on the text page never triggered recognition.** Restoring the section assigned the value directly and bypassed `goTo`, so `ensureOcr()` was never called. A `ensureOcr()` call now follows the restore.\n3. **The macOS text page rendered from the wrong list.** The page used the unfiltered `state.files`, the header count used `visible`, and text matching sat behind a switch that was off by default. Everything now uses `visible`, the text section always searches OCR text, and with a query the grid becomes a \"thumbnail + hit snippet\" list where the snippet is cropped ±16 characters around the hit and highlighted.\n\nAlso: search now splits on spaces with AND semantics.\n\n### Debug leftovers cleaned up\n\n- iOS: 18 `NSLog` calls collapsed into `piLog()`, emitting only under `#if DEBUG`.\n- Android: `buildConfig = true`, and logging in `MainActivity` / `FaceEngine` is gated on `BuildConfig.DEBUG`.\n- macOS: the window-size debug block is wrapped in `#if DEBUG`.\n- `PHOTO_HOME`, `START_TAB`, `AUTORUN`, `AUTO_OPEN` and `START_QUERY` no longer do anything in release builds.\n- Two template TODOs removed from the Gradle scripts.\n\n### Measured\n\n| Platform | Result |\n|---|---|\n| Android (AVD px34 / API 34) | 37 of 38 recognised; searching `2026` → 2 hits, snippet `…预计2026年8月完工` highlighted; still 37 after `am force-stop` and relaunch; still 37 after installing the release build over it, and `AUTORUN` had no effect |\n| iOS (iPhone 16 Pro simulator / iOS 27.2) | 35 photos → `已认 28 / 35`; 28 immediately after relaunch, the remaining 7 finished in the background (progress 6/7) |\n| macOS | cold start straight into the text page shows 13,182 photos (0 before the fix) |\n\n### Install\n\n- `photo-index-macos-v0.6.5.dmg` — open and drag into Applications; right-click → Open on first launch (recommended)\n- `photo-index-macos-v0.6.5.zip` — unzip and drag into Applications, same as above (fallback)\n- `photo-index-android-arm64-v0.6.5.apk` — arm64-v8a; upgrade an existing install with `adb install -r -d` (version code 2011)\n- `photo-index-ios-v0.6.5-unsigned.ipa` — unsigned; sign it yourself or sideload via Xcode\n\n### Known issues\n\n- The macOS build is Apple Silicon only, and `core/` inside the `.app` is the engine and models copied in by hand.\n- Mobile OCR and package size come mostly from the 166 MB ArcFace model; drop it to fall back to the 128-d SFace.\n- Face clustering needs the same person to appear at least 3 times, so an empty People page on a small library is expected.\n\nFull source and build instructions are in this repository's README / BUILD.md.",
+          "assets": [
+            {
+              "name": "photo-index-android-arm64-v0.6.5.apk",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.5/photo-index-android-arm64-v0.6.5.apk",
+              "downloads": 2
+            },
+            {
+              "name": "photo-index-ios-v0.6.5-unsigned.ipa",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.5/photo-index-ios-v0.6.5-unsigned.ipa",
+              "downloads": 5
+            },
+            {
+              "name": "photo-index-macos-v0.6.5.dmg",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.5/photo-index-macos-v0.6.5.dmg",
+              "downloads": 3
+            },
+            {
+              "name": "photo-index-macos-v0.6.5.zip",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.5/photo-index-macos-v0.6.5.zip",
+              "downloads": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
       "repo": "calendar_helper",
       "name": "菜鱼日历小助手",
       "description": "菜鱼日历小助手：macOS 原生菜单栏与桌面卡片，Android 主屏组件，iPhone 日历。待办、农历生日和纪念日保存在本机。 / Native macOS menu bar calendar and desktop cards, Android widgets and an iPhone app. No account or cloud sync.",
@@ -159,9 +348,21 @@
           "date": "2026-12-15T06:18:07Z",
           "notes": "手机端单击编辑、安排下一轮、多选筛选、撤销和待办重开。Mac 通用 DMG 未公证；Android 体验包与 1.6.0 正式包并存，不覆盖旧数据；iOS IPA 需自行签名，未做真机验收。",
           "assets": [
-            {"name": "CaiyuInterview-1.7.0.dmg", "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0.dmg", "downloads": 0},
-            {"name": "CaiyuInterview-1.7.0-Android-preview.apk", "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0-Android-preview.apk", "downloads": 0},
-            {"name": "CaiyuInterview-1.7.0-unsigned.ipa", "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0-unsigned.ipa", "downloads": 0}
+            {
+              "name": "CaiyuInterview-1.7.0.dmg",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0.dmg",
+              "downloads": 0
+            },
+            {
+              "name": "CaiyuInterview-1.7.0-Android-preview.apk",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0-Android-preview.apk",
+              "downloads": 0
+            },
+            {
+              "name": "CaiyuInterview-1.7.0-unsigned.ipa",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0-unsigned.ipa",
+              "downloads": 0
+            }
           ]
         },
         {
@@ -282,100 +483,6 @@
       ]
     },
     {
-      "repo": "photo-index",
-      "name": "菜鱼照片小助手",
-      "description": "🐟 菜鱼照片小助手 · 手机空间不够？安卓原样备份，转存电脑再清理；实况照片自动配对、播放与互转，本地人脸聚类和文字搜索。公开安装包仍为 v0.6.6，实况批处理和新版备份流程已进入源码。macOS · Android · iOS | Local-first photo backup, Live Photo conversion, face clustering and OCR. No account or upload.",
-      "url": "https://github.com/cykx-ok/photo-index",
-      "cover": "screenshots/photo-index.jpg",
-      "stars": 0,
-      "forks": 0,
-      "language": "Dart",
-      "topics": [
-        "android",
-        "cpp",
-        "dart",
-        "face-recognition",
-        "flutter",
-        "ios",
-        "local-first",
-        "macos",
-        "ocr",
-        "onnxruntime",
-        "photo-gallery"
-      ],
-      "license": "MIT",
-      "updatedAt": "2026-12-14T11:38:59Z",
-      "postId": 7,
-      "releases": [
-        {
-          "tag": "v0.6.6",
-          "url": "https://github.com/cykx-ok/photo-index/releases/tag/v0.6.6",
-          "date": "2026-12-14T12:14:21Z",
-          "notes": "## 中文\n\n> **项目结项说明 · 2026-12-15**：本页仍提供 **v0.6.6（build 12）** 的原安装包。`main` 上的实况双向批处理（可暂停、继续、重试）、Android 原样 ZIP 备份和 Mac 导出校验尚未打进此版本。查看[源码与演示](https://github.com/cykx-ok/photo-index)或[变更记录](https://github.com/cykx-ok/photo-index/blob/main/docs/CHANGELOG.md)。备份转到电脑并确认可打开后，再清理手机原件。\n\n> **0.6.6 · 2026-12-14**\n> 这一版没有功能改动，是把 12-14 重新编译的三端产物按正式版本号发一次：版本统一到 **0.6.6（build 12）**，Android 补齐 **armeabi-v7a / arm64-v8a / x86_64** 三个 ABI，iOS 仍是未签名 ipa，macOS 出 dmg 与 zip。功能与 0.6.5 一致 —— 深海 / 白天双主题、侧栏导航与搜索、全屏预览 `←`/`→` 翻页。\n\n### 下载\n\n| 平台 | 文件 | 大小 | 适用 |\n|---|---|---|---|\n| **macOS** | `photo-index-macos-v0.6.6.dmg` | 182.4 MB | Apple Silicon（M1 及以后），macOS 13+，推荐 |\n| **macOS** | `photo-index-macos-v0.6.6.zip` | 177.7 MB | 同上，dmg 打不开时用 |\n| **Android** | `photo-index-android-arm64-v0.6.6.apk` | 214.7 MB | 绝大多数手机（arm64-v8a） |\n| **Android** | `photo-index-android-armeabi-v7a-v0.6.6.apk` | 204.0 MB | 老机型 / 32 位（armeabi-v7a） |\n| **Android** | `photo-index-android-x86_64-v0.6.6.apk` | 219.5 MB | 模拟器（x86_64） |\n| **iOS** | `photo-index-ios-v0.6.6-unsigned.ipa` | 7.8 MB | iOS 15+，未签名，需自签或 Xcode 侧载 |\n\n### 安装\n\n- **macOS** —— 打开 dmg，把「菜鱼照片小助手」拖进「应用程序」；第一次启动被系统拦下时，在图标上**右键 → 打开**，之后正常双击。zip 版解压后同样拖进「应用程序」。\n- **Android** —— 先看机型架构再选 APK：不确定就用 `arm64-v8a` 那个。覆盖安装：`adb install -r`。**换 ABI 要先卸载**（三个包的 versionCode 分别是 2012 / 1012 / 4012，互相覆盖会被判成降级）。\n- **iOS** —— 未签名 ipa，用 AltStore / Sideloadly 自签，或按 [BUILD.md](https://github.com/cykx-ok/photo-index/blob/main/BUILD.md) 自己编。\n\n### 升级会怎样\n\n- 索引目录不变：`~/Library/Application Support/相册小帮手/`（macOS）、应用私有目录（移动端），升级不重建索引、不重跑 OCR。\n- 设置里 `root` 若指向不存在的目录（例如演示用的 `/demo`），请改成真实照片文件夹，否则「索引建立于 / 最近更新」会一直显示 `—`。\n\n### 已知问题\n\n- macOS 包只支持 Apple Silicon，暂不提供 Intel 版；`.app` 里的 `core/` 是编译时手工补进去的引擎与模型。\n- 安装包体积主要来自 166 MB 的 ArcFace R50 模型；想瘦身可删掉模型回退到 128 维 SFace（精度会降）。\n- 人脸聚类要求同一人出现 ≥3 次，照片少时人物页为空属正常。\n\n---\n\n## English\n\n> **Project wrap-up · 2026-12-15**: This page still hosts the original **v0.6.6 (build 12)** installers. The current source adds two-way batch conversion with pause, resume and retry, original-file Android ZIP backups, and Mac export verification. These changes are not in the installers on this page. See the [source and demo](https://github.com/cykx-ok/photo-index) or [changelog](https://github.com/cykx-ok/photo-index/blob/main/docs/CHANGELOG.md). Verify your copies on a computer before deleting originals from your phone.\n\n> **0.6.6 · 2026-12-14**\n> No feature changes in this release. It re-publishes the installers rebuilt on 12-14 under a proper version number: everything is now **0.6.6 (build 12)**, Android ships **armeabi-v7a / arm64-v8a / x86_64**, iOS is still an unsigned ipa, and macOS comes as dmg and zip. Features are the same as 0.6.5 — Deep Sea / Daylight themes, the sidebar navigation and search, and `←`/`→` paging in the full-screen viewer.\n\n### Downloads\n\n| Platform | File | Size | For |\n|---|---|---|---|\n| **macOS** | `photo-index-macos-v0.6.6.dmg` | 182.4 MB | Apple Silicon (M1 or later), macOS 13+, recommended |\n| **macOS** | `photo-index-macos-v0.6.6.zip` | 177.7 MB | Same, if the dmg will not open |\n| **Android** | `photo-index-android-arm64-v0.6.6.apk` | 214.7 MB | Almost every phone (arm64-v8a) |\n| **Android** | `photo-index-android-armeabi-v7a-v0.6.6.apk` | 204.0 MB | Older 32-bit devices (armeabi-v7a) |\n| **Android** | `photo-index-android-x86_64-v0.6.6.apk` | 219.5 MB | Emulators (x86_64) |\n| **iOS** | `photo-index-ios-v0.6.6-unsigned.ipa` | 7.8 MB | iOS 15+, unsigned, sign it yourself or sideload via Xcode |\n\n### Install\n\n- **macOS** — open the dmg and drag 菜鱼照片小助手 into Applications. On first launch, right-click the icon → Open if Gatekeeper blocks it; after that a normal double-click works. The zip build: unzip and drag into Applications the same way.\n- **Android** — match the APK to your CPU: if unsure, take `arm64-v8a`. To upgrade in place use `adb install -r`. **Uninstall first when switching ABI** — the three packages carry versionCodes 2012 / 1012 / 4012, so installing one over another is treated as a downgrade.\n- **iOS** — unsigned ipa; sign it with AltStore / Sideloadly, or build it yourself following [BUILD.md](https://github.com/cykx-ok/photo-index/blob/main/BUILD.md).\n\n### What upgrading does\n\n- Index locations are unchanged: `~/Library/Application Support/相册小帮手/` on macOS, the app's private directory on mobile. Upgrading rebuilds no index and re-runs no OCR.\n- If `root` in settings still points at a folder that does not exist (for example the demo path `/demo`), point it at your real photo folder — otherwise 「索引建立于 / 最近更新」 keeps showing `—`.\n\n### Known issues\n\n- The macOS build is Apple Silicon only; no Intel build yet. `core/` inside the `.app` is the engine and models copied in at build time.\n- Package size comes mostly from the 166 MB ArcFace R50 model; drop it to fall back to the 128-d SFace (lower accuracy).\n- Face clustering needs the same person to appear at least 3 times, so an empty People page on a small library is expected.",
-          "assets": [
-            {
-              "name": "photo-index-android-arm64-v0.6.6.apk",
-              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.6/photo-index-android-arm64-v0.6.6.apk",
-              "downloads": 2
-            },
-            {
-              "name": "photo-index-android-armeabi-v7a-v0.6.6.apk",
-              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.6/photo-index-android-armeabi-v7a-v0.6.6.apk",
-              "downloads": 2
-            },
-            {
-              "name": "photo-index-android-x86_64-v0.6.6.apk",
-              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.6/photo-index-android-x86_64-v0.6.6.apk",
-              "downloads": 2
-            },
-            {
-              "name": "photo-index-ios-v0.6.6-unsigned.ipa",
-              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.6/photo-index-ios-v0.6.6-unsigned.ipa",
-              "downloads": 4
-            },
-            {
-              "name": "photo-index-macos-v0.6.6.dmg",
-              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.6/photo-index-macos-v0.6.6.dmg",
-              "downloads": 2
-            },
-            {
-              "name": "photo-index-macos-v0.6.6.zip",
-              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.6/photo-index-macos-v0.6.6.zip",
-              "downloads": 1
-            }
-          ]
-        },
-        {
-          "tag": "v0.6.5",
-          "url": "https://github.com/cykx-ok/photo-index/releases/tag/v0.6.5",
-          "date": "2026-12-10T08:33:53Z",
-          "notes": "## 中文\n\n> **2026-12-14 三端重新打包**\n>\n> - macOS `dmg` / `zip`、Android `apk`、iOS `ipa` 全部换成新版「菜鱼照片小助手」：深海 / 白天双主题、新的侧栏导航与搜索、预览翻页快捷键。体积：182.5 MB / 177.7 MB / 214.8 MB / 7.8 MB。\n> - 索引目录沿用 `~/Library/Application Support/相册小帮手/`，升级不会重建索引。\n> - 2026-12-10 的人脸聚类阈值修复（0.83 → 0.45）仍包含在内，详见 [docs/FIX-cluster-cut.md](https://github.com/cykx-ok/photo-index/blob/main/docs/FIX-cluster-cut.md)。\n\n### 0.6.5 修了什么\n\n这一版修的是「图中文字搜得到，但候选只剩几条」，同时把三端的调试代码全部收进 Debug 开关。\n\n找到的是三个叠在一起的根因，只修其中一个都还会复现：\n\n1. **识别结果只存在内存里** —— 移动端重开就要重跑 OCR，跑到一半时能被搜的只有已认完的那几张。现在结果落盘（kv 键 `ocr.index.v1`，每 8 张落一次、结束再落一次），启动时读回，识别改成「只补没认的」，按钮文案改成「识别剩余」，副标题显示 `已认 x / y 张`。\n2. **Mac 冷启动落在文字页时不触发识别** —— 恢复分区走的是直接赋值，绕过了 `goTo`，`ensureOcr()` 从来没被调用。恢复分区后补一次 `ensureOcr()`。\n3. **Mac 文字页渲染用错了列表** —— 页面用未过滤的 `state.files`、顶栏计数用 `visible`，文字匹配还挂在一个默认关闭的开关上。现在统一用 `visible`，文字分区恒搜 OCR 文本；有搜索词时网格换成「缩略图 + 命中片段」列表，片段裁到命中词前后 ±16 字并高亮。\n\n顺带：搜索支持空格分词 AND。\n\n### 顺手清掉的调试痕迹\n\n- iOS 18 处 `NSLog` 收敛到 `piLog()`，只在 `#if DEBUG` 输出。\n- Android 打开 `buildConfig = true`，`MainActivity`、`FaceEngine` 的日志用 `BuildConfig.DEBUG` 门禁。\n- macOS 窗口尺寸调试块包进 `#if DEBUG`。\n- `PHOTO_HOME`、`START_TAB`、`AUTORUN`、`AUTO_OPEN`、`START_QUERY` 在 release 包里全部失效。\n- 清掉 Gradle 脚本里的两处模板 TODO。\n\n### 实测\n\n| 端 | 结果 |\n|---|---|\n| Android（AVD px34 / API 34） | 38 张认完 37 张；搜 `2026` → 找到 2 张，片段 `…预计2026年8月完工` 高亮；`am force-stop` 重开仍 37 张；正式包覆盖安装后仍 37 张，`AUTORUN` 无效 |\n| iOS（iPhone 16 Pro 模拟器 / iOS 27.2） | 35 张 → `已认 28 / 35`；重开立刻 28 张，后台补 7 张（进度 6/7） |\n| macOS | 冷启动直接进文字页显示 13,182 张（修复前 0 张） |\n\n### 安装\n\n- `photo-index-macos-v0.6.5.dmg` —— 打开后拖进「应用程序」，首次启动右键 → 打开（推荐）\n- `photo-index-macos-v0.6.5.zip` —— 解压后拖进「应用程序」，同上（备用）\n- `photo-index-android-arm64-v0.6.5.apk` —— arm64-v8a，覆盖旧版用 `adb install -r -d`（版本号 2011）\n- `photo-index-ios-v0.6.5-unsigned.ipa` —— 未签名，需自签或 Xcode 侧载\n\n### 已知问题\n\n- macOS 包只支持 Apple Silicon；`.app` 内的 `core/` 是手工补进去的引擎与模型。\n- 移动端 OCR 与安装包体积主要来自 166 MB 的 ArcFace 模型；不想用可删掉回退到 128 维 SFace。\n- 人脸聚类要求同一人出现 ≥3 次，照片少时人物页为空属正常。\n\n完整源码与编译说明见本仓库 README / BUILD.md。\n\n---\n\n## English\n\n> **All three installers rebuilt on 2026-12-14**\n>\n> - macOS `dmg` / `zip`, Android `apk` and iOS `ipa` are now the new *Caiyu Photo Index* (菜鱼照片小助手): Deep Sea and Daylight themes, the new sidebar navigation and search, arrow-key paging in the viewer. Sizes: 182.5 MB / 177.7 MB / 214.8 MB / 7.8 MB.\n> - The index directory (`~/Library/Application Support/相册小帮手/`) is unchanged, so upgrading does not trigger a rescan.\n> - The 2026-12-10 face-clustering threshold fix (0.83 → 0.45) is still included; see [docs/FIX-cluster-cut.md](https://github.com/cykx-ok/photo-index/blob/main/docs/FIX-cluster-cut.md).\n\n### What 0.6.5 fixes\n\nThis release fixes \"searching text in photos finds the photo, but only a handful of hits\", and moves every debug hook on all three platforms behind a Debug switch.\n\nThere were three root causes stacked on top of each other; fixing only one of them still reproduced the bug:\n\n1. **OCR results lived in memory only.** On mobile, reopening the app meant re-running OCR, and mid-run only the already-recognised photos were searchable. Results are now persisted (kv key `ocr.index.v1`, flushed every 8 photos and again at the end) and read back at launch; recognition only fills in what is missing, the button reads 「识别剩余」, and the subtitle shows `已认 x / y 张`.\n2. **On macOS, a cold start that landed on the text page never triggered recognition.** Restoring the section assigned the value directly and bypassed `goTo`, so `ensureOcr()` was never called. A `ensureOcr()` call now follows the restore.\n3. **The macOS text page rendered from the wrong list.** The page used the unfiltered `state.files`, the header count used `visible`, and text matching sat behind a switch that was off by default. Everything now uses `visible`, the text section always searches OCR text, and with a query the grid becomes a \"thumbnail + hit snippet\" list where the snippet is cropped ±16 characters around the hit and highlighted.\n\nAlso: search now splits on spaces with AND semantics.\n\n### Debug leftovers cleaned up\n\n- iOS: 18 `NSLog` calls collapsed into `piLog()`, emitting only under `#if DEBUG`.\n- Android: `buildConfig = true`, and logging in `MainActivity` / `FaceEngine` is gated on `BuildConfig.DEBUG`.\n- macOS: the window-size debug block is wrapped in `#if DEBUG`.\n- `PHOTO_HOME`, `START_TAB`, `AUTORUN`, `AUTO_OPEN` and `START_QUERY` no longer do anything in release builds.\n- Two template TODOs removed from the Gradle scripts.\n\n### Measured\n\n| Platform | Result |\n|---|---|\n| Android (AVD px34 / API 34) | 37 of 38 recognised; searching `2026` → 2 hits, snippet `…预计2026年8月完工` highlighted; still 37 after `am force-stop` and relaunch; still 37 after installing the release build over it, and `AUTORUN` had no effect |\n| iOS (iPhone 16 Pro simulator / iOS 27.2) | 35 photos → `已认 28 / 35`; 28 immediately after relaunch, the remaining 7 finished in the background (progress 6/7) |\n| macOS | cold start straight into the text page shows 13,182 photos (0 before the fix) |\n\n### Install\n\n- `photo-index-macos-v0.6.5.dmg` — open and drag into Applications; right-click → Open on first launch (recommended)\n- `photo-index-macos-v0.6.5.zip` — unzip and drag into Applications, same as above (fallback)\n- `photo-index-android-arm64-v0.6.5.apk` — arm64-v8a; upgrade an existing install with `adb install -r -d` (version code 2011)\n- `photo-index-ios-v0.6.5-unsigned.ipa` — unsigned; sign it yourself or sideload via Xcode\n\n### Known issues\n\n- The macOS build is Apple Silicon only, and `core/` inside the `.app` is the engine and models copied in by hand.\n- Mobile OCR and package size come mostly from the 166 MB ArcFace model; drop it to fall back to the 128-d SFace.\n- Face clustering needs the same person to appear at least 3 times, so an empty People page on a small library is expected.\n\nFull source and build instructions are in this repository's README / BUILD.md.",
-          "assets": [
-            {
-              "name": "photo-index-android-arm64-v0.6.5.apk",
-              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.5/photo-index-android-arm64-v0.6.5.apk",
-              "downloads": 2
-            },
-            {
-              "name": "photo-index-ios-v0.6.5-unsigned.ipa",
-              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.5/photo-index-ios-v0.6.5-unsigned.ipa",
-              "downloads": 5
-            },
-            {
-              "name": "photo-index-macos-v0.6.5.dmg",
-              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.5/photo-index-macos-v0.6.5.dmg",
-              "downloads": 3
-            },
-            {
-              "name": "photo-index-macos-v0.6.5.zip",
-              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.5/photo-index-macos-v0.6.5.zip",
-              "downloads": 2
-            }
-          ]
-        }
-      ]
-    },
-    {
       "repo": "cykx-ok.github.io",
       "name": "菜鱼博客",
       "description": "菜鱼博客 🐟 · 写代码，做工具，记录生活。开源项目故事、版本动态与 RSS，原生 HTML / CSS / JavaScript，支持昼夜主题。",
@@ -399,93 +506,6 @@
       "updatedAt": "2026-12-14T14:24:23Z",
       "postId": 8,
       "releases": []
-    },
-    {
-      "repo": "caiyu-mac",
-      "name": "菜鱼小助手",
-      "description": "macOS 菜单栏里的本地工具箱：电池、剪贴板、风扇、温度、四个桌面组件，还有一条靠敲键盘长大的鱼。 | Local-first macOS toolkit with four desktop widgets and a fish that grows as you type.",
-      "url": "https://github.com/cykx-ok/caiyu-mac",
-      "cover": "screenshots/caiyu-mac.jpg",
-      "stars": 0,
-      "forks": 0,
-      "language": "Swift",
-      "topics": [
-        "keyboard",
-        "local-first",
-        "macos",
-        "menu-bar",
-        "swiftui",
-        "typing-stats"
-      ],
-      "license": "MIT",
-      "updatedAt": "2026-12-15T06:13:12Z",
-      "postId": 10,
-      "releases": [
-        {
-          "tag": "v0.5.0",
-          "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.5.0",
-          "date": "2026-12-15T06:13:12Z",
-          "notes": "每日敲击目标同步到桌面鱼塘，达标有杏色勾章；新增风扇转速趋势、组件批量显隐和剪贴板搜索高亮。DMG / ZIP 需要 macOS 13+、Apple Silicon（arm64）。",
-          "assets": [
-            { "name": "CaiyuAssistant-0.5.0.dmg", "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.5.0/CaiyuAssistant-0.5.0.dmg", "downloads": 0 },
-            { "name": "CaiyuAssistant-0.5.0.zip", "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.5.0/CaiyuAssistant-0.5.0.zip", "downloads": 0 }
-          ]
-        },
-        {
-          "tag": "v0.4.0",
-          "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.4.0",
-          "date": "2026-12-15T05:46:28Z",
-          "notes": "v0.4.0 带来日间 / 深海双主题、四个桌面组件、新组件中心、风扇预设和剪贴板置顶。历史安装包为 macOS 13+、Apple Silicon（arm64）。",
-          "assets": [
-            {
-              "name": "CaiyuAssistant-0.4.0.dmg",
-              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.4.0/CaiyuAssistant-0.4.0.dmg",
-              "downloads": 1
-            },
-            {
-              "name": "CaiyuAssistant-0.4.0.zip",
-              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.4.0/CaiyuAssistant-0.4.0.zip",
-              "downloads": 1
-            }
-          ]
-        },
-        {
-          "tag": "v0.3.0",
-          "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.3.0",
-          "date": "2026-12-15T04:13:34Z",
-          "notes": "v0.3.0 新增设置中心、开机启动、鱼塘 JSON 备份与合并恢复，并在不可见时减少资源采样和动画。历史安装包为 macOS 13+、Apple Silicon（arm64）。",
-          "assets": [
-            {
-              "name": "CaiyuAssistant-0.3.0.dmg",
-              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.3.0/CaiyuAssistant-0.3.0.dmg",
-              "downloads": 1
-            },
-            {
-              "name": "CaiyuAssistant-0.3.0.zip",
-              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.3.0/CaiyuAssistant-0.3.0.zip",
-              "downloads": 1
-            }
-          ]
-        },
-        {
-          "tag": "v0.2.0",
-          "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.2.0",
-          "date": "2026-12-14T13:01:51Z",
-          "notes": "v0.2.0 带来键盘鱼塘、Mac / Windows 键位热力图、成就、图鉴、习惯报告和桌面鱼缸。历史安装包为 macOS 13+、Apple Silicon（arm64）。",
-          "assets": [
-            {
-              "name": "CaiyuAssistant-0.2.0.dmg",
-              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.2.0/CaiyuAssistant-0.2.0.dmg",
-              "downloads": 1
-            },
-            {
-              "name": "CaiyuAssistant-0.2.0.zip",
-              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.2.0/CaiyuAssistant-0.2.0.zip",
-              "downloads": 1
-            }
-          ]
-        }
-      ]
     }
   ]
 }

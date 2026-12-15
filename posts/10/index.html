@@ -2,14 +2,14 @@
 <html lang="zh-CN" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="blog-build" content="6335d543f1c3" />
+    <meta name="blog-build" content="cb162673f3ee" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
     <meta name="blog-title" content="菜鱼博客 · 技术笔记与生活碎片" />
     <meta property="article:published_time" content="2026-12-14" />
-    <title>菜鱼小助手 v0.5.0：把每一次敲击，喂给菜单栏里的一条鱼 · 菜鱼博客</title>
-    <meta name="description" content="菜鱼小助手把电池、剪贴板、风扇和温度收进 macOS 菜单栏，也在桌面留了四张可以拖走的小卡片。最不像工具的是键盘鱼塘：敲一下键，喂一粒鱼粮。v0.5.0 给它加了每日目标，不用打开报表，也能看见今天的小鱼吃了多少。" />
+    <title>菜鱼 Mac 小助手：把菜单栏、桌面卡片和键盘鱼塘放在一起 · 菜鱼博客</title>
+    <meta name="description" content="我想找刚复制的链接，不想为此打开一整套管理软件；我想看看今天的键盘节奏，也不想让一个数字替我评价工作。菜鱼 Mac 小助手把这些小事放进菜单栏，需要时再展开。" />
     <meta name="author" content="菜鱼（cykx）" />
     <meta name="theme-color" content="#0e1529" />
     <script>
@@ -21,29 +21,30 @@
       } catch {}
     </script>
     <link rel="canonical" href="https://cykx-ok.github.io/posts/10/" />
-    <link rel="icon" href="favicon.svg?v=6335d543f1c3" type="image/svg+xml" />
+    <link rel="icon" href="favicon.svg?v=cb162673f3ee" type="image/svg+xml" />
     <link rel="alternate" type="application/json" title="站点内容" href="content/site.json" />
     <link rel="alternate" type="application/rss+xml" title="菜鱼博客 · 最新文章" href="feed.xml" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="菜鱼博客" />
-    <meta property="og:title" content="菜鱼小助手 v0.5.0：把每一次敲击，喂给菜单栏里的一条鱼" />
-    <meta property="og:description" content="菜鱼小助手把电池、剪贴板、风扇和温度收进 macOS 菜单栏，也在桌面留了四张可以拖走的小卡片。最不像工具的是键盘鱼塘：敲一下键，喂一粒鱼粮。v0.5.0 给它加了每日目标，不用打开报表，也能看见今天的小鱼吃了多少。" />
+    <meta property="og:title" content="菜鱼 Mac 小助手：把菜单栏、桌面卡片和键盘鱼塘放在一起" />
+    <meta property="og:description" content="我想找刚复制的链接，不想为此打开一整套管理软件；我想看看今天的键盘节奏，也不想让一个数字替我评价工作。菜鱼 Mac 小助手把这些小事放进菜单栏，需要时再展开。" />
     <meta property="og:url" content="https://cykx-ok.github.io/posts/10/" />
     <meta property="og:image" content="https://cykx-ok.github.io/og-cover.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="菜鱼小助手 v0.5.0：把每一次敲击，喂给菜单栏里的一条鱼" />
-    <meta name="twitter:description" content="菜鱼小助手把电池、剪贴板、风扇和温度收进 macOS 菜单栏，也在桌面留了四张可以拖走的小卡片。最不像工具的是键盘鱼塘：敲一下键，喂一粒鱼粮。v0.5.0 给它加了每日目标，不用打开报表，也能看见今天的小鱼吃了多少。" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"菜鱼小助手 v0.5.0：把每一次敲击，喂给菜单栏里的一条鱼","url":"https://cykx-ok.github.io/posts/10/","mainEntityOfPage":"https://cykx-ok.github.io/posts/10/","description":"菜鱼小助手把电池、剪贴板、风扇和温度收进 macOS 菜单栏，也在桌面留了四张可以拖走的小卡片。最不像工具的是键盘鱼塘：敲一下键，喂一粒鱼粮。v0.5.0 给它加了每日目标，不用打开报表，也能看见今天的小鱼吃了多少。","datePublished":"2026-12-14","dateModified":"2026-12-15","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["开源项目","macOS","SwiftUI"]}</script>
-    <link rel="stylesheet" href="css/01-base.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/02-components.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/03-layout.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/04-content.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/05-lab.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/06-editor.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/07-overlays.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/08-journal.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/09-projects.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/10-bilingual.css?v=6335d543f1c3" />
+    <meta name="twitter:title" content="菜鱼 Mac 小助手：把菜单栏、桌面卡片和键盘鱼塘放在一起" />
+    <meta name="twitter:description" content="我想找刚复制的链接，不想为此打开一整套管理软件；我想看看今天的键盘节奏，也不想让一个数字替我评价工作。菜鱼 Mac 小助手把这些小事放进菜单栏，需要时再展开。" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"菜鱼 Mac 小助手：把菜单栏、桌面卡片和键盘鱼塘放在一起","url":"https://cykx-ok.github.io/posts/10/","mainEntityOfPage":"https://cykx-ok.github.io/posts/10/","description":"我想找刚复制的链接，不想为此打开一整套管理软件；我想看看今天的键盘节奏，也不想让一个数字替我评价工作。菜鱼 Mac 小助手把这些小事放进菜单栏，需要时再展开。","datePublished":"2026-12-14","dateModified":"2026-12-15","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["macOS","独立开发","效率工具"]}</script>
+    <link rel="stylesheet" href="css/01-base.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/02-components.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/03-layout.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/04-content.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/05-lab.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/06-editor.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/07-overlays.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/08-journal.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/09-projects.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/10-bilingual.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/11-playground.css?v=cb162673f3ee" />
   </head>
   <body class="visitor">
     <div id="wheel-menu">
@@ -180,7 +181,7 @@
     <nav>
       <div class="ni">
         <button class="logo" aria-label="回到博客首页" onclick="goNav('home')">
-          <img src="favicon.svg?v=6335d543f1c3" width="30" height="30" alt="" />菜鱼博客
+          <img src="favicon.svg?v=cb162673f3ee" width="30" height="30" alt="" />菜鱼博客
         </button>
         <div class="nl">
           <button class="on" data-page="home" aria-current="page" onclick="goNav('home')">首页</button>
@@ -276,29 +277,33 @@
         <section class="showcase" aria-labelledby="showcase-title">
           <div class="section-heading"><h2 id="showcase-title">作品与学习<span class="h2-en">Projects &amp; Learning</span></h2><button onclick="goNav('projects')">全部项目 →</button></div>
           <div id="project-picks">
-            <a class="project-pick photo-pick" href="#project-photo-index" onclick="followProject(event)">
-              <div><span>01 / ON-DEVICE AI</span><strong>菜鱼照片小助手<em>Photo Index</em></strong><small>Flutter · C++ · OCR</small></div>
+            <article class="project-pick assistant-pick">
+              <div><span>01 / macOS TOOLS</span><strong>菜鱼 Mac 小助手</strong><small>菜单栏 · 桌面组件 · 键盘鱼塘</small><div class="pick-actions"><a href="#project-caiyu-mac" onclick="followProject(event)">项目详情</a><button data-try="caiyu-mac">一键体验</button></div></div>
+              <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 61q22-32 60-13l21-17-4 27 5 25-24-17Q43 85 20 61l-12 20 2-20-2-19Z"/><circle cx="70" cy="54" r="3" fill="currentColor"/></svg>
+            </article>
+            <article class="project-pick photo-pick">
+              <div><span>02 / ON-DEVICE AI</span><strong>菜鱼照片小助手<em>Photo Index</em></strong><small>Flutter · C++ · OCR</small><div class="pick-actions"><a href="#project-photo-index" onclick="followProject(event)">项目详情</a><button data-try="photo-index">一键体验</button></div></div>
               <svg viewBox="423 26 152 152" aria-hidden="true">
                 <rect x="451" y="63" width="96" height="78" rx="12"/>
                 <path d="M452 121l28-27 28 27 16-16 22 21"/>
                 <circle cx="518" cy="85" r="9" fill="var(--photo-sun)" stroke="none"/>
               </svg>
-            </a>
-            <a class="project-pick calendar-pick" href="#project-calendar_helper" onclick="followProject(event)">
-              <div><span>02 / DAILY TOOLS</span><strong>菜鱼日历小助手<em>Calendar Helper</em></strong><small>Kotlin · Swift</small></div>
+            </article>
+            <article class="project-pick calendar-pick">
+              <div><span>03 / DAILY TOOLS</span><strong>菜鱼日历小助手<em>Calendar Helper</em></strong><small>Kotlin · Swift</small><div class="pick-actions"><a href="#project-calendar_helper" onclick="followProject(event)">项目详情</a><button data-try="calendar_helper">一键体验</button></div></div>
               <svg viewBox="423 26 152 152" aria-hidden="true">
                 <rect x="456" y="65" width="86" height="82" rx="12"/>
                 <path d="M456 89h86M478 55v20m42-20v20m-39 40 12 12 24-24"/>
               </svg>
-            </a>
-            <a class="project-pick board-pick" href="#project-interview-board-mac" onclick="followProject(event)">
-              <div><span>03 / PRODUCTIVITY</span><strong>菜鱼面试小助手<em>Interview Board</em></strong><small>Swift · WebKit</small></div>
+            </article>
+            <article class="project-pick board-pick">
+              <div><span>04 / PRODUCTIVITY</span><strong>菜鱼面试小助手<em>Interview Board</em></strong><small>Swift · WebKit</small><div class="pick-actions"><a href="#project-interview-board-mac" onclick="followProject(event)">项目详情</a><button data-try="interview-board-mac">一键体验</button></div></div>
               <svg viewBox="423 26 152 152" aria-hidden="true">
                 <path d="M470 72h42q16 0 16 15v30q0 15-16 15h-42"/>
                 <circle cx="469" cy="72" r="12" fill="var(--disc)"/><circle cx="528" cy="102" r="12" fill="var(--disc)"/>
                 <circle cx="469" cy="132" r="12" fill="currentColor"/>
               </svg>
-            </a>
+            </article>
             <a class="project-pick learning-pick" href="https://github.com/cykx-ok/cykx-ok/tree/main/learning">
               <div><span>04 / LEARNING ARCHIVE</span><strong>学习文件<em>Learning Archive</em></strong><small>C++ · CMake · Git · Shell</small></div>
               <svg viewBox="423 26 152 152" aria-hidden="true">
@@ -307,6 +312,7 @@
               </svg>
             </a>
           </div>
+          <a class="journal-pick" href="#project-cykx-ok.github.io" onclick="followProject(event)">05 / JOURNAL　菜鱼博客 · 本站的设计与源码 →</a>
         </section>
         <div class="home-layout">
         <section class="article-column" aria-label="博客文章">
@@ -392,28 +398,27 @@
       </div>
 
       <div id="pg-lab" class="pg">
-        <div class="lab-hero">
-          <div class="lab-hero-content">
-            <div class="lab-title">实验室</div>
-            <div class="lab-subtitle">生成艺术 · 视觉实验 · 轻量小游戏</div>
+        <header class="lab-head">
+          <div><div class="lab-kicker">CAIYU / PLAYGROUND</div><h1>交互实验室</h1></div>
+          <button onclick="document.getElementById('lab-effects').scrollIntoView()">浏览视觉实验 ↓</button>
+        </header>
+        <section id="tryout" aria-label="项目在线体验">
+          <div class="try-nav" role="group" aria-label="选择项目">
+            <button data-try="caiyu-mac">键盘鱼塘</button><button data-try="calendar_helper">日历组件</button>
+            <button data-try="interview-board-mac">面试看板</button><button data-try="photo-index">实况照片</button>
           </div>
-        </div>
-        <div class="lab-shell">
-          <div class="lab-list" id="lab-list"></div>
-          <div class="lab-stage" id="lab-stage">
-            <div class="lab-stage-inner" id="lab-stage-inner">
-              <div class="lab-placeholder">
-                <div class="lab-ph-icon">✦</div>
-                <div class="lab-ph-text">选择一个实验</div>
-                <div class="lab-ph-sub">悬停卡片预览，点击进入全屏体验</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <canvas id="lab-canvas"></canvas>
-        <button class="lab-close" onclick="stopLabEffect()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" /></svg>退出
-        </button>
+          <div class="try-stage"></div>
+        </section>
+        <div id="lab-effects"><h2>视觉实验</h2><div class="lab-count"></div></div>
+        <div class="lab-grid" id="lab-list"></div>
+        <dialog class="lab-overlay" id="lab-overlay" aria-labelledby="lab-ov-title" aria-hidden="true">
+          <header class="lab-ov-bar">
+            <div class="lab-ov-meta"><span class="lab-ov-kind" id="lab-ov-kind"></span><h2 id="lab-ov-title"></h2><p id="lab-ov-sub"></p></div>
+            <div class="lab-ov-actions"><button class="lab-btn lab-btn-ghost" id="lab-ov-reset">重置</button><button class="lab-btn" id="lab-ov-close">退出</button></div>
+          </header>
+          <div class="lab-ov-stage" id="lab-ov-stage"></div>
+          <footer class="lab-ov-foot"><div class="lab-ov-controls" id="lab-ov-controls"></div><div class="lab-ov-tech" id="lab-ov-tech"></div></footer>
+        </dialog>
       </div>
 
       <div id="pg-series" class="pg">
@@ -519,62 +524,43 @@
         <button class="back" onclick="goBack()"><i data-lucide="arrow-left" class="icon-sm"></i>返回</button>
         <div id="pdetail"><article id="static-post">
           <a href="/">返回博客首页</a> · <a href="/#articles">全部文章</a> · <a href="/feed.xml">RSS</a>
-          <h1 class="ft">菜鱼小助手 v0.5.0：把每一次敲击，喂给菜单栏里的一条鱼</h1><time datetime="2026-12-14">2026-12-14</time>
-          <div class="mb"><p>菜鱼小助手把电池、剪贴板、风扇和温度收进 macOS 菜单栏，也在桌面留了四张可以拖走的小卡片。最不像工具的是键盘鱼塘：敲一下键，喂一粒鱼粮。v0.5.0 给它加了每日目标，不用打开报表，也能看见今天的小鱼吃了多少。</p>
-<p><strong>v0.5.0 · macOS 13+ · Apple Silicon（arm64）</strong>：<a href="https://github.com/cykx-ok/caiyu-mac/releases/download/v0.5.0/CaiyuAssistant-0.5.0.dmg">DMG 下载</a> · <a href="https://github.com/cykx-ok/caiyu-mac/releases/download/v0.5.0/CaiyuAssistant-0.5.0.zip">ZIP 下载</a> · <a href="https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.5.0">发布说明</a> · <a href="https://github.com/cykx-ok/caiyu-mac">双语说明与源码</a>。</p>
-<figure class="fig fig-portrait"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/demo-v05.jpg" alt="v0.5.0 的电池、剪贴板、桌面组件、风扇、温度和键盘鱼塘界面轮播" width="640" height="960"><figcaption>应用界面轮播：用示例数据渲染，静态封面可读，按播放才加载 GIF。</figcaption><div class="media-actions"><button hidden type="button" data-media-play="/assets/posts/caiyu-mac/demo-v05.gif" data-media-poster="/assets/posts/caiyu-mac/demo-v05.jpg" aria-pressed="false">播放 GIF</button><a href="/assets/posts/caiyu-mac/demo-v05.gif">打开原图</a></div></figure>
-<h2>今日目标：桌面上就能看进度</h2>
-<p>到「鱼塘」进化卡的「今日目标」里选 5,000、8,000、12,000 或 20,000 次，默认是 8,000。桌面的「今日鱼塘」用同一个目标，达标后亮起杏色环和勾章。看近 7 天或累计时，目标仍然只算今天。累计等级也不会因为休息而倒退。</p>
-<figure class="fig"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/goal-v05.jpg" alt="今日鱼塘从薄荷色进行中进度环切换到杏色达标进度环与勾章" width="760" height="350"><figcaption>同一份敲击示例、两档目标：除了颜色，还有达标勾章和实际次数。</figcaption><div class="media-actions"><button hidden type="button" data-media-play="/assets/posts/caiyu-mac/goal-v05.gif" data-media-poster="/assets/posts/caiyu-mac/goal-v05.jpg" aria-pressed="false">播放 GIF</button><a href="/assets/posts/caiyu-mac/goal-v05.gif">打开原图</a></div></figure>
-<h2>四张桌面卡片，不必每次打开面板</h2>
-<p>资源卡看 CPU、内存、磁盘、网速和电量，今日鱼塘看敲击节奏，时钟看时间和一天走了多久，鱼缸就留给小鱼。这些是应用自己的独立小窗，可以拖动并记住位置，不用去系统小组件库添加。新装默认开启四张卡，置顶默认关；「组件」页和菜单栏右键都能逐张开关、一键显隐或重置位置。</p>
-<div class="gal" data-gal><div class="gal-head"><h4>四个桌面小组件</h4><span class="gal-count">1/4</span></div><div class="gal-track"><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/widget-resource.jpg" alt="显示 CPU、内存、磁盘、网络与电量的资源卡片"><figcaption>系统资源</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/widget-pond-goal.jpg" alt="显示杏色进度环和达标徽章的今日鱼塘"><figcaption>今日鱼塘 · 目标已达成</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/widget-clock.jpg" alt="显示时间、日期和今日进度的桌面时钟"><figcaption>桌面时钟</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/aquarium.jpg" alt="有小鱼和水草的桌面鱼缸"><figcaption>桌面鱼缸</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张">‹</button><span class="gal-count">1/4</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
-<h2>六个页面，各做一件日常小事</h2>
-<div class="table-scroll"><table><tr><th>页面</th><th>可以做什么</th></tr>
-<tr><td>电池</td><td>看充放电、健康度与循环次数。系统支持充电上限时，可在助手里选 80%–100% 的五档设置。</td></tr>
-<tr><td>剪贴板</td><td>找最近 50 条复制的文本；置顶、删除，或用搜索高亮、结果数和回车快速复制。</td></tr>
-<tr><td>组件</td><td>开关四个桌面小窗，调整位置和置顶；批量收起保留位置。</td></tr>
-<tr><td>风扇</td><td>看当前转速和最近最多 40 个采样点；支持的单风扇机型可以临时加速，默认仍由系统控制。</td></tr>
-<tr><td>温度</td><td>查看可读的 CPU、GPU、电池和闪存温度；没有独立键盘测点时显示 <code>—</code>。</td></tr>
-<tr><td>鱼塘</td><td>看成长、目标、热力图、成就、图鉴与习惯报告，按需开启统计。</td></tr></table></div>
-<div class="gal tall" data-gal><div class="gal-head"><h4>工具面板与设置</h4><span class="gal-count">1/3</span></div><div class="gal-track"><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/clipboard.jpg" alt="剪贴板面板，分开显示置顶与最近记录"><figcaption>剪贴板 · 找到上一次复制的文字</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/fan.jpg" alt="风扇面板，显示转速趋势和临时加速预设"><figcaption>风扇 · 看短时趋势，默认系统自动</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/settings.jpg" alt="设置页，包含启动、主题、组件开关和鱼塘备份"><figcaption>设置 · 日间 / 深海、开机启动与备份</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张">‹</button><span class="gal-count">1/3</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
-<h2>从一条鱼，回头看看自己怎么打字</h2>
-<p>小鱼从泡泡鱼苗一路长成百万星海鲸，水草、珊瑚、月亮和常用键小鱼也慢慢出现。热力图让习惯有了形状：最常用的键是杏色，旁边能看到键位覆盖、左右手偏好和常用键排行。接 Windows 键盘，也能切换热力图布局和修饰键标注；应用本身只在 macOS 运行。</p>
-<figure class="fig fig-portrait"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/heatmap-v05.jpg" alt="同一份敲击示例在 Mac 和 Windows 两套键盘热力图中的展示" width="660" height="940"><figcaption>Mac / Windows 布局对照。切换布局不会重新统计计数。</figcaption><div class="media-actions"><button hidden type="button" data-media-play="/assets/posts/caiyu-mac/heatmap-v05.gif" data-media-poster="/assets/posts/caiyu-mac/heatmap-v05.jpg" aria-pressed="false">播放 GIF</button><a href="/assets/posts/caiyu-mac/heatmap-v05.gif">打开原图</a></div></figure>
-<p>17 项成就和 14 种鱼给累计数据一些惊喜：空格多会引来空格鳐，连续七天敲键会引来连击海豚。报告把七天的节奏、常用键和修正比例放在一起，能导出周报图片。它讲的是「我怎么用键盘」，不是效率分数；分享前可以先看看是否愿意公开自己的作息。</p>
-<div class="gal tall" data-gal><div class="gal-head"><h4>日间、深海与鱼塘记录</h4><span class="gal-count">1/5</span></div><div class="gal-track"><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/pond-day.jpg" alt="日间主题的鱼塘成长卡、今日目标和敲击节奏"><figcaption>日间 · 小鱼与今日目标</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/pond-night.jpg" alt="深海主题的鱼塘成长卡、今日目标和敲击节奏"><figcaption>深海 · 相同数据，另一套配色</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/achievements.jpg" alt="鱼塘成就及进度列表"><figcaption>成就 · 按累计统计解锁</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/species.jpg" alt="鱼种图鉴，展示小鱼及解锁条件"><figcaption>图鉴 · 14 种鱼</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/report-poster.jpg" alt="导出的示例周报图片，包含敲击总数、常用键和作息"><figcaption>周报 · 汇总数字，不含输入文本</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张">‹</button><span class="gal-count">1/5</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
-<h2>第一次用：先打开，再决定要不要授权</h2>
-<p>把 App 放进「应用程序」，再点菜单栏的剪贴板图标；它没有 Dock 图标。当前安装包只提供 Apple Silicon（arm64），未做 Apple 公证。若 macOS 拦截，确认来自上面的官方 Release 后，按 <a href="https://support.apple.com/102445">Apple 的说明</a>为这一个 App 允许打开。Intel 不是现成安装包的支持范围。</p>
-<ul><li><strong>鱼塘</strong>：主动开启后才需要输入监控。记录键位计数、小时汇总、活跃与解锁信息，不存输入文本、顺序、逐键时间戳或应用名称；系统安全输入期间跳过。近 7 天明细与累计统计留在本机，随时可以暂停。</li>
-<li><strong>剪贴板</strong>：新装默认记录新复制的文本；历史和置顶都只在内存里，退出就清。会跳过已知的敏感标记，但不能识别所有敏感文本，可以随时暂停或清空。</li>
-<li><strong>硬件功能</strong>：调整充电上限需要辅助功能权限和对应的系统选项。手动风扇只在支持的单风扇机型可用，需要管理员确认，最长 5 分钟，可提前「恢复自动」。无风扇机型不支持调速。</li></ul>
-<p>换机或重装前，在「设置 → 鱼塘数据」导出 JSON；导入时与本机统计合并。日间 / 深海主题和开机启动也在设置里。打开系统「减少动态效果」后，鱼塘与鱼缸可以静看。</p>
-<h2>结项：小工具保留自己的边界</h2>
-<p>最后留下的是一只原生 SwiftUI / AppKit 工具：不用账号，也不靠云。没有云端排行，没有用敲击数给专注打分。图片和三段 GIF 都来自 v0.5.0 的应用界面与示例数据；GIF 是截图轮播，不是实机录屏。源码自检也使用示例数据，不需要拿真实输入做演示。</p>
-<p><a href="/#project-caiyu-mac">博客项目页</a> · <a href="https://github.com/cykx-ok/caiyu-mac">GitHub 双语说明与完整截图</a> · <a href="https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.5.0">v0.5.0 下载与版本记录</a> · <a href="https://github.com/cykx-ok/caiyu-mac/issues">反馈问题</a>。</p></div>
+          <h1 class="ft">菜鱼 Mac 小助手：把菜单栏、桌面卡片和键盘鱼塘放在一起</h1><time datetime="2026-12-14">2026-12-14</time>
+          <div class="mb"><p>我想找刚复制的链接，不想为此打开一整套管理软件；我想看看今天的键盘节奏，也不想让一个数字替我评价工作。菜鱼 Mac 小助手把这些小事放进菜单栏，需要时再展开。</p>
+<div class="gal" data-gal><div class="gal-head"><h4>一眼进入，一步展开</h4><span class="gal-count">1/3</span></div><div class="gal-track" tabindex="0" role="region" aria-label="一眼进入，一步展开，可用方向键浏览"><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/demo-v05.jpg" data-label="面板" alt="菜鱼 Mac 小助手面板总览，展示本地工具与鱼塘页面" onclick="openLightbox(this.src)"><figcaption>菜单栏点开主面板，电池、剪贴板和鱼塘各自独立。</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/widget-resource.jpg" data-label="资源卡" alt="macOS 桌面上的系统资源卡片" onclick="openLightbox(this.src)"><figcaption>资源卡放在桌面上，不必先打开主面板。</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/assets/posts/caiyu-mac/clipboard.jpg" data-label="剪贴板" alt="本机剪贴板历史列表" onclick="openLightbox(this.src)"><figcaption>剪贴板只保存在内存；退出应用后历史清空。</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张" disabled>‹</button><span class="gal-count">1/3</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
+<h2>菜单栏收入口，桌面卡片负责抬眼可见</h2>
+<p>我把不需要一直盯着的功能放进菜单栏，把希望随时看见的状态放进桌面卡片。资源、时钟和鱼塘目标可以各自摆放；卡片不用时可以隐藏，不需要把所有东西塞进一个常驻窗口。</p>
+<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/films/resource.png" alt="一张资源卡，依次看 CPU、内存和磁盘占用。" width="1280" height="720"><figcaption>一张资源卡，依次看 CPU、内存和磁盘占用。</figcaption><div class="media-actions"><button hidden type="button" data-media-play="/assets/posts/films/resource.gif" data-media-poster="/assets/posts/films/resource.png" aria-pressed="false">播放 GIF</button><a href="/assets/posts/films/resource.gif">打开原图</a></div></figure>
+<h2>鱼塘记录的是键位，不是你写的内容</h2>
+<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/films/pond.png" alt="键盘鱼塘的白天与夜晚。" width="1280" height="720"><figcaption>鱼塘需主动开启输入监控；统计留在本机，不记录输入文本、顺序、逐键时间戳或应用名称。</figcaption><div class="media-actions"><button hidden type="button" data-media-play="/assets/posts/films/pond.gif" data-media-poster="/assets/posts/films/pond.png" aria-pressed="false">播放 GIF</button><a href="/assets/posts/films/pond.gif">打开原图</a></div></figure>
+<p>键盘布局还能切换 Mac / Windows 画法，次数不变；今日目标可以自己选。热力图告诉我哪些键常用，按小时的节奏告诉我什么时候停过。它适合回看习惯，不是工作绩效表。</p>
+<h2>剪贴板是另一种数据，单独说明</h2>
+<p>剪贴板会接触复制过的文字，和鱼塘统计不是一回事。历史只在内存里，退出即清；可以暂停记录、清空内容。鱼塘统计则保存在本机，可单独暂停或导出备份。</p>
+<p>菜鱼 Mac 小助手提供 macOS 13+ Apple Silicon 安装包。应用不需要账号，核心功能可离线使用。</p>
+<p><a href="/#project-caiyu-mac">菜鱼 Mac 小助手 · 查看项目与下载 →</a></p></div>
         </article></div>
       </div>
     </div>
 
     <!-- 脚本按依赖顺序加载（defer 保证执行顺序，且在所有 DOM 就绪后执行）
      08-lab.js 不在这里：那 51KB 的实验室代码在第一次点进「实验室」时才下载 -->
-    <script defer src="js/00-boot.js?v=6335d543f1c3"></script>
-    <script defer src="js/00-libs.js?v=6335d543f1c3"></script>
-    <script defer src="js/01-data.js?v=6335d543f1c3"></script>
-    <script defer src="js/02-core.js?v=6335d543f1c3"></script>
-    <script defer src="js/03-storage.js?v=6335d543f1c3"></script>
-    <script defer src="js/04-auth.js?v=6335d543f1c3"></script>
-    <script defer src="js/05-checkins.js?v=6335d543f1c3"></script>
-    <script defer src="js/06-reader.js?v=6335d543f1c3"></script>
-    <script defer src="js/07-home.js?v=6335d543f1c3"></script>
-    <script defer src="js/09-post.js?v=6335d543f1c3"></script>
-    <script defer src="js/10-editor.js?v=6335d543f1c3"></script>
-    <script defer src="js/11-command.js?v=6335d543f1c3"></script>
-    <script defer src="js/12-export.js?v=6335d543f1c3"></script>
-    <script defer src="js/13-series.js?v=6335d543f1c3"></script>
-    <script defer src="js/14-nav.js?v=6335d543f1c3"></script>
-    <script defer src="js/17-projects.js?v=6335d543f1c3"></script>
-    <script defer src="js/15-app.js?v=6335d543f1c3"></script>
-    <script defer src="js/16-sync.js?v=6335d543f1c3"></script>
+    <script defer src="js/00-boot.js?v=cb162673f3ee"></script>
+    <script defer src="js/00-libs.js?v=cb162673f3ee"></script>
+    <script defer src="js/01-data.js?v=cb162673f3ee"></script>
+    <script defer src="js/02-core.js?v=cb162673f3ee"></script>
+    <script defer src="js/03-storage.js?v=cb162673f3ee"></script>
+    <script defer src="js/04-auth.js?v=cb162673f3ee"></script>
+    <script defer src="js/05-checkins.js?v=cb162673f3ee"></script>
+    <script defer src="js/06-reader.js?v=cb162673f3ee"></script>
+    <script defer src="js/07-home.js?v=cb162673f3ee"></script>
+    <script defer src="js/09-post.js?v=cb162673f3ee"></script>
+    <script defer src="js/10-editor.js?v=cb162673f3ee"></script>
+    <script defer src="js/11-command.js?v=cb162673f3ee"></script>
+    <script defer src="js/12-export.js?v=cb162673f3ee"></script>
+    <script defer src="js/13-series.js?v=cb162673f3ee"></script>
+    <script defer src="js/14-nav.js?v=cb162673f3ee"></script>
+    <script defer src="js/18-trials.js?v=cb162673f3ee"></script>
+    <script defer src="js/17-projects.js?v=cb162673f3ee"></script>
+    <script defer src="js/15-app.js?v=cb162673f3ee"></script>
+    <script defer src="js/16-sync.js?v=cb162673f3ee"></script>
   </body>
 </html>

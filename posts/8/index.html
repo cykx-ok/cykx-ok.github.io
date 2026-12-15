@@ -2,14 +2,14 @@
 <html lang="zh-CN" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="blog-build" content="6335d543f1c3" />
+    <meta name="blog-build" content="cb162673f3ee" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <base href="/" />
     <meta name="blog-title" content="菜鱼博客 · 技术笔记与生活碎片" />
     <meta property="article:published_time" content="2026-12-14" />
-    <title>4470 行 HTML，拆成 28 个文件之后 · 菜鱼博客</title>
-    <meta name="description" content="这个博客最早只有一个 index.html：4470 行，245 KB。改一行 CSS 要往回滚三分钟找位置，想在手机上改一篇文章更是不可能。" />
+    <title>一个项目，一篇文章：把作品、故事和下载对齐 · 菜鱼博客</title>
+    <meta name="description" content="作品入口不该让人猜：从 GitHub 主页点进来，应该看见项目；从博客读完故事，应该能到源码和下载；发布版本变化，文章也不该留下过期的安装包链接。" />
     <meta name="author" content="菜鱼（cykx）" />
     <meta name="theme-color" content="#0e1529" />
     <script>
@@ -21,29 +21,30 @@
       } catch {}
     </script>
     <link rel="canonical" href="https://cykx-ok.github.io/posts/8/" />
-    <link rel="icon" href="favicon.svg?v=6335d543f1c3" type="image/svg+xml" />
+    <link rel="icon" href="favicon.svg?v=cb162673f3ee" type="image/svg+xml" />
     <link rel="alternate" type="application/json" title="站点内容" href="content/site.json" />
     <link rel="alternate" type="application/rss+xml" title="菜鱼博客 · 最新文章" href="feed.xml" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="菜鱼博客" />
-    <meta property="og:title" content="4470 行 HTML，拆成 28 个文件之后" />
-    <meta property="og:description" content="这个博客最早只有一个 index.html：4470 行，245 KB。改一行 CSS 要往回滚三分钟找位置，想在手机上改一篇文章更是不可能。" />
+    <meta property="og:title" content="一个项目，一篇文章：把作品、故事和下载对齐" />
+    <meta property="og:description" content="作品入口不该让人猜：从 GitHub 主页点进来，应该看见项目；从博客读完故事，应该能到源码和下载；发布版本变化，文章也不该留下过期的安装包链接。" />
     <meta property="og:url" content="https://cykx-ok.github.io/posts/8/" />
     <meta property="og:image" content="https://cykx-ok.github.io/og-cover.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="4470 行 HTML，拆成 28 个文件之后" />
-    <meta name="twitter:description" content="这个博客最早只有一个 index.html：4470 行，245 KB。改一行 CSS 要往回滚三分钟找位置，想在手机上改一篇文章更是不可能。" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"4470 行 HTML，拆成 28 个文件之后","url":"https://cykx-ok.github.io/posts/8/","mainEntityOfPage":"https://cykx-ok.github.io/posts/8/","description":"这个博客最早只有一个 index.html：4470 行，245 KB。改一行 CSS 要往回滚三分钟找位置，想在手机上改一篇文章更是不可能。","datePublished":"2026-12-14","dateModified":"2026-12-14T21:30:00+08:00","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["开源项目","JavaScript","GitHub Pages"]}</script>
-    <link rel="stylesheet" href="css/01-base.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/02-components.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/03-layout.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/04-content.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/05-lab.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/06-editor.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/07-overlays.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/08-journal.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/09-projects.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/10-bilingual.css?v=6335d543f1c3" />
+    <meta name="twitter:title" content="一个项目，一篇文章：把作品、故事和下载对齐" />
+    <meta name="twitter:description" content="作品入口不该让人猜：从 GitHub 主页点进来，应该看见项目；从博客读完故事，应该能到源码和下载；发布版本变化，文章也不该留下过期的安装包链接。" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"一个项目，一篇文章：把作品、故事和下载对齐","url":"https://cykx-ok.github.io/posts/8/","mainEntityOfPage":"https://cykx-ok.github.io/posts/8/","description":"作品入口不该让人猜：从 GitHub 主页点进来，应该看见项目；从博客读完故事，应该能到源码和下载；发布版本变化，文章也不该留下过期的安装包链接。","datePublished":"2026-12-14","dateModified":"2026-12-15","author":{"@type":"Person","name":"菜鱼（cykx）"},"image":"https://cykx-ok.github.io/og-cover.png","keywords":["博客","独立开发","开源"]}</script>
+    <link rel="stylesheet" href="css/01-base.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/02-components.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/03-layout.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/04-content.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/05-lab.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/06-editor.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/07-overlays.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/08-journal.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/09-projects.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/10-bilingual.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/11-playground.css?v=cb162673f3ee" />
   </head>
   <body class="visitor">
     <div id="wheel-menu">
@@ -180,7 +181,7 @@
     <nav>
       <div class="ni">
         <button class="logo" aria-label="回到博客首页" onclick="goNav('home')">
-          <img src="favicon.svg?v=6335d543f1c3" width="30" height="30" alt="" />菜鱼博客
+          <img src="favicon.svg?v=cb162673f3ee" width="30" height="30" alt="" />菜鱼博客
         </button>
         <div class="nl">
           <button class="on" data-page="home" aria-current="page" onclick="goNav('home')">首页</button>
@@ -276,29 +277,33 @@
         <section class="showcase" aria-labelledby="showcase-title">
           <div class="section-heading"><h2 id="showcase-title">作品与学习<span class="h2-en">Projects &amp; Learning</span></h2><button onclick="goNav('projects')">全部项目 →</button></div>
           <div id="project-picks">
-            <a class="project-pick photo-pick" href="#project-photo-index" onclick="followProject(event)">
-              <div><span>01 / ON-DEVICE AI</span><strong>菜鱼照片小助手<em>Photo Index</em></strong><small>Flutter · C++ · OCR</small></div>
+            <article class="project-pick assistant-pick">
+              <div><span>01 / macOS TOOLS</span><strong>菜鱼 Mac 小助手</strong><small>菜单栏 · 桌面组件 · 键盘鱼塘</small><div class="pick-actions"><a href="#project-caiyu-mac" onclick="followProject(event)">项目详情</a><button data-try="caiyu-mac">一键体验</button></div></div>
+              <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 61q22-32 60-13l21-17-4 27 5 25-24-17Q43 85 20 61l-12 20 2-20-2-19Z"/><circle cx="70" cy="54" r="3" fill="currentColor"/></svg>
+            </article>
+            <article class="project-pick photo-pick">
+              <div><span>02 / ON-DEVICE AI</span><strong>菜鱼照片小助手<em>Photo Index</em></strong><small>Flutter · C++ · OCR</small><div class="pick-actions"><a href="#project-photo-index" onclick="followProject(event)">项目详情</a><button data-try="photo-index">一键体验</button></div></div>
               <svg viewBox="423 26 152 152" aria-hidden="true">
                 <rect x="451" y="63" width="96" height="78" rx="12"/>
                 <path d="M452 121l28-27 28 27 16-16 22 21"/>
                 <circle cx="518" cy="85" r="9" fill="var(--photo-sun)" stroke="none"/>
               </svg>
-            </a>
-            <a class="project-pick calendar-pick" href="#project-calendar_helper" onclick="followProject(event)">
-              <div><span>02 / DAILY TOOLS</span><strong>菜鱼日历小助手<em>Calendar Helper</em></strong><small>Kotlin · Swift</small></div>
+            </article>
+            <article class="project-pick calendar-pick">
+              <div><span>03 / DAILY TOOLS</span><strong>菜鱼日历小助手<em>Calendar Helper</em></strong><small>Kotlin · Swift</small><div class="pick-actions"><a href="#project-calendar_helper" onclick="followProject(event)">项目详情</a><button data-try="calendar_helper">一键体验</button></div></div>
               <svg viewBox="423 26 152 152" aria-hidden="true">
                 <rect x="456" y="65" width="86" height="82" rx="12"/>
                 <path d="M456 89h86M478 55v20m42-20v20m-39 40 12 12 24-24"/>
               </svg>
-            </a>
-            <a class="project-pick board-pick" href="#project-interview-board-mac" onclick="followProject(event)">
-              <div><span>03 / PRODUCTIVITY</span><strong>菜鱼面试小助手<em>Interview Board</em></strong><small>Swift · WebKit</small></div>
+            </article>
+            <article class="project-pick board-pick">
+              <div><span>04 / PRODUCTIVITY</span><strong>菜鱼面试小助手<em>Interview Board</em></strong><small>Swift · WebKit</small><div class="pick-actions"><a href="#project-interview-board-mac" onclick="followProject(event)">项目详情</a><button data-try="interview-board-mac">一键体验</button></div></div>
               <svg viewBox="423 26 152 152" aria-hidden="true">
                 <path d="M470 72h42q16 0 16 15v30q0 15-16 15h-42"/>
                 <circle cx="469" cy="72" r="12" fill="var(--disc)"/><circle cx="528" cy="102" r="12" fill="var(--disc)"/>
                 <circle cx="469" cy="132" r="12" fill="currentColor"/>
               </svg>
-            </a>
+            </article>
             <a class="project-pick learning-pick" href="https://github.com/cykx-ok/cykx-ok/tree/main/learning">
               <div><span>04 / LEARNING ARCHIVE</span><strong>学习文件<em>Learning Archive</em></strong><small>C++ · CMake · Git · Shell</small></div>
               <svg viewBox="423 26 152 152" aria-hidden="true">
@@ -307,6 +312,7 @@
               </svg>
             </a>
           </div>
+          <a class="journal-pick" href="#project-cykx-ok.github.io" onclick="followProject(event)">05 / JOURNAL　菜鱼博客 · 本站的设计与源码 →</a>
         </section>
         <div class="home-layout">
         <section class="article-column" aria-label="博客文章">
@@ -392,28 +398,27 @@
       </div>
 
       <div id="pg-lab" class="pg">
-        <div class="lab-hero">
-          <div class="lab-hero-content">
-            <div class="lab-title">实验室</div>
-            <div class="lab-subtitle">生成艺术 · 视觉实验 · 轻量小游戏</div>
+        <header class="lab-head">
+          <div><div class="lab-kicker">CAIYU / PLAYGROUND</div><h1>交互实验室</h1></div>
+          <button onclick="document.getElementById('lab-effects').scrollIntoView()">浏览视觉实验 ↓</button>
+        </header>
+        <section id="tryout" aria-label="项目在线体验">
+          <div class="try-nav" role="group" aria-label="选择项目">
+            <button data-try="caiyu-mac">键盘鱼塘</button><button data-try="calendar_helper">日历组件</button>
+            <button data-try="interview-board-mac">面试看板</button><button data-try="photo-index">实况照片</button>
           </div>
-        </div>
-        <div class="lab-shell">
-          <div class="lab-list" id="lab-list"></div>
-          <div class="lab-stage" id="lab-stage">
-            <div class="lab-stage-inner" id="lab-stage-inner">
-              <div class="lab-placeholder">
-                <div class="lab-ph-icon">✦</div>
-                <div class="lab-ph-text">选择一个实验</div>
-                <div class="lab-ph-sub">悬停卡片预览，点击进入全屏体验</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <canvas id="lab-canvas"></canvas>
-        <button class="lab-close" onclick="stopLabEffect()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" /></svg>退出
-        </button>
+          <div class="try-stage"></div>
+        </section>
+        <div id="lab-effects"><h2>视觉实验</h2><div class="lab-count"></div></div>
+        <div class="lab-grid" id="lab-list"></div>
+        <dialog class="lab-overlay" id="lab-overlay" aria-labelledby="lab-ov-title" aria-hidden="true">
+          <header class="lab-ov-bar">
+            <div class="lab-ov-meta"><span class="lab-ov-kind" id="lab-ov-kind"></span><h2 id="lab-ov-title"></h2><p id="lab-ov-sub"></p></div>
+            <div class="lab-ov-actions"><button class="lab-btn lab-btn-ghost" id="lab-ov-reset">重置</button><button class="lab-btn" id="lab-ov-close">退出</button></div>
+          </header>
+          <div class="lab-ov-stage" id="lab-ov-stage"></div>
+          <footer class="lab-ov-foot"><div class="lab-ov-controls" id="lab-ov-controls"></div><div class="lab-ov-tech" id="lab-ov-tech"></div></footer>
+        </dialog>
       </div>
 
       <div id="pg-series" class="pg">
@@ -519,81 +524,42 @@
         <button class="back" onclick="goBack()"><i data-lucide="arrow-left" class="icon-sm"></i>返回</button>
         <div id="pdetail"><article id="static-post">
           <a href="/">返回博客首页</a> · <a href="/#articles">全部文章</a> · <a href="/feed.xml">RSS</a>
-          <h1 class="ft">4470 行 HTML，拆成 28 个文件之后</h1><time datetime="2026-12-14">2026-12-14</time>
-          <div class="mb"><p>这个博客最早只有一个 <code>index.html</code>：4470 行，245 KB。改一行 CSS 要往回滚三分钟找位置，想在手机上改一篇文章更是不可能。</p>
-<p>维护这个博客时，我把两类内容分开：项目入口用 <code>content/projects.json</code> 记录仓库简介和发行信息，文章正文放在 <code>content/site.json</code>。仓库简介变了，只需更新项目快照；文章中的操作过程、截图说明和设计取舍仍单独维护。</p>
-<p>前几天我把它拆了：CSS 九个文件，JS 十九个文件，<code>index.html</code> 从 4470 行降到 549 行——现在里面只剩页面骨架和容器。拆完顺手把部署也换成了 GitHub Actions，还加了预渲染的文章页和 RSS。这篇记录一下怎么拆、怎么保证没拆坏，以及还有哪些没解决。</p>
-<figure class="fig"><img loading="lazy" decoding="async" src="/screenshots/preview.gif" alt="首页往下滚一段，再点右上角的月亮切到白天"><figcaption>这段动图是本地无头浏览器录的 16 帧，不是拼图。README 里那张演示也是它</figcaption></figure>
-<h2>按「改它的频率」分，而不是按页面</h2>
-<p>拆文件最容易犯的错是按视觉区块分，结果每个文件都被所有页面引用。我按改它的频率分：</p>
-<div class="table-scroll"><table><tr><th>层</th><th>文件</th><th>什么时候动</th></tr>
-<tr><td>样式</td><td><code>css/01-base</code> … <code>09-projects</code></td><td>调视觉、加组件</td></tr>
-<tr><td>脚本</td><td><code>js/00-boot</code> … <code>17-projects</code></td><td>加交互、修渲染</td></tr>
-<tr><td>内容</td><td><code>content/site.json</code>、<code>content/projects.json</code></td><td>写文章、改项目介绍</td></tr>
-<tr><td>构建</td><td><code>tools/build.mjs</code>、<code>package-pages.mjs</code></td><td>改部署与产物</td></tr></table></div>
-<p>样式里 <code>01-base</code> 是变量和重置，越往后越具体；脚本按「先加载核心、后加载交互」排列，<code>08-lab.js</code> 那 51 KB 的实验内容干脆延迟注入，首屏不下载。</p>
-<h2>怎么证明没拆坏</h2>
-<p>拆文件最怕「看起来一样，其实少了一段」。所以验证不是靠肉眼：</p>
-<ul><li>按行区间切分，拼接回去和原文件<strong>逐字节比对</strong></li>
-<li>拆的时候 16 个 JS 文件逐个 <code>node --check</code></li>
-<li>无头 Chrome 抓 DOM 文本 166 行，和改造前<strong>零差异</strong></li>
-<li>26 项交互断言（切页、搜索、收藏、字号、主题、命令面板）逐项走一遍</li>
-<li>移动端截图和改造前<strong>逐字节相同</strong></li></ul>
-<p>后面这一版加了内容层、预渲染和 Actions，每次 <code>npm run pages</code> 都会重新校验一遍，产物 3.3 MB，跑完 <code>git status</code> 是干净的——构建可重现，这点比「能跑」重要。</p>
-<h2>内容是数据，不是 HTML</h2>
-<p>现在 <code>content/site.json</code> 是唯一的内容源，浏览器里的 localStorage 只作为工作副本。站内编辑器改完点「同步到仓库」，走 GitHub Contents API 提交；插图会转成 dataURL，同步时自动落到 <code>assets/uploads/</code>，不会把 base64 塞进 JSON 里。</p>
-<p>正文拆成 blocks，渲染器很小，预渲染也能直接复用同一套：</p>
-<pre><code>{
-  &quot;type&quot;: &quot;image&quot;,
-  &quot;src&quot;: &quot;/assets/posts/photo/demo.gif&quot;,
-  &quot;alt&quot;: &quot;桌面版演示&quot;,
-  &quot;caption&quot;: &quot;图注会渲染在图片下方&quot;
-}</code></pre>
-<p><code>p</code> / <code>h2</code> / <code>code</code> / <code>image</code> / <code>table</code> / <code>quote</code> / <code>ul</code> / <code>mermaid</code> 这些块类型，写文章够用了。图注就是这次加的，之前图片是裸的 <code>&lt;img&gt;</code>，写教程时说不清哪张是哪步。</p>
-<h2>代码高亮自己写，因为 CDN 太贵</h2>
-<p>引一个高亮库要几十 KB，而且样式和主题要额外对齐。最后写了 60 行的单遍词法扫描，只支持 python / js / rust / cpp / json 五种语言。</p>
-<p>中间踩了个很隐蔽的坑：一开始用连续 <code>replace</code> 给关键字着色，结果注入的 <code>&lt;span class=&quot;st&quot;&gt;</code> 又被后面的规则二次匹配，<code>#include &lt;memory&gt;</code> 渲染成了 <code>class=class=&quot;st&quot;&gt;&quot;pp&quot;&gt;...</code> 这种乱码。改成单遍扫描——每条规则只在原始代码上匹配一次——就彻底好了。</p>
-<h2>部署换成 Actions</h2>
-<p>以前是「推送即上线」，现在是 push 触发 workflow：先抓 GitHub 仓库元数据更新项目页，再跑 <code>npm run pages</code> 生成产物，最后 <code>upload-pages-artifact</code> + <code>deploy-pages</code>。每 6 小时还会定时同步一次 star、版本号这些会变的数据。</p>
-<p>顺手加了预渲染：每篇文章生成一个 <code>/posts/N/index.html</code>，带 canonical、OG、Twitter 卡片和 JSON-LD 的 BlogPosting；<code>feed.xml</code> 是 4 条 RSS，<code>sitemap.xml</code> 跟着文章数自动变。文章页现在是干净路径，不再是 <code>/#post-5</code>。</p>
-<figure class="fig"><img loading="lazy" decoding="async" src="/screenshots/06-command.jpg" alt="⌘K 命令面板：搜索文章、跳页面、切主题"><figcaption>命令面板是原生写的，没有引第三方库</figcaption></figure>
-<h2>两个主题，一个还没做好的决定</h2>
-<p>默认是深海暗夜。有太阳/月亮按钮可以切白天，选择存在 <code>devblog_v12_prefs</code> 里。</p>
-<p>诚实说一个没做好的地方：<strong>首次访问永远是暗夜，没有跟随系统的 `prefers-color-scheme`</strong>。想做，但还没决定默认该听系统的、还是听我的。这条留给下一版。</p>
-<figure class="fig"><img loading="lazy" decoding="async" src="/screenshots/02-day.jpg" alt="白天模式：同一页，浅色背景"><figcaption>白天模式的对比度调过两轮，正文没有再发灰</figcaption></figure>
-<figure class="fig fig-portrait"><img loading="lazy" decoding="async" src="/screenshots/07-mobile.jpg" alt="移动端 390 宽：六个导航项一行排开"><figcaption>移动端没有横向溢出，导航折叠成一行</figcaption></figure>
-<h2>还没解决的几件事</h2>
-<ul><li>预渲染页里现在有 4 个 <code>&lt;h1&gt;</code>：站名、页面标题、文章标题都在同一份 HTML 里，SEO 上属于自己稀释自己</li>
-<li><code>/projects/</code>、<code>/articles/</code> 只有 <code>/#projects</code> 这种 hash 入口，直接敲路径是 404</li>
-<li>首页「作品与学习」四张卡是写死的，和项目页的数据源不一致，加第五个项目时得手动改</li>
-<li>定时同步会用 GitHub 仓库的 description 覆盖 <code>projects.json</code> 里手写的介绍</li></ul>
-<p>这些我记在自己的清单里，一条条改。</p>
-<h2>想订阅的话</h2>
-<p>文章更新会进 <a href="https://cykx-ok.github.io/feed.xml">RSS</a>，比刷首页靠谱。源码在 <a href="https://github.com/cykx-ok/cykx-ok.github.io">cykx-ok/cykx-ok.github.io</a>，<code>README.md</code> 里写了目录结构和本地构建方式，<code>npm run serve</code> 就能在本地看。</p>
-<p>如果你也想把自己的单文件页面拆开，欢迎直接抄这套目录——真正值钱的不是文件怎么分，是那几条「拆完怎么证明没拆坏」的验证。</p></div>
+          <h1 class="ft">一个项目，一篇文章：把作品、故事和下载对齐</h1><time datetime="2026-12-14">2026-12-14</time>
+          <div class="mb"><p>作品入口不该让人猜：从 GitHub 主页点进来，应该看见项目；从博客读完故事，应该能到源码和下载；发布版本变化，文章也不该留下过期的安装包链接。</p>
+<div class="gal" data-gal><div class="gal-head"><h4>从深海切到白天</h4><span class="gal-count">1/3</span></div><div class="gal-track" tabindex="0" role="region" aria-label="从深海切到白天，可用方向键浏览"><figure class="gal-card"><img loading="lazy" decoding="async" src="/screenshots/01-home.jpg" data-label="深海" alt="深海首页" onclick="openLightbox(this.src)"><figcaption>深海首页</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/screenshots/02-day.jpg" data-label="白天" alt="白天首页" onclick="openLightbox(this.src)"><figcaption>白天首页</figcaption></figure><figure class="gal-card"><img loading="lazy" decoding="async" src="/screenshots/07-mobile.jpg" data-label="手机" alt="手机布局" onclick="openLightbox(this.src)"><figcaption>手机布局</figcaption></figure></div><div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张" disabled>‹</button><span class="gal-count">1/3</span><button type="button" data-gal-dir="1" aria-label="下一张">›</button></div></div>
+<h2>项目页讲现在，文章讲为什么</h2>
+<p>项目卡片负责回答“它是什么、能在哪运行、当前能下载什么”；一篇项目主文负责讲真实场景、设计取舍和操作方式。版本号由项目清单维护，历史文章不再重复充当更新日志。</p>
+<h2>从文章到项目，只留一条清楚的路</h2>
+<p>每个项目只保留一篇文章。项目页链接到它，文章末尾再回到项目页。更新版本时只需要维护发布记录。</p>
+<h2>图和交互应该解释功能</h2>
+<p>横滑图组，或用方向键逐张看。想读清截图里的小字，可以点图放大。</p>
+<figure class="fig fig-wide"><img loading="lazy" decoding="async" src="/assets/posts/films/theme.png" alt="切换深海与白天主题，看同一条鱼游过两种光线。" width="1280" height="720"><figcaption>切换深海与白天主题，看同一条鱼游过两种光线。</figcaption><div class="media-actions"><button hidden type="button" data-media-play="/assets/posts/films/theme.gif" data-media-poster="/assets/posts/films/theme.png" aria-pressed="false">播放 GIF</button><a href="/assets/posts/films/theme.gif">打开原图</a></div></figure>
+<p>这轮把博客整理成每个项目一篇主文：菜鱼 Mac 小助手、日历小助手、面试小助手、照片小助手和博客本身。</p>
+<p><a href="/#project-cykx-ok.github.io">菜鱼博客 · 查看项目 →</a></p></div>
         </article></div>
       </div>
     </div>
 
     <!-- 脚本按依赖顺序加载（defer 保证执行顺序，且在所有 DOM 就绪后执行）
      08-lab.js 不在这里：那 51KB 的实验室代码在第一次点进「实验室」时才下载 -->
-    <script defer src="js/00-boot.js?v=6335d543f1c3"></script>
-    <script defer src="js/00-libs.js?v=6335d543f1c3"></script>
-    <script defer src="js/01-data.js?v=6335d543f1c3"></script>
-    <script defer src="js/02-core.js?v=6335d543f1c3"></script>
-    <script defer src="js/03-storage.js?v=6335d543f1c3"></script>
-    <script defer src="js/04-auth.js?v=6335d543f1c3"></script>
-    <script defer src="js/05-checkins.js?v=6335d543f1c3"></script>
-    <script defer src="js/06-reader.js?v=6335d543f1c3"></script>
-    <script defer src="js/07-home.js?v=6335d543f1c3"></script>
-    <script defer src="js/09-post.js?v=6335d543f1c3"></script>
-    <script defer src="js/10-editor.js?v=6335d543f1c3"></script>
-    <script defer src="js/11-command.js?v=6335d543f1c3"></script>
-    <script defer src="js/12-export.js?v=6335d543f1c3"></script>
-    <script defer src="js/13-series.js?v=6335d543f1c3"></script>
-    <script defer src="js/14-nav.js?v=6335d543f1c3"></script>
-    <script defer src="js/17-projects.js?v=6335d543f1c3"></script>
-    <script defer src="js/15-app.js?v=6335d543f1c3"></script>
-    <script defer src="js/16-sync.js?v=6335d543f1c3"></script>
+    <script defer src="js/00-boot.js?v=cb162673f3ee"></script>
+    <script defer src="js/00-libs.js?v=cb162673f3ee"></script>
+    <script defer src="js/01-data.js?v=cb162673f3ee"></script>
+    <script defer src="js/02-core.js?v=cb162673f3ee"></script>
+    <script defer src="js/03-storage.js?v=cb162673f3ee"></script>
+    <script defer src="js/04-auth.js?v=cb162673f3ee"></script>
+    <script defer src="js/05-checkins.js?v=cb162673f3ee"></script>
+    <script defer src="js/06-reader.js?v=cb162673f3ee"></script>
+    <script defer src="js/07-home.js?v=cb162673f3ee"></script>
+    <script defer src="js/09-post.js?v=cb162673f3ee"></script>
+    <script defer src="js/10-editor.js?v=cb162673f3ee"></script>
+    <script defer src="js/11-command.js?v=cb162673f3ee"></script>
+    <script defer src="js/12-export.js?v=cb162673f3ee"></script>
+    <script defer src="js/13-series.js?v=cb162673f3ee"></script>
+    <script defer src="js/14-nav.js?v=cb162673f3ee"></script>
+    <script defer src="js/18-trials.js?v=cb162673f3ee"></script>
+    <script defer src="js/17-projects.js?v=cb162673f3ee"></script>
+    <script defer src="js/15-app.js?v=cb162673f3ee"></script>
+    <script defer src="js/16-sync.js?v=cb162673f3ee"></script>
   </body>
 </html>

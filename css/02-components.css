@@ -64,9 +64,10 @@
   left: 0;
   height: 2px;
   background: linear-gradient(90deg, var(--accent), #a78bfa);
-  width: 0%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
   z-index: 999;
-  transition: width 0.1s;
   box-shadow: 0 0 8px var(--accent);
 }
 #toast-stack {

@@ -113,7 +113,7 @@ function projectCard(project) {
   return projectLink(project, '<img loading="lazy" src="' + esc(project.cover) + '" alt="" />' +
     '<div class="project-copy"><h2>' + escText(project.name) + projectVersion(project) + '</h2>' +
     '<small>' + escText(projectPlatforms[project.repo]) + '</small><p>' + projectIntro(project) + '</p>' +
-    projectStats(project) + '</div>', 'project-card');
+    projectStats(project) + '</div>', project.repo === 'caiyu-mac' ? 'project-card featured' : 'project-card');
 }
 
 function notePromo(article) {
@@ -142,25 +142,29 @@ function projectDetail(project) {
         return /\.(apk|dmg|zip|ipa|pkg|exe|gz)$/i.test(asset.name);
       })
     : [];
-  var body = article
-    ? renderBlocksHTML(article.blocks || [])
-    : '<p>' + projectIntro(project) + '</p>';
+  if (project.repo === 'calendar_helper' && !downloads.some(function (asset) { return /\.apk$/i.test(asset.name); })) {
+    var android = project.releases.flatMap(function (entry) { return entry.assets || []; })
+      .find(function (asset) { return /\.apk$/i.test(asset.name); });
+    if (android) downloads.push(android);
+  }
   return (
     '<button class="back" onclick="goNav(\'projects\')">← 全部项目</button>' +
     '<div class="project-detail"><div><h1 class="page-title">' + escText(project.name) + '</h1>' +
     '<small>' + escText(projectPlatforms[project.repo] || '') + ' · 仓库更新于 ' +
     project.updatedAt.slice(0, 10) + '</small><p>' + projectIntro(project) + '</p>' + projectStats(project) +
-    '<div class="profile-links"><a href="' + esc(project.url) + '">GitHub 源码 ↗</a>' +
-    (downloads.length ? '<a href="#project-downloads" data-project-download>下载 ' + escText(release.tag) + ' ↓</a>' : '') +
+    '<div class="profile-links">' +
+    (Object.hasOwn(projectTrials, project.repo) ? '<button class="try-link" data-try="' + esc(project.repo) + '">在线体验 ↗</button>' : '') +
+    '<a href="' + esc(project.url) + '">GitHub 源码 ↗</a>' +
+    (downloads.length ? '<a href="#project-downloads" data-project-download>按平台下载 ↓</a>' : '') +
     (release ? '<a href="' + esc(release.url) + '">' + escText(release.tag) + ' 发布说明 ↗</a>' : '') +
     '</div></div><button class="project-zoom" onclick="openLightbox(this.firstElementChild.src)">' +
     '<img src="' + esc(project.cover) + '" alt="放大查看' + escText(project.name) + '截图" /></button></div>' +
     '<div class="project-topics">' + project.topics.map(function (topic) {
       return '<span>#' + escText(topic) + '</span>';
     }).join('') + '</div>' +
-    '<div class="mb project-article">' + body + '</div>' +
+    (article ? '<a class="journal-pick" href="/posts/' + article.id + '/">开发故事 · ' + escText(article.title) + ' →</a>' : '') +
     (downloads.length
-      ? '<div class="project-downloads" id="project-downloads" tabindex="-1"><h3>下载 ' + escText(release.tag) + '</h3>' +
+      ? '<div class="project-downloads" id="project-downloads" tabindex="-1"><h3>按平台下载 · 版本见文件名</h3>' +
         downloads.map(function (asset) {
           return '<a class="asset-link" href="' + esc(asset.url) + '"><span>↓ ' + escText(asset.name) +
             '</span><small>' + asset.downloads + ' 次下载</small></a>';

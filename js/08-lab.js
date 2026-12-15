@@ -1,13 +1,4 @@
-/* ══════════════════════════════════════════════════════════════
-   实验室 · 7 个前沿 UI 实验（零依赖）
-   ------------------------------------------------------------------
-   设计原则：
-   1. 一个 rAF 调度器，只跑「可见 + 正在交互 / 主推」的场景
-   2. 卡片是 Bento 网格，主推卡自动播放，其余 hover / 点击才启动
-   3. 全屏舞台与卡片共用同一套 create()，参数面板实时改参数
-   4. 尊重 prefers-reduced-motion：只出一帧静态画面
-   5. DPR 上限 1.75，移动端不预热
-   ══════════════════════════════════════════════════════════════ */
+var labMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 var LAB_ITEMS = [
   {
@@ -16,7 +7,7 @@ var LAB_ITEMS = [
     en: 'Aurora Mesh',
     kind: 'CANVAS',
     size: 'big',
-    desc: '六团径向渐变在 lighter 合成里互相叠加，配一层缓存的颗粒噪点压住色带。GPU 合成器扛，CPU 只画六个圆。',
+    desc: '调整流速与色相，看六束光在深海里交汇。',
     tech: 'Canvas 2D 径向渐变 · globalCompositeOperation: lighter · 缓存噪点图案叠加',
     params: { speed: 1, hue: 0 },
     controls: [
@@ -31,7 +22,7 @@ var LAB_ITEMS = [
     en: 'Boids Flock',
     kind: 'CANVAS',
     size: 'wide',
-    desc: '分离、对齐、聚合三条规则，两百多条鱼，鼠标当捕食者。尾巴用 sin 相位甩，不是贴图。',
+    desc: '移动指针，鱼群会绕开你，再慢慢聚拢。',
     tech: 'Boids 分离 / 对齐 / 聚合 · O(n²) 邻域 · 尾部 sin 相位摆动 · 拖影合成',
     params: { count: 150 },
     controls: [{ key: 'count', label: '鱼群数量', min: 40, max: 260, step: 10 }],
@@ -43,7 +34,7 @@ var LAB_ITEMS = [
     en: 'Magnetic Dots',
     kind: 'CANVAS',
     size: '',
-    desc: '26px 网格上的弹簧质点，指针是斥力场，松手回弹。',
+    desc: '拨开点阵，松手看它弹回原位。',
     tech: '弹簧阻尼积分 · 距离场斥力 · 位移映射半径与透明度',
     params: { radius: 130 },
     controls: [{ key: 'radius', label: '斥力半径', min: 60, max: 260, step: 10 }],
@@ -55,7 +46,7 @@ var LAB_ITEMS = [
     en: 'Glass Light',
     kind: 'DOM',
     size: '',
-    desc: '指针驱动的 3D 倾斜 + 跟随高光，模糊和饱和度全交给 backdrop-filter。',
+    desc: '移动指针，让光沿玻璃边缘滑动。',
     tech: 'pointer → CSS 变量 · backdrop-filter: blur+saturate · mix-blend-mode: screen',
     params: { tilt: 1 },
     controls: [{ key: 'tilt', label: '倾斜强度', min: 0, max: 2, step: 0.1 }],
@@ -67,7 +58,7 @@ var LAB_ITEMS = [
     en: 'Kinetic Type',
     kind: 'DOM',
     size: '',
-    desc: '可变字体按指针距离逐字改字重，点击换词。字距跟着呼吸。',
+    desc: '靠近字母改变笔画粗细，点击换词。',
     tech: 'DOM 逐字 · font-weight 可变插值 · 距离衰减映射 · 点击换词',
     params: {},
     controls: [],
@@ -79,7 +70,7 @@ var LAB_ITEMS = [
     en: 'Scroll Story',
     kind: 'CSS',
     size: '',
-    desc: '滚一下换一段，数字随进度放大。scroll-snap 吸附，进度驱动一切。',
+    desc: '上下滚动，让数字随着章节靠近、放大。',
     tech: 'scroll-snap-type · 滚动进度插值 · Chrome 115+ 可用 CSS scroll-timeline 接管',
     params: {},
     controls: [],
@@ -91,7 +82,7 @@ var LAB_ITEMS = [
     en: 'View Transition',
     kind: 'API',
     size: '',
-    desc: '同一个形状在两个状态间补间，靠浏览器原生 View Transition API。',
+    desc: '点击图形，在圆与方之间切换。',
     tech: 'document.startViewTransition · view-transition-name: lab-shape · 不支持时降级 CSS 过渡',
     params: {},
     controls: [],
@@ -126,7 +117,7 @@ function labMakeCanvas(host) {
     resize: function (w, h) {
       o.w = Math.max(1, w);
       o.h = Math.max(1, h);
-      o.d = labDPR();
+      o.d = Math.min(labDPR(), Math.sqrt((host.classList.contains('lab-media') ? 400000 : 2400000) / (o.w * o.h)));
       cv.width = Math.round(o.w * o.d);
       cv.height = Math.round(o.h * o.d);
       ctx.setTransform(o.d, 0, 0, o.d, 0, 0);
@@ -147,6 +138,7 @@ function LabScene(host, def, params) {
   this.raf = 0;
   this.last = 0;
   this.time = 0;
+  this.nextFrame = this.tick.bind(this);
   this.alive = true;
   var self = this;
   this.ro = window.ResizeObserver
@@ -161,7 +153,11 @@ LabScene.prototype.resize = function () {
   if (!this.alive) return;
   var r = this.host.getBoundingClientRect();
   if (r.width < 2 || r.height < 2) return;
-  if (this.inst.resize) this.inst.resize(Math.round(r.width), Math.round(r.height));
+  var width = Math.round(r.width), height = Math.round(r.height);
+  if (this.width === width && this.height === height) return;
+  this.width = width;
+  this.height = height;
+  if (this.inst.resize) this.inst.resize(width, height);
   if (!this.raf) this.paintOnce();
 };
 LabScene.prototype.paintOnce = function () {
@@ -173,14 +169,12 @@ LabScene.prototype.tick = function (now) {
   this.last = now;
   this.time += dt;
   if (this.inst.frame) this.inst.frame(dt, this.time);
-  this.raf = requestAnimationFrame(this.tick.bind(this));
+  this.raf = requestAnimationFrame(this.nextFrame);
 };
 LabScene.prototype.start = function () {
-  if (!this.alive || this.raf) return;
-  // 注意：这里刻意不看 prefers-reduced-motion。
-  // 实验室的实验本身就是「动了才有意义」的内容，降级只用于页面装饰动效（见 CSS）。
+  if (!this.alive || this.raf || !this.inst.frame || document.hidden) return;
   this.last = 0;
-  this.raf = requestAnimationFrame(this.tick.bind(this));
+  this.raf = requestAnimationFrame(this.nextFrame);
 };
 LabScene.prototype.stop = function () {
   if (this.raf) cancelAnimationFrame(this.raf);
@@ -686,12 +680,13 @@ function fxType(host, p) {
   return {
     resize: function () {},
     frame: function (dt, t) {
-      var r = word.getBoundingClientRect();
+      var bounds = wrap.getBoundingClientRect();
+      var positions = letters.map(function (letter) { return letter.getBoundingClientRect(); });
       for (var i = 0; i < letters.length; i++) {
         var L = letters[i];
-        var lb = L.getBoundingClientRect();
-        var cx = lb.left - r.left + lb.width / 2;
-        var cy = lb.top - r.top + lb.height / 2;
+        var lb = positions[i];
+        var cx = lb.left - bounds.left + lb.width / 2;
+        var cy = lb.top - bounds.top + lb.height / 2;
         var dist = ptr.on ? Math.hypot(ptr.x - cx, ptr.y - cy) : 999;
         var near = Math.max(0, 1 - dist / 170);
         var w = 320 + near * 600;
@@ -742,25 +737,19 @@ function fxScroll(host, p) {
   host.appendChild(wrap);
 
   function update() {
-    var max = wrap.scrollHeight - wrap.clientHeight;
-    var prog = max > 0 ? wrap.scrollTop / max : 0;
-    bar.style.setProperty('--p', prog.toFixed(3));
-    for (var i = 0; i < nodes.length; i++) {
-      var s = nodes[i].parentNode;
-      var r = s.getBoundingClientRect();
-      var wr = wrap.getBoundingClientRect();
-      var c = (r.top + r.height / 2 - wr.top) / Math.max(1, wr.height);
-      var focus = Math.max(0, 1 - Math.abs(c - 0.5) * 2);
-      nodes[i].style.setProperty('--p', focus.toFixed(3));
-    }
+    var height = wrap.clientHeight;
+    if (!height) return;
+    var page = wrap.scrollTop / height;
+    bar.style.setProperty('--p', Math.min(1, page / (nodes.length - 1)));
+    nodes.forEach(function (node, index) {
+      var focus = Math.max(0, 1 - Math.abs(index - page) * 2).toFixed(3);
+      if (node.style.getPropertyValue('--p') !== focus) node.style.setProperty('--p', focus);
+    });
   }
   wrap.addEventListener('scroll', update, { passive: true });
 
   return {
     resize: function () {
-      update();
-    },
-    frame: function () {
       update();
     },
     setParam: function () {},
@@ -777,7 +766,7 @@ function fxMorph(host, p) {
   var wrap = labEl('div', 'fx-vt');
   var shape = labEl('div', 'fx-vt-shape');
   var hint = labEl('div', 'fx-vt-hint');
-  var native = typeof document.startViewTransition === 'function';
+  var native = !labMotion.matches && typeof document.startViewTransition === 'function';
   hint.textContent = (native ? '当前浏览器原生支持 View Transition' : '当前浏览器已降级为 CSS 过渡') + ' · 点击形状';
   wrap.appendChild(shape);
   wrap.appendChild(hint);
@@ -802,7 +791,6 @@ function fxMorph(host, p) {
 
   return {
     resize: function () {},
-    frame: function () {},
     setParam: function () {},
     pointer: function () {},
     destroy: function () {
@@ -824,6 +812,7 @@ function labFind(id) {
 function renderLabShell() {
   var grid = document.getElementById('lab-list');
   if (!grid) return;
+  window.addEventListener('scroll', pauseLabScroll, { passive: true });
   // 清理旧场景
   for (var k in __labScenes) {
     if (__labScenes[k]) __labScenes[k].destroy();
@@ -836,7 +825,7 @@ function renderLabShell() {
   grid.innerHTML = '';
 
   // 顶部计数跟着 LAB_ITEMS 走，别写死
-  var kicker = document.querySelector('.lab-kicker');
+  var kicker = document.querySelector('.lab-count');
   if (kicker) {
     kicker.innerHTML = '<span class="lab-pulse"></span>LAB · ' + ('0' + LAB_ITEMS.length).slice(-2) + ' EXPERIMENTS';
   }
@@ -849,11 +838,8 @@ function renderLabShell() {
     card.setAttribute('aria-label', def.name + ' · ' + def.en);
 
     var media = labEl('div', 'lab-media');
-    var fade = labEl('div', 'lab-media-fade');
-    var tag = labEl('span', 'lab-tagline');
-    tag.textContent = def.kind;
     var open = labEl('span', 'lab-open');
-    open.textContent = '打开实验 ↗';
+    open.textContent = '↗';
 
     var copy = labEl('div', 'lab-copy');
     var idx = labEl('span', 'lab-idx');
@@ -870,33 +856,18 @@ function renderLabShell() {
     copy.appendChild(desc);
 
     card.appendChild(media);
-    card.appendChild(fade);
-    card.appendChild(tag);
     card.appendChild(open);
     card.appendChild(copy);
     grid.appendChild(card);
 
-    // 静态首帧：每张卡一进来就有内容，不是黑框（不占 CPU，跑完就停）
-    try {
-      __labScenes[def.id] = new LabScene(media, def, {});
-    } catch (err) {
-      if (window.console) console.warn('[lab] 场景初始化失败：' + def.id, err);
-    }
-
-    // 指针：高光位置 + 场景交互
-    card.addEventListener('pointermove', function (e) {
-      var r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', e.clientX - r.left + 'px');
-      card.style.setProperty('--my', e.clientY - r.top + 'px');
-      var sc = __labScenes[def.id];
-      if (sc) sc.pointer(e.clientX - r.left, e.clientY - r.top, 'move');
+    card.addEventListener('pointermove', function (event) {
+      var scene = __labScenes[def.id];
+      if (scene && scene.raf && def.kind === 'DOM') scene.pointer(event.offsetX, event.offsetY, 'move');
     });
-    card.addEventListener('pointerenter', function () {
-      hoverLabItem(def.id, true);
+    card.addEventListener('pointerenter', function (event) {
+      if (event.pointerType !== 'touch') hoverLabItem(def.id, true);
     });
-    card.addEventListener('pointerleave', function () {
-      hoverLabItem(def.id, false);
-    });
+    card.addEventListener('pointerleave', function () { hoverLabItem(def.id, false); });
     var downAt = null;
     card.addEventListener('pointerdown', function (e) {
       downAt = { x: e.clientX, y: e.clientY };
@@ -917,75 +888,65 @@ function renderLabShell() {
     });
   });
 
-  // 主推卡自动播放：只有它进入视口才跑
-  var first = grid.querySelector('.lab-card.big');
-  if (first && 'IntersectionObserver' in window) {
-    __labIO = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (en) {
-          var id = en.target.dataset.id;
-          if (en.isIntersecting && en.intersectionRatio > 0.35) {
-            startLabPreview(id);
-          } else {
-            stopPreview(id);
-          }
-        });
-      },
-      { threshold: [0, 0.35, 0.75] }
-    );
-    __labIO.observe(first);
-  } else if (first) {
-    startLabPreview(first.dataset.id);
+  function reveal(card, visible) {
+    var id = card.dataset.id;
+    card.classList.toggle('in-view', visible);
+    if (visible && !__labScenes[id]) {
+      __labScenes[id] = new LabScene(card.querySelector('.lab-media'), labFind(id), {});
+    }
   }
-  if (typeof refreshIcons === 'function') refreshIcons();
+  if ('IntersectionObserver' in window) {
+    __labIO = new IntersectionObserver(function (entries, observer) {
+      if (observer !== __labIO) return;
+      entries.forEach(function (entry) { reveal(entry.target, entry.isIntersecting); });
+      syncLabMotion();
+    });
+    grid.querySelectorAll('.lab-card').forEach(function (card) { __labIO.observe(card); });
+  } else {
+    grid.querySelectorAll('.lab-card').forEach(function (card) { reveal(card, true); });
+    syncLabMotion();
+  }
 }
 
-function startLabPreview(id) {
-  var card = document.querySelector('.lab-card[data-id="' + id + '"]');
-  if (!card) return;
-  var media = card.querySelector('.lab-media');
-  if (!media) return;
-  if (__labScenes[id]) {
-    __labScenes[id].start();
-    return;
+var labScrollTimer = 0;
+function pauseLabScroll() {
+  if (__labOv) return;
+  if (!labScrollTimer) {
+    Object.values(__labScenes).forEach(function (scene) { scene.stop(); });
   }
-  var def = labFind(id);
-  if (!def) return;
-  // 同时最多两个预览，省电
-  var running = Object.keys(__labScenes);
-  if (running.length >= 2) {
-    var drop = running.filter(function (k) {
-      var n = document.querySelector('.lab-card[data-id="' + k + '"]');
-      return k !== id && n && !n.matches(':hover');
-    })[0];
-    if (drop) stopPreview(drop, true);
-  }
-  var sc = new LabScene(media, def, {});
-  __labScenes[id] = sc;
-  sc.start();
+  clearTimeout(labScrollTimer);
+  labScrollTimer = setTimeout(function () {
+    labScrollTimer = 0;
+    syncLabMotion();
+  }, 120);
 }
-function stopPreview(id, keep) {
-  var sc = __labScenes[id];
-  if (!sc) return;
-  sc.stop();
-  if (!keep) return;
+
+function syncLabMotion() {
+  var current = document.querySelector('.lab-card.in-view.on') || document.querySelector('.lab-card.in-view.big');
+  Object.keys(__labScenes).forEach(function (id) {
+    var active = !labScrollTimer && !document.hidden && !labMotion.matches && !__labOv && current && current.dataset.id === id;
+    if (active) __labScenes[id].start();
+    else __labScenes[id].stop();
+  });
+  if (__labOv) {
+    if (document.hidden) __labOv.scene.stop();
+    else __labOv.scene.start();
+  }
 }
 
 function hoverLabItem(id, on) {
   var card = document.querySelector('.lab-card[data-id="' + id + '"]');
-  if (card) card.classList.toggle('on', !!on);
-  if (on) {
-    startLabPreview(id);
-  } else {
-    var sc = __labScenes[id];
-    var first = document.querySelector('.lab-card.big');
-    var isFeatured = first && first.dataset.id === id;
-    var visible = isFeatured && first.getBoundingClientRect().top < window.innerHeight - 80;
-    if (sc && !visible) sc.stop();
-  }
+  if (card) card.classList.toggle('on', on);
+  syncLabMotion();
 }
+function startLabPreview(id) { hoverLabItem(id, true); }
 
 function stopLabPreview() {
+  window.removeEventListener('scroll', pauseLabScroll);
+  clearTimeout(labScrollTimer);
+  labScrollTimer = 0;
+  if (__labIO) __labIO.disconnect();
+  __labIO = null;
   for (var k in __labScenes) {
     if (__labScenes[k]) {
       __labScenes[k].destroy();
@@ -1047,6 +1008,8 @@ function openLabOverlay(id) {
     });
   }
 
+  document.getElementById('lab-ov-reset').hidden = !def.controls.length;
+  ov.showModal();
   stage.innerHTML = '';
   var scene = new LabScene(stage, def, {});
   __labOv = { id: id, scene: scene, def: def, params: scene.params };
@@ -1054,21 +1017,24 @@ function openLabOverlay(id) {
   document.body.style.overflow = 'hidden';
   ov.classList.add('on');
   ov.setAttribute('aria-hidden', 'false');
-  scene.start();
+  syncLabMotion();
   var closeBtn = document.getElementById('lab-ov-close');
   if (closeBtn) closeBtn.focus({ preventScroll: true });
   // 舞台内指针直接喂给实验（监听在 labBindOnce 里只绑一次）
 }
 
 function closeLabOverlay() {
+  if (!__labOv) return;
   var ov = labOverlayNode();
   if (__labOv && __labOv.scene) __labOv.scene.destroy();
   __labOv = null;
   if (ov) {
+    ov.close();
     ov.classList.remove('on');
     ov.setAttribute('aria-hidden', 'true');
   }
   document.body.style.overflow = __labPrevOverflow || '';
+  syncLabMotion();
 }
 
 /* 全局 API（外部模块依赖这几个名字，不要改） */
@@ -1086,6 +1052,8 @@ function stopLabEffect() {
 function labBindOnce() {
   if (window.__LAB_BOUND__) return;
   window.__LAB_BOUND__ = true;
+  document.addEventListener('visibilitychange', syncLabMotion);
+  labMotion.addEventListener('change', syncLabMotion);
   var ov = labOverlayNode();
   if (ov) {
     var btn = document.getElementById('lab-ov-close');
@@ -1112,14 +1080,7 @@ function labBindOnce() {
     ov.addEventListener('click', function (e) {
       if (e.target === ov) closeLabOverlay();
     });
-    var stageNode = document.getElementById('lab-ov-stage');
-    if (stageNode) {
-      stageNode.addEventListener('pointermove', function (e) {
-        if (!__labOv || !__labOv.scene) return;
-        var r = stageNode.getBoundingClientRect();
-        __labOv.scene.pointer(e.clientX - r.left, e.clientY - r.top, 'move');
-      });
-    }
+    ov.addEventListener('cancel', closeLabOverlay);
   }
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && __labOv) {

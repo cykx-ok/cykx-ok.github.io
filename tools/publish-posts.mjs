@@ -34,14 +34,14 @@ function renderBlock({ type, content, rows, items, title, tall, src, poster, alt
     case 'gallery': {
       const list0 = Array.isArray(items) ? items : [];
       const list = list0.map(item =>
-        `<figure class="gal-card"><img loading="lazy" decoding="async" src="${escapeText(item.src)}" alt="${escapeText(item.alt)}">` +
+        `<figure class="gal-card"><img loading="lazy" decoding="async" src="${escapeText(item.src)}" data-label="${escapeText(item.label)}" alt="${escapeText(item.alt)}" onclick="openLightbox(this.src)">` +
         (item.caption ? `<figcaption>${inline(item.caption)}</figcaption>` : '') + '</figure>').join('');
-      const nav = `<div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张">\u2039</button>` +
+      const nav = `<div class="gal-nav"><button type="button" data-gal-dir="-1" aria-label="上一张" disabled>\u2039</button>` +
         `<span class="gal-count">1/${list0.length}</span>` +
         `<button type="button" data-gal-dir="1" aria-label="下一张">\u203a</button></div>`;
       return `<div class="gal${tall ? ' tall' : ''}" data-gal>` +
         (title || content ? `<div class="gal-head"><h4>${escapeText(title || content)}</h4><span class="gal-count">1/${list0.length}</span></div>` : '') +
-        `<div class="gal-track">${list}</div>${nav}</div>`;
+        `<div class="gal-track" tabindex="0" role="region" aria-label="${escapeText(title || content || '文章图片')}，可用方向键浏览">${list}</div>${nav}</div>`;
     }
     case 'quote': return `<blockquote>${inline(content)}</blockquote>`;
     case 'p': return `<p>${inline(content)}</p>`;

@@ -2,7 +2,7 @@
 <html lang="zh-CN" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="blog-build" content="6335d543f1c3" />
+    <meta name="blog-build" content="cb162673f3ee" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>菜鱼博客 · 技术笔记与生活碎片</title>
@@ -18,7 +18,7 @@
       } catch {}
     </script>
     <link rel="canonical" href="https://cykx-ok.github.io/" />
-    <link rel="icon" href="favicon.svg?v=6335d543f1c3" type="image/svg+xml" />
+    <link rel="icon" href="favicon.svg?v=cb162673f3ee" type="image/svg+xml" />
     <link rel="alternate" type="application/json" title="站点内容" href="content/site.json" />
     <link rel="alternate" type="application/rss+xml" title="菜鱼博客 · 最新文章" href="feed.xml" />
     <meta property="og:type" content="website" />
@@ -40,16 +40,17 @@
         "author": { "@type": "Person", "name": "菜鱼（cykx）" }
       }
     </script>
-    <link rel="stylesheet" href="css/01-base.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/02-components.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/03-layout.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/04-content.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/05-lab.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/06-editor.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/07-overlays.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/08-journal.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/09-projects.css?v=6335d543f1c3" />
-    <link rel="stylesheet" href="css/10-bilingual.css?v=6335d543f1c3" />
+    <link rel="stylesheet" href="css/01-base.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/02-components.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/03-layout.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/04-content.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/05-lab.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/06-editor.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/07-overlays.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/08-journal.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/09-projects.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/10-bilingual.css?v=cb162673f3ee" />
+    <link rel="stylesheet" href="css/11-playground.css?v=cb162673f3ee" />
   </head>
   <body class="visitor">
     <div id="wheel-menu">
@@ -186,7 +187,7 @@
     <nav>
       <div class="ni">
         <button class="logo" aria-label="回到博客首页" onclick="goNav('home')">
-          <img src="favicon.svg?v=6335d543f1c3" width="30" height="30" alt="" />菜鱼博客
+          <img src="favicon.svg?v=cb162673f3ee" width="30" height="30" alt="" />菜鱼博客
         </button>
         <div class="nl">
           <button class="on" data-page="home" aria-current="page" onclick="goNav('home')">首页</button>
@@ -282,29 +283,33 @@
         <section class="showcase" aria-labelledby="showcase-title">
           <div class="section-heading"><h2 id="showcase-title">作品与学习<span class="h2-en">Projects &amp; Learning</span></h2><button onclick="goNav('projects')">全部项目 →</button></div>
           <div id="project-picks">
-            <a class="project-pick photo-pick" href="#project-photo-index" onclick="followProject(event)">
-              <div><span>01 / ON-DEVICE AI</span><strong>菜鱼照片小助手<em>Photo Index</em></strong><small>Flutter · C++ · OCR</small></div>
+            <article class="project-pick assistant-pick">
+              <div><span>01 / macOS TOOLS</span><strong>菜鱼 Mac 小助手</strong><small>菜单栏 · 桌面组件 · 键盘鱼塘</small><div class="pick-actions"><a href="#project-caiyu-mac" onclick="followProject(event)">项目详情</a><button data-try="caiyu-mac">一键体验</button></div></div>
+              <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M20 61q22-32 60-13l21-17-4 27 5 25-24-17Q43 85 20 61l-12 20 2-20-2-19Z"/><circle cx="70" cy="54" r="3" fill="currentColor"/></svg>
+            </article>
+            <article class="project-pick photo-pick">
+              <div><span>02 / ON-DEVICE AI</span><strong>菜鱼照片小助手<em>Photo Index</em></strong><small>Flutter · C++ · OCR</small><div class="pick-actions"><a href="#project-photo-index" onclick="followProject(event)">项目详情</a><button data-try="photo-index">一键体验</button></div></div>
               <svg viewBox="423 26 152 152" aria-hidden="true">
                 <rect x="451" y="63" width="96" height="78" rx="12"/>
                 <path d="M452 121l28-27 28 27 16-16 22 21"/>
                 <circle cx="518" cy="85" r="9" fill="var(--photo-sun)" stroke="none"/>
               </svg>
-            </a>
-            <a class="project-pick calendar-pick" href="#project-calendar_helper" onclick="followProject(event)">
-              <div><span>02 / DAILY TOOLS</span><strong>菜鱼日历小助手<em>Calendar Helper</em></strong><small>Kotlin · Swift</small></div>
+            </article>
+            <article class="project-pick calendar-pick">
+              <div><span>03 / DAILY TOOLS</span><strong>菜鱼日历小助手<em>Calendar Helper</em></strong><small>Kotlin · Swift</small><div class="pick-actions"><a href="#project-calendar_helper" onclick="followProject(event)">项目详情</a><button data-try="calendar_helper">一键体验</button></div></div>
               <svg viewBox="423 26 152 152" aria-hidden="true">
                 <rect x="456" y="65" width="86" height="82" rx="12"/>
                 <path d="M456 89h86M478 55v20m42-20v20m-39 40 12 12 24-24"/>
               </svg>
-            </a>
-            <a class="project-pick board-pick" href="#project-interview-board-mac" onclick="followProject(event)">
-              <div><span>03 / PRODUCTIVITY</span><strong>菜鱼面试小助手<em>Interview Board</em></strong><small>Swift · WebKit</small></div>
+            </article>
+            <article class="project-pick board-pick">
+              <div><span>04 / PRODUCTIVITY</span><strong>菜鱼面试小助手<em>Interview Board</em></strong><small>Swift · WebKit</small><div class="pick-actions"><a href="#project-interview-board-mac" onclick="followProject(event)">项目详情</a><button data-try="interview-board-mac">一键体验</button></div></div>
               <svg viewBox="423 26 152 152" aria-hidden="true">
                 <path d="M470 72h42q16 0 16 15v30q0 15-16 15h-42"/>
                 <circle cx="469" cy="72" r="12" fill="var(--disc)"/><circle cx="528" cy="102" r="12" fill="var(--disc)"/>
                 <circle cx="469" cy="132" r="12" fill="currentColor"/>
               </svg>
-            </a>
+            </article>
             <a class="project-pick learning-pick" href="https://github.com/cykx-ok/cykx-ok/tree/main/learning">
               <div><span>04 / LEARNING ARCHIVE</span><strong>学习文件<em>Learning Archive</em></strong><small>C++ · CMake · Git · Shell</small></div>
               <svg viewBox="423 26 152 152" aria-hidden="true">
@@ -313,6 +318,7 @@
               </svg>
             </a>
           </div>
+          <a class="journal-pick" href="#project-cykx-ok.github.io" onclick="followProject(event)">05 / JOURNAL　菜鱼博客 · 本站的设计与源码 →</a>
         </section>
         <div class="home-layout">
         <section class="article-column" aria-label="博客文章">
@@ -398,28 +404,27 @@
       </div>
 
       <div id="pg-lab" class="pg">
-        <div class="lab-hero">
-          <div class="lab-hero-content">
-            <div class="lab-title">实验室</div>
-            <div class="lab-subtitle">生成艺术 · 视觉实验 · 轻量小游戏</div>
+        <header class="lab-head">
+          <div><div class="lab-kicker">CAIYU / PLAYGROUND</div><h1>交互实验室</h1></div>
+          <button onclick="document.getElementById('lab-effects').scrollIntoView()">浏览视觉实验 ↓</button>
+        </header>
+        <section id="tryout" aria-label="项目在线体验">
+          <div class="try-nav" role="group" aria-label="选择项目">
+            <button data-try="caiyu-mac">键盘鱼塘</button><button data-try="calendar_helper">日历组件</button>
+            <button data-try="interview-board-mac">面试看板</button><button data-try="photo-index">实况照片</button>
           </div>
-        </div>
-        <div class="lab-shell">
-          <div class="lab-list" id="lab-list"></div>
-          <div class="lab-stage" id="lab-stage">
-            <div class="lab-stage-inner" id="lab-stage-inner">
-              <div class="lab-placeholder">
-                <div class="lab-ph-icon">✦</div>
-                <div class="lab-ph-text">选择一个实验</div>
-                <div class="lab-ph-sub">悬停卡片预览，点击进入全屏体验</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <canvas id="lab-canvas"></canvas>
-        <button class="lab-close" onclick="stopLabEffect()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" /></svg>退出
-        </button>
+          <div class="try-stage"></div>
+        </section>
+        <div id="lab-effects"><h2>视觉实验</h2><div class="lab-count"></div></div>
+        <div class="lab-grid" id="lab-list"></div>
+        <dialog class="lab-overlay" id="lab-overlay" aria-labelledby="lab-ov-title" aria-hidden="true">
+          <header class="lab-ov-bar">
+            <div class="lab-ov-meta"><span class="lab-ov-kind" id="lab-ov-kind"></span><h2 id="lab-ov-title"></h2><p id="lab-ov-sub"></p></div>
+            <div class="lab-ov-actions"><button class="lab-btn lab-btn-ghost" id="lab-ov-reset">重置</button><button class="lab-btn" id="lab-ov-close">退出</button></div>
+          </header>
+          <div class="lab-ov-stage" id="lab-ov-stage"></div>
+          <footer class="lab-ov-foot"><div class="lab-ov-controls" id="lab-ov-controls"></div><div class="lab-ov-tech" id="lab-ov-tech"></div></footer>
+        </dialog>
       </div>
 
       <div id="pg-series" class="pg">
@@ -529,23 +534,24 @@
 
     <!-- 脚本按依赖顺序加载（defer 保证执行顺序，且在所有 DOM 就绪后执行）
      08-lab.js 不在这里：那 51KB 的实验室代码在第一次点进「实验室」时才下载 -->
-    <script defer src="js/00-boot.js?v=6335d543f1c3"></script>
-    <script defer src="js/00-libs.js?v=6335d543f1c3"></script>
-    <script defer src="js/01-data.js?v=6335d543f1c3"></script>
-    <script defer src="js/02-core.js?v=6335d543f1c3"></script>
-    <script defer src="js/03-storage.js?v=6335d543f1c3"></script>
-    <script defer src="js/04-auth.js?v=6335d543f1c3"></script>
-    <script defer src="js/05-checkins.js?v=6335d543f1c3"></script>
-    <script defer src="js/06-reader.js?v=6335d543f1c3"></script>
-    <script defer src="js/07-home.js?v=6335d543f1c3"></script>
-    <script defer src="js/09-post.js?v=6335d543f1c3"></script>
-    <script defer src="js/10-editor.js?v=6335d543f1c3"></script>
-    <script defer src="js/11-command.js?v=6335d543f1c3"></script>
-    <script defer src="js/12-export.js?v=6335d543f1c3"></script>
-    <script defer src="js/13-series.js?v=6335d543f1c3"></script>
-    <script defer src="js/14-nav.js?v=6335d543f1c3"></script>
-    <script defer src="js/17-projects.js?v=6335d543f1c3"></script>
-    <script defer src="js/15-app.js?v=6335d543f1c3"></script>
-    <script defer src="js/16-sync.js?v=6335d543f1c3"></script>
+    <script defer src="js/00-boot.js?v=cb162673f3ee"></script>
+    <script defer src="js/00-libs.js?v=cb162673f3ee"></script>
+    <script defer src="js/01-data.js?v=cb162673f3ee"></script>
+    <script defer src="js/02-core.js?v=cb162673f3ee"></script>
+    <script defer src="js/03-storage.js?v=cb162673f3ee"></script>
+    <script defer src="js/04-auth.js?v=cb162673f3ee"></script>
+    <script defer src="js/05-checkins.js?v=cb162673f3ee"></script>
+    <script defer src="js/06-reader.js?v=cb162673f3ee"></script>
+    <script defer src="js/07-home.js?v=cb162673f3ee"></script>
+    <script defer src="js/09-post.js?v=cb162673f3ee"></script>
+    <script defer src="js/10-editor.js?v=cb162673f3ee"></script>
+    <script defer src="js/11-command.js?v=cb162673f3ee"></script>
+    <script defer src="js/12-export.js?v=cb162673f3ee"></script>
+    <script defer src="js/13-series.js?v=cb162673f3ee"></script>
+    <script defer src="js/14-nav.js?v=cb162673f3ee"></script>
+    <script defer src="js/18-trials.js?v=cb162673f3ee"></script>
+    <script defer src="js/17-projects.js?v=cb162673f3ee"></script>
+    <script defer src="js/15-app.js?v=cb162673f3ee"></script>
+    <script defer src="js/16-sync.js?v=cb162673f3ee"></script>
   </body>
 </html>

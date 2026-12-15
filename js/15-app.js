@@ -22,8 +22,47 @@ function updateGalIndex(track) {
   var step = cards[0].getBoundingClientRect().width + 12;
   var index = Math.round(track.scrollLeft / step) + 1;
   index = Math.min(cards.length, Math.max(1, index));
+  var atStart = track.scrollLeft <= 2;
+  var atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+  var state = [index, cards.length, atStart, atEnd].join(':');
+  if (track.dataset.position === state) return;
+  track.dataset.position = state;
+  gal.querySelectorAll('.gal-jump button').forEach(function (button, position) {
+    button.setAttribute('aria-pressed', String(position === index - 1));
+  });
   gal.querySelectorAll('.gal-count').forEach(function (el) {
     el.textContent = index + '/' + cards.length;
+    el.setAttribute('aria-live', 'polite');
+  });
+  var buttons = gal.querySelectorAll('[data-gal-dir]');
+  if (buttons.length === 2) {
+    buttons[0].disabled = atStart;
+    buttons[1].disabled = atEnd;
+  }
+}
+function initCarousels(root) {
+  if (!root) return;
+  root.querySelectorAll('.gal-track').forEach(function (track) {
+    if (!track.parentElement.querySelector('.gal-jump')) {
+      var jumps = document.createElement('div');
+      jumps.className = 'gal-jump';
+      track.querySelectorAll('.gal-card img').forEach(function (image, position) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = image.dataset.label || '图 ' + (position + 1);
+        button.onclick = function () {
+          track.scrollTo({ left: position * (track.querySelector('.gal-card').getBoundingClientRect().width + 12) });
+        };
+        jumps.appendChild(button);
+        image.tabIndex = 0;
+        image.setAttribute('role', 'button');
+        image.onkeydown = function (event) {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); image.click(); }
+        };
+      });
+      track.before(jumps);
+    }
+    updateGalIndex(track);
   });
 }
 document.addEventListener(
@@ -74,6 +113,7 @@ document.addEventListener('click', function (e) {
       var step = card ? card.getBoundingClientRect().width + 12 : track.clientWidth * 0.8;
       var reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
       track.scrollBy({ left: step * Number(galBtn.dataset.galDir), behavior: reducedMotion ? 'instant' : 'smooth' });
+      setTimeout(function () { updateGalIndex(track); }, reducedMotion ? 0 : 260);
     }
     return;
   }
@@ -89,6 +129,14 @@ document.addEventListener('click', function (e) {
   ) {
     if (document.getElementById('slash-menu').classList.contains('on')) closeSlash();
   }
+});
+
+document.addEventListener('keydown', function (event) {
+  var track = event.target.closest && event.target.closest('.gal-track');
+  if (!track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  var button = track.closest('.gal').querySelector('[data-gal-dir="' + (event.key === 'ArrowRight' ? '1' : '-1') + '"]');
+  if (button && !button.disabled) button.click();
 });
 
 window.addEventListener('load', async function () {
