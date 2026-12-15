@@ -154,6 +154,10 @@
           "content": "待办、农历生日和纪念日，保存在本机，无需账号。"
         },
         {
+          "type": "p",
+          "content": "[macOS v3.4.0](https://github.com/cykx-ok/calendar_helper/releases/download/v3.4.0/calendar-helper-macos-v3.4.0.dmg) · [Android v3.3](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-android-v3.3.apk) · [iOS v3.4.0（需自签）](https://github.com/cykx-ok/calendar_helper/releases/download/v3.4.0/calendar-helper-ios-v3.4.0.ipa)"
+        },
+        {
           "type": "h3",
           "content": "不用打开主窗口，点一下菜单栏里的日历图标"
         },
@@ -181,7 +185,7 @@
         },
         {
           "type": "quote",
-          "content": "当前版本 v3.4.0：macOS 桌面组件升级；Android 覆盖安装包暂保留 v3.3。各平台下载状态见下表。"
+          "content": "macOS 和 iOS 已发布 v3.4.0。Android v3.4.0 的改动已合入源码，但未发布新版 APK；已安装的用户请沿用原签名的 v3.3。换设备前请先导出 JSON，三端不会自动同步。"
         },
         {
           "type": "h2",
@@ -540,7 +544,7 @@
         },
         {
           "type": "quote",
-          "content": "Current release: v3.4.0. macOS desktop cards have been refreshed; the Android in-place upgrade remains on v3.3. See the table for platform-specific downloads."
+          "content": "macOS and iOS downloads are on v3.4.0. The Android v3.4.0 changes are in source only; v3.3 remains the public APK for in-place upgrades. Export your data as JSON before changing devices: data does not sync automatically."
         },
         {
           "type": "h3",
@@ -1003,7 +1007,7 @@
         },
         {
           "type": "p",
-          "content": "三端同为 v3.3：[macOS DMG](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-macos-v3.3.dmg) · [Android APK](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-android-v3.3.apk) · [iPhone IPA](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-ios-v3.3.ipa)。macOS 拖进「应用程序」，安卓覆盖安装不掉数据，iPhone 的 IPA 未签名需自签。"
+          "content": "本文记录 v3.3 的组件设计。当前 macOS 和 iPhone 已发布 v3.4.0；Android 仍沿用原签名的 v3.3 安装包。请从[日历小助手项目页](/#project-calendar_helper)选平台下载。"
         }
       ],
       "summary": "生日、纪念日、待办，每一行都写清「几号」和「还有几天」；八张卡各管一件事，加卡时先看真卡片，放不下就翻页，不再折成「还有 N 个」。",
@@ -1146,24 +1150,24 @@
             ],
             [
               "macOS",
-              "[DMG](https://github.com/cykx-ok/calendar_helper/releases/download/v3.1/calendar-helper-macos-v3.1.dmg)",
+              "[DMG · v3.4.0](https://github.com/cykx-ok/calendar_helper/releases/download/v3.4.0/calendar-helper-macos-v3.4.0.dmg)",
               "macOS 14+ · Apple Silicon，拖进「应用程序」"
             ],
             [
               "Android",
-              "[APK](https://github.com/cykx-ok/calendar_helper/releases/download/v3.1/calendar-helper-android-v3.1.apk)",
+              "[APK · v3.3](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-android-v3.3.apk)",
               "Android 8.0+，覆盖安装不掉数据"
             ],
             [
               "iPhone",
-              "[IPA](https://github.com/cykx-ok/calendar_helper/releases/download/v3.1/calendar-helper-ios-v3.1.ipa)",
+              "[IPA · v3.4.0](https://github.com/cykx-ok/calendar_helper/releases/download/v3.4.0/calendar-helper-ios-v3.4.0.ipa)",
               "iOS 17+，未签名，AltStore / Sideloadly 自签"
             ]
           ]
         },
         {
           "type": "p",
-          "content": "三端同为 v3.1（build 31）。源码、构建步骤和三端各自的说明都在 [仓库](https://github.com/cykx-ok/calendar_helper)。"
+          "content": "本文保留早期三端界面的截图。当前下载及安装说明以[日历小助手项目页](/#project-calendar_helper)为准。"
         }
       ]
     },
@@ -1444,10 +1448,26 @@
           "type": "gallery",
           "title": "四个桌面小组件",
           "items": [
-            { "src": "/assets/posts/caiyu-mac/widget-resource.jpg", "alt": "显示 CPU、内存、磁盘、网络与电量的资源卡片", "caption": "系统资源" },
-            { "src": "/assets/posts/caiyu-mac/widget-pond-goal.jpg", "alt": "显示杏色进度环和达标徽章的今日鱼塘", "caption": "今日鱼塘 · 目标已达成" },
-            { "src": "/assets/posts/caiyu-mac/widget-clock.jpg", "alt": "显示时间、日期和今日进度的桌面时钟", "caption": "桌面时钟" },
-            { "src": "/assets/posts/caiyu-mac/aquarium.jpg", "alt": "有小鱼和水草的桌面鱼缸", "caption": "桌面鱼缸" }
+            {
+              "src": "/assets/posts/caiyu-mac/widget-resource.jpg",
+              "alt": "显示 CPU、内存、磁盘、网络与电量的资源卡片",
+              "caption": "系统资源"
+            },
+            {
+              "src": "/assets/posts/caiyu-mac/widget-pond-goal.jpg",
+              "alt": "显示杏色进度环和达标徽章的今日鱼塘",
+              "caption": "今日鱼塘 · 目标已达成"
+            },
+            {
+              "src": "/assets/posts/caiyu-mac/widget-clock.jpg",
+              "alt": "显示时间、日期和今日进度的桌面时钟",
+              "caption": "桌面时钟"
+            },
+            {
+              "src": "/assets/posts/caiyu-mac/aquarium.jpg",
+              "alt": "有小鱼和水草的桌面鱼缸",
+              "caption": "桌面鱼缸"
+            }
           ]
         },
         {
@@ -1727,7 +1747,7 @@
       "blocks": [
         {
           "type": "p",
-          "content": "上一篇写日历小帮手的时候，版本号还是 2.5，只有 Mac 和 Android 两个安装包。发完那天我自己用了一整天，发现两件小事：卡片终于能选「总在最前 / 总在最后」了，但这个选项只在桌面电脑上有意义；出门之后，这件事就断了——iPhone 上没有这个 app。"
+          "content": "**历史版本：v3.0 三端首发。** 新安装或升级请到[日历小助手项目页](/#project-calendar_helper)。\n\n上一篇写日历小帮手的时候，版本号还是 2.5，只有 Mac 和 Android 两个安装包。发完那天我自己用了一整天，发现两件小事：卡片终于能选「总在最前 / 总在最后」了，但这个选项只在桌面电脑上有意义；出门之后，这件事就断了——iPhone 上没有这个 app。"
         },
         {
           "type": "p",
@@ -1957,7 +1977,7 @@
       "blocks": [
         {
           "type": "p",
-          "content": "我妈的生日按农历过。每年到了那几天，我都得先打开日历翻农历，算还有几天、是不是已经过了。算完这件事就结束了——没有提醒，没有倒计时，全靠记性。"
+          "content": "**历史版本：v2.5。** 新安装或升级请到[日历小助手项目页](/#project-calendar_helper)。\n\n我妈的生日按农历过。每年到了那几天，我都得先打开日历翻农历，算还有几天、是不是已经过了。算完这件事就结束了——没有提醒，没有倒计时，全靠记性。"
         },
         {
           "type": "p",
