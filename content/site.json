@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-15",
   "series": [
     {
       "id": "s3",
@@ -137,10 +137,7 @@
       "id": 13,
       "date": "2026-12-15",
       "tags": [
-        "开源项目",
-        "macOS",
-        "Android",
-        "iOS"
+        "开源项目"
       ],
       "draft": false,
       "color": "#5b5bd6",
@@ -184,7 +181,7 @@
         },
         {
           "type": "quote",
-          "content": "当前 v3.3，三大平台一起更新：macOS 是 DMG 安装包，Android 是 APK，iPhone 是 IPA（未签名，需自签安装）。"
+          "content": "当前版本 v3.4.0：macOS 桌面组件升级；Android 覆盖安装包暂保留 v3.3。各平台下载状态见下表。"
         },
         {
           "type": "h2",
@@ -224,6 +221,30 @@
         {
           "type": "h2",
           "content": "桌面组件"
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/mac-widget-small.png",
+              "alt": "新版小卡：农历、示例待办和翻页",
+              "caption": "新版小卡：农历、示例待办和翻页"
+            },
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/mac-widget-wide.png",
+              "alt": "新版宽卡：日期、待办和完成按钮",
+              "caption": "新版宽卡：日期、待办和完成按钮"
+            },
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/mac-widget-month.png",
+              "alt": "新版月历：翻月、回到本月和日期标记",
+              "caption": "新版月历：翻月、回到本月和日期标记"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "content": "**v3.4.0**：macOS 小卡和宽卡可翻页、勾选待办；月历可翻月、回到本月，点击日期打开当天，右键按日新增。Android 新版源码也支持双向翻页、月历选日和无私人日程的添加预览；以下 Android 旧版截图仍对应当前公开 APK。"
         },
         {
           "type": "image",
@@ -358,22 +379,22 @@
           "type": "table",
           "rows": [
             [
-              "稳定版 v3.3",
+              "平台与版本",
               "系统要求",
               "说明"
             ],
             [
-              "[下载 macOS DMG](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-macos-v3.3.dmg)",
+              "[macOS DMG · v3.4.0](https://github.com/cykx-ok/calendar_helper/releases/download/v3.4.0/calendar-helper-macos-v3.4.0.dmg)",
               "macOS 14+ · Apple Silicon",
-              "拖进「应用程序」即可"
+              "先退出旧版，再拖进「应用程序」"
             ],
             [
-              "[下载 Android APK](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-android-v3.3.apk)",
+              "[Android APK · v3.3](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-android-v3.3.apk)",
               "Android 8.0+",
-              "覆盖安装不掉数据"
+              "保留兼容原签名的安装包"
             ],
             [
-              "[下载 iOS IPA](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-ios-v3.3.ipa)",
+              "[iOS IPA · v3.4.0](https://github.com/cykx-ok/calendar_helper/releases/download/v3.4.0/calendar-helper-ios-v3.4.0.ipa)",
               "iOS 17+",
               "未签名，需 AltStore / Sideloadly 自签"
             ]
@@ -519,7 +540,7 @@
         },
         {
           "type": "quote",
-          "content": "Since v3.0 (now v3.3) all three platforms ship together: a DMG for macOS, an APK for Android, and an IPA for iPhone (unsigned — sign it yourself)."
+          "content": "Current release: v3.4.0. macOS desktop cards have been refreshed; the Android in-place upgrade remains on v3.3. See the table for platform-specific downloads."
         },
         {
           "type": "h3",
@@ -559,6 +580,30 @@
         {
           "type": "h3",
           "content": "Desktop widgets"
+        },
+        {
+          "type": "gallery",
+          "items": [
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/mac-widget-small.png",
+              "alt": "Small card with lunar date, sample tasks and pagination",
+              "caption": "Small card with lunar date, sample tasks and pagination"
+            },
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/mac-widget-wide.png",
+              "alt": "Wide card with date and checkable tasks",
+              "caption": "Wide card with date and checkable tasks"
+            },
+            {
+              "src": "https://raw.githubusercontent.com/cykx-ok/calendar_helper/main/screenshots/mac-widget-month.png",
+              "alt": "Month card with month navigation and date markers",
+              "caption": "Month card with month navigation and date markers"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "content": "**v3.4.0:** On macOS, page through small or wide cards and check off tasks directly. Browse months, return to the current month, click a date to open it or right-click to add a task for that day. Android source also adds two-way paging, date selection and a private-data-free picker preview; the Android screenshots below show the currently published APK."
         },
         {
           "type": "image",
@@ -689,22 +734,22 @@
           "type": "table",
           "rows": [
             [
-              "Stable v3.3",
+              "Platform and version",
               "Requirements",
               "Notes"
             ],
             [
-              "[macOS DMG](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-macos-v3.3.dmg)",
+              "[macOS DMG · v3.4.0](https://github.com/cykx-ok/calendar_helper/releases/download/v3.4.0/calendar-helper-macos-v3.4.0.dmg)",
               "macOS 14+ · Apple Silicon",
-              "Drag into Applications"
+              "Quit the old app, then drag into Applications"
             ],
             [
-              "[Android APK](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-android-v3.3.apk)",
+              "[Android APK · v3.3](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-android-v3.3.apk)",
               "Android 8.0+",
-              "Installs over the old build, data kept"
+              "Last APK compatible with the previous signature"
             ],
             [
-              "[iOS IPA](https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-ios-v3.3.ipa)",
+              "[iOS IPA · v3.4.0](https://github.com/cykx-ok/calendar_helper/releases/download/v3.4.0/calendar-helper-ios-v3.4.0.ipa)",
               "iOS 17+",
               "Unsigned — sign with AltStore / Sideloadly"
             ]
