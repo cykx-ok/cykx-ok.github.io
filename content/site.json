@@ -1182,11 +1182,11 @@
       "series": "s3",
       "seriesOrder": 7,
       "pinned": false,
-      "title": "菜鱼面试小助手：手机端第二轮，面板沉底、极简 28dp",
+      "title": "菜鱼面试小助手 1.7：从预约、跟进到复盘",
       "blocks": [
         {
           "type": "p",
-          "content": "菜鱼面试小助手把面试时间、轮次和反馈放在一起。Mac 用宽表与连线回看完整流程；手机用紧凑列表和底部面板做记录。下面是新版 Mac 实录和 1.6 手机界面存档。"
+          "content": "菜鱼面试小助手把每一场的时间、轮次和反馈放在一起。Mac 用三种视图和连线回看完整流程；手机端点公司就能编辑，再从行尾菜单安排下一轮。默认按日期从早到晚，不注册、不自动跨设备同步。"
         },
         {
           "type": "p",
@@ -1219,11 +1219,20 @@
         },
         {
           "type": "p",
-          "content": "第一次上手，可以用一条虚构记录走完流程：新增一面，面完标为「待反馈」，收到二面通知后，再从原记录安排下一轮。先分清哪些字段会继承、哪些要重新填，再录入真实投递和面试笔记。"
+          "content": "第一次上手，可以用示例走一遍：新增一面，面完标为「待反馈」，收到二面通知后，从原记录的「⋯」安排下一轮。公司、部门与业务沿用，上次的题目和反馈不会带到下一轮。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview/android-v17-edit.jpg",
+          "alt": "手机底部编辑表单，显示面试日期、轮次、状态和多行反馈",
+          "caption": "1.7.0 手机编辑表单 · 使用发布 APK 内的页面与虚构数据做窄屏渲染，非真机截图。",
+          "width": 780,
+          "height": 1688,
+          "portrait": true
         },
         {
           "type": "gallery",
-          "title": "手机端 1.6 · 视图和操作",
+          "title": "历史存档：手机端 1.6 · 视图和操作",
           "items": [
             {
               "src": "/assets/posts/interview-v16/demo.gif",
@@ -1253,7 +1262,7 @@
         },
         {
           "type": "h2",
-          "content": "手机端重新做了一遍，又磨平一次"
+          "content": "回看 1.6：手机端重新做了一遍"
         },
         {
           "type": "p",
@@ -1370,11 +1379,15 @@
         },
         {
           "type": "h2",
-          "content": "源码与版本记录"
+          "content": "交付与验收"
         },
         {
           "type": "p",
-          "content": "[1.7.0 发布说明与附件](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.7.0) · [源码](https://github.com/cykx-ok/interview-board-mac) · [1.6.0 界面存档说明](https://github.com/cykx-ok/interview-board-mac/blob/main/发布说明-1.6.0.md)"
+          "content": "本轮以 1.7.0 结项。17 项浏览器回归通过。Android 模拟器通过 31 轮生命周期检查，但未完成连续一小时长测；Android 原生备份写入与恢复未完成端到端验收，iOS 未做真机验收。Mac 安装包未经公证。签名、备份和构建说明见仓库。"
+        },
+        {
+          "type": "p",
+          "content": "[1.7.0 发布说明与附件](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.7.0) · [源码与使用说明](https://github.com/cykx-ok/interview-board-mac) · [1.6.0 界面存档说明](https://github.com/cykx-ok/interview-board-mac/blob/main/发布说明-1.6.0.md)"
         }
       ],
       "updatedAt": "2026-12-15T06:00:00+08:00",

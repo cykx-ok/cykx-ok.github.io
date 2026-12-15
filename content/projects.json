@@ -142,7 +142,7 @@
     {
       "repo": "interview-board-mac",
       "name": "菜鱼面试小助手",
-      "description": "菜鱼面试小助手 · Caiyu Interview — Mac / iOS / Android 面试记录看板，本地存储、三种视图、同类连线 | Local-first interview tracker for Mac, iOS and Android with three views and same-role connectors.",
+      "description": "菜鱼面试小助手 · Caiyu Interview — 本地面试看板，记录预约、跟进和多轮反馈。支持 macOS、Android 和 iOS。 | Offline interview tracking, follow-ups and round notes.",
       "url": "https://github.com/cykx-ok/interview-board-mac",
       "cover": "screenshots/interview-board-mac.jpg",
       "stars": 0,
@@ -157,7 +157,7 @@
           "tag": "v1.7.0",
           "url": "https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.7.0",
           "date": "2026-12-15T06:18:07Z",
-          "notes": "手机端支持单击编辑、修改撤销、待办重开和多选筛选。Mac 与 iOS 同步新版看板。Android 体验包与 1.6.0 正式包并存，不覆盖旧数据；iOS IPA 需自行签名。",
+          "notes": "手机端单击编辑、安排下一轮、多选筛选、撤销和待办重开。Mac 通用 DMG 未公证；Android 体验包与 1.6.0 正式包并存，不覆盖旧数据；iOS IPA 需自行签名，未做真机验收。",
           "assets": [
             {"name": "CaiyuInterview-1.7.0.dmg", "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0.dmg", "downloads": 0},
             {"name": "CaiyuInterview-1.7.0-Android-preview.apk", "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0-Android-preview.apk", "downloads": 0},

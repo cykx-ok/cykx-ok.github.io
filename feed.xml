@@ -21,11 +21,11 @@
       <description>3.2 的卡片有个偷懒的写法：放不下就折成一行「共 6 个 · 还有 4 个」。等于承认这张卡没把事说清。3.3 把这行字删了——每一行都写日期和天数，装不下就翻页。</description>
     </item>
     <item>
-      <title>菜鱼面试小助手：手机端第二轮，面板沉底、极简 28dp</title>
+      <title>菜鱼面试小助手 1.7：从预约、跟进到复盘</title>
       <link>https://cykx-ok.github.io/posts/11/</link>
       <guid isPermaLink="true">https://cykx-ok.github.io/posts/11/</guid>
       <pubDate>Mon, 14 Dec 2026 22:00:00 GMT</pubDate>
-      <description>菜鱼面试小助手把面试时间、轮次和反馈放在一起。Mac 用宽表与连线回看完整流程；手机用紧凑列表和底部面板做记录。下面是新版 Mac 实录和 1.6 手机界面存档。</description>
+      <description>菜鱼面试小助手把每一场的时间、轮次和反馈放在一起。Mac 用三种视图和连线回看完整流程；手机端点公司就能编辑，再从行尾菜单安排下一轮。默认按日期从早到晚，不注册、不自动跨设备同步。</description>
     </item>
     <item>
       <title>三个外壳，一套引擎：照片助手为什么三端都自己写</title>
