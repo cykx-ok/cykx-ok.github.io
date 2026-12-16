@@ -201,6 +201,7 @@ body:not(.articles-only) #plist .pi {
 }
 .project-pick .project-pick-icon {
   width: 28.1%;
+  height: auto;
   aspect-ratio: 1;
   flex: none;
   border-radius: 24%;
@@ -416,7 +417,8 @@ body:not(.articles-only) #plist .pi {
     aspect-ratio: auto;
     padding: 14px 5%;
   }
-  .project-pick svg {
+  .project-pick svg,
+  .project-pick .project-pick-icon {
     width: min(26%, 94px);
   }
   .project-pick div {
