@@ -52,3 +52,8 @@
   .trial-shot { max-height: 48dvh; }
   .trial-cap p { font-size: 12px; }
 }
+.trial-count {
+  flex: none; font: 12px/1 var(--mono, ui-monospace, monospace);
+  color: var(--text3, #B1BDDC); font-variant-numeric: tabular-nums;
+}
+.trial-dots { flex-wrap: wrap; }

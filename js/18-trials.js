@@ -5,37 +5,52 @@ const projectTrials = {
   'caiyu-mac': {
     name: '菜鱼 Mac 小助手',
     shots: [
-      { src: 'assets/trials/caiyu-mac/01.jpg', alt: '菜鱼 Mac 小助手桌面组件日景', caption: '菜单栏 + 四个桌面组件 + 今日鱼塘' },
-      { src: 'assets/trials/caiyu-mac/02.jpg', alt: '菜鱼 Mac 小助手夜景', caption: '切到深海，组件和鱼塘一起变暗' },
-      { src: 'assets/trials/caiyu-mac/03.jpg', alt: '菜鱼 Mac 小助手剪贴板', caption: '最近 50 条文本：搜索、置顶、复制回系统' },
-      { src: 'assets/trials/caiyu-mac/04.jpg', alt: '菜鱼 Mac 小助手用机统计', caption: '应用使用时长与网络波动' },
+      { src: 'assets/trials/caiyu-mac/01-menubar.jpg', alt: '菜单栏：剪贴板图标常驻，左键开面板', caption: '菜单栏：剪贴板图标常驻，左键开面板' },
+      { src: 'assets/trials/caiyu-mac/02-overview.jpg', alt: '面板总览：系统状态一眼看完', caption: '面板总览：系统状态一眼看完' },
+      { src: 'assets/trials/caiyu-mac/03-clipboard.jpg', alt: '剪贴板：最近 50 条，搜索与置顶', caption: '剪贴板：最近 50 条，搜索与置顶' },
+      { src: 'assets/trials/caiyu-mac/04-fan.jpg', alt: '风扇：实时转速与趋势', caption: '风扇：实时转速与趋势' },
+      { src: 'assets/trials/caiyu-mac/05-temperature.jpg', alt: '温度：CPU / GPU / 电池 / 闪存', caption: '温度：CPU / GPU / 电池 / 闪存' },
+      { src: 'assets/trials/caiyu-mac/06-battery.jpg', alt: '电池：健康度与循环次数', caption: '电池：健康度与循环次数' },
+      { src: 'assets/trials/caiyu-mac/07-pond.jpg', alt: '今日鱼塘：等级与 24 小时节奏', caption: '今日鱼塘：等级与 24 小时节奏' },
+      { src: 'assets/trials/caiyu-mac/08-widgets.jpg', alt: '四个桌面组件', caption: '四个桌面组件' },
+      { src: 'assets/trials/caiyu-mac/09-achievements.jpg', alt: '成就与图鉴', caption: '成就与图鉴' },
+      { src: 'assets/trials/caiyu-mac/10-heatmap.jpg', alt: '键盘热力图', caption: '键盘热力图' },
+      { src: 'assets/trials/caiyu-mac/11-report.jpg', alt: '周报', caption: '周报' },
+      { src: 'assets/trials/caiyu-mac/12-settings.jpg', alt: '设置', caption: '设置' },
     ],
   },
   'photo-index': {
     name: '菜鱼照片小助手',
     shots: [
-      { src: 'assets/trials/photo-index/01.jpg', alt: '菜鱼照片小助手图库深海主题', caption: '按天浏览，网格与列表两种密度' },
-      { src: 'assets/trials/photo-index/02.jpg', alt: '菜鱼照片小助手搜索', caption: '文件名与图中文字一起搜' },
-      { src: 'assets/trials/photo-index/03.jpg', alt: '菜鱼照片小助手大图预览', caption: '全屏预览，← / → 翻页' },
-      { src: 'assets/trials/photo-index/04.jpg', alt: '菜鱼照片小助手任务进行中', caption: '扫描、相似分析、实况转换可暂停继续' },
+      { src: 'assets/trials/photo-index/01-library.jpg', alt: '图库：按天浏览', caption: '图库：按天浏览' },
+      { src: 'assets/trials/photo-index/02-grid.jpg', alt: '平铺：一屏看更多', caption: '平铺：一屏看更多' },
+      { src: 'assets/trials/photo-index/03-search.jpg', alt: '搜索：文件名与图中文字', caption: '搜索：文件名与图中文字' },
+      { src: 'assets/trials/photo-index/04-viewer.jpg', alt: '大图预览', caption: '大图预览' },
+      { src: 'assets/trials/photo-index/05-people.jpg', alt: '人物聚类', caption: '人物聚类' },
+      { src: 'assets/trials/photo-index/06-tasks.jpg', alt: '任务：可暂停继续', caption: '任务：可暂停继续' },
+      { src: 'assets/trials/photo-index/07-mobile.jpg', alt: '手机端', caption: '手机端' },
     ],
   },
-  calendar_helper: {
+  'calendar_helper': {
     name: '菜鱼日历小助手',
     shots: [
-      { src: 'assets/trials/calendar_helper/01.jpg', alt: '菜鱼日历小助手桌面小卡', caption: '小卡只看今天，逾期单独列出' },
-      { src: 'assets/trials/calendar_helper/02.jpg', alt: '菜鱼日历小助手桌面宽卡', caption: '宽卡直接勾选待办' },
-      { src: 'assets/trials/calendar_helper/03.jpg', alt: '菜鱼日历小助手整屏', caption: '菜单栏日历 + 桌面卡片 + 月历' },
-      { src: 'assets/trials/calendar_helper/04.jpg', alt: '菜鱼日历小助手三色标记', caption: '待办薄荷、生日朱砂、纪念日陶土' },
+      { src: 'assets/trials/calendar_helper/01-menubar.jpg', alt: '菜单栏：日期与日历图标，点开就是面板', caption: '菜单栏：日期与日历图标，点开就是面板' },
+      { src: 'assets/trials/calendar_helper/02-card-small.jpg', alt: '小卡：只看今天', caption: '小卡：只看今天' },
+      { src: 'assets/trials/calendar_helper/03-card-wide.jpg', alt: '宽卡：直接勾选待办', caption: '宽卡：直接勾选待办' },
+      { src: 'assets/trials/calendar_helper/04-month.jpg', alt: '月历卡：农历与日程标记', caption: '月历卡：农历与日程标记' },
+      { src: 'assets/trials/calendar_helper/05-fullscreen.jpg', alt: '整屏：菜单栏 + 卡片 + 月历', caption: '整屏：菜单栏 + 卡片 + 月历' },
+      { src: 'assets/trials/calendar_helper/06-templates.jpg', alt: '12 款桌面模板', caption: '12 款桌面模板' },
     ],
   },
   'interview-board-mac': {
     name: '菜鱼面试小助手',
     shots: [
-      { src: 'assets/trials/interview-board-mac/01.jpg', alt: '菜鱼面试小助手看板', caption: '三列：日期、公司·轮次、结果' },
-      { src: 'assets/trials/interview-board-mac/02.jpg', alt: '菜鱼面试小助手筛选', caption: '公司 + 状态两层筛选' },
-      { src: 'assets/trials/interview-board-mac/03.jpg', alt: '菜鱼面试小助手约下一轮', caption: '保留原轮次，另约下一轮' },
-      { src: 'assets/trials/interview-board-mac/04.jpg', alt: '菜鱼面试小助手极简视图', caption: '极简一行 28dp，一屏 24 场' },
+      { src: 'assets/trials/interview-board-mac/01-board.jpg', alt: '看板：日期、公司、结果三列', caption: '看板：日期、公司、结果三列' },
+      { src: 'assets/trials/interview-board-mac/02-filter.jpg', alt: '筛选：公司 + 状态两层', caption: '筛选：公司 + 状态两层' },
+      { src: 'assets/trials/interview-board-mac/03-next-round.jpg', alt: '约下一轮：保留原轮次', caption: '约下一轮：保留原轮次' },
+      { src: 'assets/trials/interview-board-mac/04-minimal.jpg', alt: '极简：一屏 24 场', caption: '极简：一屏 24 场' },
+      { src: 'assets/trials/interview-board-mac/05-settings.jpg', alt: '设置', caption: '设置' },
+      { src: 'assets/trials/interview-board-mac/06-android.jpg', alt: '安卓端', caption: '安卓端' },
     ],
   },
 };
@@ -53,6 +68,7 @@ function showTrial(repo) {
     '<div class="trial-player" data-player>' +
       '<div class="trial-frame"><img class="trial-shot" data-shot alt="' + trial.shots[0].alt + '" src="' + trial.shots[0].src + '"></div>' +
       '<div class="trial-cap"><p data-caption>' + trial.shots[0].caption + '</p>' +
+        '<span class="trial-count" data-count>1 / ' + trial.shots.length + '</span>' +
         '<button type="button" class="trial-play" data-play aria-pressed="false">播放动画</button></div>' +
       '<div class="trial-dots" role="group" aria-label="选择截图">' +
         trial.shots.map((shot, position) =>
@@ -65,6 +81,7 @@ function showTrial(repo) {
   player.dataset.playing = 'false';
   const image = stage.querySelector('[data-shot]');
   const caption = stage.querySelector('[data-caption]');
+  const counter = stage.querySelector('[data-count]');
   const play = stage.querySelector('[data-play]');
   const dots = stage.querySelectorAll('[data-dot]');
   let index = 0;
@@ -85,6 +102,7 @@ function showTrial(repo) {
       }, 180);
     }
     caption.textContent = shot.caption;
+    counter.textContent = (index + 1) + ' / ' + trial.shots.length;
     dots.forEach((dot, position) => dot.setAttribute('aria-pressed', String(position === index)));
   }
   function stop() {
