@@ -3,6 +3,8 @@ const trialStage = trialDialog.querySelector('.try-stage');
 let guideSession;
 
 async function showTrial(repo) {
+  const interactive = trialDialog.dataset.demo === repo;
+  delete trialDialog.dataset.demo;
   guideSession?.abort();
   const session = guideSession = new AbortController();
   const { signal } = session;
@@ -72,6 +74,7 @@ async function showTrial(repo) {
     if (isWide()) revealEntry();
     caption.textContent = title;
     position.textContent = `${current+1} / ${list.length}`;
+    pins.replaceChildren();
     image.alt = `${name} · ${title}`;
     get('.tour-visual p').hidden = true;
     get('a').hidden = false;
@@ -137,6 +140,7 @@ async function showTrial(repo) {
     resetZoom();
     dialog.classList.toggle('gallery-wide',on);
     if (on) requestAnimationFrame(revealEntry);
+    requestAnimationFrame(locate);
     expand.textContent = on ? '退出全屏' : '全屏';
     expand.setAttribute('aria-pressed',String(on));
     dialog.scrollTop = 0;
@@ -174,10 +178,12 @@ async function showTrial(repo) {
     zoom.textContent = '放大';
     zoom.setAttribute('aria-label','放大图片');
     link.scrollTo(0,0);
+    requestAnimationFrame(locate);
   }
   function magnify(x=.5,y=.5) {
     if (enlarged) return resetZoom();
     setPlaying(false);
+    pins.replaceChildren();
     enlarged = true;
     link.classList.add('magnified');
     zoom.textContent = '还原';
@@ -247,7 +253,54 @@ async function showTrial(repo) {
     const bounds = menu.getBoundingClientRect(), box = item.getBoundingClientRect();
     if (box.top < bounds.top || box.bottom > bounds.bottom) menu.scrollTop += box.top-bounds.top-35;
   }
+  // Coordinates are percentages of the contained bitmap, not the viewport.
+  const targets = {
+    'photo-index': {
+      '01-library.jpg':[[53,12,'02-grid.jpg'],[85,5,'03-search.jpg'],[7,25,'05-people.jpg'],[7,64,'tasks.gif'],[13,91,'caiyu-library-daylight.jpg'],[89,33,'04-viewer.jpg']],
+      '02-grid.jpg':[[46,12,'01-library.jpg'],[85,5,'03-search.jpg'],[89,26,'04-viewer.jpg']],
+      '03-search.jpg':[[89,26,'04-viewer.jpg'],[96,5,'02-grid.jpg']],
+      '04-viewer.jpg':[[3,5,'03-search.jpg']],
+      'caiyu-library-daylight.jpg':[[13,91,'01-library.jpg'],[53,12,'02-grid.jpg']]
+    },
+    'caiyu-mac':{'01-menu.png':[[12,4,'02-overview.jpg'],[35,17,'03-clipboard.jpg'],[35,22,'02-overview.jpg'],[41,27,'10-heatmap.jpg'],[41,32,'sea-insights.jpg'],[38,37,'day-apps.jpg'],[39,42,'sea-network.jpg'],[40,55,'widget-resource.jpg'],[37,60,'07-pond.jpg'],[37,65,'aquarium.jpg'],[37,70,'widget-clock.jpg']]},
+    'calendar_helper':{'01-menu.png':[[8,4,'mac-ocean.png'],[30,52,'mac-ocean.png'],[32,62,'mac-promo-menubar.gif'],[32,67,'02-card-small.jpg'],[30,72,'workspace-templates.jpg']]},
+    'interview-board-mac':{'mac-overview.jpg':[[32,19,'04-minimal.jpg'],[72,19,'02-filter.jpg'],[10,43,'03-todo-progress.gif'],[10,85,'05-settings.jpg']]}
+  };
+  const pins = document.createElement('div');
+  pins.className = 'demo-pins';
+  visual.append(pins);
+  const home = document.createElement('button');
+  home.textContent = '回到首页';
+  home.onclick = () => choose(0);
+  tools.prepend(home);
+  function locate() {
+    pins.replaceChildren();
+    if (!isWide() || enlarged || !grid.hidden || !image.naturalWidth) return;
+    const factor = Math.min(image.clientWidth/image.naturalWidth,image.clientHeight/image.naturalHeight);
+    pins.style.width = `${image.naturalWidth*factor}px`;
+    pins.style.height = `${image.naturalHeight*factor}px`;
+    const points = targets[repo]?.[list[current][2]] || [];
+    let last = null;
+    for(const [x,y,file] of points) {
+      const i = list.findIndex(row => row[2] === file);
+      if(i<0 || i===current) continue;
+      const pos=[x*image.naturalWidth*factor/100,y*image.naturalHeight*factor/100];
+      if(last && Math.hypot(pos[0]-last[0],pos[1]-last[1])<27) continue;
+      last=pos;
+      const pin=document.createElement('button');
+      pin.style.left=x+'%';pin.style.top=y+'%';
+      pin.title=pin.ariaLabel='打开：'+list[i][1];
+      pin.onclick=()=>{choose(i);home.focus({preventScroll:true});};
+      pins.append(pin);
+    }
+  }
+  const resize = new ResizeObserver(locate);
+  resize.observe(image);
+  image.addEventListener('load',locate,{signal});
+  signal.addEventListener('abort',()=>resize.disconnect());
   display(0);
+  if (interactive) wide(true);
+  requestAnimationFrame(locate);
 }
 trialDialog.querySelector('[data-dismiss]').onclick = () => trialDialog.close();
 trialDialog.querySelector('[data-reset]').onclick = () => showTrial(trialStage.dataset.repo);
