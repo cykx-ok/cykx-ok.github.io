@@ -122,14 +122,3 @@
  #tryout.gallery-wide .feature-menu button:nth-child(n){font-size:13px;gap:6px;padding:6px;min-height:38px}
  .gallery-wide .feature-hint{font-size:13px;text-align:left;padding:7px 12px;max-height:14dvh;overflow:auto}
 }
-.lab-products-grid .demo-entry{display:flex;flex-direction:column;min-width:0;gap:7px}
-.lab-products-grid .demo-entry [data-try]{width:100%;flex:1}
-.lab-products-grid .demo-entry button.demo-launch{display:block;width:100%;background:#8ae9d5;color:#092637;border:0;border-radius:11px;padding:12px;text-align:center;font:600 14px system-ui;cursor:pointer;min-height:44px}
-.lab-products-grid .demo-entry button.demo-launch:hover{background:#acf8e8;color:#062535}
-.demo-pins,.gallery-tools button:first-child{display:none}
-.gallery-wide .demo-pins{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none}
-.gallery-wide .gallery-tools button:first-child{display:block}
-#tryout.gallery-wide .demo-pins button:nth-child(n){position:absolute;pointer-events:auto;transform:translate(-50%,-50%);display:grid;place-items:center;width:28px;height:28px;min-height:0;padding:0;background:transparent;border:none;border-radius:50%;cursor:pointer}
-.demo-pins button:before{content:'';width:10px;height:10px;border:2px solid white;border-radius:50%;background:#00ad92;box-shadow:0 0 0 5px #39f7d14d,0 1px 6px #031224}
-.demo-pins button:hover:before,.demo-pins button:focus-visible:before{background:#ff914a;box-shadow:0 0 0 7px #ffbe9066}
-@media(max-width:650px){.gallery-wide .trial-head h2{display:none}.gallery-wide .trial-head div:first-child{display:none}}
