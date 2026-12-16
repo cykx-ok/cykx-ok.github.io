@@ -5,7 +5,7 @@ const projectTrials = {
   'caiyu-mac': {
     name: '菜鱼 Mac 小助手',
     shots: [
-      { src: 'assets/trials/caiyu-mac/01-menubar.jpg', alt: '菜单栏：剪贴板图标常驻，左键开面板', caption: '菜单栏：剪贴板图标常驻，左键开面板' },
+      { src: 'assets/trials/caiyu-mac/01-menu.png', alt: '右键点菜单栏小鱼，打开快捷菜单', caption: '右键点菜单栏小鱼，打开快捷菜单' },
       { src: 'assets/trials/caiyu-mac/02-overview.jpg', alt: '面板总览：系统状态一眼看完', caption: '面板总览：系统状态一眼看完' },
       { src: 'assets/trials/caiyu-mac/03-clipboard.jpg', alt: '剪贴板：最近 50 条，搜索与置顶', caption: '剪贴板：最近 50 条，搜索与置顶' },
       { src: 'assets/trials/caiyu-mac/04-fan.jpg', alt: '风扇：实时转速与趋势', caption: '风扇：实时转速与趋势' },
@@ -34,7 +34,7 @@ const projectTrials = {
   'calendar_helper': {
     name: '菜鱼日历小助手',
     shots: [
-      { src: 'assets/trials/calendar_helper/01-menubar.jpg', alt: '菜单栏：日期与日历图标，点开就是面板', caption: '菜单栏：日期与日历图标，点开就是面板' },
+      { src: 'assets/trials/calendar_helper/01-menu.png', alt: '点菜单栏日历，查看待办、生日与纪念日', caption: '点菜单栏日历，查看待办、生日与纪念日' },
       { src: 'assets/trials/calendar_helper/02-card-small.jpg', alt: '小卡：只看今天', caption: '小卡：只看今天' },
       { src: 'assets/trials/calendar_helper/03-card-wide.jpg', alt: '宽卡：直接勾选待办', caption: '宽卡：直接勾选待办' },
       { src: 'assets/trials/calendar_helper/04-month.jpg', alt: '月历卡：农历与日程标记', caption: '月历卡：农历与日程标记' },
@@ -63,6 +63,7 @@ function showTrial(repo) {
   const stage = trialDialog.querySelector('.try-stage');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  trialDialog.querySelector('h2').textContent = trial.name;
   stage.dataset.repo = repo;
   stage.innerHTML =
     '<div class="trial-player" data-player>' +
