@@ -67,6 +67,9 @@ async function showTrial(repo) {
     get('article p').textContent = action;
     get('article p:last-child').textContent = result;
     get('article').scrollTop = 0;
+    entries.forEach((item,i) => item.setAttribute('aria-current',String(i === current)));
+    summary.textContent = action;
+    if (isWide()) revealEntry();
     caption.textContent = title;
     position.textContent = `${current+1} / ${list.length}`;
     image.alt = `${name} · ${title}`;
@@ -126,12 +129,14 @@ async function showTrial(repo) {
       });
     }
     sync();
+    if (!open) revealEntry();
     if (open) grid.children[current].scrollIntoView({block:'nearest'});
   }
   overview.onclick = () => toggleGrid(grid.hidden);
   function wide(on) {
     resetZoom();
     dialog.classList.toggle('gallery-wide',on);
+    if (on) requestAnimationFrame(revealEntry);
     expand.textContent = on ? '退出全屏' : '全屏';
     expand.setAttribute('aria-pressed',String(on));
     dialog.scrollTop = 0;
@@ -213,6 +218,35 @@ async function showTrial(repo) {
     if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(e.clientY-start.y)) {start.moved=true;choose(current+(dx<0?1:-1));}
   };
   signal.addEventListener('abort',()=>dialog.classList.remove('is-grid'));
+  const menu = document.createElement('nav');
+  menu.className = 'feature-menu';
+  menu.setAttribute('aria-label','产品功能');
+  const summary = document.createElement('div');
+  summary.className = 'feature-hint';
+  tour.prepend(menu);
+  bar.before(summary);
+  let lastCategory;
+  const entries = list.map(([category,title],i) => {
+    if (lastCategory !== category) {
+      const heading = document.createElement('div');
+      heading.textContent = category;
+      menu.append(heading);
+      lastCategory = category;
+    }
+    const button = document.createElement('button');
+    const number = document.createElement('span');
+    number.textContent = String(i+1).padStart(2,'0');
+    button.append(number,title);
+    button.onclick = () => choose(i);
+    menu.append(button);
+    return button;
+  });
+  function revealEntry() {
+    if (!menu.offsetWidth) return;
+    const item = entries[current];
+    const bounds = menu.getBoundingClientRect(), box = item.getBoundingClientRect();
+    if (box.top < bounds.top || box.bottom > bounds.bottom) menu.scrollTop += box.top-bounds.top-35;
+  }
   display(0);
 }
 trialDialog.querySelector('[data-dismiss]').onclick = () => trialDialog.close();
