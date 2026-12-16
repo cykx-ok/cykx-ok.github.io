@@ -1,11 +1,52 @@
 /* ═══ Command Palette ═══ */
 var cmdTrigger;
+var guideIndex = null;
+var guideLoading = false;
+var GUIDE_REPO_NAMES = {
+  'caiyu-mac': '菜鱼 Mac 小助手',
+  calendar_helper: '菜鱼日历小助手',
+  'interview-board-mac': '菜鱼面试小助手',
+  'photo-index': '菜鱼照片小助手',
+};
+function loadGuideIndex() {
+  if (guideIndex || guideLoading) return;
+  guideLoading = true;
+  Promise.all(Object.keys(GUIDE_REPO_NAMES).map(function (repo) {
+    return fetch('assets/trials/' + repo + '/guide.json')
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (list) {
+        return (Array.isArray(list) ? list : []).map(function (row, i) {
+          return { repo: repo, index: i, category: row[0] || '', title: row[1] || '' };
+        });
+      })
+      .catch(function () { return []; });
+  })).then(function (groups) {
+    guideIndex = [].concat.apply([], groups);
+    guideLoading = false;
+    if (document.getElementById('cmd-palette').classList.contains('on')) renderCmdResults();
+  });
+}
+function trialDeepLink(repo, index) {
+  var url = new URL(location.href);
+  url.searchParams.set('tour', repo);
+  url.searchParams.set('i', String(index + 1));
+  history.replaceState(history.state, '', url);
+  var dialog = document.getElementById('tryout');
+  loadProjectTrials().then(function () {
+    if (dialog.open) dialog.close();
+    showTrial(repo);
+    if (!dialog.open) dialog.showModal();
+  }).catch(function () {
+    toast('演示暂时无法加载，请重试', 'err');
+  });
+}
 function openCmd() {
   if (document.getElementById('cmd-palette').classList.contains('on')) return;
   cmdTrigger = document.activeElement;
   document.getElementById('cmd-palette').classList.add('on');
   document.getElementById('cmd-input').value = '';
   cmdFocus = 0;
+  loadGuideIndex();
   renderCmdResults();
   document.getElementById('cmd-input').focus();
 }
@@ -198,7 +239,7 @@ function renderCmdResults() {
     idx++;
   });
   if (q) projectList.forEach(function (project) {
-    var keywords = [project.repo, project.name, project.language, project.topics.join(' '), projectPlatforms[project.repo]];
+    var keywords = [project.repo, project.name, project.language, (project.topics || []).join(' '), projectPlatforms[project.repo], '项目'];
     if (!keywords.join(' ').toLowerCase().includes(q)) return;
     var result = {
       label: project.name,
@@ -209,6 +250,54 @@ function renderCmdResults() {
     cmdResults.push(result);
     html += cmdItemHtml(result, idx++);
   });
+  if (q) {
+    var labList = [
+      ['aurora', '极光网格'], ['boids', '鱼群算法'], ['magnetic', '磁吸点阵'], ['glass', '玻璃光'],
+      ['type', '动态字重'], ['scroll', '滚动叙事'], ['morph', '形状转场'],
+    ].filter(function (l) { return (l[1] + ' ' + l[0] + ' 实验 实验室').toLowerCase().includes(q); });
+    if (labList.length) {
+      html += '<div class="cmd-group">🧪 交互实验</div>';
+      labList.forEach(function (l) {
+        var labResult = { label: l[1], desc: '实验 · #lab/' + l[0], icon: 'flask-conical', action: function () { goNav('lab/' + l[0]); } };
+        cmdResults.push(labResult);
+        html += cmdItemHtml(labResult, idx++);
+      });
+    }
+    if (!guideIndex) loadGuideIndex();
+    if (guideIndex && guideIndex.length) {
+      var guideMatches = guideIndex.filter(function (g) {
+        return (g.title + ' ' + g.category + ' ' + g.repo + ' ' + GUIDE_REPO_NAMES[g.repo] + ' 图解 产品图解').toLowerCase().includes(q);
+      }).slice(0, 8);
+      if (guideMatches.length) {
+        html += '<div class="cmd-group">🖼️ 产品图解</div>';
+        guideMatches.forEach(function (g) {
+          var guideResult = {
+            label: g.title,
+            desc: GUIDE_REPO_NAMES[g.repo] + ' · ' + g.category,
+            icon: 'image',
+            action: function () { trialDeepLink(g.repo, g.index); },
+          };
+          cmdResults.push(guideResult);
+          html += cmdItemHtml(guideResult, idx++);
+        });
+      }
+    }
+    var tagPool = [];
+    posts.forEach(function (p) {
+      if (isVisitorMode && p.draft) return;
+      (p.tags || []).forEach(function (t) { if (tagPool.indexOf(t) === -1) tagPool.push(t); });
+    });
+    var tagMatches = tagPool.filter(function (t) { return t.toLowerCase().includes(q); }).slice(0, 6);
+    if (tagMatches.length) {
+      html += '<div class="cmd-group">🏷️ 标签</div>';
+      tagMatches.forEach(function (t) {
+        var tagCount = posts.filter(function (p) { return !(isVisitorMode && p.draft) && (p.tags || []).indexOf(t) > -1; }).length;
+        var tagResult = { label: '#' + t, desc: tagCount + ' 篇文章', icon: 'hash', action: function () { filterTag(t); } };
+        cmdResults.push(tagResult);
+        html += cmdItemHtml(tagResult, idx++);
+      });
+    }
+  }
   var pMatches = !q ? [] : posts
     .filter(function (p) {
       if (isVisitorMode && p.draft) return false;

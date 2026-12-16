@@ -6,7 +6,7 @@
       "description": "菜鱼 Mac 小助手：macOS 菜单栏本地工具箱，电池与适配器功率说明、剪贴板、桌面组件、风扇温度、键盘记录与里程碑。macOS 13+ · Apple Silicon 与 Intel。 | Local-first macOS menu bar toolkit: battery and adapter info, clipboard, desktop widgets, sensors, and a privacy-first keyboard log. macOS 13+ on Apple Silicon and Intel.",
       "url": "https://github.com/cykx-ok/caiyu-mac",
       "cover": "screenshots/caiyu-mac.jpg",
-      "icon": "assets/caiyu-mac/brand/app-icon.png",
+      "icon": "assets/caiyu-mac/brand/app-icon.webp",
       "stars": 0,
       "forks": 0,
       "language": "Swift",
@@ -130,7 +130,7 @@
       "description": "菜鱼照片小助手：本地照片整理、人物分组、文字与相似搜索、实况互转。macOS 仅支持 Apple 芯片（M1 及以后），另有 Android 与 iOS。 | Local-first photo management, OCR, face clustering and Live/Motion Photo conversion.",
       "url": "https://github.com/cykx-ok/photo-index",
       "cover": "screenshots/photo-index.jpg",
-      "icon": "assets/photo-index/brand/app-icon.png",
+      "icon": "assets/photo-index/brand/app-icon.webp",
       "stars": 0,
       "forks": 0,
       "language": "Dart",
@@ -471,7 +471,7 @@
           ]
         }
       ],
-      "icon": "assets/calendar-helper/brand/app-icon.png"
+      "icon": "assets/calendar-helper/brand/app-icon.webp"
     },
     {
       "repo": "interview-board-mac",
@@ -613,7 +613,7 @@
           ]
         }
       ],
-      "icon": "assets/interview-board/brand/app-icon.png"
+      "icon": "assets/interview-board/brand/app-icon.webp"
     },
     {
       "repo": "cykx-ok.github.io",

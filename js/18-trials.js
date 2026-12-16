@@ -2,7 +2,7 @@ const trialDialog = document.getElementById('tryout');
 const trialStage = trialDialog.querySelector('.try-stage');
 let guideSession;
 
-async function showTrial(repo) {
+async function showTrial(repo, startIndex) {
   guideSession?.abort();
   const session = guideSession = new AbortController();
   const { signal } = session;
@@ -26,7 +26,7 @@ async function showTrial(repo) {
   }
   if (signal.aborted) return;
   trialStage.innerHTML = `<div class="tour">
-    <div class="tour-visual"><a target="_blank" rel="noopener" title="在新标签页查看原图"><img alt=""><span>查看原图 ↗</span></a><p hidden>图片暂时不可用，仍可阅读说明。</p></div>
+    <div class="tour-visual"><a target="_blank" rel="noopener" title="在新标签页查看原图"><img alt=""><video muted loop playsinline autoplay hidden></video><span>查看原图 ↗</span></a><p hidden>图片暂时不可用，仍可阅读说明。</p></div>
     <section class="tour-info">
       <div class="tour-position"><span></span><output></output></div>
       <div class="tour-track"><div></div></div>
@@ -47,10 +47,12 @@ async function showTrial(repo) {
   });
   const [back, play, next] = trialStage.querySelectorAll('button');
   const image = get('img');
+  const video = get('video');
   let current = 0, timer, playing = false;
   function schedule() {
     clearTimeout(timer);
-    if (playing && !signal.aborted && !document.hidden) timer = setTimeout(() => display(current + 1), image.src.endsWith('.gif') ? 14000 : 9000);
+    const isAnim = /\.(gif|mp4)$/i.test(list[current][2]);
+    if (playing && !signal.aborted && !document.hidden) timer = setTimeout(() => display(current + 1), isAnim ? 14000 : 9000);
   }
   function setPlaying(value) {
     playing = value;
@@ -58,10 +60,20 @@ async function showTrial(repo) {
     play.setAttribute('aria-pressed', String(value));
     schedule();
   }
+  function syncTrialUrl() {
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('tour', trialStage.dataset.repo);
+      url.searchParams.set('i', String(current + 1));
+      history.replaceState(history.state, '', url);
+    } catch (e) {}
+  }
   function display(index) {
     resetZoom();
     current = (index + list.length) % list.length;
     const [category,title,file,action,result] = list[current];
+    const fileUrl = base + encodeURIComponent(file);
+    const isVideo = /\.mp4$/i.test(file);
     jump.value = current;
     get('.tour-position span').textContent = category;
     get('output').textContent = `${current+1} / ${list.length}`;
@@ -78,9 +90,37 @@ async function showTrial(repo) {
     image.alt = `${name} · ${title}`;
     get('.tour-visual p').hidden = true;
     get('a').hidden = false;
-    image.onerror = () => { get('a').hidden = true; get('.tour-visual p').hidden = false; };
-    image.src = get('a').href = base + encodeURIComponent(file);
+    if (isVideo) {
+      const poster = base + encodeURIComponent(file.replace(/\.mp4$/i, '.jpg'));
+      image.hidden = true;
+      image.onerror = null;
+      image.removeAttribute('src');
+      video.hidden = false;
+      video.poster = poster;
+      video.onerror = () => { get('a').hidden = true; get('.tour-visual p').hidden = false; };
+      if (video.getAttribute('src') !== fileUrl) video.src = fileUrl;
+      try { video.currentTime = 0; } catch (e) {}
+      const playPromise = video.play();
+      if (playPromise && playPromise.catch) playPromise.catch(() => {});
+      get('a').href = fileUrl;
+      get('a').title = '在新标签页查看视频';
+      get('.tour-visual a span').textContent = '查看视频 ↗';
+    } else {
+      video.hidden = true;
+      video.onerror = null;
+      video.pause();
+      video.removeAttribute('poster');
+      video.removeAttribute('src');
+      if (typeof video.load === 'function') video.load();
+      image.hidden = false;
+      image.onerror = () => { get('a').hidden = true; get('.tour-visual p').hidden = false; };
+      image.src = fileUrl;
+      get('a').href = fileUrl;
+      get('a').title = '在新标签页查看原图';
+      get('.tour-visual a span').textContent = '查看原图 ↗';
+    }
     schedule();
+    syncTrialUrl();
   }
   function choose(i) { setPlaying(false); display(i); }
   back.onclick = () => choose(current-1);
@@ -124,7 +164,7 @@ async function showTrial(repo) {
       list.forEach(([section,title,file], i) => {
         const card = document.createElement('button');
         card.innerHTML = '<img loading="lazy" alt=""><small></small><strong></strong>';
-        card.firstChild.src = base + encodeURIComponent(file);
+        card.firstChild.src = base + encodeURIComponent(/\.mp4$/i.test(file) ? file.replace(/\.mp4$/i, '.jpg') : file);
         card.children[1].textContent = `${String(i+1).padStart(2,'0')}  /  ${section}`;
         card.lastChild.textContent = title;
         card.onclick = () => { choose(i); toggleGrid(false); overview.focus(); };
@@ -195,14 +235,18 @@ async function showTrial(repo) {
   };
   prevSlide.onclick = () => choose(current-1);
   nextSlide.onclick = () => choose(current+1);
-  image.draggable = link.draggable = false;
+  image.draggable = video.draggable = link.draggable = false;
   link.onclick = e => {
     if (!isWide() || e.metaKey || e.ctrlKey) return;
     e.preventDefault();
     if (start?.moved) return;
-    const rect = image.getBoundingClientRect();
-    const scale = Math.min(rect.width/image.naturalWidth,rect.height/image.naturalHeight);
-    magnify(.5+(e.clientX-rect.left-rect.width/2)/(image.naturalWidth*scale),.5+(e.clientY-rect.top-rect.height/2)/(image.naturalHeight*scale));
+    const media = video.hidden ? image : video;
+    const nw = video.hidden ? image.naturalWidth : (video.videoWidth || 16);
+    const nh = video.hidden ? image.naturalHeight : (video.videoHeight || 9);
+    if (!nw || !nh) return;
+    const rect = media.getBoundingClientRect();
+    const scale = Math.min(rect.width/nw,rect.height/nh);
+    magnify(.5+(e.clientX-rect.left-rect.width/2)/(nw*scale),.5+(e.clientY-rect.top-rect.height/2)/(nh*scale));
   };
   link.onpointerdown = e => {
     if (!isWide() || !e.isPrimary) return;
@@ -250,7 +294,10 @@ async function showTrial(repo) {
     const bounds = menu.getBoundingClientRect(), box = item.getBoundingClientRect();
     if (box.top < bounds.top || box.bottom > bounds.bottom) menu.scrollTop += box.top-bounds.top-35;
   }
-  display(0);
+  const params = new URLSearchParams(location.search);
+  const linkedStart = params.get('tour') === repo ? Number(params.get('i')) : NaN;
+  const startAt = Number.isFinite(linkedStart) && linkedStart > 0 ? linkedStart : Math.max(1, Number(startIndex) || 1);
+  display(Math.max(0, startAt - 1));
 }
 trialDialog.querySelector('[data-dismiss]').onclick = () => trialDialog.close();
 trialDialog.querySelector('[data-reset]').onclick = () => showTrial(trialStage.dataset.repo);
@@ -258,4 +305,12 @@ trialDialog.addEventListener('close', () => {
   if (trialDialog.open) return;
   guideSession?.abort();
   trialStage.replaceChildren();
+  try {
+    const url = new URL(location.href);
+    if (url.searchParams.has('tour')) {
+      url.searchParams.delete('tour');
+      url.searchParams.delete('i');
+      history.replaceState(history.state, '', url);
+    }
+  } catch (e) {}
 });

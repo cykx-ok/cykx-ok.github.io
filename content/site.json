@@ -58,6 +58,10 @@
           "content": "所以我会分开记。订蛋糕是一次待办，办妥就勾掉。生日留在农历那一天，明年还要用。至于纪念日，我倒喜欢看卡片上那个一直往上走的数字。"
         },
         {
+          "type": "demo",
+          "name": "lunar-birthday"
+        },
+        {
           "type": "quote",
           "content": "生日让人往前数，还有几天。纪念日让人回头看，已经这么久了。"
         },
@@ -92,13 +96,13 @@
               "label": "小卡"
             },
             {
-              "src": "/assets/posts/calendar-v3/mac-widget-wide.png",
+              "src": "/assets/posts/calendar-v3/mac-widget-wide.webp",
               "alt": "macOS 桌面宽卡展示待办与分页",
               "caption": "宽卡空间更大，内容多时可以翻页。",
               "label": "宽卡"
             },
             {
-              "src": "/assets/posts/calendar-v3/mac-widget-month.png",
+              "src": "/assets/posts/calendar-v3/mac-widget-month.webp",
               "alt": "Mac 月历卡片",
               "caption": "翻月找日期，点「今」回到本月。",
               "label": "月历"
@@ -111,7 +115,7 @@
         },
         {
           "type": "image",
-          "src": "/assets/posts/films/desktop.gif",
+          "src": "/assets/posts/films/desktop.mp4",
           "poster": "/assets/posts/films/desktop.webp",
           "alt": "小卡、宽卡和月历，按桌面空间选一种。",
           "caption": "小卡、宽卡和月历，按桌面空间选一种。",
@@ -146,7 +150,13 @@
       ],
       "seriesOrder": 3,
       "updatedAt": "2026-12-16",
-      "cover": "/assets/stories/13.svg"
+      "cover": "/assets/stories/13.svg",
+      "tldr": "妈妈按农历过生日，每年对应的公历日期都不一样。菜鱼日历小助手把农历生日留成记录，每年自动换算；顺带管好订蛋糕的待办和抬眼就能看见的桌面卡片。",
+      "takeaways": [
+        "为什么不能把农历生日设成「每年重复」的日历提醒",
+        "农历生日、待办、纪念日三件事怎么分开记",
+        "Mac 菜单栏、桌面小卡、宽卡与月历各自适合放在什么时候"
+      ]
     },
     {
       "id": 11,
@@ -177,7 +187,7 @@
         },
         {
           "type": "image",
-          "src": "/assets/posts/films/lines.gif",
+          "src": "/assets/posts/films/lines.mp4",
           "poster": "/assets/posts/films/lines.webp",
           "alt": "沿着虚线箭头，从第一轮看到第三轮。",
           "caption": "跳过夹在中间的其他邀约，沿左侧虚线从一面读到三面。",
@@ -192,6 +202,10 @@
         {
           "type": "quote",
           "content": "沿着箭头读，是一个岗位的进展。顺着日期读，是你的一周。"
+        },
+        {
+          "type": "demo",
+          "name": "interview-timeline"
         },
         {
           "type": "h2",
@@ -218,7 +232,7 @@
         },
         {
           "type": "image",
-          "src": "/assets/posts/films/filter.gif",
+          "src": "/assets/posts/films/filter.mp4",
           "poster": "/assets/posts/films/filter.webp",
           "alt": "同时选中两家公司和前两轮，再限定面试日期。",
           "caption": "两家公司任选其一，轮次限一面或二面，再用日期框住要跟进的那几天。",
@@ -251,7 +265,7 @@
         },
         {
           "type": "image",
-          "src": "/assets/posts/interview/mac-demo.gif",
+          "src": "/assets/posts/interview/mac-demo.mp4",
           "alt": "面试看板切换视图、组合筛选并安排下一轮的动图",
           "caption": "Mac 操作演示，使用虚构数据。",
           "wide": true,
@@ -271,7 +285,13 @@
         }
       ],
       "updatedAt": "2026-12-16",
-      "cover": "/assets/stories/11.svg"
+      "cover": "/assets/stories/11.svg",
+      "tldr": "面试按公司排方便复盘，按日期排方便看空档。菜鱼面试小助手保留日期顺序，在表格左侧画出一条箭头线——顺着线读是一个岗位的进展，顺着日期读是你的一周。",
+      "takeaways": [
+        "同一岗位的多轮面试怎么连成一条线，改期和约下一轮怎么分",
+        "「待反馈 + 公司 + 轮次 + 日期」四层筛选怎么组合",
+        "面试记录怎么在 Mac / Android / iOS 之间携带"
+      ]
     },
     {
       "id": 10,
@@ -294,10 +314,11 @@
         },
         {
           "type": "image",
-          "src": "/assets/posts/caiyu-mac/demo-v09.gif",
+          "src": "/assets/posts/caiyu-mac/demo-v09.mp4",
           "alt": "菜鱼 Mac 小助手 0.9.0 演示：电池页、键盘记录概览、里程碑、热力图和桌面卡片轮播",
           "caption": "0.9.0 演示：电池适配器说明、键盘记录、里程碑与桌面卡片。动图用模拟数据录制，不涉及真实输入。",
-          "portrait": true
+          "portrait": true,
+          "poster": "/assets/posts/caiyu-mac/demo-v09.jpg"
         },
         {
           "type": "h2",
@@ -433,7 +454,13 @@
         }
       ],
       "updatedAt": "2026-12-17",
-      "cover": "/assets/stories/10.svg"
+      "cover": "/assets/stories/10.svg",
+      "tldr": "菜单栏里的剪贴板、电池功率、键盘节奏和桌面卡片，收进一个没有 Dock 图标的 Mac 面板。0.9.0 把电池净功率与适配器功率分开算，键盘记录只统计键位次数，不记录内容。",
+      "takeaways": [
+        "剪贴板历史、常用命令置顶怎么在菜单栏里用",
+        "电池净功率、额定功率与协商上限分别是什么意思",
+        "键盘记录到底记了什么、没记什么，权限怎么申请"
+      ]
     },
     {
       "id": 7,
@@ -465,7 +492,7 @@
         },
         {
           "type": "image",
-          "src": "/assets/posts/films/live.gif",
+          "src": "/assets/posts/films/live.mp4",
           "poster": "/assets/posts/films/live.webp",
           "alt": "格式示意：Apple Live Photo 与 Android Motion Photo 双向转换。",
           "caption": "拆开看，一边是静态照片和配套视频，另一边把动态片段装进同一个文件。箭头表示可互转的方向。",
@@ -513,7 +540,7 @@
         },
         {
           "type": "image",
-          "src": "/assets/posts/films/faces.gif",
+          "src": "/assets/posts/films/faces.mp4",
           "poster": "/assets/posts/films/faces.webp",
           "alt": "聚类示意：把不同日期的相似人脸归在一起，再由你命名。",
           "caption": "示意图里，不同日期的头像先归成一组。组名可以晚点再取，先看有没有认错人。",
@@ -543,7 +570,7 @@
         },
         {
           "type": "image",
-          "src": "/assets/photo-index/promo/library.gif",
+          "src": "/assets/photo-index/promo/library.mp4",
           "poster": "/assets/photo-index/promo/library.webp",
           "width": 1440,
           "height": 1000,
@@ -552,7 +579,7 @@
         },
         {
           "type": "image",
-          "src": "/assets/photo-index/promo/search.gif",
+          "src": "/assets/photo-index/promo/search.mp4",
           "poster": "/assets/photo-index/promo/search.webp",
           "width": 1440,
           "height": 1000,
@@ -561,7 +588,7 @@
         },
         {
           "type": "image",
-          "src": "/assets/photo-index/promo/tasks.gif",
+          "src": "/assets/photo-index/promo/tasks.mp4",
           "poster": "/assets/photo-index/promo/tasks.webp",
           "width": 1440,
           "height": 1000,
@@ -570,7 +597,7 @@
         },
         {
           "type": "image",
-          "src": "/assets/photo-index/promo/themes.gif",
+          "src": "/assets/photo-index/promo/themes.mp4",
           "poster": "/assets/photo-index/promo/themes.webp",
           "width": 1440,
           "height": 1000,
@@ -579,7 +606,7 @@
         },
         {
           "type": "image",
-          "src": "/assets/photo-index/promo/mobile.gif",
+          "src": "/assets/photo-index/promo/mobile.mp4",
           "poster": "/assets/photo-index/promo/mobile.webp",
           "width": 1440,
           "height": 1000,
@@ -604,7 +631,13 @@
         }
       ],
       "updatedAt": "2026-12-16",
-      "cover": "/assets/stories/7.svg"
+      "cover": "/assets/stories/7.svg",
+      "tldr": "Live Photo 导出后是一张照片加一段配套视频，Motion Photo 把动态片段放进同一个文件——只看文件数很难判断有没有漏。菜鱼照片小助手识别、播放并互转两种实况，还能在本机搜图片里的字、按人脸归类。",
+      "takeaways": [
+        "Live Photo 与 Motion Photo 的区别和互转方法",
+        "文件名搜索、图中文字搜索、人脸聚类分别适合什么场景",
+        "换机迁移照片时怎么抽样验证实况没有丢"
+      ]
     },
     {
       "id": 8,
@@ -683,7 +716,7 @@
         },
         {
           "type": "image",
-          "src": "/assets/posts/films/theme.gif",
+          "src": "/assets/posts/films/theme.mp4",
           "poster": "/assets/posts/films/theme.webp",
           "alt": "切换深海与白天主题，看同一条鱼游过两种光线。",
           "caption": "看小鱼游过时，留意它身后的底色：换一盏灯，不必重新找路。",
@@ -709,7 +742,13 @@
         }
       ],
       "updatedAt": "2026-12-16",
-      "cover": "/assets/stories/8.svg"
+      "cover": "/assets/stories/8.svg",
+      "tldr": "首页四张项目卡片上最亮的「一键体验」被拿掉了——先看详情，想试再去「体验示例」。这一篇讲这个博客为什么这样设计，以及演示留下了哪扇小窗。",
+      "takeaways": [
+        "为什么项目卡先到详情页，而不是先弹演示",
+        "「体验示例」能做什么、不会碰你的什么数据",
+        "五个项目、五篇手记和下载入口怎么互相找到"
+      ]
     }
   ],
   "checkins": [

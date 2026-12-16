@@ -4,13 +4,53 @@
    实验室（js/08-lab.js）是按需加载的，它的函数在脚本加载时自动成为全局。 */
 
 function setArticleMedia(button, playing) {
-  var image = button.closest('figure')?.querySelector('img');
-  if (!image) return;
-  image.src = playing ? button.dataset.mediaPlay : button.dataset.mediaPoster;
-  var link = image.closest('[data-image-zoom]');
-  if (link) link.href = image.src;
+  var figure = button.closest('figure');
+  var img = figure?.querySelector('img');
+  if (!figure || !img) return;
+  var play = button.dataset.mediaPlay;
+  var poster = button.dataset.mediaPoster;
+  var isVideo = /\.mp4(\?|$)/i.test(play || '');
+  var video = figure.querySelector('video.block-video');
+  if (isVideo) {
+    if (playing) {
+      if (!video) {
+        video = document.createElement('video');
+        video.className = 'block-video';
+        video.muted = true;
+        video.loop = true;
+        video.autoplay = true;
+        video.setAttribute('playsinline', '');
+        video.setAttribute('muted', '');
+        video.setAttribute('loop', '');
+        video.poster = poster;
+        video.src = play;
+        video.setAttribute('aria-label', img.alt || '动图');
+        video.addEventListener('click', function () {
+          var btn = figure.querySelector('[data-media-play]');
+          if (btn) btn.click();
+        });
+        img.hidden = true;
+        img.after(video);
+      } else {
+        video.hidden = false;
+        try { video.currentTime = 0; } catch (e) {}
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+    } else {
+      if (video) {
+        video.pause();
+        video.remove();
+      }
+      img.hidden = false;
+    }
+  } else {
+    img.src = playing ? play : poster;
+    var link = img.closest('[data-image-zoom]');
+    if (link) link.href = img.src;
+  }
   button.setAttribute('aria-pressed', String(playing));
-  button.textContent = playing ? '停止 GIF' : '播放 GIF';
+  button.textContent = playing ? (isVideo ? '停止动图' : '停止 GIF') : (isVideo ? '播放动图' : '播放 GIF');
 }
 
 function stopArticleMedia() {
@@ -100,6 +140,15 @@ document.addEventListener('click', function (e) {
   var imageLink = e.target.closest('[data-image-zoom]');
   if (imageLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
     e.preventDefault();
+    if (imageLink.hasAttribute('data-video-zoom')) {
+      var mediaBtn = imageLink.closest('figure')?.querySelector('[data-media-play]');
+      if (mediaBtn) {
+        var wasPlaying = mediaBtn.getAttribute('aria-pressed') === 'true';
+        stopArticleMedia();
+        if (!wasPlaying) setArticleMedia(mediaBtn, true);
+      }
+      return;
+    }
     var source = imageLink.href;
     stopArticleMedia();
     openLightbox(source, imageLink.querySelector('img').alt);

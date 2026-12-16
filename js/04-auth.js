@@ -93,6 +93,30 @@ function syncCommentTheme() {
 }
 function toggleDark() {
   isDark = !isDark;
+  if (document.startViewTransition && typeof prefersReducedMotion === 'function' && !prefersReducedMotion()) {
+    var x = typeof lastPointerX === 'number' ? lastPointerX : window.innerWidth - 48;
+    var y = typeof lastPointerY === 'number' ? lastPointerY : 32;
+    try {
+      document.documentElement.classList.add('theme-vt');
+      var transition = document.startViewTransition(function () {
+        applyTheme();
+        savePrefs();
+      });
+      transition.ready.then(function () {
+        var radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+        document.documentElement.animate(
+          { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'] },
+          { duration: 420, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
+        );
+      }).catch(function () {});
+      transition.finished.finally(function () {
+        document.documentElement.classList.remove('theme-vt');
+      });
+      return;
+    } catch (e) {
+      document.documentElement.classList.remove('theme-vt');
+    }
+  }
   applyTheme();
   savePrefs();
 }

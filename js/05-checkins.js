@@ -288,6 +288,7 @@ function renderCheckins() {
     })
     .join('');
   refreshIcons();
+  if (typeof renderTimeline === 'function') renderTimeline();
 }
 
 /* ═══ Checkin Reactions & Comments ═══ */

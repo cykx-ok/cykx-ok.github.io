@@ -1012,6 +1012,9 @@ function openLabOverlay(id) {
 
   document.getElementById('lab-ov-reset').hidden = !def.controls.length;
   ov.showModal();
+  try {
+    history.replaceState(history.state, '', location.pathname + location.search + '#lab/' + id);
+  } catch (e) {}
   stage.innerHTML = '';
   var scene = new LabScene(stage, def, {});
   __labOv = { id: id, scene: scene, def: def, params: scene.params, motionOverride: null };
@@ -1038,6 +1041,9 @@ function closeLabOverlay() {
   }
   document.body.style.overflow = __labPrevOverflow || '';
   syncLabMotion();
+  try {
+    if (location.hash.indexOf('#lab/') === 0) history.replaceState(history.state, '', location.pathname + location.search + '#lab');
+  } catch (e) {}
 }
 
 /* 全局 API（外部模块依赖这几个名字，不要改） */

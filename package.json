@@ -11,7 +11,9 @@
     "serve": "python3 -m http.server 8000",
     "post": "node tools/md-to-blocks.mjs",
     "import-backup": "node tools/import-backup.mjs",
-    "check": "node tools/build.mjs && node --check js/15-app.js"
+    "check": "node tools/build.mjs && node tools/audit-assets.mjs && node --check js/15-app.js",
+    "audit": "node tools/audit-assets.mjs",
+    "smoke": "node tools/smoke.mjs"
   },
   "keywords": [
     "blog",

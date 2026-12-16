@@ -57,6 +57,7 @@ function openPost(id, restoring) {
     p.id +
     ')" data-tip="删除"><i data-lucide="trash-2" class="icon-sm"></i></button>' +
     '</span></div>';
+  detail += postTldrHTML(p);
   if (toc) detail += toc.mobile + '<div class="post-layout"><div class="mb">' + html + '</div>' + toc.desktop + '</div>';
   else detail += '<div class="mb">' + html + '</div>';
   if (p.series) {
@@ -73,7 +74,7 @@ function openPost(id, restoring) {
     var pv = idx > 0 ? sib[idx - 1] : null,
       nx = idx < sib.length - 1 ? sib[idx + 1] : null;
     if (pv || nx) {
-      detail += '<div class="series-nav">';
+      detail += '<div class="series-nav"><div class="snav-head"><span>系列 · ' + escText(ser.name) + '</span><b>' + (idx + 1) + ' / ' + sib.length + '</b></div><div class="snav-bar"><i style="width:' + Math.round(((idx + 1) / sib.length) * 100) + '%"></i></div>';
       if (pv)
         detail +=
           '<button class="snav-btn" onclick="openPost(' +
@@ -128,18 +129,37 @@ function openPost(id, restoring) {
     detail +=
       '<div class="comments-section"><div class="comments-title"><i data-lucide="message-circle"></i>评论</div><div class="giscus-container" id="giscus-container" tabindex="-1"><button type="button" class="comments-load" data-post-comments="' + p.id + '">加载 GitHub 评论</button></div></div>';
   }
-  document.getElementById('pdetail').innerHTML = detail;
-  showPg('post');
-  document.querySelectorAll('.nl button').forEach(function (b) {
-    b.classList.remove('on');
-    b.removeAttribute('aria-current');
-  });
-  updateProgress();
-  refreshIcons();
-  setupTocObserver();
-  initCarousels(document.getElementById('pdetail'));
-  enhanceArticle(document.querySelector('#pdetail .mb'), blocks);
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  var vtCard = !restoring ? document.querySelector('#pg-home .pi[data-pid="' + id + '"] .pi-thumb img') : null;
+  var useVT = !!(document.startViewTransition && typeof prefersReducedMotion === 'function' && !prefersReducedMotion() && vtCard && p.cover && p.cover.indexOf('/assets/stories/') === 0);
+  function paintPost() {
+    document.getElementById('pdetail').innerHTML = detail;
+    var opening = document.querySelector('#pdetail .story-opening');
+    if (useVT && opening) opening.style.viewTransitionName = 'post-cover';
+    showPg('post');
+    document.querySelectorAll('.nl button').forEach(function (b) {
+      b.classList.remove('on');
+      b.removeAttribute('aria-current');
+    });
+    updateProgress();
+    refreshIcons();
+    setupTocObserver();
+    initCarousels(document.getElementById('pdetail'));
+    enhanceArticle(document.querySelector('#pdetail .mb'), blocks);
+    if (typeof hydratePostDemos === 'function') hydratePostDemos(document.getElementById('pdetail'));
+    if (typeof scheduleCommentsAutoLoad === 'function') scheduleCommentsAutoLoad();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  if (useVT) {
+    vtCard.style.viewTransitionName = 'post-cover';
+    var transition = document.startViewTransition(paintPost);
+    transition.finished.finally(function () {
+      vtCard.style.viewTransitionName = '';
+      var opening = document.querySelector('#pdetail .story-opening');
+      if (opening) opening.style.viewTransitionName = '';
+    });
+  } else {
+    paintPost();
+  }
 }
 
 function toggleReaderSize(button) {
@@ -179,6 +199,25 @@ window.addEventListener('message', function (event) {
   frame.dataset.themeReady = 'true';
   syncCommentTheme();
 });
+var commentsAutoObserver = null;
+function scheduleCommentsAutoLoad() {
+  if (commentsAutoObserver) commentsAutoObserver.disconnect();
+  var btn = document.querySelector('[data-post-comments]');
+  if (!btn || !('IntersectionObserver' in window)) return;
+  commentsAutoObserver = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        commentsAutoObserver.disconnect();
+        var host = btn.parentElement;
+        loadGiscus(host.id, 'posts/' + btn.dataset.postComments + '/');
+        host.focus({ preventScroll: true });
+      });
+    },
+    { rootMargin: '420px 0px' }
+  );
+  commentsAutoObserver.observe(btn);
+}
 function loadGiscus(containerId, term) {
   var container = document.getElementById(containerId);
   if (!container || !GISCUS_CONFIG.enabled || !GISCUS_CONFIG.repo) return;

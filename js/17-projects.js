@@ -3,6 +3,7 @@ var projectStatus = '正在读取项目…';
 var trialProjects = new Set(['caiyu-mac', 'calendar_helper', 'interview-board-mac', 'photo-index']);
 var trialRequest;
 var pendingTrial;
+var timelineFilter = 'all';
 
 function clearPendingTrial() {
   pendingTrial?.trigger.removeAttribute('aria-busy');
@@ -127,6 +128,23 @@ function projectIntro(project) {
   return escText(project.repo);
 }
 
+/* 短句版介绍：用于对照表 */
+var PROJECT_TAGLINES = {
+  'caiyu-mac': '菜单栏里的电池、剪贴板、风扇与键盘记录',
+  calendar_helper: '农历生日、纪念日与待办，放在桌面卡片上',
+  'photo-index': '本地照片整理：人脸、文字搜索与实况互转',
+  'interview-board-mac': '面试轮次一条线，记录、追问与复盘',
+  'cykx-ok.github.io': '这座博客本身：原生 HTML/CSS/JS',
+};
+function projectTagline(project) {
+  if (PROJECT_TAGLINES[project.repo]) return PROJECT_TAGLINES[project.repo];
+  if (project.tagline) return project.tagline;
+  var text = stripInline(projectIntro(project)).replace(/^[^：:]{2,14}[：:]\s*/, '');
+  var cut = text.indexOf('。');
+  if (cut > 10) text = text.slice(0, cut);
+  return text.length > 38 ? text.slice(0, 38) + '…' : text;
+}
+
 function projectVersion(project) {
   return project.releases.length ? '<span class="version-label">' + escText(project.releases[0].tag) + '</span>' : '';
 }
@@ -138,6 +156,133 @@ function releaseSummary(release) {
   }).find(function (line) { return line.length > 18; }) || '查看完整发布说明';
 }
 
+/* ── 下载资产：当前版本可装的安装包 ─────────────────────────────────── */
+function downloadableAssets(project) {
+  var release = project.releases[0];
+  var downloads = release && Array.isArray(release.assets)
+    ? release.assets.filter(function (asset) {
+        return /\.(apk|dmg|zip|ipa|pkg|exe|gz)$/i.test(asset.name);
+      })
+    : [];
+  if (project.repo === 'calendar_helper' && !downloads.some(function (asset) { return /\.apk$/i.test(asset.name); })) {
+    var android = project.releases.flatMap(function (entry) { return entry.assets || []; })
+      .find(function (asset) { return /\.apk$/i.test(asset.name); });
+    if (android) downloads.push(android);
+  }
+  return downloads;
+}
+
+function detectPlatform() {
+  var ua = navigator.userAgent || '';
+  var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  if (/Android/i.test(ua)) return 'android';
+  if (/iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(platform) && navigator.maxTouchPoints > 1)) return 'ios';
+  if (/Mac/i.test(platform) || /Mac OS X/i.test(ua)) return 'mac';
+  if (/Win/i.test(platform)) return 'win';
+  return 'other';
+}
+
+function choosePrimaryDownload(project) {
+  var downloads = downloadableAssets(project);
+  if (!downloads.length) return null;
+  var os = detectPlatform();
+  function by(re) { return downloads.find(function (a) { return re.test(a.name); }); }
+  var pick = null;
+  if (os === 'android') pick = downloads.find(function (a) { return /\.apk$/i.test(a.name) && /arm64/i.test(a.name); }) || by(/\.apk$/i);
+  else if (os === 'ios') pick = by(/\.ipa$/i);
+  else if (os === 'mac') {
+    pick = downloads.find(function (a) {
+      return /\.(dmg|zip|pkg)$/i.test(a.name) && !/intel|armeabi|x86_64/i.test(a.name) && /arm64|macos|\.dmg$/i.test(a.name);
+    }) || by(/\.dmg$/i);
+  }
+  if (!pick) pick = by(/\.dmg$/i) || by(/\.apk$/i) || by(/\.ipa$/i) || downloads[0];
+  var labels = { mac: 'macOS 版', android: 'Android 版', ios: 'iOS 版', win: 'Windows 版', other: '安装包' };
+  var variant = os === 'mac' && /arm64/i.test(pick.name) ? 'Apple Silicon' : '';
+  return { downloads: downloads, asset: pick, os: os, platformLabel: labels[os] || '安装包', variant: variant };
+}
+
+/* ── Release Notes 结构化 ───────────────────────────────────────────── */
+function parseReleaseNotes(notes) {
+  var text = String(notes || '').replace(/\r/g, '');
+  var cut = text.search(/\n#{1,4}\s*(安装|Install|English|English version)/i);
+  if (cut > -1) text = text.slice(0, cut);
+  var out = { headline: '', items: [] };
+  text.split('\n').forEach(function (raw) {
+    var line = raw.trim();
+    if (!line || /^#{1,4}\s*(中文|changelog)/i.test(line)) return;
+    line = line.replace(/^#{1,4}\s*/, '');
+    var bullet = line.match(/^[-*+]\s+(.+)/);
+    if (bullet) { out.items.push(bullet[1]); return; }
+    var bold = line.match(/^\*\*(.+?)\*\*\s*[：:]\s*([\s\S]+)$/);
+    if (bold) { out.headline = bold[2]; return; }
+    if (!out.headline) { out.headline = line; return; }
+    line.split(/[；。]\s*/).forEach(function (part) {
+      var t = part.trim();
+      if (t) out.items.push(t);
+    });
+  });
+  function clean(s) {
+    return s.replace(/\*\*/g, '').replace(/`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/^[-*+]\s+/, '').trim();
+  }
+  out.headline = clean(out.headline);
+  out.items = out.items.map(clean).filter(Boolean);
+  if (out.headline && !out.items.length) {
+    var parts = out.headline.split(/[；。]\s*/).map(function (part) { return part.trim(); }).filter(Boolean);
+    if (parts.length > 1) {
+      out.headline = parts[0];
+      out.items = parts.slice(1);
+    }
+  }
+  out.headline = out.headline.slice(0, 180);
+  out.items = out.items.slice(0, 6);
+  return out;
+}
+
+function releaseNotesHTML(project) {
+  if (!project.releases.length) return '';
+  var cards = project.releases.map(function (release, index) {
+    var parsed = parseReleaseNotes(release.notes);
+    return (
+      '<details class="rn-card"' + (index === 0 ? ' open' : '') + '>' +
+      '<summary><span class="rn-tag">' + escText(release.tag) + '</span>' +
+      '<time datetime="' + escText(release.date) + '">' + escText(release.date.slice(0, 10)) + '</time>' +
+      (index === 0 ? '<span class="rn-latest">最新</span>' : '') +
+      '<span class="rn-toggle" aria-hidden="true">展开</span></summary>' +
+      '<div class="rn-body">' +
+      (parsed.headline ? '<p class="rn-lead">' + escText(parsed.headline) + '</p>' : '') +
+      (parsed.items.length ? '<ul>' + parsed.items.map(function (item) { return '<li>' + escText(item) + '</li>'; }).join('') + '</ul>' : '') +
+      '<a class="rn-link" href="' + esc(release.url) + '" target="_blank" rel="noopener">在 GitHub 查看这一版 ↗</a>' +
+      '</div></details>'
+    );
+  }).join('');
+  return (
+    '<section class="release-notes" id="release-notes" aria-label="版本日志">' +
+    '<div class="section-heading"><h2>版本日志<span class="h2-en">Release Notes</span></h2>' +
+    '<a href="' + esc(project.url) + '/releases" target="_blank" rel="noopener">全部发布 ↗</a></div>' +
+    cards + '</section>'
+  );
+}
+
+function trustBarHTML(project) {
+  var totalDownloads = 0;
+  project.releases.forEach(function (release) {
+    (release.assets || []).forEach(function (asset) { totalDownloads += Number(asset.downloads) || 0; });
+  });
+  var dates = project.releases.map(function (r) { return r.date.slice(0, 10); }).sort();
+  var latest = dates[dates.length - 1] || project.updatedAt || '';
+  var first = dates[0] || latest;
+  return (
+    '<div class="trust-bar" aria-label="项目数据">' +
+    '<span><b>' + project.releases.length + '</b> 个版本</span>' +
+    '<span>最近更新 <b>' + escText(latest) + '</b></span>' +
+    (first && first !== latest ? '<span>' + escText(first) + ' 起</span>' : '') +
+    '<span>GitHub 下载 <b>' + totalDownloads + '</b> 次</span>' +
+    (project.license ? '<span>' + escText(project.license) + '</span>' : '') +
+    (project.language ? '<span>' + escText(project.language) + '</span>' : '') +
+    '</div>'
+  );
+}
+
 function renderProjectSummary() {
   var releases = projectList.flatMap(function (project) {
     return project.releases.map(function (release) {
@@ -145,7 +290,9 @@ function renderProjectSummary() {
     });
   });
   function newest(left, right) { return right.date.localeCompare(left.date); }
-  document.getElementById('release-list').innerHTML = releases.sort(newest).map(function (entry) {
+  releases.sort(newest);
+  if (typeof renderTimeline === 'function') renderTimeline();
+  else document.getElementById('release-list').innerHTML = releases.map(function (entry) {
     var release = entry.release;
     return '<article class="release-row"><time>' + entry.date + '</time><div><h3>' +
       projectLink(entry.project, escText(entry.project.name), 'project-name') + ' ' + escText(release.tag) +
@@ -158,6 +305,88 @@ function renderProjectSummary() {
       return '<button class="activity-link" onclick="goNav(\'life\')"><time>' + escText(entry.date) +
         '</time><span>' + escText(title) + '</span></button>';
     }).join('');
+  // 首页 hero 的最新动态小字
+  var heroLatest = document.getElementById('hero-latest');
+  if (heroLatest && releases.length) {
+    var top = releases[0];
+    heroLatest.innerHTML = '<span class="hl-dot" aria-hidden="true"></span>最新：' + escText(top.project.name) + ' ' +
+      escText(top.release.tag) + ' · ' + escText(top.date) + ' 更新 · ' +
+      '<button type="button" onclick="goNav(\'life\')">看更新日志 →</button>';
+  }
+}
+
+/* ── 统一更新日志时间线（release + 生活动态） ─────────────────────────── */
+function timelineEntries() {
+  var entries = [];
+  projectList.forEach(function (project) {
+    project.releases.forEach(function (release) {
+      entries.push({ kind: 'release', key: project.repo, date: release.date.slice(0, 10), project: project, release: release });
+    });
+  });
+  checkins.concat(typeof guestCheckins !== 'undefined' ? guestCheckins : []).forEach(function (c) {
+    entries.push({ kind: 'life', key: 'life', date: c.date, checkin: c });
+  });
+  entries.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+  return entries;
+}
+
+function setTimelineFilter(key) {
+  timelineFilter = key || 'all';
+  renderTimeline();
+}
+
+function renderTimeline() {
+  var host = document.getElementById('release-list');
+  if (!host) return;
+  var filters = document.getElementById('timeline-filters');
+  var entries = timelineEntries();
+  if (filters) {
+    var buttons = ['<button type="button" class="tl-chip' + (timelineFilter === 'all' ? ' on' : '') + '" onclick="setTimelineFilter(\'all\')">全部 · ' + entries.length + '</button>'];
+    projectList.forEach(function (project) {
+      if (!project.releases.length) return;
+      buttons.push('<button type="button" class="tl-chip' + (timelineFilter === project.repo ? ' on' : '') + '" onclick="setTimelineFilter(\'' + esc(project.repo) + '\')">' +
+        (project.icon ? '<img src="' + esc(project.icon) + '" alt="" width="16" height="16" loading="lazy">' : '') + escText(project.name) + '</button>');
+    });
+    buttons.push('<button type="button" class="tl-chip' + (timelineFilter === 'life' ? ' on' : '') + '" onclick="setTimelineFilter(\'life\')">生活</button>');
+    filters.innerHTML = buttons.join('');
+  }
+  var list = timelineFilter === 'all' ? entries : entries.filter(function (entry) { return entry.key === timelineFilter; });
+  if (!projectList.length && !entries.length) {
+    host.innerHTML = '<div class="no-results">' + projectStatus + '</div>';
+    return;
+  }
+  host.innerHTML = list.map(function (entry) {
+    if (entry.kind === 'release') {
+      var p = entry.project, r = entry.release;
+      var dl = choosePrimaryDownload(p);
+      var anchor = 'rel-' + p.repo + '-' + String(r.tag).replace(/[^\w.-]/g, '');
+      return (
+        '<article class="tl-item" id="' + esc(anchor) + '">' +
+        '<div class="tl-side"><time datetime="' + esc(entry.date) + '">' + esc(entry.date) + '</time><span class="tl-dot"></span></div>' +
+        '<div class="tl-card"><div class="tl-head">' +
+        (p.icon ? '<img class="tl-icon" src="' + esc(p.icon) + '" alt="" width="28" height="28" loading="lazy">' : '') +
+        '<a href="#project-' + esc(p.repo) + '" onclick="followProject(event)" class="tl-name">' + escText(p.name) + '</a>' +
+        '<span class="tl-tag">' + escText(r.tag) + '</span><span class="tl-kind">版本发布</span></div>' +
+        '<p class="tl-text">' + escText(releaseSummary(r)) + '</p>' +
+        '<div class="tl-links"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">发布说明 ↗</a>' +
+        (dl ? '<a href="' + esc(dl.asset.url) + '">下载 ' + escText(dl.platformLabel) + '</a>' : '') +
+        '<button type="button" onclick="goNav(\'project-' + esc(p.repo) + '\')">看详情 →</button></div>' +
+        '</div></article>'
+      );
+    }
+    var c = entry.checkin;
+    var tm = typeof typeMap !== 'undefined' ? typeMap[c.type] || typeMap.mood : { emoji: '💭', label: '动态' };
+    return (
+      '<article class="tl-item tl-life" id="ci-' + esc(String(c.id)) + '">' +
+      '<div class="tl-side"><time>' + escText(entry.date) + '</time><span class="tl-dot"></span></div>' +
+      '<div class="tl-card"><div class="tl-head"><span class="tl-emoji">' + (c.mood || tm.emoji) + '</span>' +
+      '<span class="tl-name">' + escText(tm.label) + '</span>' +
+      (c.tags && c.tags.length ? '<span class="tl-tags">' + c.tags.map(function (t) { return '#' + escText(t); }).join(' ') + '</span>' : '') +
+      '</div><p class="tl-text">' + escText(c.content) + '</p>' +
+      (c.img ? '<img class="tl-img" src="' + esc(c.img) + '" alt="" loading="lazy" onclick="openLightbox(this.src)">' : '') +
+      '</div></article>'
+    );
+  }).join('') || '<div class="no-results">这个筛选下还没有记录。</div>';
 }
 
 function projectStats(project) {
@@ -178,6 +407,28 @@ function projectCard(project) {
     '</p><b>项目详情 →</b></div>', 'project-card');
 }
 
+/* 「四件小工具，各解决什么」对照表 */
+function projectCompareTable() {
+  var rows = projectList.filter(function (p) { return p.repo !== 'cykx-ok.github.io'; });
+  if (rows.length < 2) return '';
+  return (
+    '<section class="compare-section" aria-label="工具对照">' +
+    '<div class="section-heading"><h2>四件小工具，各解决什么<span class="h2-en">Which one?</span></h2></div>' +
+    '<div class="compare-scroll"><table class="project-compare"><thead><tr><th>工具</th><th>平台</th><th>一句话</th><th>最新版本</th><th></th></tr></thead><tbody>' +
+    rows.map(function (p) {
+      var dl = choosePrimaryDownload(p);
+      return '<tr><td><a class="cmp-name" href="#project-' + esc(p.repo) + '" onclick="followProject(event)">' +
+        (p.icon ? '<img src="' + esc(p.icon) + '" alt="" width="28" height="28" loading="lazy">' : '') + escText(p.name) + '</a></td>' +
+        '<td>' + escText(projectPlatforms[p.repo] || '') + '</td>' +
+        '<td>' + escText(projectTagline(p)) + '</td>' +
+        '<td>' + escText(p.releases[0] ? p.releases[0].tag : '—') + '</td>' +
+        '<td class="cmp-act">' + (dl ? '<a class="cmp-dl" href="' + esc(dl.asset.url) + '">下载</a>' : '') +
+        '<a class="cmp-more" href="#project-' + esc(p.repo) + '" onclick="followProject(event)">详情 →</a></td></tr>';
+    }).join('') +
+    '</tbody></table></div></section>'
+  );
+}
+
 function projectStory(article) {
   if (!article) return '';
   var gallery = article.blocks.find(block => block.type === 'gallery');
@@ -191,28 +442,75 @@ function projectStory(article) {
     '</strong><span>阅读全文 →</span></a><div class="story-strip">' + frames.join('') + '</div>';
 }
 
+function projectMeta(project) {
+  var head = document.head;
+  function setMeta(sel, value) {
+    var el = head.querySelector(sel);
+    if (el) el.setAttribute('content', value);
+  }
+  var cover = project ? '/og/projects-' + project.repo + '.png' : '/og-cover.png';
+  var absCover = 'https://cykx-ok.github.io' + cover;
+  setMeta('meta[property="og:image"]', absCover);
+  setMeta('meta[name="twitter:image"]', absCover);
+  if (project) {
+    setMeta('meta[property="og:title"]', project.name + ' · 菜鱼博客');
+    setMeta('meta[property="og:description"]', stripInline(projectIntro(project)).slice(0, 120));
+    setMeta('meta[property="og:url"]', 'https://cykx-ok.github.io/#project-' + project.repo);
+  } else {
+    setMeta('meta[property="og:title"]', '菜鱼博客 · 技术笔记与生活碎片');
+    setMeta('meta[property="og:url"]', 'https://cykx-ok.github.io/');
+  }
+  var old = document.getElementById('ld-project');
+  if (old) old.remove();
+  if (project) {
+    var release = project.releases[0];
+    var dl = choosePrimaryDownload(project);
+    var script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = 'ld-project';
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: project.name,
+      description: stripInline(projectIntro(project)),
+      url: project.url,
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: projectPlatforms[project.repo] || '',
+      softwareVersion: release ? String(release.tag).replace(/^v/, '') : '',
+      downloadUrl: dl ? dl.asset.url : project.url,
+      screenshot: 'https://cykx-ok.github.io/' + project.cover,
+      author: { '@type': 'Person', name: '菜鱼（cykx）', url: 'https://github.com/cykx-ok' },
+    }).replace(/</g, '\\u003c');
+    head.appendChild(script);
+  }
+}
+
 function projectDetail(project) {
   var release = project.releases[0];
   var article = articleFor(project);
-  var downloads = release && Array.isArray(release.assets)
-    ? release.assets.filter(function (asset) {
-        return /\.(apk|dmg|zip|ipa|pkg|exe|gz)$/i.test(asset.name);
-      })
-    : [];
-  if (project.repo === 'calendar_helper' && !downloads.some(function (asset) { return /\.apk$/i.test(asset.name); })) {
-    var android = project.releases.flatMap(function (entry) { return entry.assets || []; })
-      .find(function (asset) { return /\.apk$/i.test(asset.name); });
-    if (android) downloads.push(android);
+  var dl = choosePrimaryDownload(project);
+  var downloads = dl ? dl.downloads : [];
+  var ctaHTML = '';
+  if (dl) {
+    ctaHTML =
+      '<div class="project-cta">' +
+      '<a class="cta-main" href="' + esc(dl.asset.url) + '" data-cta-download>↓ 下载 ' + escText(dl.platformLabel) +
+      (dl.variant ? ' · ' + escText(dl.variant) : '') + ' · ' + escText(release.tag) + '</a>' +
+      '<div class="cta-sub">' + escText(release.tag) + ' · ' + escText(release.date.slice(0, 10)) + ' · ' +
+      escText(projectChip[project.repo] || projectPlatforms[project.repo] || '') +
+      ' · <a href="#project-downloads" data-project-download>其他平台 / 历史版本 ↓</a></div>' +
+      '</div>';
   }
   return (
     '<button class="back" onclick="goNav(\'projects\')">← 全部项目</button>' +
     '<div class="project-detail"><div><small>' + escText(projectPlatforms[project.repo] || '') + '</small>' +
     '<h1 class="page-title">' + (project.icon ? '<img class="project-title-mark" src="' + esc(project.icon) + '" alt="" />' : '') +
     escText(project.name) + '</h1><p>' +
-    (article ? escText(stripInline(article.blocks[0].content)) : projectIntro(project)) + '</p>' +
+    (article ? escText(stripInline((article.blocks.find(function (b) { return b.type === 'p'; }) || article.blocks[0]).content)) : projectIntro(project)) + '</p>' +
     '<div class="project-meta">' + projectVersion(project) +
     (trialProjects.has(project.repo) ? '<button class="try-link" aria-haspopup="dialog" data-try="' + esc(project.repo) + '">体验示例 ↗</button>' : '') +
-    '</div></div><button class="project-zoom" onclick="openLightbox(this.firstElementChild.src,this.firstElementChild.alt)">' +
+    '</div>' + ctaHTML + trustBarHTML(project) +
+    '</div><button class="project-zoom" onclick="openLightbox(this.firstElementChild.src,this.firstElementChild.alt)">' +
     '<img src="' + esc(project.cover) + '" alt="放大查看' + esc(project.name) + '截图" /></button></div>' +
     projectStory(article) +
     '<div class="project-facts"><p>' + projectIntro(project) + '</p>' + projectStats(project) +
@@ -230,7 +528,9 @@ function projectDetail(project) {
           return '<a class="asset-link" href="' + esc(asset.url) + '"><span>↓ ' + escText(asset.name) +
             '</span><small>' + asset.downloads + ' 次下载</small></a>';
         }).join('') + '</div>'
-      : '')
+      : '') +
+    releaseNotesHTML(project) +
+    (dl ? '<div class="mobile-dl-bar"><a href="' + esc(dl.asset.url) + '">↓ 下载 ' + escText(dl.platformLabel) + ' · ' + escText(release.tag) + '</a></div>' : '')
   );
 }
 
@@ -238,8 +538,11 @@ function renderProjects(repo) {
   var container = document.getElementById('project-content');
   var project = projectList.find(function (item) { return item.repo === repo; });
   document.title = (project ? project.name : '开源项目') + ' · 菜鱼博客';
+  projectMeta(project || null);
   container.innerHTML = project ? projectDetail(project) :
     '<div class="page-hd"><div><h1 class="page-title">开源项目</h1><p class="page-sub">' +
     (repo && projectList.length ? '未找到该项目，以下是全部项目。' : '我的日常工具、源代码和开发笔记。') +
-    '</p></div></div><div class="project-grid">' + (projectList.map(projectCard).join('') || projectStatus) + '</div>';
+    '</p></div></div>' +
+    (projectList.length ? projectCompareTable() : '') +
+    '<div class="project-grid">' + (projectList.map(projectCard).join('') || projectStatus) + '</div>';
 }

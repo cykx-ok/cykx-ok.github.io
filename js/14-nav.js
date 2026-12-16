@@ -17,6 +17,9 @@ var siteTitle = document.querySelector('meta[name="blog-title"]')?.content || do
 var standaloneBlog = location.protocol === 'file:' || !!window.__PUBLIC_DATA__;
 var publicRoute = /^(home|articles|projects|project-[\w.-]+|life|tags|series|about|lab)$/;
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+function prefersReducedMotion() {
+  return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
 if (!standaloneBlog && !document.querySelector('base')) {
   var blogBase = document.createElement('base');
   blogBase.href = '/';
@@ -73,10 +76,21 @@ function goNav(id, el, replace) {
       history.pushState(null, '', url);
     }
   }
-  _nav(id, el);
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  function applyNav() {
+    _nav(id, el);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  if (document.startViewTransition && !prefersReducedMotion()) {
+    try {
+      document.startViewTransition(applyNav);
+      return;
+    } catch (e) {}
+  }
+  applyNav();
 }
 function _nav(route, el) {
+  var labDeep = route.match(/^lab\/([a-z0-9-]+)$/);
+  if (labDeep) route = 'lab';
   var repo = route.startsWith('project-') ? route.slice(8) : undefined;
   var id = repo ? 'projects' : route === 'articles' ? 'home' : route;
   if (id === 'projects' && !document.getElementById('pg-projects')) return;
@@ -88,6 +102,12 @@ function _nav(route, el) {
     var selected = button.dataset.page ? button.dataset.page === active : button === el;
     button.classList.toggle('on', selected);
     if (selected) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('#mobile-tabbar [data-mnav]').forEach(function (button) {
+    var on = button.dataset.mnav === active;
+    button.classList.toggle('on', on);
+    if (on) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
   });
   if (id === 'projects' && typeof renderProjects === 'function') renderProjects(repo);
@@ -110,7 +130,16 @@ function _nav(route, el) {
   if (id === 'life') renderCheckins();
   if (id === 'tags') renderTags();
   if (id === 'series') renderSeries();
-  if (id === 'lab') renderLab();
+  if (id === 'lab') {
+    renderLab();
+    if (labDeep) {
+      var openDeepLab = function () {
+        if (typeof openLabOverlay === 'function') openLabOverlay(labDeep[1]);
+      };
+      if (window.__LAB_LOADED__) setTimeout(openDeepLab, 80);
+      else if (typeof ensureLabModule === 'function') ensureLabModule().then(function (ok) { if (ok) setTimeout(openDeepLab, 100); });
+    }
+  }
   if (id === 'dash') renderDash();
   if (id === 'write' && editId === null) {
     document.getElementById('etitle').value = '';
@@ -177,6 +206,11 @@ function restoreReader(event) {
     if (chapter) scrollToChapter(chapter, false);
     return;
   }
+  var labMatch = route.match(/^lab\/([a-z0-9-]+)$/);
+  if (labMatch) {
+    _nav('lab/' + labMatch[1]);
+    return;
+  }
   var state = history.state;
   if (!publicRoute.test(route)) route = 'home';
   if (location.pathname.startsWith('/posts/')) history.replaceState(state, '', pageUrl(route));
@@ -236,3 +270,14 @@ function setupDragDrop() {
       });
   });
 }
+
+
+/* 移动端底部导航 */
+(function () {
+  var bar = document.getElementById('mobile-tabbar');
+  if (!bar) return;
+  bar.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-mnav]');
+    if (btn) goNav(btn.dataset.mnav);
+  });
+})();

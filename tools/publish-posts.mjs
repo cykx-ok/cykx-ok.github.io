@@ -19,19 +19,23 @@ function inline(text) {
     });
 }
 
-function renderBlock({ type, content, rows, items, title, tall, src, poster, alt, caption, width, height, wide, portrait }, index, blocks, chapterId) {
+function renderBlock({ type, content, rows, items, title, tall, src, poster, alt, caption, width, height, wide, portrait, name }, index, blocks, chapterId) {
   const text = escapeText(content);
   switch (type) {
     case 'hr': return '<hr>';
     case 'image': {
       const size = Number.isSafeInteger(width) && width > 0 && Number.isSafeInteger(height) && height > 0
         ? ` width="${width}" height="${height}"` : '';
+      const isVideo = /\.mp4(\?|$)/i.test(src || '');
       const source = escapeText(poster || src);
-      const fig = `<a class="image-zoom" data-image-zoom href="${source}"><img loading="lazy" decoding="async" src="${source}" alt="${escapeText(alt || '放大图片')}"${size}></a>` +
+      const fig = `<a class="image-zoom" data-image-zoom${isVideo ? ' data-video-zoom' : ''} href="${source}"><img loading="lazy" decoding="async" src="${source}" alt="${escapeText(alt || '放大图片')}"${size}></a>` +
         (caption ? `<figcaption>${inline(caption)}</figcaption>` : '') +
-        (poster ? `<div class="media-actions"><button hidden type="button" data-media-play="${escapeText(src)}" data-media-poster="${escapeText(poster)}" aria-pressed="false">播放 GIF</button><a href="${escapeText(src)}">打开原图</a></div>` : '');
-      return `<figure class="fig${wide ? ' fig-wide' : ''}${portrait ? ' fig-portrait' : ''}">${fig}</figure>`;
+        (poster ? `<div class="media-actions"><button hidden type="button" data-media-play="${escapeText(src)}" data-media-poster="${escapeText(poster)}" aria-pressed="false">${isVideo ? '播放动图' : '播放 GIF'}</button>` +
+          (isVideo ? `<a href="${escapeText(src)}" target="_blank" rel="noopener">打开视频 ↗</a>` : `<a href="${escapeText(src)}">打开原图</a>`) + '</div>' : '');
+      return `<figure class="fig${wide ? ' fig-wide' : ''}${portrait ? ' fig-portrait' : ''}${isVideo ? ' fig-video' : ''}">${fig}</figure>`;
     }
+    case 'demo':
+      return `<div class="post-demo" data-demo="${escapeText(name || '')}"></div>`;
     case 'gallery': {
       const list0 = Array.isArray(items) ? items : [];
       const list = list0.map(item =>
@@ -69,26 +73,12 @@ function renderBlock({ type, content, rows, items, title, tall, src, poster, alt
 }
 
 function description(post) {
+  if (post.tldr) return String(post.tldr).replace(/\s+/g, ' ').trim();
   const first = post.blocks.find(block => block.type === 'p')?.content || post.title;
   return first.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*`]/g, '').slice(0, 160);
 }
 
-function articlePage(template, site, post, icon) {
-  const mark = icon ? `<img class="app-mark" src="/${escapeText(icon)}" alt="">` : '';
-  const url = postLink(site, post);
-  const title = escapeText(post.title);
-  const summary = description(post);
-  const schema = {
-    '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title,
-    url, mainEntityOfPage: url, description: summary, datePublished: post.date,
-    dateModified: post.updatedAt || post.date, author: { '@type': 'Person', name: '菜鱼（cykx）' },
-    image: `${site}/og-cover.png`, keywords: post.tags,
-  };
-  const metadata = {
-    description: summary, 'og:type': 'article', 'og:url': url,
-    'og:title': post.title, 'og:description': summary,
-    'twitter:title': post.title, 'twitter:description': summary,
-  };
+function postBodyHTML(post) {
   const chapters = [];
   const body = post.blocks.map((block, index) => {
     let chapterId;
@@ -97,13 +87,74 @@ function articlePage(template, site, post, icon) {
       chapters.push(`<a class="${block.type}" href="${postLink('', post)}#${chapterId}">${escapeText(block.content)}</a>`);
     }
     return renderBlock(block, index, post.blocks, chapterId);
-  }).join('\n');
+  });
+  return { body: body.join('\n'), chapters };
+}
+
+function tldrCard(post) {
+  if (!post.tldr) return '';
+  const list = Array.isArray(post.takeaways) && post.takeaways.length
+    ? `<ul>${post.takeaways.map(item => `<li>${inline(item)}</li>`).join('')}</ul>` : '';
+  return `<div class="post-tldr"><span class="pt-label">30 秒导读</span><p>${inline(post.tldr)}</p>${list}</div>`;
+}
+
+function seriesNav(post, allPosts, data) {
+  if (!post.series) return '';
+  const siblings = (allPosts || []).filter(item => item.series === post.series).sort((a, b) => (a.seriesOrder || 0) - (b.seriesOrder || 0));
+  const position = siblings.findIndex(item => item.id === post.id);
+  if (position < 0 || siblings.length < 2) return '';
+  const series = (data?.series || []).find(item => item.id === post.series);
+  const prev = siblings[position - 1];
+  const next = siblings[position + 1];
+  const percent = Math.round(((position + 1) / siblings.length) * 100);
+  return `<nav class="post-series-nav" aria-label="所属系列">
+            <div class="psn-head"><span>系列 · ${escapeText(series?.name || '连载')}</span><b>${position + 1} / ${siblings.length}</b></div>
+            <div class="psn-bar"><i style="width:${percent}%"></i></div>
+            <div class="psn-links">${prev ? `<a class="psn-prev" href="/posts/${prev.id}/"><small>上一篇</small>${escapeText(prev.title)}</a>` : '<span></span>'}${next ? `<a class="psn-next" href="/posts/${next.id}/"><small>下一篇</small>${escapeText(next.title)}</a>` : ''}</div>
+          </nav>`;
+}
+
+function articlePage(template, site, post, icon, allPosts, data) {
+  const mark = icon ? `<img class="app-mark" src="/${escapeText(icon)}" alt="">` : '';
+  const url = postLink(site, post);
+  const title = escapeText(post.title);
+  const summary = description(post);
+  const cover = `${site}/og/posts-${post.id}.png`;
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BlogPosting', '@id': `${url}#article`, headline: post.title,
+        url, mainEntityOfPage: url, description: summary, datePublished: post.date,
+        dateModified: post.updatedAt || post.date, author: { '@type': 'Person', '@id': `${site}/#person`, name: '菜鱼（cykx）' },
+        image: cover, keywords: post.tags,
+        isPartOf: { '@id': `${site}/#blog` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '首页', item: `${site}/` },
+          { '@type': 'ListItem', position: 2, name: '文章', item: `${site}/#articles` },
+          { '@type': 'ListItem', position: 3, name: post.title, item: url },
+        ],
+      },
+    ],
+  };
+  const metadata = {
+    description: summary, 'og:type': 'article', 'og:url': url,
+    'og:title': post.title, 'og:description': summary,
+    'og:image': cover, 'twitter:image': cover,
+    'twitter:title': post.title, 'twitter:description': summary,
+  };
+  const { body, chapters } = postBodyHTML(post);
   const article = `<article id="static-post">
           <a href="/">返回博客首页</a> · <a href="/#articles">全部文章</a> · <a href="/feed.xml">RSS</a>
           ${post.cover?.startsWith('/assets/stories/') ? `<img class="story-opening" width="1200" height="400" src="${escapeText(post.cover)}" alt="">` : ''}
           <h1 class="ft">${mark}${title}</h1><time datetime="${post.date}">${post.date}</time>
+          ${tldrCard(post)}
           ${chapters.length > 1 ? `<details class="chapter-index"><summary>文章目录 <span>${chapters.length} 节</span></summary>${chapters.join('')}</details>` : ''}
           <div class="mb">${body}</div>
+          ${seriesNav(post, allPosts, data)}
         </article>`;
   const html = template
     .replace(/<title>(.*?)<\/title>/, (_, homeTitle) => `<base href="/" />
@@ -115,41 +166,82 @@ function articlePage(template, site, post, icon) {
     .replace(/<link rel="canonical" href="[^"]+"\s*\/>/, `<link rel="canonical" href="${url}" />`)
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () =>
       `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`)
+    .replace('<h1>菜鱼博客<span aria-hidden="true">.</span></h1>', '<div class="h1-like">菜鱼博客<span aria-hidden="true">.</span></div>')
     .replace('id="pg-home" class="pg on"', 'id="pg-home" class="pg"')
     .replace('id="pg-post" class="pg"', 'id="pg-post" class="pg on"')
     .replace('<div id="pdetail"></div>', () => `<div id="pdetail">${article}</div>`);
   if (!html.includes(article) || !html.includes('id="pg-post" class="pg on"') || !html.includes(`rel="canonical" href="${url}"`)) {
     throw new Error('首页模板已变化，请检查静态文章挂载点和 canonical');
   }
+  const h1Count = (html.match(/<h1[\s>]/g) || []).length;
+  if (h1Count !== 1) throw new Error(`文章页 ${post.id} 应该恰好有 1 个 <h1>，实际 ${h1Count} 个`);
   return html;
 }
 
+function absoluteURLs(html, site) {
+  return html
+    .replace(/href="\/(?!\/)/g, `href="${site}/`)
+    .replace(/src="\/(?!\/)/g, `src="${site}/`);
+}
+
 function feed(site, posts) {
-  const items = posts.slice().sort((left, right) => right.date.localeCompare(left.date)).map(post => {
+  const sorted = posts.slice().sort((left, right) => right.date.localeCompare(left.date));
+  const items = sorted.map(post => {
     const url = postLink(site, post);
+    const cover = post.cover ? `${site}${post.cover}` : '';
+    const content = absoluteURLs(`<img src="${post.cover || ''}" alt="">` + postBodyHTML(post).body, site);
     return `    <item>
       <title>${escapeText(post.title)}</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <pubDate>${new Date(post.updatedAt || post.date).toUTCString()}</pubDate>
       <description>${escapeText(description(post))}</description>
+      ${(post.tags || []).map(tag => `<category>${escapeText(tag)}</category>`).join('\n      ')}
+      ${cover ? `<media:content url="${escapeText(cover)}" medium="image" />` : ''}
+      <content:encoded><![CDATA[${content.replaceAll(']]>', ']]]]><![CDATA[>')}]]></content:encoded>
     </item>`;
-  });
+  }).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>菜鱼博客</title>
     <link>${site}/</link>
     <atom:link href="${site}/feed.xml" rel="self" type="application/rss+xml" />
     <description>技术笔记与生活碎片</description>
     <language>zh-CN</language>
-${items.join('\n')}
+    <lastBuildDate>${new Date(sorted[0]?.updatedAt || sorted[0]?.date || Date.now()).toUTCString()}</lastBuildDate>
+${items}
   </channel>
 </rss>
 `;
 }
 
-export async function publishPosts(root, site, template, posts) {
+function jsonFeed(site, posts) {
+  const sorted = posts.slice().sort((left, right) => right.date.localeCompare(left.date));
+  const feedData = {
+    version: 'https://jsonfeed.org/version/1.1',
+    title: '菜鱼博客',
+    home_page_url: `${site}/`,
+    feed_url: `${site}/feed.json`,
+    description: '技术笔记与生活碎片',
+    language: 'zh-CN',
+    authors: [{ name: '菜鱼（cykx）', url: 'https://github.com/cykx-ok' }],
+    items: sorted.map(post => ({
+      id: postLink(site, post),
+      url: postLink(site, post),
+      title: post.title,
+      summary: description(post),
+      content_html: absoluteURLs(postBodyHTML(post).body, site),
+      image: post.cover ? `${site}${post.cover}` : undefined,
+      date_published: new Date(`${post.date}T00:00:00+08:00`).toISOString(),
+      date_modified: new Date(`${post.updatedAt || post.date}T00:00:00+08:00`).toISOString(),
+      tags: post.tags || [],
+    })),
+  };
+  return JSON.stringify(feedData, null, 2) + '\n';
+}
+
+export async function publishPosts(root, site, template, posts, data) {
   const { projects } = JSON.parse(await readFile(path.join(root, 'content/projects.json'), 'utf8'));
   const directory = path.join(root, 'posts');
   await mkdir(directory, { recursive: true });
@@ -166,7 +258,9 @@ export async function publishPosts(root, site, template, posts) {
   for (const post of posts) {
     const target = path.join(directory, String(post.id));
     await mkdir(target, { recursive: true });
-    await writeFile(path.join(target, 'index.html'), articlePage(template, site, post, projects.find(p => p.postId === post.id)?.icon));
+    const icon = projects.find(p => p.postId === post.id)?.icon;
+    await writeFile(path.join(target, 'index.html'), articlePage(template, site, post, icon, posts, data));
   }
   await writeFile(path.join(root, 'feed.xml'), feed(site, posts));
+  await writeFile(path.join(root, 'feed.json'), jsonFeed(site, posts));
 }

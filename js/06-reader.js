@@ -201,21 +201,26 @@ function renderBlocksHTML(blocks) {
         '</div></div>';
     } else if (b.type === 'image') {
       var imageSrc = esc(b.poster || b.src || '');
+      var isVideo = /\.mp4(\?|$)/i.test(b.src || '');
       var imageSize = Number.isSafeInteger(b.width) && b.width > 0 && Number.isSafeInteger(b.height) && b.height > 0
         ? ' width="' + b.width + '" height="' + b.height + '"' : '';
       html +=
         '<figure class="fig' +
         (b.wide ? ' fig-wide' : '') +
         (b.portrait ? ' fig-portrait' : '') +
-        '"><a class="image-zoom" data-image-zoom href="' + imageSrc + '"><img loading="lazy" decoding="async" src="' +
+        (isVideo ? ' fig-video' : '') +
+        '"><a class="image-zoom" data-image-zoom' + (isVideo ? ' data-video-zoom' : '') + ' href="' + imageSrc + '"><img loading="lazy" decoding="async" src="' +
         imageSrc +
         '" alt="' +
         esc(b.alt || '放大图片') +
         '"' + imageSize + '></a>' +
         (b.caption ? '<figcaption>' + inlineMd(b.caption) + '</figcaption>' : '') +
         (b.poster ? '<div class="media-actions"><button type="button" data-media-play="' + escText(b.src) +
-          '" data-media-poster="' + imageSrc + '" aria-pressed="false">播放 GIF</button><a href="' + escText(b.src) + '">打开原图</a></div>' : '') +
+          '" data-media-poster="' + imageSrc + '" aria-pressed="false">' + (isVideo ? '播放动图' : '播放 GIF') + '</button>' +
+          (isVideo ? '<a href="' + escText(b.src) + '" target="_blank" rel="noopener">打开视频 ↗</a>' : '<a href="' + escText(b.src) + '">打开原图</a>') + '</div>' : '') +
         '</figure>';
+    } else if (b.type === 'demo') {
+      html += '<div class="post-demo" data-demo="' + esc(b.name || '') + '"></div>';
     } else if (b.type === 'gallery') {
       var items = b.items || [];
       var count = items.length;
@@ -250,6 +255,13 @@ function renderBlocksHTML(blocks) {
     }
   });
   return html;
+}
+function postTldrHTML(p) {
+  if (!p || !p.tldr) return '';
+  var list = Array.isArray(p.takeaways) && p.takeaways.length
+    ? '<ul>' + p.takeaways.map(function (t) { return '<li>' + inlineMd(t) + '</li>'; }).join('') + '</ul>'
+    : '';
+  return '<div class="post-tldr"><span class="pt-label">30 秒导读</span><p>' + inlineMd(p.tldr) + '</p>' + list + '</div>';
 }
 function inlineMd(s) {
   s = escText(s || '');
@@ -375,8 +387,19 @@ function updateProgress() {
   var sc = Math.max(0, window.scrollY);
   var height = isPost ? document.documentElement.scrollHeight - window.innerHeight : 0;
   var progress = document.getElementById('progress');
-  var transform = 'scaleX(' + (height > 0 ? Math.min(1, sc / height) : 0) + ')';
+  var ratio = height > 0 ? Math.min(1, Math.max(0, sc / height)) : 0;
+  var transform = 'scaleX(' + ratio + ')';
   if (progress.style.transform !== transform) progress.style.transform = transform;
+  var pctEl = document.getElementById('progress-pct');
+  if (!pctEl) {
+    pctEl = document.createElement('span');
+    pctEl.id = 'progress-pct';
+    pctEl.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(pctEl);
+  }
+  var pctText = isPost ? Math.round(ratio * 100) + '%' : '';
+  if (pctEl.textContent !== pctText) pctEl.textContent = pctText;
+  pctEl.classList.toggle('on', isPost && ratio > 0.01 && ratio < 0.995);
   document.getElementById('btt').classList.toggle('on', sc > 320);
 }
 window.addEventListener('scroll', updateProgress, { passive: true });
