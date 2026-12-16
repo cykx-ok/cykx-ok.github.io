@@ -1,67 +1,36 @@
-/* 产品体验 · 真实截图播放器
-   弹窗里直接放项目真实的运行截图，点「播放动画」自动轮播。
-   配色沿用《菜鱼星海》：深海 #121A32 / 面板 #1C2645 / 薄荷 #83EDDA / 杏色 #FFBF8E。 */
-
-.try-screen { margin-top: 14px; padding: 0; background: transparent; }
-
-.trial-player { display: grid; gap: 10px; }
-
-.trial-frame {
-  position: relative; overflow: hidden; border-radius: 14px;
-  background: #0d1526; border: 1px solid #ffffff1f;
-  box-shadow: 0 18px 46px #04091488, inset 0 1px 0 #ffffff0f;
-}
-.trial-shot {
-  display: block; width: 100%; height: auto; max-height: 56dvh;
-  object-fit: contain; background: #0d1526;
-  opacity: 1; transform: scale(1);
-  transition: opacity .18s ease, transform 3.2s ease;
-}
-.trial-shot.is-fading { opacity: 0; }
-.trial-player[data-playing='true'] .trial-shot { transform: none; }
-
-.trial-cap {
-  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-  padding: 0 2px;
-}
-.trial-cap p {
-  flex: 1; min-width: 0; margin: 0; font-size: 13px; line-height: 1.6; color: #DCE2F7;
-}
-.trial-play {
-  flex: none; padding: 7px 14px; font-size: 13px; border-radius: 99px; cursor: pointer;
-  font-family: inherit; color: #0b2436; background: #83edda; border: 1px solid transparent;
-}
-.trial-play:hover { filter: brightness(1.05); }
-.trial-play[aria-pressed='true'] { color: #d6e6ff; background: #ffffff14; border-color: #ffffff2a; }
-
-.trial-dots { display: flex; gap: 6px; justify-content: center; padding: 2px 0 4px; }
-#tryout .trial-dots button {
-  min-height: 14px;
-  width: 26px; height: 5px; padding: 0; border-radius: 99px; cursor: pointer;
-  background: #ffffff26; border: 0; transition: background .15s, width .15s;
-}
-.trial-dots button[aria-pressed='true'] { width: 40px; background: #83edda; }
-
-#tryout { width: min(760px, 94vw); }
-#tryout:has(.trial-player) { width: min(760px, 94vw); }
-
-@media (prefers-reduced-motion: reduce) {
-  .trial-shot { transition: none; }
-  .trial-player[data-playing='true'] .trial-shot { transform: none; }
-}
-@media (max-width: 540px) {
-  .trial-shot { max-height: 56dvh; }
-  .trial-cap p { font-size: 12px; }
-}
-.trial-count {
-  flex: none; font: 12px/1 var(--mono, ui-monospace, monospace);
-  color: #B1BDDC; font-variant-numeric: tabular-nums;
-}
-.trial-dots { flex-wrap: wrap; }
-
-.trial-shot[src$="01-menu.png"] {max-height: min(65dvh,calc(90dvh - 210px));}
-
-#tryout .trial-play[aria-pressed="false"] { color:#10273d; background:#83edda }
-#tryout .trial-dots button[aria-pressed="true"] { background:#83edda }
-#tryout .trial-head {padding-block:10px}
+#tryout {width:min(1180px,96vw);max-width:96vw;max-height:94dvh;color:#eff5ff;background:#111d32}
+#tryout .trial-head {padding:10px 18px}
 #tryout .trial-head h2 {line-height:1.3}
+#tryout .try-stage {padding:0}
+.tour {display:grid;grid-template-columns:minmax(0,1fr) 340px}
+.tour-visual {position:relative;display:grid;place-items:center;min-width:0;background:radial-gradient(ellipse at top,#243655,#091221);height:clamp(425px,calc(94dvh - 95px),790px);padding:14px}
+.tour-visual a {width:100%;height:100%;min-height:0}
+.tour-visual img {display:block;width:100%;height:100%;object-fit:contain}
+.tour-visual a span {position:absolute;bottom:10px;right:10px;background:#081325ea;color:white;padding:6px 10px;border-radius:9px;font-size:12px}
+.tour-info {padding:26px 22px;display:flex;flex-direction:column;gap:18px;min-width:0;border-left:1px solid #ffffff14}
+.tour-position,.tour-controls {display:flex;justify-content:space-between;align-items:center;gap:6px}
+.tour-position {color:#94e9d7;font-size:14px}
+.tour-position output {color:#bfcee5;font:13px var(--mono)}
+.tour-track {height:3px;background:#ffffff18;margin-top:-9px}
+.tour-track div {height:100%;background:#83edda}
+.tour-info select {color-scheme:dark;background:#1c2d47;color:#eaf4ff;padding:10px;border:1px solid #ffffff28;border-radius:9px;width:100%;font:inherit;font-size:15px}
+.tour-info h3 {font-size:24px;line-height:1.35;margin:0 0 20px;color:white}
+.tour-info article b {font-size:13px;color:#ffbf8e}
+.tour-info article p {color:#dce6fa;font-size:15px;line-height:1.8;margin:4px 0 18px;overflow-wrap:anywhere}
+.tour-controls {margin-top:auto}
+#tryout .tour-controls button {flex:1;padding-inline:4px}
+#tryout .tour-controls button[aria-pressed=false] {color:#10273d;background:#83edda}
+@media(max-width:800px){
+  .tour {display:block}
+  .tour-visual {height:43dvh;padding:6px}
+  .tour-info {padding:14px;gap:12px}
+  .tour-info h3 {font-size:19px;margin-bottom:8px}
+  .tour-info article p {font-size:14px;margin-bottom:9px}
+  #tryout .trial-head {padding:7px 10px}
+  #tryout .trial-head button {padding:5px 7px}
+  .tour-controls {position:static;padding:6px 0}
+  .tour-info select {font-size:16px}
+}
+
+.tour-visual { padding-bottom:40px }
+.tour-visual a span { bottom:4px }
