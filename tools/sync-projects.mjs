@@ -7,10 +7,10 @@ const run = promisify(execFile);
 
 const output = new URL('../content/projects.json', import.meta.url);
 const sources = [
-  ['caiyu-mac', '菜鱼 Mac 小助手', 10],
-  ['photo-index', '菜鱼照片小助手', 7, 'caiyu-grid.jpg'],
-  ['calendar_helper', '菜鱼日历小助手', 13, 'hero-three.jpg'],
-  ['interview-board-mac', '菜鱼面试小助手', 11, 'mac-overview.jpg'],
+  ['caiyu-mac', '菜鱼 Mac 小助手', 10, 'caiyu-grid.jpg', 'assets/caiyu-mac/brand/app-icon.png'],
+  ['photo-index', '菜鱼照片小助手', 7, 'caiyu-grid.jpg', 'assets/photo-index/brand/app-icon.png'],
+  ['calendar_helper', '菜鱼日历小助手', 13, 'hero-three.jpg', 'assets/calendar-helper/brand/app-icon.png'],
+  ['interview-board-mac', '菜鱼面试小助手', 11, 'mac-overview.jpg', 'assets/interview-board/brand/app-icon.png'],
   ['cykx-ok.github.io', '菜鱼博客', 8],
 ];
 
@@ -73,7 +73,7 @@ async function releasesFor(repo) {
   return [latest, ...previous.slice(0, 4)].map(releaseRecord);
 }
 
-async function projectFor(repo, name, postId, cover) {
+async function projectFor(repo, name, postId, cover, icon) {
   const data = await request(repo);
   if (data.full_name !== `cykx-ok/${repo}` || data.private !== false || !data.html_url ||
       !Array.isArray(data.topics) || !['description', 'language', 'license'].every(key => key in data)) {
@@ -84,6 +84,7 @@ async function projectFor(repo, name, postId, cover) {
     description: data.description ?? '',
     url: data.html_url,
     cover,
+    ...(icon ? { icon } : {}),
     stars: count(data.stargazers_count),
     forks: count(data.forks_count),
     language: data.language,
@@ -119,13 +120,13 @@ async function refreshCover(repo, file, cover) {
   if (!image.equals(current || Buffer.alloc(0))) await writeFile(target, image);
 }
 
-const updatedProjects = await Promise.all(selectedSources.map(async ([repo, name, postId, image]) => {
+const updatedProjects = await Promise.all(selectedSources.map(async ([repo, name, postId, image, icon]) => {
   const cover = repo === 'cykx-ok.github.io' ? 'screenshots/01-home.jpg' : `screenshots/${repo}.jpg`;
   if (image) {
     await refreshCover(repo, image, cover).catch(error => console.warn(`${repo}: ${error.message}，沿用已有封面`));
   }
   try {
-    return await projectFor(repo, name, postId, cover);
+    return await projectFor(repo, name, postId, cover, icon);
   } catch (error) {
     const previous = cached.find(project => project.repo === repo);
     if (!previous) throw new Error(`${repo}: 无缓存，停止写入`, { cause: error });

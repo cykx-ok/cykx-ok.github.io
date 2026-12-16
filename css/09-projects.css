@@ -447,3 +447,24 @@ body:not(.articles-only) #plist .pi {
   font-weight: 600;
   color: var(--text2);
 }
+.project-downloads .download-note {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text2);
+}
+.project-downloads .download-note b {
+  margin-right: 6px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.project-stats .chip {
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 1px 9px;
+  color: var(--text2);
+}

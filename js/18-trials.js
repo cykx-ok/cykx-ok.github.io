@@ -1,8 +1,173 @@
+/* 产品体验 · 真实感样机
+   四个产品各自还原成实际界面：macOS 菜单栏与桌面、月历、面试看板、照片图库。
+   只用示例数据，不读取键盘、剪贴板、传感器或本地文件。 */
+
+const FISH_SVG = `<svg viewBox="0 0 200 120" aria-hidden="true">
+  <path fill="#62BDD9" d="M-62 0Q-95-34-130-43Q-102-4-130 43Q-92 31-62 0M-30-29Q-31-62 17-63L38-36Z" transform="translate(150 60)"/>
+  <path fill="url(#fishg)" d="M-68 0Q13-99 113 0Q13 99-68 0" transform="translate(150 60)"/>
+  <path fill="#fff" opacity=".38" d="M-68 0Q13 99 113 0Q27 47-68 0" transform="translate(150 60)"/>
+  <path stroke="#303866" stroke-width="5.5" fill="none" d="M36-48Q6 0 36 48" transform="translate(150 60)"/>
+  <circle cx="70" cy="-7" r="7" fill="#151D39" transform="translate(150 60)"/>
+  <circle cx="72" cy="-9" r="2.2" fill="#fff" transform="translate(150 60)"/>
+  <defs><linearGradient id="fishg" x1="0" y1="0" x2="1" y2=".5">
+    <stop stop-color="#62BDD9"/><stop offset="1" stop-color="#9EF6D7"/>
+  </linearGradient></defs>
+</svg>`;
+
+const tEsc = value => String(value).replace(/[&<>"]/g, character =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[character]));
+
+/* ── 悬浮框：把真实组件贴到样机桌面上，可拖动、可置顶、可关闭 ── */
+function floatState(items) {
+  const placed = new Map();
+  let open = false;
+  const find = id => items.find(item => item.id === id);
+
+  function nextPos(layer) {
+    const step = placed.size * 26;
+    const max = Math.max(0, (layer.clientHeight || 320) - 120);
+    return { x: Math.min(step + 18, 220), y: Math.min(step + 12, max) };
+  }
+
+  function drag(card, layer, id) {
+    let pointer = null;
+    let startX = 0;
+    let startY = 0;
+    let originX = 0;
+    let originY = 0;
+    card.addEventListener('pointerdown', event => {
+      if (event.target.closest('button')) return;
+      const rect = card.getBoundingClientRect();
+      const host = layer.getBoundingClientRect();
+      pointer = event.pointerId;
+      startX = event.clientX; startY = event.clientY;
+      originX = rect.left - host.left; originY = rect.top - host.top;
+      card.setPointerCapture(pointer);
+      card.style.cursor = 'grabbing';
+    });
+    card.addEventListener('pointermove', event => {
+      if (pointer !== event.pointerId) return;
+      const host = layer.getBoundingClientRect();
+      const x = Math.min(Math.max(0, originX + event.clientX - startX), Math.max(0, host.width - card.offsetWidth));
+      const y = Math.min(Math.max(0, originY + event.clientY - startY), Math.max(0, host.height - card.offsetHeight));
+      card.style.left = x + 'px';
+      card.style.top = y + 'px';
+      const record = placed.get(id);
+      if (record) { record.x = x; record.y = y; }
+    });
+    const release = event => {
+      if (pointer === event.pointerId) { pointer = null; card.style.cursor = 'grab'; }
+    };
+    card.addEventListener('pointerup', release);
+    card.addEventListener('pointercancel', release);
+  }
+
+  function render(panel) {
+    const host = panel.querySelector('.mock');
+    if (!host) return;
+    let layer = panel.querySelector('.mock-float-layer');
+    if (!layer) {
+      layer = document.createElement('div');
+      layer.className = 'mock-float-layer';
+      host.append(layer);
+    }
+    layer.replaceChildren();
+    for (const [id, position] of placed) {
+      const item = find(id);
+      if (!item) { placed.delete(id); continue; }
+      const card = document.createElement('div');
+      card.className = 'mock-float-card';
+      card.dataset.float = id;
+      card.dataset.pinned = String(!!position.pinned);
+      card.style.left = position.x + 'px';
+      card.style.top = position.y + 'px';
+      card.innerHTML = '<div class="fc-head"><b>' + item.title + '</b>' +
+        '<button type="button" data-pin aria-pressed="' + (position.pinned ? 'true' : 'false') +
+        '" aria-label="置顶">' + (position.pinned ? '★' : '☆') + '</button>' +
+        '<button type="button" data-close aria-label="关闭">×</button></div>' +
+        '<div class="fc-body">' + item.body + '</div>';
+      layer.append(card);
+      drag(card, layer, id);
+      card.querySelector('[data-close]').onclick = () => { placed.delete(id); render(panel); };
+      const pin = card.querySelector('[data-pin]');
+      pin.onclick = () => {
+        position.pinned = !position.pinned;
+        card.dataset.pinned = String(position.pinned);
+        pin.setAttribute('aria-pressed', String(position.pinned));
+        pin.textContent = position.pinned ? '★' : '☆';
+      };
+    }
+    let dock = panel.querySelector('.mock-float-dock');
+    if (!dock) {
+      dock = document.createElement('button');
+      dock.type = 'button';
+      dock.className = 'mock-float-dock';
+      dock.textContent = '悬浮框';
+      host.append(dock);
+    }
+    dock.setAttribute('aria-expanded', String(open));
+    dock.onclick = () => { open = !open; render(panel); };
+    let picker = panel.querySelector('.mock-float-picker');
+    if (!picker) {
+      picker = document.createElement('div');
+      picker.className = 'mock-float-picker';
+      host.append(picker);
+    }
+    picker.hidden = !open;
+    picker.innerHTML = '<h4>贴到桌面</h4>' + items.map(item =>
+      '<button type="button" data-pick="' + item.id + '" aria-pressed="' + placed.has(item.id) + '">' +
+      (placed.has(item.id) ? '✓ ' : '＋ ') + item.title + '</button>').join('');
+    picker.querySelectorAll('[data-pick]').forEach(button => {
+      button.onclick = () => {
+        const id = button.dataset.pick;
+        if (placed.has(id)) placed.delete(id);
+        else placed.set(id, nextPos(layer));
+        render(panel);
+      };
+    });
+  }
+  return { render };
+}
+
+/* 照片色板：深海到暖色，用来当示例缩略图 */
+const TILES = [
+  ['#2b3a63', '#4a5a8f', '#ffbf8e'], ['#1f4a52', '#3f7d78', '#9ef6d7'],
+  ['#3a2f57', '#6b5a8f', '#ffbf8e'], ['#123857', '#2f6f8f', '#9ef6d7'],
+  ['#4a3a2f', '#8a6a4f', '#ffbf8e'], ['#1c2645', '#3b4a7a', '#9ef6d7'],
+  ['#2f4a3a', '#5a8a6a', '#ffbf8e'], ['#3a2f4a', '#7a5a8f', '#9ef6d7'],
+];
+
+function tile(index, live) {
+  const [sky, hill, sun] = TILES[index % TILES.length];
+  return `<div class="mock-thumb">
+    <div class="sky" style="background:linear-gradient(160deg,${sky},${hill})"></div>
+    <div class="hill" style="background:${hill}"></div>
+    <div class="sun" style="background:${sun}"></div>
+    ${live ? '<span class="live">实况</span>' : ''}
+  </div>`;
+}
+
+function face(index) {
+  const [bg, hair, skin, shirt] = [
+    ['#A9D5C6', '#382D39', '#F1B49A', '#293943'], ['#D6C5F3', '#4D3343', '#D99C82', '#33475D'],
+    ['#F2D3A7', '#594034', '#E6B99B', '#394A42'], ['#B5D5EC', '#493E45', '#C99172', '#283B53'],
+    ['#EBC4B6', '#56383E', '#E0AD90', '#424C68'], ['#C9DCA6', '#443532', '#D7A586', '#3B5044'],
+  ][index % 6];
+  return `<svg viewBox="0 0 96 96" aria-hidden="true">
+    <rect width="96" height="96" rx="12" fill="#${bg}"/>
+    <path d="M19 96q3-26 29-27 27 1 30 27" fill="#${shirt}"/>
+    <path d="M29 43q-4-25 19-25 24 0 20 27l-7-8-2-9q-15 13-29 9Z" fill="#${hair}"/>
+    <ellipse cx="48" cy="47" rx="18" ry="22" fill="#${skin}"/>
+    <path d="M39 46h3m12 0h3" stroke="#413942" stroke-width="2" stroke-linecap="round"/>
+    <path d="M43 57q5 4 10 0" fill="none" stroke="#995b58" stroke-width="2" stroke-linecap="round"/>
+  </svg>`;
+}
+
 const projectTrials = {
   'caiyu-mac': {
     name: '菜鱼 Mac 小助手',
     recap: '五次敲击养出一条进阶鱼，找回的集合消息进了草稿，同一份敲击进度也留在桌面。',
-    hint: '试试鱼塘里的菜单栏入口和四个面板。只用示例数据，不读取键盘、系统剪贴板或传感器。',
+    hint: '点菜单栏里的「菜鱼」开合面板，或在鱼塘里敲几下。只用示例数据，不读键盘、不读系统剪贴板。',
     controls: ['鱼塘', '剪贴板', '资源', '桌面'],
     mount(panel, complete) {
       const taps = [0, 0, 0, 0, 0, 0];
@@ -13,153 +178,226 @@ const projectTrials = {
       let query = '';
       let pasted = '';
       let load = 0;
+      let open = true;
       const total = () => taps.reduce((sum, count) => sum + count, 0);
+      const level = () => 1 + Math.floor(total() / 5);
+      const floats = floatState([
+        { id: 'clock', title: '桌面时钟', body: '<b>16:20</b><span>下午好 · 今日已过 62%</span>' },
+        { id: 'pond', title: '今日鱼塘', body: '<b>Lv. ' + level() + '</b><span>今日 ' + total() + ' / ' + goal + ' 次</span>' +
+          '<div class="fc-bars">' + [38, 62, 45, 80, 56, 72, 34].map(height => '<i style="height:' + height + '%"></i>').join('') + '</div>' },
+        { id: 'resource', title: '系统资源卡片', body: '<div class="fc-row">CPU <span class="track"><span class="fill" style="width:19%"></span></span></div>' +
+          '<div class="fc-row">内存 <span class="track"><span class="fill" style="width:55%"></span></span></div>' +
+          '<div class="fc-row">磁盘 <span class="track"><span class="fill" style="width:41%"></span></span></div>' +
+          '<span>电量 84% · 未充电</span>' },
+        { id: 'aquarium', title: '桌面鱼缸', body: '<div style="height:46px;position:relative">' + FISH_SVG + '</div>' },
+      ]);
+      const paint = html => { panel.innerHTML = html; floats.render(panel); };
+
+      function chrome(body, active) {
+        return `<div class="mock">
+          <div class="mock-bar">
+            <span class="apple"></span><b>菜鱼</b><span>文件</span><span>编辑</span>
+            <span class="grow"></span><span>🔋 84%</span><span class="time">16:20</span>
+          </div>
+          <div class="mock-desktop">
+            <div class="mock-widgets">${widgetMarkup()}</div>
+            ${body}
+          </div>
+        </div>`;
+      }
+      function widgetMarkup() {
+        const cards = {
+          '时钟': ['16:20', '下午好'],
+          '鱼塘': [`Lv. ${level()}`, `${total()} / ${goal} 次`],
+          '资源': [`CPU ${load ? 84 : 19}%`, '内存 55%'],
+          '目标': [`${total()}`, `目标 ${goal} 次`],
+        };
+        const list = Array.from(widgets, name => {
+          const [big, small] = cards[name];
+          return `<div class="mock-widget"><small>${name}</small><b>${big}</b><small>${small}</small></div>`;
+        }).join('') || '<div class="mock-widget"><small>桌面</small><b>已清空</b></div>';
+        return list;
+      }
+      function panelOpen(content) {
+        if (!open) return '';
+        return `<div class="mock-panel"><div class="mock-panel-head"><span class="apple"></span><b>菜鱼</b><span class="grow"></span><span class="dim">示例数据</span></div><div class="mock-panel-body">${content}</div></div>`;
+      }
+
       function pond() {
-        panel.innerHTML = `<details class="trial-mac-menu"><summary><span>macOS 菜单栏 · 模拟</span><span class="trial-mac-icon"><img src="favicon.svg" width="18" height="18" alt="">菜鱼 ▾</span></summary><div class="trial-mac-popover"><b></b><span></span></div></details>
-          <div class="trial-pond"><img src="assets/pond.svg" alt="鱼塘里的菜鱼"></div>
-          <div class="pond-score"><b></b><span></span><select aria-label="今日目标"><option value="10">目标 10 次</option><option value="20">目标 20 次</option></select></div>
-          <progress aria-label="今日敲击进度"></progress><div class="tap-keys"></div><small>点下方按键查看热力变化，每 5 次升一级。</small>`;
-        const fish = panel.querySelector('.trial-pond img');
-        const score = panel.querySelector('.pond-score');
-        const menu = panel.querySelector('.trial-mac-popover');
-        const select = panel.querySelector('select');
-        select.value = goal;
-        select.onchange = () => { goal = Number(select.value); refresh(); };
-        function refresh() {
-          const hits = total();
-          const level = 'Lv. ' + (1 + Math.floor(hits / 5));
-          score.querySelector('b').textContent = level;
-          score.querySelector('span').textContent = hits + ' 次' + (hits >= goal ? ' · 已达标' : '');
-          menu.querySelector('b').textContent = `鱼塘 ${level}`;
-          menu.querySelector('span').textContent = `今日敲击 ${hits} / ${goal} · CPU ${load ? 84 : 19}%`;
-          const progress = panel.querySelector('progress');
-          progress.max = goal;
-          progress.value = Math.min(hits, goal);
-          fish.style.scale = Math.min(1.15, .78 + Math.floor(hits / 5) * .09);
-        }
-        for (const [position, key] of Array.from('ASDFJK').entries()) {
-          const button = document.createElement('button');
-          function paint() {
-            button.textContent = key + ' · ' + taps[position];
-            button.style.backgroundColor = `rgb(63 195 163 / ${Math.min(.55, .08 * taps[position])})`;
-          }
+        const content = `
+          <div class="mock-pond">${FISH_SVG}<div class="bubbles"><i></i><i></i><i></i><i></i></div></div>
+          <div class="mock-keys">${Array.from('ASDFJK').map((key, position) =>
+            `<button data-key="${position}">${key}</button>`).join('')}</div>
+          <div class="mock-note">今日 ${total()} / ${goal} 次 · Lv. ${level()}${total() >= goal ? ' · 已达标' : ''}</div>`;
+        paint(chrome(panelOpen(content)));
+        const fish = panel.querySelector('.mock-pond svg');
+        fish.style.scale = String(Math.min(1.12, .82 + level() * .06));
+        panel.querySelectorAll('[data-key]').forEach(button => {
+          const position = Number(button.dataset.key);
+          const paint = () => { button.style.background = `rgb(131 237 218 / ${Math.min(.5, .07 * taps[position])})`; };
+          paint();
           button.onclick = () => {
-            taps[position]++; paint(); refresh();
+            taps[position]++; paint(); pond();
             if (total() >= 5) complete('level');
             if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-              fish.getAnimations().filter(animation => animation.id === 'tap').forEach(animation => animation.cancel());
-              fish.animate([{translate:'0 0'}, {translate:`${(position - 2.5) * 7}px -11px`}, {translate:'0 0'}], {duration:360, id:'tap'});
+              panel.querySelector('.mock-pond svg').animate(
+                [{ translate: '0 0' }, { translate: `${(position - 2.5) * 6}px -9px` }, { translate: '0 0' }],
+                { duration: 340 });
             }
           };
-          paint(); panel.querySelector('.tap-keys').append(button);
-        }
-        refresh();
+        });
       }
       function clipboard() {
-        panel.innerHTML = `<input type="search" aria-label="搜索示例剪贴板" placeholder="搜链接、时间或照片"><div class="clip-list"></div><output></output><div class="clip-draft"><small>模拟粘贴目标</small><p>还没有粘贴内容</p></div>`;
+        const rows = entries
+          .filter(value => value.toLowerCase().includes(query.trim().toLowerCase()))
+          .sort((first, second) => Number(second === pinned) - Number(first === pinned));
+        const content = `
+          <input type="search" aria-label="搜索示例剪贴板" placeholder="搜链接、时间或照片"
+            style="width:100%;padding:6px 8px;border-radius:7px;border:1px solid #ffffff1f;background:#0f1a2e;color:#eaf2ff;font:inherit">
+          ${rows.map(entry => `<div class="mock-clip">
+            ${entry === pinned ? '<span class="pin">置顶</span>' : '<span class="tag">文本</span>'}
+            <span class="txt">${tEsc(entry)}</span>
+            <button class="act" data-pin="${tEsc(entry)}">${entry === pinned ? '取消' : '置顶'}</button>
+            <button class="act" data-copy="${tEsc(entry)}">复制</button>
+          </div>`).join('') || '<div class="mock-note">没有匹配的条目</div>'}
+          <div class="mock-note">粘贴目标：${pasted ? tEsc(pasted) : '还没有内容'}</div>`;
+        paint(chrome(panelOpen(content)));
         const search = panel.querySelector('input');
         search.value = query;
-        panel.querySelector('.clip-draft p').textContent = pasted || '还没有粘贴内容';
-        function filter() {
-          query = search.value;
-          const rows = entries.filter(value => value.toLowerCase().includes(query.trim().toLowerCase()));
-          rows.sort((first, second) => Number(second === pinned) - Number(first === pinned));
-          const list = panel.querySelector('.clip-list');
-          list.replaceChildren();
-          panel.querySelector('output').textContent = rows.length + ' 条匹配';
-          for (const entry of rows) {
-            const row = document.createElement('div');
-            row.className = 'trial-row';
-            row.innerHTML = `<span>${entry}</span><button>${entry === pinned ? '取消置顶' : '置顶'}</button><button>模拟复制</button>`;
-            row.firstElementChild.nextElementSibling.onclick = () => {
-              pinned = pinned === entry ? '' : entry;
-              filter();
-              Array.from(list.children).find(candidate => candidate.firstElementChild.textContent === entry)?.querySelector('button').focus({preventScroll:true});
-            };
-            row.lastElementChild.onclick = () => {
-              pasted = entry;
-              panel.querySelector('.clip-draft p').textContent = pasted;
-              panel.querySelector('output').textContent = '模拟粘贴：' + entry;
-              if (entry.includes('湖边')) complete('paste');
-            };
-            list.append(row);
-          }
-        }
-        search.oninput = filter;
-        search.onkeydown = event => { if (event.key === 'Enter' && !event.isComposing) panel.querySelector('.trial-row button:last-child')?.click(); };
-        filter();
+        search.oninput = () => { query = search.value; clipboard(); panel.querySelector('input')?.focus({ preventScroll: true }); };
+        panel.querySelectorAll('[data-pin]').forEach(button => {
+          button.onclick = () => { pinned = pinned === button.dataset.pin ? '' : button.dataset.pin; clipboard(); };
+        });
+        panel.querySelectorAll('[data-copy]').forEach(button => {
+          button.onclick = () => {
+            pasted = button.dataset.copy;
+            clipboard();
+            if (pasted.includes('湖边')) complete('paste');
+          };
+        });
       }
       function resources() {
         const values = load ? [84, 76, 41, 68] : [19, 55, 41, 68];
-        panel.innerHTML = `<div class="trial-bar"><b>${load ? '导出影片' : '日常浏览'}</b><button>切换负载</button></div>` +
-          ['CPU', '内存', '磁盘', '电池'].map((label, index) => `<label class="trial-row">${label}<progress max="100" value="${values[index]}"></progress>${values[index]}%</label>`).join('') +
-          `<small>CPU 温度 ${load ? 75 : 46} °C　·　键盘温度 —</small>`;
-        panel.querySelector('button').onclick = () => { load = 1 - load; resources(); };
+        const content = `
+          <div class="mock-note">正在${load ? '导出影片' : '日常浏览'} · CPU 温度 ${load ? 75 : 46} °C · 键盘温度 —</div>
+          ${['CPU', '内存', '磁盘', '电池'].map((label, index) =>
+            `<div class="mock-meter"><span class="name">${label}</span>
+              <span class="track"><span class="fill" style="display:block;width:${values[index]}%"></span></span>
+              <span class="val">${values[index]}%</span></div>`).join('')}
+          <div class="mock-actions"><button data-load>切换负载</button></div>`;
+        paint(chrome(panelOpen(content)));
+        panel.querySelector('[data-load]').onclick = () => { load = 1 - load; resources(); };
       }
       function desktop() {
-        const cards = {时钟:'16:20', 鱼塘:`Lv. ${1 + Math.floor(total() / 5)}`, 资源:`CPU ${load ? 84 : 19}%`, 目标:`${total()} / ${goal}`};
-        panel.innerHTML = '<div class="sample-desktop"></div><div class="widget-choices"></div>';
-        const choices = panel.querySelector('.widget-choices');
-        function display() {
-          panel.querySelector('.sample-desktop').innerHTML = Array.from(widgets, name => `<span>${name}<b>${cards[name]}</b></span>`).join('') || '桌面已清空';
-        }
-        for (const name of Object.keys(cards)) {
-          const button = document.createElement('button');
-          button.textContent = name;
-          button.setAttribute('aria-pressed', widgets.has(name));
+        const cards = { '时钟': '16:20', '鱼塘': `Lv. ${level()}`, '资源': `CPU ${load ? 84 : 19}%`, '目标': `${total()} / ${goal}` };
+        const content = `<div class="mock-note">桌面上的四个组件由应用管理，可单独开关。</div>
+          <div class="mock-actions">${Object.keys(cards).map(name =>
+            `<button data-widget="${name}" aria-pressed="${widgets.has(name)}">${name}</button>`).join('')}</div>
+          <div class="mock-note">当前：${Array.from(widgets).join(' · ') || '已全部收起'}</div>`;
+        paint(chrome(panelOpen(content)));
+        panel.querySelectorAll('[data-widget]').forEach(button => {
           button.onclick = () => {
+            const name = button.dataset.widget;
             if (widgets.has(name)) widgets.delete(name); else widgets.add(name);
-            button.setAttribute('aria-pressed', widgets.has(name)); display();
+            desktop();
             if (widgets.has('目标')) complete('widget');
           };
-          choices.append(button);
-        }
-        display();
+        });
       }
       return index => [pond, clipboard, resources, desktop][index ?? 0]();
     }
   },
+
   calendar_helper: {
     name: '菜鱼日历小助手',
     recap: '月历标出生日和纪念日，桌面卡保留待办，菜单栏也能看到同一天的进度。',
-    hint: '试着在菜单栏和桌面之间切换，选一天，看看谁要过生日。',
+    hint: '在桌面卡、菜单栏和月历之间切换，选一天，看看谁要过生日。',
     controls: ['桌面卡', '菜单栏', '月历'],
     mount(panel, complete, startGuided) {
       let day = startGuided ? 12 : 14;
       let done = false;
       let open = true;
       let view = 0;
-      function render() {
+      const floats = floatState([
+        { id: 'small', title: '随身日程 · 小卡', body: '<b>3 项</b><span>今天 · 1 项逾期</span><span>小满生日 · 还有 2 天</span>' },
+        { id: 'wide', title: '任务清单 · 宽卡', body: '<div class="fc-row"><span class="grow">给小满打电话</span><span>今天</span></div>' +
+          '<div class="fc-row"><span class="grow">提交报销</span><span class="apricot">逾期 1 天</span></div>' },
+        { id: 'birthday', title: '生日提醒 · 小卡', body: '<b>12/14</b><span>小满 · 还有 2 天</span>' },
+        { id: 'month', title: '农历月览 · 月历', body: '<div class="fc-row"><span>12 月</span><span class="mint">14 小满生日</span></div>' +
+          '<div class="fc-row"><span>20</span><span>在一起纪念日</span></div>' },
+      ]);
+      const month = 12;
+      const year = 2026;
+      const first = new Date(year, month - 1, 1).getDay();
+      const days = new Date(year, month, 0).getDate();
+
+      function agenda() {
         const distance = 14 - day;
         const birthday = distance === 0 ? '今天生日' : distance > 0 ? `还有 ${distance} 天` : `已过 ${-distance} 天`;
-        const anniversary = day === 20 ? '今天是纪念日' : day < 20 ? `还有 ${20 - day} 天` : `已过 ${day - 20} 天`;
-        const summary = `<div class="trial-date"><div>星期${'日一二三四五六'[new Date(2026, 11, day).getDay()]}<strong>${day}</strong></div>
-          <div>小满生日 · 12 月 14 日<b>${birthday}</b>纪念日 · 12 月 20 日<b>${anniversary}</b>在一起 <b>第 ${2543 + day} 天</b></div></div>`;
-        panel.innerHTML = `<div class="trial-bar${view === 1 ? ' trial-menubar' : ''}"><b>${view === 1 ? 'macOS 菜单栏 · 模拟' : '2026 年 12 月'}</b><button data-menu aria-label="菜单栏日历，${day} 日" aria-expanded="${view === 1 && open}">▣ ${day} 日　16:20</button></div>`;
-        if (view === 2) {
-          panel.insertAdjacentHTML('beforeend', `<div class="trial-month">${Array.from('一二三四五六日', name => `<span>${name}</span>`).join('')}<span></span>${Array.from({length:31}, (_, index) => `<button aria-pressed="${day === index + 1}" data-day="${index + 1}"${index === 13 ? ' class="birthday-mark" aria-label="14 日，小满生日"' : index === 19 ? ' class="anniversary-mark" aria-label="20 日，纪念日"' : ''}>${index + 1}</button>`).join('')}</div><small>橙色标记 · 生日　蓝色标记 · 纪念日</small>`);
+        const anni = day === 20 ? '今天是纪念日' : day < 20 ? `还有 ${20 - day} 天` : `已过 ${day - 20} 天`;
+        return `<div class="mock-agenda">
+          <div class="big"><b>${day}</b><span class="dim">星期${'日一二三四五六'[new Date(year, month - 1, day).getDay()]} · ${month} 月</span></div>
+          <ul>
+            <li><span class="dot apricot"></span><span class="grow">小满生日</span><span class="when">${birthday}</span></li>
+            <li><span class="dot" style="background:#a8c7fe"></span><span class="grow">在一起纪念日</span><span class="when">${anni}</span></li>
+            <li><span class="grow">在一起第 ${2543 + day} 天</span></li>
+            ${day === 14 ? `<li><input type="checkbox" ${done ? 'checked' : ''} aria-label="给小满打电话"><span class="grow">给小满打电话</span><span class="when">${done ? '已完成' : '待办'}</span></li>` : ''}
+          </ul>
+        </div>`;
+      }
+      function monthGrid() {
+        const cells = Array.from({ length: first }, () => '<span></span>').join('') +
+          Array.from({ length: days }, (_, index) => {
+            const date = index + 1;
+            const mark = date === 14 ? '<span class="dot birth"></span>' : date === 20 ? '<span class="dot anni"></span>' : '';
+            return `<button data-day="${date}" aria-pressed="${date === day}">${date}${mark}</button>`;
+          }).join('');
+        return `<div class="mock-cal">
+          <div class="mock-cal-head"><button data-step="-1" aria-label="上个月">‹</button>
+            <b>${year} 年 ${month} 月</b><button data-step="1" aria-label="下个月">›</button></div>
+          <div class="mock-cal-week">${Array.from('一二三四五六日', name => `<span>${name}</span>`).join('')}</div>
+          <div class="mock-cal-grid">${cells}</div>
+          <div class="mock-cal-foot"><span><i style="background:#ffbf8e"></i>生日</span><span><i style="background:#a8c7fe"></i>纪念日</span></div>
+        </div>`;
+      }
+      function render() {
+        const bar = `<div class="mock-bar"><span class="apple"></span><b>菜鱼日历</b><span class="grow"></span>
+          <span>▣ ${day} 日</span><span class="time">16:20</span></div>`;
+        if (view === 0) {
+          panel.innerHTML = `<div class="mock">${bar}<div class="mock-desktop">
+            <div class="mock-widgets">
+              <div class="mock-widget" style="grid-column:1/-1"><small>桌面卡 · 随身日程</small>${agenda()}</div>
+            </div>
+            <div class="mock-note">桌面组件由应用管理，可在设置里更换布局。</div>
+          </div></div>`;
+        } else if (view === 1) {
+          panel.innerHTML = `<div class="mock">${bar}<div class="mock-desktop">
+            <div class="mock-panel"><div class="mock-panel-head"><b>▣ ${day} 日 · 16:20</b><span class="grow"></span>
+              <button class="act" data-menu>收起</button></div>
+              <div class="mock-panel-body">${open ? agenda() : '<div class="mock-note">面板已收起，点菜单栏日期可重新展开。</div>'}</div></div>
+          </div></div>`;
+          const toggle = panel.querySelector('[data-menu]');
+          if (toggle) toggle.onclick = () => { open = !open; render(); };
+        } else {
+          panel.innerHTML = `<div class="mock">${bar}<div class="mock-desktop">
+            <div class="mock-panel"><div class="mock-panel-body">${monthGrid()}${agenda()}</div></div>
+          </div></div>`;
         }
-        if (view !== 1 || open) {
-          panel.insertAdjacentHTML('beforeend', summary + (day === 14 ? `<label class="trial-row"><input type="checkbox" ${done ? 'checked' : ''}>给小满打电话　${done ? '已完成' : '待办'}</label>` : '') +
-            `<div class="trial-bar"><button data-step="-1" ${day === 1 ? 'disabled' : ''}>前一天</button><button data-day="14">回到生日</button><button data-step="1" ${day === 31 ? 'disabled' : ''}>后一天</button></div>`);
-        }
-        panel.querySelector('[data-menu]').onclick = () => {
-          if (view !== 1) panel.parentElement.querySelectorAll('.try-controls button')[1].click();
-          else { open = !open; render(); panel.querySelector('[data-menu]').focus({preventScroll:true}); }
-        };
-        panel.querySelectorAll('[data-step],[data-day]').forEach(button => {
+        floats.render(panel);
+        panel.querySelectorAll('[data-day]').forEach(button => {
           button.onclick = () => {
-            day = Number(button.dataset.day) || day + Number(button.dataset.step);
-            const selector = button.hasAttribute('data-step') ? `[data-step="${button.dataset.step}"]` : view === 2 ? `.trial-month [data-day="${day}"]` : '[data-day="14"]';
+            day = Number(button.dataset.day);
             render();
-            (panel.querySelector(selector) || panel.querySelector('[data-menu]')).focus({preventScroll:true});
+            panel.querySelector(`[data-day="${day}"]`)?.focus({ preventScroll: true });
             if (view === 2 && day === 14) complete('birthday');
           };
         });
-        const check = panel.querySelector('input');
+        panel.querySelectorAll('[data-step]').forEach(button => {
+          button.onclick = () => { day = Math.min(days, Math.max(1, day + Number(button.dataset.step) * 7)); render(); };
+        });
+        const check = panel.querySelector('input[type=checkbox]');
         if (check) check.onchange = () => {
-          done = check.checked;
-          render(); panel.querySelector('input').focus({preventScroll:true});
+          done = check.checked; render(); panel.querySelector('input[type=checkbox]')?.focus({ preventScroll: true });
           if (done && view === 1) complete('call');
         };
       }
@@ -172,214 +410,290 @@ const projectTrials = {
       };
     }
   },
+
   'interview-board-mac': {
     name: '菜鱼面试小助手',
     recap: '两层筛选找到了待反馈的二面；改期后保留了原轮次，又单独约出了三面。',
-    hint: '选公司，再叠加状态。可以修改时间，也可以保留原记录，另约下一轮。',
+    hint: '选公司，再叠加状态。可以改期，也可以保留原记录另约下一轮。',
     controls: ['全部公司', '极目科技', '橙果科技'],
     mount(panel, complete) {
-      const employers = this.controls;
+      const employers = ['全部公司', '极目科技', '橙果科技'];
       const rows = [
-        {company:1, round:1, day:'2026-11-09', status:'已通过'},
-        {company:2, round:1, day:'2026-11-10', status:'待反馈'},
-        {company:1, round:2, day:'2026-11-11', status:'待反馈'}
+        { company: 1, round: 1, day: '2026-11-09', status: '已通过' },
+        { company: 2, round: 1, day: '2026-11-10', status: '待反馈' },
+        { company: 1, round: 2, day: '2026-11-11', status: '待反馈' },
       ];
       let company = 0;
       let status = '';
-      function draw(message = '') {
+      let message = '';
+      const floats = floatState([
+        { id: 'today', title: '今日面试', body: '<b>16:00</b><span>极目科技 · 第 2 轮</span><span>待反馈</span>' },
+        { id: 'follow', title: '待跟进', body: '<div class="fc-row"><span class="grow">橙果科技</span><span class="apricot">建议 12/18</span></div>' +
+          '<div class="fc-row"><span class="grow">极目科技</span><span>12/20</span></div>' },
+      ]);
+      const pillClass = value => value === '已通过' ? 'pass' : value === '待反馈' ? 'wait' : value === '已挂' ? 'drop' : 'todo';
+      const label = value => employers[value] || '全部公司';
+
+      function draw() {
         const result = rows.filter(row => (!company || company === row.company) && (!status || status === row.status));
-        panel.innerHTML = `<div class="trial-bar"><select aria-label="面试状态"><option value="">全部状态</option><option>待反馈</option><option>已通过</option><option>待进行</option></select><span>${employers[company]} · ${result.length} 场</span></div>`;
+        const body = result.length
+          ? result.sort((a, b) => a.day.localeCompare(b.day)).map(row => {
+              const next = rows.some(other => other.company === row.company && other.round > row.round);
+              return `<div class="mock-row">
+                <span class="date">${row.day.slice(5)}</span>
+                <span class="co">${row.round > 1 ? '<span class="arrow">↳</span>' : ''}<b>${label(row.company)}</b>
+                  <small>第 ${row.round} 轮${row.round > 1 ? ` · 由第 ${row.round - 1} 轮推进` : ''}</small></span>
+                <span class="pill ${pillClass(row.status)}">${row.status}</span>
+                <div class="mock-actions" style="grid-column:1/-1;margin-top:0">
+                  <button class="act" data-reschedule="${row.company}-${row.round}">改期</button>
+                  ${next ? '' : `<button class="act" data-next="${row.company}-${row.round}">约下一轮</button>`}
+                </div>
+              </div>`;
+            }).join('')
+          : '<div class="mock-note">没有符合条件的面试。</div>';
+
+        panel.innerHTML = `<div class="mock"><div class="mock-app">
+          <div class="mock-rail">
+            <button aria-pressed="true" aria-label="看板">▦</button>
+            <button aria-label="待办">☑</button>
+            <button aria-label="设置">⚙</button>
+          </div>
+          <div class="mock-main">
+            <div class="mock-main-head"><b>面试看板</b><span class="grow"></span>
+              <span>${label(company)} · ${result.length} 场</span></div>
+            <div class="mock-main-body">
+              <div class="mock-actions" style="margin-top:0">
+                <select aria-label="面试状态" style="padding:4px 7px;border-radius:6px;background:#0f1a2e;color:#eaf2ff;border:1px solid #ffffff1f;font:inherit">
+                  <option value="">全部状态</option><option>待反馈</option><option>已通过</option><option>待进行</option>
+                </select>
+              </div>
+              ${message ? `<div class="mock-note mint">${tEsc(message)}</div>` : ''}
+              <div class="mock-board">${body}</div>
+            </div>
+          </div>
+        </div></div>`;
+        floats.render(panel);
         const filter = panel.querySelector('select');
-        panel.insertAdjacentHTML('beforeend', '<output class="schedule-status"></output>');
-        panel.querySelector('output').textContent = message;
         filter.value = status;
         filter.onchange = () => {
-          status = filter.value; draw(); panel.querySelector('select').focus({preventScroll:true});
+          status = filter.value; message = ''; draw(); panel.querySelector('select').focus({ preventScroll: true });
           if (company === 1 && status === '待反馈') complete('filter');
         };
-        if (!result.length) {
-          panel.insertAdjacentHTML('beforeend','<p>没有符合条件的面试。</p><button type="button" data-clear-status>清除状态筛选</button>');
-          panel.querySelector('[data-clear-status]').onclick = () => { status = ''; draw(); panel.querySelector('select').focus({preventScroll:true}); };
-        }
-        for (const row of result.sort((first, second) => first.day.localeCompare(second.day))) {
-          const record = document.createElement('div');
-          record.className = 'round-record';
-          const next = rows.some(other => other.company === row.company && other.round > row.round);
-          record.innerHTML = `<div class="trial-bar"><b>${row.round > 1 ? '↳ ' : ''}${employers[row.company]}　${row.round > 1 ? `第 ${row.round-1} 轮 → ` : ''}第 ${row.round} 轮</b>${row.status}</div>
-            <div class="trial-row"><input type="date" aria-label="面试日期" value="${row.day}"><button>改期</button>${next ? '' : '<button>约下一轮</button>'}</div>`;
-          const date = record.querySelector('input');
-          date.max = '2099-12-29';
-          date.oninput = () => date.setCustomValidity('');
-          record.querySelector('button').onclick = () => {
-            const orderError = rows.some(other => other.company === row.company &&
-              ((other.round < row.round && other.day > date.value) || (other.round > row.round && other.day < date.value)));
-            date.setCustomValidity(orderError ? '请选择符合轮次顺序的日期' : '');
-            date.required = true;
-            if (!date.reportValidity()) return;
-            const changed = row.day !== date.value;
-            row.day = date.value; draw(changed ? `第 ${row.round} 轮已改到 ${row.day}` : '日期未修改'); panel.querySelector('select').focus({preventScroll:true});
-            if (changed && row.company === 1 && row.round === 2) complete('reschedule');
+        panel.querySelectorAll('[data-reschedule]').forEach(button => {
+          button.onclick = () => {
+            const [co, round] = button.dataset.reschedule.split('-').map(Number);
+            const row = rows.find(item => item.company === co && item.round === round);
+            const input = document.createElement('input');
+            input.type = 'date'; input.value = row.day;
+            input.style.cssText = 'padding:4px 7px;border-radius:6px;background:#0f1a2e;color:#eaf2ff;border:1px solid #ffffff1f;font:inherit';
+            button.replaceWith(input);
+            const confirm = document.createElement('button');
+            confirm.className = 'act'; confirm.textContent = '保存';
+            input.after(confirm);
+            confirm.onclick = () => {
+              const orderError = rows.some(other => other.company === row.company &&
+                ((other.round < row.round && other.day > input.value) || (other.round > row.round && other.day < input.value)));
+              if (orderError) { message = '请选择符合轮次顺序的日期'; draw(); return; }
+              const changed = row.day !== input.value;
+              row.day = input.value;
+              message = changed ? `第 ${row.round} 轮已改到 ${row.day}` : '日期未修改';
+              draw();
+              if (changed && row.company === 1 && row.round === 2) complete('reschedule');
+            };
           };
-          if (!next) record.querySelector('button:last-child').onclick = () => {
+        });
+        panel.querySelectorAll('[data-next]').forEach(button => {
+          button.onclick = () => {
+            const [co, round] = button.dataset.next.split('-').map(Number);
+            const row = rows.find(item => item.company === co && item.round === round);
             const upcoming = new Date(row.day + 'T12:00:00Z');
             upcoming.setUTCDate(upcoming.getUTCDate() + 2);
-            const trigger = record.querySelector('button:last-child');
-            const form = document.createElement('form');
-            form.className = 'trial-row schedule-confirm';
-            const suggested = upcoming.toISOString().slice(0,10);
-            form.innerHTML = `<label>第 ${row.round + 1} 轮日期 <input type="date" required min="${row.day}" max="2099-12-29" value="${suggested > '2099-12-29' ? row.day : suggested}"></label><button type="submit">确认排期</button><button type="button">取消</button>`;
-            record.append(form); trigger.hidden = true;
-            const nextDate = form.querySelector('input');
-            nextDate.focus();
-            form.querySelector('[type=button]').onclick = () => { form.remove(); trigger.hidden = false; trigger.focus(); };
-            form.onsubmit = event => {
-              event.preventDefault();
-              rows.push({company:row.company, round:row.round + 1, day:nextDate.value, status:'待进行'});
-              status = ''; draw(`第 ${row.round + 1} 轮已排到 ${nextDate.value}，原记录保留`); panel.querySelector('select').focus({preventScroll:true});
+            const form = document.createElement('div');
+            form.className = 'mock-actions';
+            form.innerHTML = `<span class="dim" style="font-size:11px">第 ${row.round + 1} 轮</span>
+              <input type="date" value="${upcoming.toISOString().slice(0, 10)}" min="${row.day}"
+                style="padding:4px 7px;border-radius:6px;background:#0f1a2e;color:#eaf2ff;border:1px solid #ffffff1f;font:inherit">
+              <button class="act" type="button">确认排期</button>`;
+            button.replaceWith(form);
+            const [input, confirm] = [form.querySelector('input'), form.querySelector('button')];
+            confirm.onclick = () => {
+              rows.push({ company: row.company, round: row.round + 1, day: input.value, status: '待进行' });
+              status = '';
+              message = `第 ${row.round + 1} 轮已排到 ${input.value}，原记录保留`;
+              draw();
               if (row.company === 1 && row.round === 2) complete('next-round');
             };
           };
-          panel.append(record);
-        }
+        });
       }
       return (index, task) => {
         if (task === 'reschedule' || task === 'next-round') status = '待反馈';
         company = index ?? 0;
+        message = '';
         draw();
         if (company === 1 && status === '待反馈') complete('filter');
       };
     }
   },
+
   'photo-index': {
     name: '菜鱼照片小助手',
     recap: '把重复的人物归到一组，查看两种实况封装的差别，又用照片里的文字找到了票根。',
     hint: '按人物整理相册，或检查跨平台实况。只用预设图像，不加载模型、不读文件。',
     controls: ['人物', '实况', '文字搜索', '任务'],
     mount(panel, complete) {
-      const portraits = [
-        ['A9D5C6','382D39','F1B49A','293943'],['D6C5F3','4D3343','D99C82','33475D'],
-        ['F2D3A7','594034','E6B99B','394A42'],['B5D5EC','493E45','C99172','283B53'],
-        ['EBC4B6','56383E','E0AD90','424C68'],['C9DCA6','443532','D7A586','3B5044']
-      ];
-      const face = ([bg,hair,skin,shirt],index) => `<svg viewBox="0 0 96 96" role="img" aria-label="样例人物照片 ${index + 1}">
-        <rect width="96" height="96" rx="12" fill="#${bg}"/><circle cx="48" cy="48" r="38" fill="#ffffff" opacity=".18"/>
-        <path d="M19 96q3-26 29-27 27 1 30 27" fill="#${shirt}"/><path d="M29 43q-4-25 19-25 24 0 20 27l-7-8-2-9q-15 13-29 9Z" fill="#${hair}"/>
-        <ellipse cx="48" cy="47" rx="18" ry="22" fill="#${skin}"/><path d="M39 46h3m12 0h3" stroke="#413942" stroke-width="2" stroke-linecap="round"/><path d="M43 57q5 4 10 0" fill="none" stroke="#995b58" stroke-width="2" stroke-linecap="round"/></svg>`;
       const groups = [
-        {name:'林女士',count:8,ids:[0,1,2]},
-        {name:'陈先生',count:6,ids:[3,4]},
-        {name:'待确认',count:3,ids:[5]}
+        { name: '林女士', count: 8, ids: [0, 1, 2] },
+        { name: '陈先生', count: 6, ids: [3, 4] },
+        { name: '待确认', count: 3, ids: [5] },
       ];
       const selected = new Set();
+      const history = [];
+      const samples = ['山野咖啡 · 12 月 3 日', '山野书店 · 11 月 21 日', '北站车票 · 10 月 7 日'];
       let format = 0;
       let query = '';
       let job = '未开始';
       let completed = 0;
-      const mergeHistory = [];
-      function people(message = '') {
-        panel.innerHTML = `<div class="trial-bar"><b>17 张照片 · ${groups.length} 组人物</b><button data-scan>扫描样例</button></div>
-          <div class="face-groups"></div><div class="trial-row"><output></output><button class="face-merge">合并人物</button>${mergeHistory.length ? '<button data-undo>撤销合并</button>' : ''}</div>`;
-        const output = panel.querySelector('output');
-        const merge = panel.querySelector('.face-merge');
-        function feedback() {
-          merge.disabled = selected.size < 2;
-          const [target] = selected;
-          output.textContent = target ? `选中 ${selected.size} 组 · 合并到「${target.name}」` : '选中两组人物即可合并';
-        }
-        feedback();
-        if (message) output.textContent = message;
-        panel.querySelector('[data-scan]').onclick = () => { output.textContent = `示例扫描完成：17 张照片，当前 ${groups.length} 组`; };
-        for (const group of groups) {
-          const card = document.createElement('article');
-          card.className = 'face-group';
-          card.innerHTML = `<div class="trial-row"><input aria-label="人物名称" maxlength="12" readonly><button class="face-rename">改名</button></div>
-            <div class="face-tiles">${group.ids.map(id => face(portraits[id],id)).join('')}</div>
-            <div class="trial-bar"><span>${group.count} 张</span><button class="face-group-select" aria-pressed="${selected.has(group)}">${selected.has(group) ? '已选' : '选择人物'}</button></div>`;
-          const input = card.querySelector('input');
-          const rename = card.querySelector('.face-rename');
-          input.value = group.name;
-          rename.onclick = () => {
-            if (input.readOnly) {
-              input.readOnly = false; input.select(); rename.textContent = '保存';
-            } else {
-              group.name = input.value.trim() || group.name;
-              input.value = group.name; input.readOnly = true; rename.textContent = '改名';
-              output.textContent = `已保存：${group.name}`;
-            }
-          };
-          input.onkeydown = event => { if (event.key === 'Enter' && !event.isComposing) rename.click(); };
-          const choose = card.querySelector('.face-group-select');
-          choose.onclick = () => {
-            if (selected.has(group)) selected.delete(group); else selected.add(group);
-            choose.setAttribute('aria-pressed', selected.has(group));
-            choose.textContent = selected.has(group) ? '已选' : '选择人物'; feedback();
-          };
-          panel.querySelector('.face-groups').append(card);
-        }
-        panel.querySelector('[data-undo]')?.addEventListener('click', () => {
-          groups.splice(0, groups.length, ...mergeHistory.pop());
-          selected.clear();
-          people('已撤销上一次合并');
-          (panel.querySelector('[data-undo]') || panel.querySelector('[data-scan]')).focus();
+      let view = 0;
+      let setView = null;
+      const floats = floatState([
+        { id: 'task', title: '任务进度', body: '<b>' + completed + ' / 17</b><span>相册扫描 · ' + job + '</span>' +
+          '<div class="fc-row"><span class="track"><span class="fill" style="width:' + Math.round(completed / 17 * 100) + '%"></span></span></div>' },
+        { id: 'storage', title: '存储占用', body: '<b>12.4 GB</b><span>照片 9.8 GB · 视频 2.6 GB</span><span>可清理 1.2 GB</span>' },
+      ]);
+
+      function shell(body, active) {
+        return `<div class="mock"><div class="mock-app">
+          <div class="mock-rail">
+            <button data-view="0" aria-pressed="${active === 0}" aria-label="人物">☺</button>
+            <button data-view="1" aria-pressed="${active === 1}" aria-label="实况">▤</button>
+            <button data-view="2" aria-pressed="${active === 2}" aria-label="文字搜索">⌕</button>
+            <button data-view="3" aria-pressed="${active === 3}" aria-label="任务">☷</button>
+          </div>
+          <div class="mock-main">
+            <div class="mock-main-head"><b>${['人物', '实况', '文字搜索', '任务'][active]}</b><span class="grow"></span>
+              <span>17 张照片 · 示例</span></div>
+            <div class="mock-main-body">${body}</div>
+          </div>
+        </div></div>`;
+      }
+      const paintShell = (body, active) => {
+        panel.innerHTML = shell(body, active);
+        floats.render(panel);
+        panel.querySelectorAll('[data-view]').forEach(button => {
+          button.onclick = () => setView(Number(button.dataset.view));
         });
-        merge.onclick = () => {
+      };
+      function people(message) {
+        const body = `<div class="mock-people">${groups.map((group, index) => `
+          <div class="mock-person" aria-pressed="${selected.has(index)}">
+            <div class="mock-faces">${group.ids.map(id => face(id)).join('')}</div>
+            <div class="row"><b class="grow">${tEsc(group.name)}</b><span class="dim">${group.count} 张</span></div>
+            <div class="mock-actions" style="margin-top:6px">
+              <button class="act" data-select="${index}">${selected.has(index) ? '已选' : '选择'}</button>
+              <button class="act" data-rename="${index}">改名</button>
+            </div>
+          </div>`).join('')}</div>
+          <div class="mock-actions"><button class="act" data-merge ${selected.size < 2 ? 'disabled' : ''}>合并人物</button>
+            ${history.length ? '<button class="act" data-undo>撤销合并</button>' : ''}</div>
+          ${message ? `<div class="mock-note mint">${tEsc(message)}</div>` : ''}`;
+        paintShell(body, 0);
+        panel.querySelectorAll('[data-select]').forEach(button => {
+          button.onclick = () => {
+            const index = Number(button.dataset.select);
+            if (selected.has(index)) selected.delete(index); else selected.add(index);
+            people('');
+          };
+        });
+        panel.querySelectorAll('[data-rename]').forEach(button => {
+          button.onclick = () => {
+            const index = Number(button.dataset.rename);
+            const group = groups[index];
+            const next = prompt('人物名称', group.name);
+            if (next && next.trim()) { group.name = next.trim().slice(0, 12); people(`已保存：${group.name}`); }
+          };
+        });
+        const merge = panel.querySelector('[data-merge]');
+        if (merge) merge.onclick = () => {
           const [target, ...others] = selected;
-          const matchesTask = target.ids.includes(0) && target.ids.length === 3 &&
-            others.length === 1 && others[0].ids.length === 1 && others[0].ids[0] === 5;
-          mergeHistory.push(groups.map(group => ({...group, ids:[...group.ids]})));
-          for (const other of others) {
-            target.count += other.count;
-            target.ids.push(...other.ids);
-            groups.splice(groups.indexOf(other), 1);
+          const matches = groups[target].ids.includes(0) && groups[target].ids.length === 3 &&
+            others.length === 1 && groups[others[0]].ids.length === 1 && groups[others[0]].ids[0] === 5;
+          history.push(groups.map(group => ({ ...group, ids: [...group.ids] })));
+          for (const index of others) {
+            groups[target].count += groups[index].count;
+            groups[target].ids.push(...groups[index].ids);
+            groups.splice(index, 1);
           }
-          selected.clear(); people(`已合并到${target.name} · ${target.count} 张`); panel.querySelector('[data-undo]').focus();
-          if (matchesTask) complete('merge');
+          selected.clear();
+          people(`已合并到${groups[target].name} · ${groups[target].count} 张`);
+          if (matches) complete('merge');
         };
+        const undo = panel.querySelector('[data-undo]');
+        if (undo) undo.onclick = () => { groups.splice(0, groups.length, ...history.pop()); selected.clear(); people('已撤销上一次合并'); };
       }
       function live() {
-        panel.innerHTML = `<figure class="trial-live"><img src="assets/stories/7.svg" width="1200" height="400" alt="样例照片：山湖与月色"><figcaption>${format ? 'Android Motion Photo' : 'Apple Live Photo'}</figcaption></figure>
-          <div class="trial-files"><span>${format ? '山湖.jpg · 内嵌视频' : '山湖.jpg ＋ 山湖.mov'}</span></div>
-          <div class="trial-row"><button data-convert>模拟转为 ${format ? 'Apple Live Photo' : 'Android Motion Photo'}</button><button data-preview aria-pressed="false">播放格式样片</button></div>`;
-        const preview = panel.querySelector('[data-preview]');
-        const image = panel.querySelector('img');
-        preview.onclick = () => {
-          const playing = preview.getAttribute('aria-pressed') === 'true';
-          image.src = playing ? 'assets/stories/7.svg' : 'assets/posts/films/live.gif';
-          image.alt = playing ? '样例照片：山湖与月色' : 'Apple Live Photo 与 Android Motion Photo 转换示意';
-          preview.setAttribute('aria-pressed', String(!playing));
-        };
+        const body = `<figure style="margin:0;position:relative;border-radius:10px;overflow:hidden">
+          <div style="height:132px;background:linear-gradient(160deg,#123857,#2f6f8f)"></div>
+          <div style="position:absolute;left:8px;bottom:8px;padding:2px 7px;border-radius:5px;background:#0a1428cc;font-size:10px" class="mint">
+            ${format ? 'Android Motion Photo' : 'Apple Live Photo'}</div>
+        </figure>
+        <div class="mock-note">${format ? '山湖.jpg · 内嵌视频' : '山湖.jpg ＋ 山湖.mov'}</div>
+        <div class="mock-actions">
+          <button class="act" data-convert>模拟转为 ${format ? 'Apple Live Photo' : 'Android Motion Photo'}</button>
+        </div>`;
+        paintShell(body, 1);
         panel.querySelector('[data-convert]').onclick = () => {
-          format = 1 - format; live(); panel.querySelector('[data-convert]').focus({preventScroll:true});
-          if (format) complete('convert');
+          format = 1 - format; live(); if (format) complete('convert');
         };
       }
       function search() {
-        const samples = ['山野咖啡 · 12 月 3 日', '山野书店 · 11 月 21 日', '北站车票 · 10 月 7 日'];
-        panel.innerHTML = '<input type="search" aria-label="照片文字" placeholder="试试：山野 咖啡"><output></output>';
+        const hits = samples.filter(sample => query.trim().split(/\s+/).every(word => sample.includes(word)));
+        const body = `<input type="search" aria-label="照片文字" placeholder="试试：山野 咖啡"
+          style="width:100%;padding:6px 8px;border-radius:7px;border:1px solid #ffffff1f;background:#0f1a2e;color:#eaf2ff;font:inherit">
+          <div class="mock-snips">${hits.map((sample, index) => `<div class="mock-snip">
+            <span class="thumb" style="background:linear-gradient(160deg,${TILES[index][0]},${TILES[index][1]})"></span>
+            <span class="txt">${tEsc(sample).replace('山野', '<mark>山野</mark>').replace('咖啡', '<mark>咖啡</mark>')}</span>
+          </div>`).join('') || '<div class="mock-note">没有匹配的文字</div>'}</div>`;
+        paintShell(body, 2);
         const input = panel.querySelector('input');
         input.value = query;
         input.oninput = () => {
-          query = input.value;
-          const matches = samples.filter(sample => query.trim().split(/\s+/).every(word => sample.includes(word)));
-          panel.querySelector('output').textContent = matches.join('\n') || '没有匹配的文字';
-          if (matches.length === 1 && matches[0].startsWith('山野咖啡')) complete('ocr');
+          query = input.value; search();
+          const next = panel.querySelector('input');
+          next.focus({ preventScroll: true });
+          next.setSelectionRange(next.value.length, next.value.length);
+          if (hits.length === 1 && hits[0].startsWith('山野咖啡')) complete('ocr');
         };
-        input.oninput();
       }
       function tasks() {
-        panel.innerHTML = `<div class="trial-bar">相册扫描 · ${job}<span>${completed} / 17</span></div><progress max="17" value="${completed}"></progress>
-          <div class="trial-row"><button>${job === '扫描中' ? '暂停' : job === '已暂停' ? '继续' : '开始扫描'}</button><button ${job === '扫描中' ? '' : 'disabled'}>处理下一批</button><button>停止</button></div>`;
-        const [toggle, advance, stop] = panel.querySelectorAll('button');
-        function redraw(position) {
+        const body = `<div class="mock-task"><span>相册扫描 · ${job}</span>
+            <span class="track"><span class="fill" style="display:block;width:${Math.round(completed / 17 * 100)}%"></span></span>
+            <span class="dim">${completed} / 17</span></div>
+          <div class="mock-actions">
+            <button class="act" data-toggle>${job === '扫描中' ? '暂停' : job === '已暂停' ? '继续' : '开始扫描'}</button>
+            <button class="act" data-advance ${job === '扫描中' ? '' : 'disabled'}>处理下一批</button>
+            <button class="act" data-stop>停止</button>
+          </div>`;
+        paintShell(body, 3);
+        panel.querySelector('[data-toggle]').onclick = () => {
+          if (completed === 17) completed = 0;
+          job = job === '扫描中' ? '已暂停' : '扫描中'; tasks();
+        };
+        panel.querySelector('[data-advance]').onclick = () => {
+          completed = Math.min(17, completed + 6);
+          if (completed === 17) job = '已完成';
           tasks();
-          const buttons = panel.querySelectorAll('button');
-          (buttons[position].disabled ? buttons[0] : buttons[position]).focus({preventScroll:true});
-        }
-        toggle.onclick = () => { if (completed === 17) completed = 0; job = job === '扫描中' ? '已暂停' : '扫描中'; redraw(0); };
-        advance.onclick = () => { completed = Math.min(17, completed + 6); if (completed === 17) job = '已完成'; redraw(1); };
-        stop.onclick = () => { completed = 0; job = '已停止'; redraw(2); };
+        };
+        panel.querySelector('[data-stop]').onclick = () => { completed = 0; job = '已停止'; tasks(); };
       }
-      return index => [people, live, search, tasks][index ?? 0]();
+      setView = index => {
+        view = index;
+        [people, live, search, tasks][view]();
+        panel.querySelectorAll('[data-view]').forEach(button => {
+          button.setAttribute('aria-pressed', String(Number(button.dataset.view) === view));
+        });
+      };
+      return index => setView(index ?? 0);
     }
   }
 };
@@ -388,7 +702,7 @@ const trialDialog = document.getElementById('tryout');
 const trialRoutes = {
   'caiyu-mac': [
     ['level', 0, '养出第一条进阶鱼', '点击鱼塘下方任意按键累计 5 次，把小鱼升到 Lv. 2。'],
-    ['paste', 1, '找回集合消息', '在剪贴板搜「湖边」，把集合消息模拟粘贴到草稿。'],
+    ['paste', 1, '找回集合消息', '在剪贴板搜「湖边」，把集合消息复制回草稿。'],
     ['widget', 3, '把进度留在桌面', '打开「目标」组件，看刚才的敲击进度怎样同步到桌面。'],
   ],
   calendar_helper: [
@@ -397,11 +711,11 @@ const trialRoutes = {
   ],
   'interview-board-mac': [
     ['filter', 1, '找出待反馈的二面', '在极目科技里筛选「待反馈」，留下唯一一场二面。'],
-    ['reschedule', 1, '调整二面日期', '为二面选择另一个不早于一面的日期，再点击「改期」。'],
-    ['next-round', 1, '保留记录，再约一轮', '从二面点击「约下一轮」，查看保留的二面和新增的三面。'],
+    ['reschedule', 1, '调整二面日期', '为二面选择另一个不早于一面的日期，再点「改期」。'],
+    ['next-round', 1, '保留记录，再约一轮', '从二面点「约下一轮」，查看保留的二面和新增的三面。'],
   ],
   'photo-index': [
-    ['merge', 0, '把同一个人的照片归到一起', '先选「林女士」，再选「待确认」，核对目标后点击「合并人物」。'],
+    ['merge', 0, '把同一个人的照片归到一起', '先选「林女士」，再选「待确认」，核对目标后点「合并人物」。'],
     ['convert', 1, '为安卓准备一张实况', '模拟转为 Android Motion Photo，观察文件如何从两个变成一个。'],
     ['ocr', 2, '只找那张咖啡票根', '搜索「山野 咖啡」，把结果缩小到那张咖啡票根。'],
   ],
@@ -459,7 +773,7 @@ function showTrial(repo, guided = false) {
   function select(index, task) {
     update(index, task);
     buttons.forEach((button, position) => {
-      button.setAttribute('aria-pressed', position === (index ?? trial.initial ?? 0));
+      button.setAttribute('aria-pressed', String(position === (index ?? 0)));
     });
   }
   function locateMission() {

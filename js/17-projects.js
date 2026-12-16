@@ -53,6 +53,14 @@ var projectPlatforms = {
   'cykx-ok.github.io': 'Web',
   'caiyu-mac': 'macOS',
 };
+/* macOS 安装包统一只面向 Apple 芯片，下载区必须逐字标注 */
+var projectChip = {
+  'caiyu-mac': 'macOS 13+ · Apple 芯片（M1 及以后）',
+  'photo-index': 'macOS 13+ · Apple 芯片（M1 及以后）',
+  calendar_helper: 'macOS 13+ · Apple 芯片（M1 及以后）',
+  'interview-board-mac': 'macOS 13+ · Apple 芯片（M1 及以后）',
+};
+var chipNote = 'macOS 安装包仅支持 Apple 芯片（M1 及以后），不提供 Intel 版本。';
 
 async function fetchProjects() {
   if (window.__PUBLIC_DATA__) return window.__PUBLIC_DATA__.projects || [];
@@ -152,7 +160,9 @@ function renderProjectSummary() {
 function projectStats(project) {
   return '<div class="project-stats"><span>' + escText(project.language || '未标注语言') +
     '</span><span>Star ' + project.stars + '</span><span>Fork ' + project.forks + '</span>' +
-    (project.license ? '<span>' + escText(project.license) + '</span>' : '') + '</div>';
+    (project.license ? '<span>' + escText(project.license) + '</span>' : '') +
+    (projectChip[project.repo] ? '<span class="chip">' + escText(projectChip[project.repo]) + '</span>' : '') +
+    '</div>';
 }
 
 function projectCard(project) {
@@ -209,6 +219,10 @@ function projectDetail(project) {
     '</div></div>' +
     (downloads.length
       ? '<div class="project-downloads" id="project-downloads" tabindex="-1"><h3>按平台下载 · 版本见文件名</h3>' +
+        (projectChip[project.repo]
+          ? '<p class="download-note"><b>系统要求</b> ' + escText(projectChip[project.repo]) +
+            '<br>' + escText(chipNote) + '</p>'
+          : '') +
         downloads.map(function (asset) {
           return '<a class="asset-link" href="' + esc(asset.url) + '"><span>↓ ' + escText(asset.name) +
             '</span><small>' + asset.downloads + ' 次下载</small></a>';
