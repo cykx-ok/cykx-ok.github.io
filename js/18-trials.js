@@ -163,7 +163,13 @@ const projectTrials = {
           if (done && view === 1) complete('call');
         };
       }
-      return index => { view = index ?? 0; open = true; render(); if (view === 1 && day === 14 && done) complete('call'); };
+      return (index, task) => {
+        if (task === 'call') day = 14;
+        view = index ?? 0;
+        open = true;
+        render();
+        if (view === 1 && day === 14 && done) complete('call');
+      };
     }
   },
   'interview-board-mac': {
@@ -236,7 +242,12 @@ const projectTrials = {
           panel.append(record);
         }
       }
-      return index => { company = index ?? 0; draw(); if (company === 1 && status === '待反馈') complete('filter'); };
+      return (index, task) => {
+        if (task === 'reschedule' || task === 'next-round') status = '待反馈';
+        company = index ?? 0;
+        draw();
+        if (company === 1 && status === '待反馈') complete('filter');
+      };
     }
   },
   'photo-index': {
@@ -264,10 +275,10 @@ const projectTrials = {
       let query = '';
       let job = '未开始';
       let completed = 0;
-      let undoMerge;
+      const mergeHistory = [];
       function people(message = '') {
         panel.innerHTML = `<div class="trial-bar"><b>17 张照片 · ${groups.length} 组人物</b><button data-scan>扫描样例</button></div>
-          <div class="face-groups"></div><div class="trial-row"><output></output><button class="face-merge">合并人物</button>${undoMerge ? '<button data-undo>撤销合并</button>' : ''}</div>`;
+          <div class="face-groups"></div><div class="trial-row"><output></output><button class="face-merge">合并人物</button>${mergeHistory.length ? '<button data-undo>撤销合并</button>' : ''}</div>`;
         const output = panel.querySelector('output');
         const merge = panel.querySelector('.face-merge');
         function feedback() {
@@ -306,13 +317,16 @@ const projectTrials = {
           panel.querySelector('.face-groups').append(card);
         }
         panel.querySelector('[data-undo]')?.addEventListener('click', () => {
-          groups.splice(0, groups.length, ...undoMerge);
-          undoMerge = null; selected.clear(); people('已撤销上一次合并'); panel.querySelector('[data-scan]').focus();
+          groups.splice(0, groups.length, ...mergeHistory.pop());
+          selected.clear();
+          people('已撤销上一次合并');
+          (panel.querySelector('[data-undo]') || panel.querySelector('[data-scan]')).focus();
         });
         merge.onclick = () => {
           const [target, ...others] = selected;
-          const matchesTask = target.ids.includes(0) && others.length === 1 && others[0].ids.includes(5);
-          undoMerge = groups.map(group => ({...group, ids:[...group.ids]}));
+          const matchesTask = target.ids.includes(0) && target.ids.length === 3 &&
+            others.length === 1 && others[0].ids.length === 1 && others[0].ids[0] === 5;
+          mergeHistory.push(groups.map(group => ({...group, ids:[...group.ids]})));
           for (const other of others) {
             target.count += other.count;
             target.ids.push(...other.ids);
@@ -442,8 +456,8 @@ function showTrial(repo, guided = false) {
     advance.textContent = step + 1 === missions.length ? '完成体验' : '下一步';
     locate.hidden = !current;
   }
-  function select(index) {
-    update(index);
+  function select(index, task) {
+    update(index, task);
     buttons.forEach((button, position) => {
       button.setAttribute('aria-pressed', position === (index ?? trial.initial ?? 0));
     });
@@ -451,7 +465,7 @@ function showTrial(repo, guided = false) {
   function locateMission() {
     const index = missions[step]?.[1];
     if (index !== undefined) {
-      select(index);
+      select(index, missions[step][0]);
       buttons[index].focus();
     }
   }
@@ -461,7 +475,7 @@ function showTrial(repo, guided = false) {
   advance.onclick = () => {
     step++;
     renderMission();
-    if (step < missions.length) select(missions[step][1]);
+    if (step < missions.length) select(missions[step][1], missions[step][0]);
     missionTitle.focus();
   };
   buttons.forEach((button, index) => button.addEventListener('click', () => select(index)));
