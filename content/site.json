@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-15",
+  "updatedAt": "2026-12-16",
   "series": [
     {
       "id": "s3",
@@ -25,29 +25,37 @@
       "blocks": [
         {
           "type": "p",
-          "content": "妈妈按农历过生日。去年圈过的那个公历日期，今年翻到同一页，往往还得往前或往后找几格。"
+          "content": "妈妈按农历过生日。要是把去年圈过的公历日期设成「每年重复」，今年的提醒倒是会准时响，响的却未必是她生日那天。"
         },
         {
           "type": "h2",
-          "content": "日历翻过一年"
+          "content": "生日在周四，蛋糕要周二订"
         },
         {
           "type": "p",
-          "content": "我最先想解决的，是明年不用再查一遍。新建生日时，选农历，留下家里一直用的那个月和日子。到了下一年，日历去找它落在哪一天。按公历过生日的人，照常填就好。"
+          "content": "我想先解决的不是提醒，而是每年重新换算这件小事。新建时选农历，把家里一直记着的月和日留在记录里；到了下一年，让日历去找它对应的公历日期。若家里按公历过生日，仍按平常方式填写。"
         },
         {
           "type": "image",
-          "src": "/assets/posts/films/dates.gif",
-          "poster": "/assets/posts/films/dates.webp",
-          "alt": "同一张桌面卡片，显示今天的生日和相伴天数。",
-          "caption": "同一张桌面卡片，显示今天的生日和相伴天数。",
-          "wide": true,
-          "width": 1280,
-          "height": 720
+          "src": "/assets/trials/calendar_helper/android-cards-birthday.png",
+          "alt": "安卓生日卡片显示梅梅的生日日期与当天提示。",
+          "caption": "Android 桌面上，12 月 15 日对应农历十一月初七。梅梅名字旁边写着「今天」，不用再对一次日期。",
+          "wide": true
         },
         {
           "type": "p",
-          "content": "看看示例卡片的右边。第一行写着“小满 7 岁”，下面那一行是“在一起，已经 2557 天”。两行挤在同一天里，时间却朝两个方向走。"
+          "content": "换算完，还有件事容易漏。拿下面这张十二月的月历来说，生日在周四。要是等到周四早上才想起订蛋糕，能选的款式和送达时间恐怕都不多了。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/trials/calendar_helper/04-month.jpg",
+          "alt": "Mac 十二月月历，15 日有待办，17 日有生日，20 日有纪念日",
+          "caption": "沿着同一行往左看：17 日的橙点是生日，15 日的绿点对应下方「预订生日蛋糕」，时间是上午十点。",
+          "portrait": true
+        },
+        {
+          "type": "p",
+          "content": "所以我会分开记。订蛋糕是一次待办，办妥就勾掉。生日留在农历那一天，明年还要用。至于纪念日，我倒喜欢看卡片上那个一直往上走的数字。"
         },
         {
           "type": "quote",
@@ -59,16 +67,16 @@
         },
         {
           "type": "p",
-          "content": "写东西的时候，我不想切走窗口。点一下 Mac 顶部菜单栏的日历图标，今天是星期几、农历几月、手上还剩几件事，都能在下拉面板里看到。再点一下，回到刚才那一行。"
+          "content": "做事做到一半，我不想为了确认日期再切开一个窗口。在 Mac 菜单栏点开日历，公历、农历和待办数量就在下拉面板里；看完收起，焦点还在原来的文档。提醒也有边界：退出菜单栏进程后，待办通知不会继续发。"
         },
         {
           "type": "gallery",
           "title": "菜单栏一点开，桌面卡片一直在",
           "items": [
             {
-              "src": "/assets/posts/calendar-v3/mac-menubar.svg",
-              "alt": "macOS 顶部菜单栏的菜鱼日历图标与展开面板示意",
-              "caption": "顶部菜单栏图标展开即可查看日期、农历与待办。",
+              "src": "/assets/trials/calendar_helper/01-menu.png",
+              "alt": "菜鱼日历 Mac 菜单栏面板显示日期、农历和待办数量",
+              "caption": "菜单里有两项待办，只有一项排在今天。另一项还没定日期。",
               "label": "菜单栏"
             },
             {
@@ -113,22 +121,23 @@
         },
         {
           "type": "h2",
-          "content": "即使关掉通知"
+          "content": "关掉通知以后"
         },
         {
           "type": "p",
-          "content": "Mac 的卡片由应用自己绘制。到设置里的「桌面组件」添加，右键选「显示内容」。不想让日常待办挤掉生日，就给生日和纪念日各留一张卡。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/calendar-v3/mac-window.jpg",
-          "alt": "菜鱼日历 macOS 主界面，带日历和待办",
-          "caption": "本地日程不需要账号；通知和数据备份都由用户控制。",
-          "wide": true
+          "content": "Mac 上的卡片由应用自己绘制。到设置里添加桌面组件，再右键选「显示内容」。如果每天都要勾掉好几件事，我会单给生日留一张卡，免得它夹在还书、缴费和开会之间。"
         },
         {
           "type": "p",
-          "content": "关掉通知，日子还在。记录保存在设备本地，换机要先导出、再导入，三端不会自动同步。真正要做的最后一步，日历帮不了忙：那天记得打电话。"
+          "content": "记录留在设备本地，不用注册账号。Mac、Android 和 iPhone 不会自动同步，换机前记得导出，到新设备上导入，再核对那几个重要的日子。"
+        },
+        {
+          "type": "p",
+          "content": "通知可以关，卡片也可以收起来。到了那天，还有一件事得我自己做：给妈妈打电话。"
+        },
+        {
+          "type": "p",
+          "content": "[看日历里的生日与待办](/?tour=calendar_helper#lab)"
         },
         {
           "type": "p",
@@ -136,7 +145,7 @@
         }
       ],
       "seriesOrder": 3,
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "cover": "/assets/stories/13.svg"
     },
     {
@@ -156,11 +165,11 @@
       "blocks": [
         {
           "type": "p",
-          "content": "周一，极目科技一面。周二，另一家公司打来电话。周三，再见到极目科技的名字，中间已经隔了好几条记录。"
+          "content": "周三要去极目科技二面。翻到周三那一行，时间、部门都在，可我想找的是周一没答好的那道题。往上翻，先碰到周二另一家公司的电话面试。"
         },
         {
           "type": "h2",
-          "content": "同一张表，两种顺序"
+          "content": "一张表，得能顺着两个方向读"
         },
         {
           "type": "p",
@@ -171,7 +180,7 @@
           "src": "/assets/posts/films/lines.gif",
           "poster": "/assets/posts/films/lines.webp",
           "alt": "沿着虚线箭头，从第一轮看到第三轮。",
-          "caption": "沿着虚线箭头，从第一轮看到第三轮。",
+          "caption": "跳过夹在中间的其他邀约，沿左侧虚线从一面读到三面。",
           "wide": true,
           "width": 1280,
           "height": 720
@@ -186,6 +195,21 @@
         },
         {
           "type": "h2",
+          "content": "趁还记得追问的原话"
+        },
+        {
+          "type": "p",
+          "content": "比如讲一次产品改版，报完改版前后的数据，对方问：「如何区分改版和营销活动的影响？」要是周一只记下「数据没讲好」，到了周三，我很可能会把那两个数字背得更熟，再卡在同一个地方。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/trials/interview-board-mac/review.jpg",
+          "alt": "手机面后复盘表单，分列答得好的地方、卡住的问题和下次怎么答",
+          "caption": "把追问原样留在中间一栏。最下面写给下一次练习：「补充分组对照和同期数据，再演练一遍。」",
+          "wide": true
+        },
+        {
+          "type": "h2",
           "content": "等消息的下午"
         },
         {
@@ -197,7 +221,7 @@
           "src": "/assets/posts/films/filter.gif",
           "poster": "/assets/posts/films/filter.webp",
           "alt": "同时选中两家公司和前两轮，再限定面试日期。",
-          "caption": "同时选中两家公司和前两轮，再限定面试日期。",
+          "caption": "两家公司任选其一，轮次限一面或二面，再用日期框住要跟进的那几天。",
           "wide": true,
           "width": 1280,
           "height": 720
@@ -211,38 +235,19 @@
           "content": "改期，还是下一轮？"
         },
         {
-          "type": "gallery",
-          "title": "箭头连起轮次，筛选收窄视线",
-          "items": [
-            {
-              "src": "/assets/posts/interview/lines.jpg",
-              "alt": "面试看板以箭头和连线展示同一公司的多轮流程",
-              "caption": "日期顺序不动，箭头把同公司、同部门的轮次串起来。",
-              "label": "流程箭头"
-            },
-            {
-              "src": "/assets/posts/interview/filter.jpg",
-              "alt": "面试看板按状态、公司和日期组合筛选",
-              "caption": "多选条件组合生效，收起筛选后仍能看见当前条件。",
-              "label": "组合筛选"
-            },
-            {
-              "src": "/assets/posts/interview/next-round.jpg",
-              "alt": "从当前面试记录直接安排下一轮",
-              "caption": "安排下一轮会新增记录，原来的反馈留在时间线上。",
-              "label": "约下一轮"
-            },
-            {
-              "src": "/assets/posts/interview/mac-overview.jpg",
-              "alt": "面试看板总览展示公司、部门、轮次、摘要和结果",
-              "caption": "总览使用虚构面试数据，日期和结果一眼可扫。",
-              "label": "总览"
-            }
-          ]
+          "type": "p",
+          "content": "“周三的二面挪到周五”，改原记录的时间就够了。“周五再见一位部门负责人”，才从行尾菜单约下一轮。前一种情况不会多出一场面试，后一种情况保留了上一轮写下的反馈。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/trials/interview-board-mac/03-next-round.jpg",
+          "alt": "橙果科技电商中台的下一轮表单，轮次为 4，状态为待面试",
+          "caption": "另一个例子：左侧三行已经连在一起，新表单从第 4 轮接着排。公司和部门沿用，上一轮的题目、反馈和复盘留在原处。",
+          "wide": true
         },
         {
           "type": "p",
-          "content": "“周三的二面挪到周五”，改原记录的时间就够了。“周五再见一位部门负责人”，才从行尾菜单约下一轮。前一种情况不会多出一场面试，后一种情况保留了上一轮写下的反馈。"
+          "content": "这样，周三出门前，顺着线回到周一，能再练一遍那句追问。等周三面完，才在周三这一行写下这回是怎么答的。"
         },
         {
           "type": "image",
@@ -258,10 +263,14 @@
         },
         {
           "type": "p",
+          "content": "[试试筛选和安排下一轮](/?tour=interview-board-mac#lab)"
+        },
+        {
+          "type": "p",
           "content": "[菜鱼面试小助手 · 查看项目与下载 →](/#project-interview-board-mac)"
         }
       ],
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "cover": "/assets/stories/11.svg"
     },
     {
@@ -289,35 +298,18 @@
         },
         {
           "type": "p",
-          "content": "看屏幕右上角。菜鱼 Mac 小助手在菜单栏有个剪贴板图标，左键展开面板，右键打开快捷菜单。它没有 Dock 图标。"
+          "content": "这时候最怕回浏览器找。翻过几个标签页，网址找到了，回头却得从段首读起，才想得起那半句话要往哪儿写。于是我把剪贴板放在 Mac 菜单栏里。左键点开面板，右键是快捷菜单，Dock 里不用再留一个位置。"
         },
         {
-          "type": "gallery",
-          "title": "一眼进入，一步展开",
-          "items": [
-            {
-              "src": "/assets/posts/caiyu-mac/demo-v05.jpg",
-              "alt": "菜鱼 Mac 小助手面板总览，展示本地工具与鱼塘页面",
-              "caption": "菜单栏点开主面板，电池、剪贴板和鱼塘各自独立。",
-              "label": "面板"
-            },
-            {
-              "src": "/assets/posts/caiyu-mac/widget-resource.jpg",
-              "alt": "macOS 桌面上的系统资源卡片",
-              "caption": "资源卡放在桌面上，不必先打开主面板。",
-              "label": "资源卡"
-            },
-            {
-              "src": "/assets/posts/caiyu-mac/clipboard.jpg",
-              "alt": "本机剪贴板历史列表",
-              "caption": "剪贴板只保存在内存；退出应用后历史清空。",
-              "label": "剪贴板"
-            }
-          ]
+          "type": "image",
+          "src": "/assets/trials/caiyu-mac/03-clipboard.jpg",
+          "alt": "剪贴板中置顶一条编译命令，最近记录里有发布页网址",
+          "caption": "「5 / 50 条」旁边写着「置顶 1」。常用的编译命令留在上面，这次要找的链接在下面的「最近记录」里。",
+          "portrait": true
         },
         {
           "type": "p",
-          "content": "输入网址里还记得的几个字母，结果中的匹配位置会亮起来。回车取第一条，常用的文字可以置顶。面板收起，光标回到原处，刚才那句话可以写完了。"
+          "content": "拿图里的下载地址来说，只记得末尾有个 latest 就够了。搜这个词，核对高亮的片段，按回车把第一条匹配复制回系统剪贴板。回到原文再按一次 ⌘V，链接才落到光标后面。"
         },
         {
           "type": "h2",
@@ -332,7 +324,7 @@
           "src": "/assets/posts/films/resource.gif",
           "poster": "/assets/posts/films/resource.webp",
           "alt": "一张资源卡，依次看 CPU、内存和磁盘占用。",
-          "caption": "一张资源卡，依次看 CPU、内存和磁盘占用。",
+          "caption": "左起看 CPU、内存和磁盘。关掉资源卡、收起面板后，这三项就停止采样。",
           "wide": true,
           "width": 1280,
           "height": 720
@@ -350,14 +342,21 @@
           "src": "/assets/posts/films/pond.gif",
           "poster": "/assets/posts/films/pond.webp",
           "alt": "键盘鱼塘的白天与夜晚。",
-          "caption": "鱼塘需主动开启输入监控；统计留在本机，不记录输入文本、顺序、逐键时间戳或应用名称。",
+          "caption": "同一片鱼塘从白天走到夜晚。要让敲击计入鱼塘，需要主动开启输入监控。",
           "wide": true,
           "width": 1280,
           "height": 720
         },
         {
           "type": "p",
-          "content": "鱼塘的柱子按小时排开。高的一段，手一直在动。中间空了两格，可能在开会，也可能只是坐着想事。热力图可以切换 Mac 和 Windows 键位布局，次数不会跟着变。"
+          "content": "鱼塘里的柱子按小时排开。高的一段，手一直在动。中间空了两格，可能在开会，也可能只是坐着想事。再切到热力图，同一天又换了一种画法：刚才拿来复制、粘贴的 ⌘ 键，也分到一块颜色。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/trials/caiyu-mac/10-heatmap.jpg",
+          "alt": "今日 Mac 键位热力图，空格键为橙色，下方是键位排行",
+          "caption": "示例里空格排第一，敲了 1,415 次。换成 Windows 配列只改变键位的摆法，次数不变，也看不出那天写了什么。",
+          "portrait": true
         },
         {
           "type": "quote",
@@ -369,7 +368,7 @@
         },
         {
           "type": "p",
-          "content": "鱼塘需要单独开启输入监控。它统计键位次数，不保存输入的句子、按键顺序和逐键时间。只用电池、卡片和剪贴板，可以不开这项权限。"
+          "content": "鱼塘需要单独开启输入监控。它统计键位次数，不保存输入的句子、按键顺序和逐键时间。只用电池、卡片和剪贴板，可以不开这项权限。统计留在本机，也不记应用名称。"
         },
         {
           "type": "p",
@@ -381,10 +380,14 @@
         },
         {
           "type": "p",
+          "content": "[看看剪贴板和键盘鱼塘](/?tour=caiyu-mac#lab)"
+        },
+        {
+          "type": "p",
           "content": "[菜鱼 Mac 小助手 · 查看项目与下载 →](/#project-caiyu-mac)"
         }
       ],
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "cover": "/assets/stories/10.svg"
     },
     {
@@ -405,7 +408,7 @@
       "blocks": [
         {
           "type": "p",
-          "content": "湖边的小屋没变，山也没变。按住照片，等水面动起来，才知道这次换手机有没有把整张实况带走。"
+          "content": "换了手机，翻到海边那张照片。浪尖停在画面正中，和旧手机上一模一样。按住，等那道浪向前涌过去，我才敢说：这张实况，连同快门前后的几秒，都搬过来了。"
         },
         {
           "type": "h2",
@@ -420,42 +423,44 @@
           "src": "/assets/posts/films/live.gif",
           "poster": "/assets/posts/films/live.webp",
           "alt": "格式示意：Apple Live Photo 与 Android Motion Photo 双向转换。",
-          "caption": "格式示意：Apple Live Photo 与 Android Motion Photo 双向转换。",
+          "caption": "拆开看，一边是静态照片和配套视频，另一边把动态片段装进同一个文件。箭头表示可互转的方向。",
           "wide": true,
           "width": 1280,
           "height": 720
         },
         {
           "type": "p",
+          "content": "先在旧图库里挑几张认得出的样片。比如下面这组旅行照，我会选第一排的林间小路和夕阳，再带上最右边的湖边小屋。前两张有实况标记，小屋这张没有，正好留作对照。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/trials/photo-index/01-library.jpg",
+          "alt": "按天排列的旅行相册，林间小路和夕阳左上角带白色圆环",
+          "caption": "18 张里有 5 张实况。上方「实况 5」只用来挑片，真正换格式要去左侧「工具」里的「实况互转」。",
+          "wide": true
+        },
+        {
+          "type": "p",
           "content": "菜鱼照片小助手能识别、播放两种实况，也能在两种封装间转换。第一次迁移，挑几张普通照片和几张实况试跑。在目标设备上逐张打开，检查画面，再播放动态片段。确认备份可用之前，保留原件。"
         },
         {
-          "type": "gallery",
-          "title": "不同设备的照片格式，也能接着看",
-          "items": [
-            {
-              "src": "/assets/posts/photo/mobile-pair.jpg",
-              "alt": "照片助手手机端界面对照",
-              "caption": "手机端相册界面。",
-              "label": "手机相册"
-            },
-            {
-              "src": "/assets/posts/photo/viewer.jpg",
-              "alt": "照片查看器展示照片与视频预览",
-              "caption": "照片和视频在统一图库中查看。",
-              "label": "大图"
-            },
-            {
-              "src": "/assets/posts/photo/search.jpg",
-              "alt": "照片文字搜索命中票根并高亮关键词",
-              "caption": "文字识别结果写入本地索引，之后直接搜索。",
-              "label": "搜文字"
-            }
-          ]
+          "type": "h2",
+          "content": "记得「山野」，忘了是哪一年"
         },
         {
-          "type": "h2",
-          "content": "按人找，按字找"
+          "type": "p",
+          "content": "再试着找一张旅行照。假设记不清日期，只记得文件名里有「山野」。右上角一搜，18 张照片只剩 6 张：从树影、山脊一路往右翻到夕阳，最后是湖边那间小屋。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/trials/photo-index/03-search.jpg",
+          "alt": "右上角搜索山野，平铺视图只剩六月二十一日的六张照片",
+          "caption": "标题旁变成了「6 项」，左栏仍是 18 张。这次命中的是文件名，没有识别照片里的字。",
+          "wide": true
+        },
+        {
+          "type": "p",
+          "content": "可要是「山野」只印在票根上，文件还叫相机给的那串编号呢？这时才换到左侧「图中文字」。文件名搜索只会找到写进名称里的“山野”；票根上的字，要等 Mac 的 Vision 或 Android 的 ML Kit 识别后才进本机索引。想找一整段连续文字，再用英文双引号把它圈起来。"
         },
         {
           "type": "p",
@@ -466,14 +471,10 @@
           "src": "/assets/posts/films/faces.gif",
           "poster": "/assets/posts/films/faces.webp",
           "alt": "聚类示意：把不同日期的相似人脸归在一起，再由你命名。",
-          "caption": "聚类示意：把不同日期的相似人脸归在一起，再由你命名。",
+          "caption": "示意图里，不同日期的头像先归成一组。组名可以晚点再取，先看有没有认错人。",
           "wide": true,
           "width": 1280,
           "height": 720
-        },
-        {
-          "type": "p",
-          "content": "另一条线索藏在票根上。还记得“山野”两个字，就从文字搜索开始。Mac 用 Vision，Android 用 ML Kit，识别结果保存在本机索引，下一次不用从头读完所有照片。"
         },
         {
           "type": "h2",
@@ -481,7 +482,11 @@
         },
         {
           "type": "p",
-          "content": "还记得是哪次旅行？在 Mac 照片页选好日期范围，再切到实况照片。想找票根上的连续文字，可以开启图中文字搜索，用英文双引号圈住短语。任务中心能一次暂停正在运行的索引和导出。"
+          "content": "在 Mac 上按旅行日期缩小范围，再筛一次实况。索引和导出还没跑完，可以在任务中心一起暂停。等拷贝完成，拿出新手机，找到刚才挑的那两张，按住，看看树影和夕阳有没有动。"
+        },
+        {
+          "type": "p",
+          "content": "单看封面，一张完好的实况和一张只剩静帧的照片，可能一模一样。换机前多留几秒，恰好是为了留下这几秒。"
         },
         {
           "type": "h2",
@@ -490,10 +495,6 @@
         {
           "type": "p",
           "content": "五段动图由应用界面和示例图库合成，分辨率为 1440 × 1000。点播放才加载，换一段时，上一段会停下来。"
-        },
-        {
-          "type": "p",
-          "content": "[下载正式发布版](https://github.com/cykx-ok/photo-index/releases/latest) · [浏览源码](https://github.com/cykx-ok/photo-index) · [竞品对照与功能取舍](https://github.com/cykx-ok/photo-index/blob/main/docs/product-review-2026-12.md)。v0.6.13 修复 macOS 详情页在辅助功能开启时可能崩溃的问题；v0.6.12 起新增 Mac 多条件筛选、暂停竞态保护和换库结果隔离。打包人脸引擎通过真实样片端到端测试，安装包版本以发布页为准。"
         },
         {
           "type": "image",
@@ -541,6 +542,18 @@
           "caption": "05 · 手机｜按天浏览照片，点击左上角的小鱼切换主题。"
         },
         {
+          "type": "h2",
+          "content": "版本与下载"
+        },
+        {
+          "type": "p",
+          "content": "[下载正式发布版](https://github.com/cykx-ok/photo-index/releases/latest) · [浏览源码](https://github.com/cykx-ok/photo-index) · [竞品对照与功能取舍](https://github.com/cykx-ok/photo-index/blob/main/docs/product-review-2026-12.md)。v0.6.13 修复 macOS 详情页在辅助功能开启时可能崩溃的问题；v0.6.12 起新增 Mac 多条件筛选、暂停竞态保护和换库结果隔离。打包人脸引擎通过真实样片端到端测试，安装包版本以发布页为准。"
+        },
+        {
+          "type": "p",
+          "content": "[在示例图库里找「山野」](/?tour=photo-index#lab)"
+        },
+        {
           "type": "p",
           "content": "[菜鱼照片小助手 · 查看项目与下载 →](/#project-photo-index)"
         }
@@ -565,39 +578,19 @@
       "blocks": [
         {
           "type": "p",
-          "content": "以前，四张项目卡片都在邀请你“一键体验”。如果你只想知道这款工具会不会保存输入的文字，点进去，先看到的却是一条鱼。"
+          "content": "以前，首页四张项目卡片上最醒目的地方，都写着「一键体验」。假如你带着一个问题来——这条鱼会不会记下我敲过的字？——顺手点了那个按钮，先看到的是一条游起来的鱼。"
         },
         {
           "type": "h2",
-          "content": "从一张卡片开始"
+          "content": "点开以后，问题还在"
         },
         {
           "type": "p",
-          "content": "现在，点卡片的标题、图标或空白处，去的是同一个地方：项目详情。第一屏给出平台、用途和界面。想知道那条鱼为什么住在菜单栏，就从作品手记接着读。"
+          "content": "你在演示里敲几下，鱼动了。可就算把演示从头玩到尾，也没法据此判断装到自己电脑上的程序究竟记了什么。这个按钮很容易找到，答案反倒得退出去找。"
         },
         {
-          "type": "gallery",
-          "title": "从深海切到白天",
-          "items": [
-            {
-              "src": "/screenshots/01-home.jpg",
-              "alt": "深海首页",
-              "caption": "深海首页",
-              "label": "深海"
-            },
-            {
-              "src": "/screenshots/02-day.jpg",
-              "alt": "白天首页",
-              "caption": "白天首页",
-              "label": "白天"
-            },
-            {
-              "src": "/screenshots/07-mobile.jpg",
-              "alt": "手机布局",
-              "caption": "手机布局",
-              "label": "手机"
-            }
-          ]
+          "type": "p",
+          "content": "于是我拿掉了首页那个按钮。现在点项目卡片的标题、图标或空白处，都先到详情。看一眼平台和界面，想弄清那条鱼的记录范围，就去读[这篇手记](/posts/10/)。里面把键位计数和剪贴板历史分开写，后者确实会接触文字。"
         },
         {
           "type": "h2",
@@ -605,7 +598,7 @@
         },
         {
           "type": "p",
-          "content": "我把演示挪进了项目详情。点「体验示例」，才会打开一个小窗口。你可以在里面整理几个人物，或者试着把面试记录筛到只剩一家公司。关掉窗口，阅读位置还在。"
+          "content": "演示我还是舍不得删。有些问题，用鼠标试两下比读一页说明快得多。比如筛完一家公司的面试，还想再加一家，前一家会不会消失？在详情里点「体验示例」，勾两次，看一眼列表就知道了。关掉小窗，刚才读到的地方还在。"
         },
         {
           "type": "p",
@@ -616,18 +609,42 @@
           "content": "同一张桌子，换一盏灯"
         },
         {
+          "type": "p",
+          "content": "白天模式换掉底色，标题、照片和入口还在原位。图组可以横滑，也能用方向键逐张看。动图停在海报这一帧，等你准备好再播放。"
+        },
+        {
+          "type": "gallery",
+          "title": "从深海切到白天",
+          "items": [
+            {
+              "src": "/screenshots/01-home.jpg",
+              "alt": "深海主题下的博客首页与小鱼插画",
+              "caption": "先记住标题和小鱼的位置，再翻到下一张。",
+              "label": "深海"
+            },
+            {
+              "src": "/screenshots/02-day.jpg",
+              "alt": "浅色背景下的博客首页与文章入口",
+              "caption": "底色亮起来，找文章时仍可以看刚才那个位置。",
+              "label": "白天"
+            },
+            {
+              "src": "/screenshots/07-mobile.jpg",
+              "alt": "手机竖屏下的博客首页",
+              "caption": "换到窄屏，沿着页面向下读，不必把桌面首页缩小来看。",
+              "label": "手机"
+            }
+          ]
+        },
+        {
           "type": "image",
           "src": "/assets/posts/films/theme.gif",
           "poster": "/assets/posts/films/theme.webp",
           "alt": "切换深海与白天主题，看同一条鱼游过两种光线。",
-          "caption": "切换深海与白天主题，看同一条鱼游过两种光线。",
+          "caption": "看小鱼游过时，留意它身后的底色：换一盏灯，不必重新找路。",
           "wide": true,
           "width": 1280,
           "height": 720
-        },
-        {
-          "type": "p",
-          "content": "白天模式换掉底色，标题、照片和入口还在原位。图组可以横滑，也能用方向键逐张看。动图停在海报这一帧，等你准备好再播放。"
         },
         {
           "type": "h2",
@@ -639,10 +656,14 @@
         },
         {
           "type": "p",
+          "content": "我希望从旧文章进来的人，读完就能去核对今天的版本。至于那条鱼，等你想看它游的时候，再点开也不迟。"
+        },
+        {
+          "type": "p",
           "content": "[菜鱼博客 · 查看项目 →](/#project-cykx-ok.github.io)"
         }
       ],
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-16",
       "cover": "/assets/stories/8.svg"
     }
   ],
