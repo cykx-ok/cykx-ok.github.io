@@ -199,6 +199,13 @@ body:not(.articles-only) #plist .pi {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.project-pick .project-pick-icon {
+  width: 28.1%;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 24%;
+  object-fit: cover;
+}
 .project-pick div {
   display: grid;
   line-height: 1.2;
