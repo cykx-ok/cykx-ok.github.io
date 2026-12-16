@@ -27,7 +27,7 @@ function openPost(id, restoring) {
   var detail =
     (p.cover?.startsWith('/assets/stories/') ? '<img class="story-opening" width="1200" height="400" src="' + esc(p.cover) + '" alt="">' : '') +
     '<h1 class="ft">' +
-    escText(p.title) +
+    articleMark(p.id) + escText(p.title) +
     '</h1>' +
     '<div class="fm"><span class="fm-dot" style="background:' +
     (p.color || '#ccc') +

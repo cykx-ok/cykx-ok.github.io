@@ -8,7 +8,10 @@ async function showTrial(repo) {
   const { signal } = session;
   const base = `assets/trials/${repo}/`;
   const name = projectList.find(p => p.repo === repo)?.name || document.querySelector(`.lab-products [data-try="${repo}"] small`).textContent.split(' · ')[0];
-  trialDialog.querySelector('h2').textContent = name;
+  const heading = trialDialog.querySelector('h2');
+  heading.textContent = name;
+  const mark = document.querySelector(`.lab-products [data-try="${repo}"] .app-mark`);
+  if (mark) heading.prepend(mark.cloneNode());
   trialStage.dataset.repo = repo;
   trialStage.textContent = '正在加载功能目录…';
   let list;

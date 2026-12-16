@@ -15,7 +15,8 @@
   display: grid; grid-template-rows: auto 1fr; align-content: start; min-width: 0; overflow: hidden; padding: 0;
   text-align: left; color: var(--text); background: var(--bg2); border: 1px solid var(--border); border-radius: 12px;
 }
-.lab-products-grid img { display: block; width: 100%; height: auto; aspect-ratio: 3/1; object-fit: cover; }
+.app-mark { width: 1.4em; height: 1.4em; vertical-align: middle; margin-right: .35em; object-fit: contain; }
+.lab-products-grid button > img { display: block; width: 100%; height: auto; aspect-ratio: 3/1; object-fit: cover; }
 .lab-product-copy { display: grid; grid-template-rows: auto auto 1fr auto; gap: 5px; padding: 12px; }
 .lab-product-action { color: var(--accent); font-weight: 600; font-size: 12px; margin-top: 4px; }
 .lab-products-grid button:hover { border-color: var(--accent); }

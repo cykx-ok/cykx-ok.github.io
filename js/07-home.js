@@ -92,6 +92,11 @@ function postThumb(post) {
   if (!pick) return '';
   return '<div class="pi-thumb"><img loading="lazy" decoding="async" src="' + esc(pick.src) + '" alt=""></div>';
 }
+function articleMark(id) {
+  const mark = document.querySelector('.lab-products .app-mark[data-article="' + Number(id) + '"]');
+  return mark ? mark.outerHTML : '';
+}
+
 function renderHome(list, searchQ) {
   updateCollectionCounts();
   // 更新草稿按钮显示
@@ -161,7 +166,7 @@ function renderHome(list, searchQ) {
         readTimeFromBlocks(p.blocks || []) +
         '</span></div>' +
         '<a class="pt" href="' + postUrl(p.id) + '" onclick="handlePostLink(event,' + p.id + ')">' +
-        (searchQ ? highlightMatch(p.title, searchQ) : escText(p.title)) +
+        articleMark(p.id) + (searchQ ? highlightMatch(p.title, searchQ) : escText(p.title)) +
         '</a>' +
         '<div class="pe">' +
         (searchQ

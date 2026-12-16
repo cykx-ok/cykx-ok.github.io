@@ -73,7 +73,8 @@ function description(post) {
   return first.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*`]/g, '').slice(0, 160);
 }
 
-function articlePage(template, site, post) {
+function articlePage(template, site, post, icon) {
+  const mark = icon ? `<img class="app-mark" src="/${escapeText(icon)}" alt="">` : '';
   const url = postLink(site, post);
   const title = escapeText(post.title);
   const summary = description(post);
@@ -100,7 +101,7 @@ function articlePage(template, site, post) {
   const article = `<article id="static-post">
           <a href="/">返回博客首页</a> · <a href="/#articles">全部文章</a> · <a href="/feed.xml">RSS</a>
           ${post.cover?.startsWith('/assets/stories/') ? `<img class="story-opening" width="1200" height="400" src="${escapeText(post.cover)}" alt="">` : ''}
-          <h1 class="ft">${title}</h1><time datetime="${post.date}">${post.date}</time>
+          <h1 class="ft">${mark}${title}</h1><time datetime="${post.date}">${post.date}</time>
           ${chapters.length > 1 ? `<details class="chapter-index"><summary>文章目录 <span>${chapters.length} 节</span></summary>${chapters.join('')}</details>` : ''}
           <div class="mb">${body}</div>
         </article>`;
@@ -149,6 +150,7 @@ ${items.join('\n')}
 }
 
 export async function publishPosts(root, site, template, posts) {
+  const { projects } = JSON.parse(await readFile(path.join(root, 'content/projects.json'), 'utf8'));
   const directory = path.join(root, 'posts');
   await mkdir(directory, { recursive: true });
   const published = new Set(posts.map(post => String(post.id)));
@@ -164,7 +166,7 @@ export async function publishPosts(root, site, template, posts) {
   for (const post of posts) {
     const target = path.join(directory, String(post.id));
     await mkdir(target, { recursive: true });
-    await writeFile(path.join(target, 'index.html'), articlePage(template, site, post));
+    await writeFile(path.join(target, 'index.html'), articlePage(template, site, post, projects.find(p => p.postId === post.id)?.icon));
   }
   await writeFile(path.join(root, 'feed.xml'), feed(site, posts));
 }
