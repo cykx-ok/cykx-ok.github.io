@@ -99,6 +99,14 @@ function followProject(event) {
   goNav(event.currentTarget.hash.slice(1));
 }
 
+function date10(value) {
+  if (!value) return '';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(String(value))) return String(value);
+  var d = new Date(value);
+  if (isNaN(d.getTime())) return String(value).slice(0, 10);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
 function stripInline(text) {
   return String(text || '')
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
@@ -245,7 +253,7 @@ function releaseNotesHTML(project) {
     return (
       '<details class="rn-card"' + (index === 0 ? ' open' : '') + '>' +
       '<summary><span class="rn-tag">' + escText(release.tag) + '</span>' +
-      '<time datetime="' + escText(release.date) + '">' + escText(release.date.slice(0, 10)) + '</time>' +
+      '<time datetime="' + escText(release.date) + '">' + escText(date10(release.date)) + '</time>' +
       (index === 0 ? '<span class="rn-latest">最新</span>' : '') +
       '<span class="rn-toggle" aria-hidden="true">展开</span></summary>' +
       '<div class="rn-body">' +
@@ -268,8 +276,8 @@ function trustBarHTML(project) {
   project.releases.forEach(function (release) {
     (release.assets || []).forEach(function (asset) { totalDownloads += Number(asset.downloads) || 0; });
   });
-  var dates = project.releases.map(function (r) { return r.date.slice(0, 10); }).sort();
-  var latest = dates[dates.length - 1] || project.updatedAt || '';
+  var dates = project.releases.map(function (r) { return date10(r.date); }).sort();
+  var latest = dates[dates.length - 1] || (project.updatedAt ? date10(project.updatedAt) : '');
   var first = dates[0] || latest;
   return (
     '<div class="trust-bar" aria-label="项目数据">' +
@@ -286,7 +294,7 @@ function trustBarHTML(project) {
 function renderProjectSummary() {
   var releases = projectList.flatMap(function (project) {
     return project.releases.map(function (release) {
-      return { date: release.date.slice(0, 10), project: project, release: release };
+      return { date: date10(release.date), project: project, release: release };
     });
   });
   function newest(left, right) { return right.date.localeCompare(left.date); }
@@ -320,7 +328,7 @@ function timelineEntries() {
   var entries = [];
   projectList.forEach(function (project) {
     project.releases.forEach(function (release) {
-      entries.push({ kind: 'release', key: project.repo, date: release.date.slice(0, 10), project: project, release: release });
+      entries.push({ kind: 'release', key: project.repo, date: date10(release.date), project: project, release: release });
     });
   });
   checkins.concat(typeof guestCheckins !== 'undefined' ? guestCheckins : []).forEach(function (c) {
@@ -496,7 +504,7 @@ function projectDetail(project) {
       '<div class="project-cta">' +
       '<a class="cta-main" href="' + esc(dl.asset.url) + '" data-cta-download>↓ 下载 ' + escText(dl.platformLabel) +
       (dl.variant ? ' · ' + escText(dl.variant) : '') + ' · ' + escText(release.tag) + '</a>' +
-      '<div class="cta-sub">' + escText(release.tag) + ' · ' + escText(release.date.slice(0, 10)) + ' · ' +
+      '<div class="cta-sub">' + escText(release.tag) + ' · ' + escText(date10(release.date)) + ' · ' +
       escText(projectChip[project.repo] || projectPlatforms[project.repo] || '') +
       ' · <a href="#project-downloads" data-project-download>其他平台 / 历史版本 ↓</a></div>' +
       '</div>';

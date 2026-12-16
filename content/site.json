@@ -15,7 +15,8 @@
       "tags": [
         "macOS",
         "生日提醒",
-        "桌面组件"
+        "桌面组件",
+        "大数字卡"
       ],
       "draft": false,
       "color": "#5b5bd6",
@@ -40,22 +41,22 @@
           "src": "/assets/trials/calendar_helper/android-cards-birthday.png",
           "alt": "安卓生日卡片显示梅梅的生日日期与当天提示。",
           "caption": "Android 桌面上，12 月 15 日对应农历十一月初七。梅梅名字旁边写着「今天」，不用再对一次日期。",
-          "wide": true
-        },
-        {
-          "type": "p",
-          "content": "换算完，还有件事容易漏。拿下面这张十二月的月历来说，生日在周四。要是等到周四早上才想起订蛋糕，能选的款式和送达时间恐怕都不多了。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/trials/calendar_helper/04-month.jpg",
-          "alt": "Mac 十二月月历，15 日有待办，17 日有生日，20 日有纪念日",
-          "caption": "沿着同一行往左看：17 日的橙点是生日，15 日的绿点对应下方「预订生日蛋糕」，时间是上午十点。",
           "portrait": true
         },
         {
           "type": "p",
-          "content": "所以我会分开记。订蛋糕是一次待办，办妥就勾掉。生日留在农历那一天，明年还要用。至于纪念日，我倒喜欢看卡片上那个一直往上走的数字。"
+          "content": "换算完，还有件事容易漏。看下面这张十二月月历，15 日被选中，9 日有生日、22 日有纪念日，5 日和 27 日还有待办。要是等到生日当天才想起订蛋糕，能选的款式和送达时间恐怕都不多了。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/trials/calendar_helper/04-month.jpg",
+          "alt": "Mac 十二月月历，15 日被选中，9 日有生日，22 日有纪念日，5 日和 27 日有待办",
+          "caption": "绿圈是待办，橙点是生日，紫菱形是纪念日。点具体日期，就能看当天全部安排。",
+          "wide": true
+        },
+        {
+          "type": "p",
+          "content": "所以我会分开记。订蛋糕是一次待办，办妥就勾掉；生日留在农历那一天，明年还要用；纪念日则喜欢看卡片上一直往上走的数字。"
         },
         {
           "type": "demo",
@@ -67,7 +68,68 @@
         },
         {
           "type": "h2",
-          "content": "屏幕上沿，留一个位置"
+          "content": "桌面上，一张卡只做一件事"
+        },
+        {
+          "type": "p",
+          "content": "到了 Mac 上，桌面卡片可以按内容分开：小卡直接勾掉待办，宽卡按时间列出最近安排，大数字卡只放大离得最近的那个日子。模板库里现在有 14 款方案，可按待办、生日、纪念日、小卡、宽卡、大数字或月历筛选。"
+        },
+        {
+          "type": "gallery",
+          "title": "从待办到生日，一张卡只做一件事",
+          "items": [
+            {
+              "src": "/assets/trials/calendar_helper/03-card-wide.jpg",
+              "alt": "Mac 桌面宽卡显示 12 月 15 日的日程汇总",
+              "caption": "宽卡：左侧日期，右侧按时间排出待办、生日与纪念日，可直接勾选。",
+              "label": "宽卡"
+            },
+            {
+              "src": "/assets/trials/calendar_helper/02-card-small.jpg",
+              "alt": "Mac 桌面小卡显示待办列表和页码",
+              "caption": "小卡：待办 5 · 生日 1 · 纪念日 1，一页三项，底部可翻页。",
+              "label": "小卡"
+            },
+            {
+              "src": "/assets/trials/calendar_helper/big-card.jpg",
+              "alt": "Mac 大数字卡显示还有 3 天，妈妈 58 岁，12 月 20 日周日",
+              "caption": "大数字：只放大一个节点，具体日期、星期与倒数都在。",
+              "label": "大数字"
+            },
+            {
+              "src": "/assets/trials/calendar_helper/big-card-photo.jpg",
+              "alt": "Mac 大数字卡使用金门桥照片做背景",
+              "caption": "照片背景：右键换成满版照片，自动压暗保持白字清晰。",
+              "label": "照片背景"
+            },
+            {
+              "src": "/assets/trials/calendar_helper/workspace-templates.jpg",
+              "alt": "设置里的 14 款桌面模板，可按内容与布局筛选",
+              "caption": "14 款模板：小卡、宽卡、大数字、月历，直接从真实预览添加。",
+              "label": "14 款模板"
+            },
+            {
+              "src": "/assets/trials/calendar_helper/06-templates.jpg",
+              "alt": "模板库筛选大数字后显示大数字倒计时与生日大数字两款",
+              "caption": "按「大数字」筛选，剩两款：大数字倒计时、生日大数字。",
+              "label": "大数字模板"
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "/assets/trials/calendar_helper/05-fullscreen.jpg",
+          "alt": "Mac 桌面左上宽卡、左下小卡、右侧金门桥照片背景大数字卡",
+          "caption": "左上日程汇总、左下小卡，右侧是照片背景的大数字卡；三张卡各管一件事，谁也不挤谁。",
+          "wide": true
+        },
+        {
+          "type": "p",
+          "content": "大数字卡是 300 × 300 的正方形：点右下角「换一个」循环切换最近的生日、纪念日或待办，数字、标题和日期会以 0.26 秒缓动淡入上移；右键可以指定节点、固定在最上面，或者挑一张照片做背景。"
+        },
+        {
+          "type": "h2",
+          "content": "菜单栏里，抬眼就是今天"
         },
         {
           "type": "p",
@@ -75,53 +137,27 @@
         },
         {
           "type": "gallery",
-          "title": "菜单栏一点开，桌面卡片一直在",
+          "title": "菜单栏、自然录入和单卡设置",
           "items": [
             {
               "src": "/assets/trials/calendar_helper/01-menu.png",
               "alt": "菜鱼日历 Mac 菜单栏面板显示日期、农历和待办数量",
-              "caption": "菜单里有两项待办，只有一项排在今天。另一项还没定日期。",
+              "caption": "点菜单栏图标展开今天：公历、农历、待办数量。",
               "label": "菜单栏"
             },
             {
-              "src": "/assets/posts/calendar-v3/mac-card-specials.png",
-              "alt": "Mac 桌面日历卡片同时显示生日和纪念日计数",
-              "caption": "生日显示当天提示，纪念日显示已经走过的天数。",
-              "label": "生日与纪念日"
+              "src": "/assets/trials/calendar_helper/natural-entry.jpg",
+              "alt": "Mac 新增待办时输入周末等自然日期并即时预览",
+              "caption": "输入「周末」「几天后」，日期与提醒时间即时预览。",
+              "label": "自然录入"
             },
             {
-              "src": "/assets/posts/calendar-v3/mac-widget-small.png",
-              "alt": "macOS 桌面小组件显示日期、农历和待办",
-              "caption": "小卡留在桌面，待办可直接勾选。",
-              "label": "小卡"
-            },
-            {
-              "src": "/assets/posts/calendar-v3/mac-widget-wide.webp",
-              "alt": "macOS 桌面宽卡展示待办与分页",
-              "caption": "宽卡空间更大，内容多时可以翻页。",
-              "label": "宽卡"
-            },
-            {
-              "src": "/assets/posts/calendar-v3/mac-widget-month.webp",
-              "alt": "Mac 月历卡片",
-              "caption": "翻月找日期，点「今」回到本月。",
-              "label": "月历"
+              "src": "/assets/trials/calendar_helper/workspace-edit.jpg",
+              "alt": "设置里的单卡编辑：名称、布局、主题、宽卡行数与显示内容",
+              "caption": "设置 → 卡片：改一张卡，只影响这一张。",
+              "label": "单卡编辑"
             }
           ]
-        },
-        {
-          "type": "p",
-          "content": "如果那件事值得每天看一眼，就把它留在桌面。小卡能直接勾掉待办，宽卡可以翻页。想看看下个月的周末，换到月历，点日期打开当天的安排。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/films/desktop.mp4",
-          "poster": "/assets/posts/films/desktop.webp",
-          "alt": "小卡、宽卡和月历，按桌面空间选一种。",
-          "caption": "小卡、宽卡和月历，按桌面空间选一种。",
-          "wide": true,
-          "width": 1280,
-          "height": 720
         },
         {
           "type": "h2",
@@ -129,11 +165,11 @@
         },
         {
           "type": "p",
-          "content": "Mac 上的卡片由应用自己绘制。到设置里添加桌面组件，再右键选「显示内容」。如果每天都要勾掉好几件事，我会单给生日留一张卡，免得它夹在还书、缴费和开会之间。"
+          "content": "Mac 上的卡片由应用自己绘制。到设置里添加桌面组件，再右键选「显示内容」，就能决定这张卡是汇总，还是只看生日、纪念日或待办。如果每天都要勾掉好几件事，我会单给生日留一张卡，免得它夹在还书、缴费和开会之间。"
         },
         {
           "type": "p",
-          "content": "记录留在设备本地，不用注册账号。Mac、Android 和 iPhone 不会自动同步，换机前记得导出，到新设备上导入，再核对那几个重要的日子。"
+          "content": "记录留在设备本地，不用注册账号。Mac、Android 和 iPhone 不会自动同步，换机前记得在设置里导出 JSON，到新设备上导入，再核对那几个重要的日子。"
         },
         {
           "type": "p",
@@ -149,13 +185,14 @@
         }
       ],
       "seriesOrder": 3,
-      "updatedAt": "2026-12-16",
+      "updatedAt": "2026-12-17",
       "cover": "/assets/stories/13.svg",
-      "tldr": "妈妈按农历过生日，每年对应的公历日期都不一样。菜鱼日历小助手把农历生日留成记录，每年自动换算；顺带管好订蛋糕的待办和抬眼就能看见的桌面卡片。",
+      "tldr": "妈妈按农历过生日，每年对应的公历日期都不一样。菜鱼日历小助手把农历生日留成记录，每年自动换算；待办、纪念日和生日分开成卡，Mac 桌面、菜单栏和 Android、iPhone 各就各位。",
       "takeaways": [
-        "为什么不能把农历生日设成「每年重复」的日历提醒",
-        "农历生日、待办、纪念日三件事怎么分开记",
-        "Mac 菜单栏、桌面小卡、宽卡与月历各自适合放在什么时候"
+        "为什么农历生日不能设成「每年重复」的日历提醒",
+        "生日、纪念日、待办三件事怎么分开记",
+        "Mac 菜单栏、小卡、宽卡、月历、大数字卡与 14 款模板怎么选",
+        "大数字卡切换节点、固定节点与照片背景的用法"
       ]
     },
     {
