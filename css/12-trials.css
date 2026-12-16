@@ -97,3 +97,5 @@
  .gallery-wide .with-notes .tour-info{padding:12px}
  .gallery-wide .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px}
 }
+#tryout.gallery-wide[open] {animation:none;transform:none;opacity:1;max-inline-size:none;max-block-size:none}
+#tryout.gallery-wide::backdrop {background:#060a11;backdrop-filter:none}

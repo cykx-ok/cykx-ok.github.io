@@ -136,18 +136,10 @@ async function showTrial(repo) {
     expand.setAttribute('aria-pressed',String(on));
     dialog.scrollTop = 0;
   }
-  function leave() {
-    wide(false);
-    if (document.fullscreenElement === document.documentElement) document.exitFullscreen().catch(()=>{});
-  }
-  expand.onclick = () => {
-    if (dialog.classList.contains('gallery-wide')) return leave();
-    wide(true);
-    if (!document.fullscreenElement && document.fullscreenEnabled) document.documentElement.requestFullscreen().catch(()=>{});
-  };
-  document.addEventListener('fullscreenchange', () => {
-    if (!document.fullscreenElement) wide(false);
-  }, {signal});
+  // Keep the modal at the top of the browser's top layer. Fullscreening
+  // the document after showModal() puts the blog above the gallery.
+  const leave = () => wide(false);
+  expand.onclick = () => wide(!isWide());
   dialog.addEventListener('cancel', event => {
     if (dialog.classList.contains('gallery-wide')) {event.preventDefault();leave();}
     else if (!grid.hidden) {event.preventDefault();toggleGrid(false);}
