@@ -11,7 +11,7 @@ site.posts = site.posts.filter(post => !post.draft);
 const copy = file => cp(path.join(root, file), path.join(destination, file), { recursive: true });
 await rm(destination, { recursive: true, force: true });
 await mkdir(path.join(destination, 'content'), { recursive: true });
-for (const file of ['index.html', '404.html', 'robots.txt', 'favicon.svg', 'og-cover.svg', 'og-cover.png', 'feed.xml', 'sitemap.xml',
+for (const file of ['index.html', '404.html', 'robots.txt', 'favicon.svg', 'apple-touch-icon.png', 'og-cover.svg', 'og-cover.png', 'feed.xml', 'sitemap.xml',
   'content/projects.json', 'js', 'css', 'screenshots']) await copy(file);
 for (const optional of ['assets', 'CNAME']) {
   if (await access(path.join(root, optional)).then(() => true, () => false)) await copy(optional);

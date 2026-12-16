@@ -3,7 +3,7 @@
     {
       "repo": "caiyu-mac",
       "name": "菜鱼 Mac 小助手",
-      "description": "菜鱼 Mac 小助手：macOS 菜单栏本地工具箱，电池与适配器功率说明、剪贴板、桌面组件、风扇温度、键盘记录与里程碑。macOS 13+ · Apple Silicon 与 Intel。 | Local-first macOS menu bar toolkit: battery and adapter info, clipboard, desktop widgets, sensors, and a privacy-first keyboard log. macOS 13+ on Apple Silicon and Intel.",
+      "description": "菜鱼 Mac 小助手：本地优先的 macOS 菜单栏工具箱——菜单栏图标整理、电池与风扇调速、硬件内核、键盘记录、剪贴板、组件、窗口自动读取、全景调度台、截图与 Wi-Fi。macOS 13+，Apple Silicon 与 Intel。 | Local-first macOS menu bar toolkit: icon organizer, battery/fan controls, hardware, keyboard log, clipboard, widgets, window switcher, full-screen overview and screenshot/Wi-Fi tools.",
       "url": "https://github.com/cykx-ok/caiyu-mac",
       "cover": "screenshots/caiyu-mac.jpg",
       "icon": "assets/caiyu-mac/brand/app-icon.webp",
@@ -11,17 +11,50 @@
       "forks": 0,
       "language": "Swift",
       "topics": [
+        "battery",
+        "clipboard",
+        "fan-control",
         "keyboard",
         "local-first",
         "macos",
         "menu-bar",
+        "menu-bar-organizer",
         "swiftui",
-        "typing-stats"
+        "typing-stats",
+        "window-management"
       ],
       "license": "MIT",
-      "updatedAt": "2026-12-16T16:26:44Z",
+      "updatedAt": "2026-12-16T19:53:15Z",
       "postId": 10,
       "releases": [
+        {
+          "tag": "v0.10.0",
+          "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.10.0",
+          "date": "2026-12-16T19:52:29Z",
+          "notes": "## 菜鱼 Mac 小助手 v0.10.0（菜单栏图标整理、全景调度台 2.0、风扇页与 90 张快照）\n\n### 主要变化\n- **菜单栏图标整理**：新增「菜单栏」一级页面，按应用勾选隐藏拥挤的菜单栏图标。macOS 27 通过系统原生可见性允许列表隐藏，macOS 26 及更早自动回退为「箭头 + 分隔线」；需在 `/Applications` 运行并授予辅助功能权限；关闭整理、展开或退出会恢复全部图标，系统项保持显示。支持箭头状态项（左键收起 / 展开、右键菜单）、`⌥⌘M` 全局快捷键、5 / 15 / 30 秒自动收起与启动自动收起。\n- **顶部 6×2 十二格导航**：11 个功能页（电池、风扇、硬件、键盘记录、活动、剪贴板、组件、窗口、截图、Wi‑Fi、菜单栏）加「设置」入口一屏直达；`⌘1`–`⌘0` 保持前十个页面，`⌘⇧B` 打开菜单栏整理。\n- **风扇升为一级页面**：多风扇实时转速、区间、趋势与管理员授权后的手动调速（安静 / 均衡 / 强劲 / 最高或滑块），睡眠、退出或过热时恢复系统自动调速。\n- **窗口页打开即自动读取**：点击「窗口」页即读取其他常规窗口并显示每行所属应用的实时 CPU / 内存徽标；停留时每 2 秒刷新资源、每 6 秒检查变化，授权后自动开始。\n- **快速切换与全景调度台 2.0**：`⌥Tab` 切换面板支持 `⌘A` 仅当前应用与 `⌘W` 关闭选中窗口；`⌥Space` 全景调度台新增网格 / 列表双视图、按应用分组、当前应用过滤、右键窗口操作、键盘贴靠（`⌘←/→/↑/↓`）、单窗口关闭、自动滚动与布局偏好记忆，并并排展示应用 / 进程 CPU / 内存排行。\n- **动效与体验**：背景水纹缓慢起伏、星光闪烁、标题栏小鱼轻浮动；页面切换轻微位移淡入、主题平滑过渡、进度条与悬停反馈更柔和；统一遵循系统「减弱动态效果」并保证快照静帧。\n- **截图与活动**：截图工作台 2×2 操作区（区域 / 窗口 / 全屏 / 剪贴板图片、钉桌面、本机 OCR）；活动与网络默认开启（用机记录、网络历史、断网提示），今日 / 应用 / 网络三子页与近 1 分钟资源曲线。\n- **默认值**：键盘监听（授予输入监控后开始计数）、用机记录、网络历史、断网提示、剪贴板默认开启；桌面组件与菜单栏图标整理默认关闭。\n- **发布包**：`CaiyuAssistant-0.10.0-arm64.dmg/.zip`（Apple Silicon）与 `CaiyuAssistant-0.10.0-intel.dmg/.zip`（Intel x86_64）。两个版本都要求 **macOS 13 Ventura 及以上**，不提供 Windows 版，均为 ad-hoc 本地签名、未公证。\n\n### 校验（SHA-256）\n- `CaiyuAssistant-0.10.0-arm64.dmg`：`7eb7a1b5d134cc4ae15479196493e05ffaef439bb792af9fcd30e5f4551da883`\n- `CaiyuAssistant-0.10.0-arm64.zip`：`898830cadd8fd8de45e784f646a5865904366a82ffef7e4a19df19400f51e900`\n- `CaiyuAssistant-0.10.0-intel.dmg`：`d154e050294bb19722fc6b0a20959642bb526ddfe12a5754abb9ccd0ebf8d861`\n- `CaiyuAssistant-0.10.0-intel.zip`：`0375f3ca368fa85bda4b1a7ba636b4db0d71f9b0ed6c0e86ca5ac3aa0aef2eef`\n\n### 验证\n- Apple Silicon 与 Intel（Rosetta 2）两个架构均通过完整 `--check` 与 `--pond-snapshots`（90 张隔离样本）；`codesign --verify --deep --strict` 通过。\n- `--check` 覆盖硬件 / 电池 / 风扇、内核、Wi‑Fi、窗口自动读取与回滚、截图 / OCR、组件迁移 / 吸附、权限向导、菜单栏整理、快捷键、进程采样与全景调度台。\n- 未在实体 Intel 硬件上验证；Intel 版在 Apple Silicon 上通过 Rosetta 2 运行检查。\n",
+          "assets": [
+            {
+              "name": "CaiyuAssistant-0.10.0-arm64.dmg",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.10.0/CaiyuAssistant-0.10.0-arm64.dmg",
+              "downloads": 0
+            },
+            {
+              "name": "CaiyuAssistant-0.10.0-arm64.zip",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.10.0/CaiyuAssistant-0.10.0-arm64.zip",
+              "downloads": 0
+            },
+            {
+              "name": "CaiyuAssistant-0.10.0-intel.dmg",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.10.0/CaiyuAssistant-0.10.0-intel.dmg",
+              "downloads": 0
+            },
+            {
+              "name": "CaiyuAssistant-0.10.0-intel.zip",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.10.0/CaiyuAssistant-0.10.0-intel.zip",
+              "downloads": 0
+            }
+          ]
+        },
         {
           "tag": "v0.9.0",
           "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.9.0",
@@ -103,24 +136,6 @@
               "downloads": 3
             }
           ]
-        },
-        {
-          "tag": "v0.5.0",
-          "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.5.0",
-          "date": "2026-12-15T06:13:12Z",
-          "notes": "## 中文\n\n**菜鱼 Mac 小助手 v0.5.0**：每日敲击目标同步到桌面鱼塘，达标后出现杏色环和勾章；新增风扇转速趋势、组件批量显隐和剪贴板搜索高亮。\n\n- **今日目标**：在「鱼塘」进化卡里选 5,000 / 8,000 / 12,000 / 20,000 次，默认 8,000。桌面「今日鱼塘」同步显示进度，切到近 7 天或累计时目标仍只算今天。\n- **风扇趋势**：有可读传感器时显示最近最多 40 个转速样本，只供查看，不改变风扇设定。\n- **组件一键开关**：「组件」页和菜单栏右键都能全部开启或收起，也能重置位置；收起不丢拖动位置。\n- **剪贴板更好找**：搜索高亮、匹配计数、一键清除搜索词；回车复制第一条结果，置顶项优先。\n\n### 安装\n\n| 平台 | 下载 | 系统要求 |\n| --- | --- | --- |\n| macOS | `CaiyuAssistant-0.5.0.dmg` / `.zip` | macOS 13+ · Apple 芯片（M1 及以后） |\n\n安装包为 ad-hoc 签名、未公证。首次打开如遇「无法验证开发者」，在应用图标上右键 → 打开，之后正常双击。当前不提供 Intel 或 Windows 安装包。\n\n### 隐私\n\n应用无需账号，没有运行时第三方依赖，核心功能离线可用。鱼塘统计单独授权（输入监控），只累计键位次数，不保存输入内容。\n\n## English\n\n**Caiyu Assistant v0.5.0** syncs the daily key goal to the desktop pond with an apricot ring and stamp when you reach it, and adds fan RPM trends, bulk widget toggles and clipboard search highlighting.\n\n- **Daily goal**: pick 5,000 / 8,000 / 12,000 / 20,000 in the Pond evolution card (default 8,000). The desktop Today Pond shows progress; the goal still counts today only when you switch to 7 days or cumulative.\n- **Fan trends**: shows up to 40 recent RPM samples when readable sensors exist. View only — it never changes the fan setting.\n- **Bulk widget toggles**: show or hide all from the Widgets page or the menu bar right-click, and reset positions. Collapsing keeps the dragged layout.\n- **Clipboard**: search highlighting, match counts, clear-search; Return copies the first result, pinned items first.\n\n### Install\n\n| Platform | Download | Requirement |\n| --- | --- | --- |\n| macOS | `CaiyuAssistant-0.5.0.dmg` / `.zip` | macOS 13+ · Apple Silicon (M1 or later) |\n\nThe build is ad-hoc signed and not notarized. If macOS blocks it, right-click the app → Open the first time. No Intel or Windows installer is published.\n\n### Privacy\n\nNo account, no third-party runtime dependencies, core features work offline. The pond is opt-in (Input Monitoring) and counts key presses only — never what you type.",
-          "assets": [
-            {
-              "name": "CaiyuAssistant-0.5.0.dmg",
-              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.5.0/CaiyuAssistant-0.5.0.dmg",
-              "downloads": 2
-            },
-            {
-              "name": "CaiyuAssistant-0.5.0.zip",
-              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.5.0/CaiyuAssistant-0.5.0.zip",
-              "downloads": 2
-            }
-          ]
         }
       ]
     },
@@ -175,7 +190,7 @@
             {
               "name": "photo-index-ios-v0.6.14-unsigned.ipa",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.14/photo-index-ios-v0.6.14-unsigned.ipa",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "photo-index-macos-v0.6.14.dmg",
@@ -478,17 +493,17 @@
             {
               "name": "CaiyuInterview-1.12.1-Android-preview.apk",
               "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.1/CaiyuInterview-1.12.1-Android-preview.apk",
-              "downloads": 1
+              "downloads": 2
             },
             {
               "name": "CaiyuInterview-1.12.1-unsigned.ipa",
               "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.1/CaiyuInterview-1.12.1-unsigned.ipa",
-              "downloads": 3
+              "downloads": 4
             },
             {
               "name": "CaiyuInterview-1.12.1.dmg",
               "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.1/CaiyuInterview-1.12.1.dmg",
-              "downloads": 1
+              "downloads": 2
             },
             {
               "name": "kanban-offer-demo.gif",

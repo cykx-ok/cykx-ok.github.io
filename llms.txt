@@ -3,21 +3,21 @@
 > 菜鱼（cykx）的个人站：四件本地优先的日常工具（菜鱼 Mac 小助手、菜鱼照片小助手、菜鱼日历小助手、菜鱼面试小助手）与这个博客。日常小事，写进代码，留在这里。
 
 站点首页：https://cykx-ok.github.io/
-交互实验室（86 项产品功能图解 + 7 个视觉实验）：https://cykx-ok.github.io/#lab
+交互实验室（100 项产品功能图解 + 7 个视觉实验）：https://cykx-ok.github.io/#lab
 全文 RSS：https://cykx-ok.github.io/feed.xml
 JSON Feed：https://cykx-ok.github.io/feed.json
 
 ## 项目
 
-- [菜鱼 Mac 小助手](https://github.com/cykx-ok/caiyu-mac): 菜鱼 Mac 小助手：macOS 菜单栏本地工具箱，电池与适配器功率说明、剪贴板、桌面组件、风扇温度、键盘记录与里程碑。macOS 13+ 最新版本 v0.9.0。详情页：https://cykx-ok.github.io/#project-caiyu-mac
-- [菜鱼照片小助手](https://github.com/cykx-ok/photo-index): 🐟 菜鱼照片小助手 v0.6.12：本地照片整理、人物分组、文字与相似搜索、实况互转；Mac 支持组合筛选和可暂停任务。macOS 最新版本 v0.6.13。详情页：https://cykx-ok.github.io/#project-photo-index
+- [菜鱼 Mac 小助手](https://github.com/cykx-ok/caiyu-mac): 菜鱼 Mac 小助手：本地优先的 macOS 菜单栏工具箱——菜单栏图标整理、电池与风扇调速、硬件内核、键盘记录、剪贴板、组件、窗口自动读取、全景调度台、截图与 Wi-Fi。macOS 13+，Apple Silicon 与 Intel。 最新版本 v0.10.0。详情页：https://cykx-ok.github.io/#project-caiyu-mac
+- [菜鱼照片小助手](https://github.com/cykx-ok/photo-index): 🐟 菜鱼照片小助手 v0.6.12：本地照片整理、人物分组、文字与相似搜索、实况互转；Mac 支持组合筛选和可暂停任务。macOS 最新版本 v0.6.14。详情页：https://cykx-ok.github.io/#project-photo-index
 - [菜鱼日历小助手](https://github.com/cykx-ok/calendar_helper): 菜鱼日历小助手：macOS 菜单栏、桌面卡片（含大数字倒计时卡、14 款模板）与桌面组件，Android 主屏组件，iPhone 日历。待办、农历生日和纪念日保存在本机。 / Native macOS menu bar, desktop cards (Big Number countdown, 14 templates), Android widgets and an iPhone app. Todos, lunar birthdays and anniversaries stay on-device. 最新版本 v3.15.0。详情页：https://cykx-ok.github.io/#project-calendar_helper
-- [菜鱼面试小助手](https://github.com/cykx-ok/interview-board-mac): 菜鱼面试小助手：下一场倒计时、一键入会、投递看板、Offer 对比、进度时间轴、左滑操作与 PNG/PDF 分享卡片，本地存储，覆盖 macOS / Android / iOS。 最新版本 v1.12.1。详情页：https://cykx-ok.github.io/#project-interview-board-mac
+- [菜鱼面试小助手](https://github.com/cykx-ok/interview-board-mac): 菜鱼面试小助手：下一场倒计时、一键入会、投递看板、Offer 对比、进度时间轴、左滑操作、PNG/PDF 分享卡片与三档动效，本地存储，覆盖 macOS / Android / iOS。 最新版本 v1.12.1。详情页：https://cykx-ok.github.io/#project-interview-board-mac
 - [菜鱼博客](https://github.com/cykx-ok/cykx-ok.github.io): 菜鱼博客 🐟。详情页：https://cykx-ok.github.io/#project-cykx-ok.github.io
 
 ## 文章
 
-- [屏幕上沿有一条鱼：菜鱼 Mac 小助手](https://cykx-ok.github.io/posts/10/): 菜单栏里的剪贴板、电池功率、键盘节奏和桌面卡片，收进一个没有 Dock 图标的 Mac 面板。0.9.0 把电池净功率与适配器功率分开算，键盘记录只统计键位次数，不记录内容。
+- [屏幕上沿有一条鱼：菜鱼 Mac 小助手](https://cykx-ok.github.io/posts/10/): 从一块菜单栏面板长成 11 个功能页与 5 张桌面卡片：0.10.0 加入菜单栏图标整理、一级风扇页、窗口自动读取与 2.0 全景调度台，并把键盘、剪贴板、电池和权限边界继续讲清楚。
 - [妈妈的生日，每年落在不同的一格](https://cykx-ok.github.io/posts/13/): 妈妈按农历过生日，每年对应的公历日期都不一样。菜鱼日历小助手把农历生日留成记录，每年自动换算；待办、纪念日和生日分开成卡，Mac 桌面、菜单栏和 Android、iPhone 各就各位。
 - [下一场不用记：菜鱼面试小助手 1.12.1](https://cykx-ok.github.io/posts/11/): 菜鱼面试小助手 1.12.1：下一场自己倒计时、到点一键入会；投递看板、Offer 对比、公司时间轴和分享卡片，Mac / Android / iOS 都能用；这一版补齐动效三档，并把手机 Offer 对比改成卡片、时间轴改为正序。
 - [换了手机，那几秒还在吗？](https://cykx-ok.github.io/posts/7/): Live Photo 导出后是一张照片加一段配套视频，Motion Photo 把动态片段放进同一个文件——只看文件数很难判断有没有漏。菜鱼照片小助手识别、播放并互转两种实况，还能在本机搜图片里的字、按人脸归类。

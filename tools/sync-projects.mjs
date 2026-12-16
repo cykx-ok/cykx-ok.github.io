@@ -81,7 +81,7 @@ async function projectFor(repo, name, postId, cover, icon) {
   }
   return {
     repo, name,
-    description: data.description ?? '',
+    description: (data.description ?? '').replace(/\u2011/g, '-').replace(/\u00a0/g, ' '),
     url: data.html_url,
     cover,
     ...(icon ? { icon } : {}),

@@ -138,7 +138,7 @@ function projectIntro(project) {
 
 /* 短句版介绍：用于对照表 */
 var PROJECT_TAGLINES = {
-  'caiyu-mac': '菜单栏里的电池、剪贴板、风扇与键盘记录',
+  'caiyu-mac': '菜单栏整理、全景调度台与风扇调速',
   calendar_helper: '农历生日、纪念日与待办，放在桌面卡片上',
   'photo-index': '本地照片整理：人脸、文字搜索与实况互转',
   'interview-board-mac': '下一场倒计时、投递看板、Offer 对比与分享卡片',
@@ -243,7 +243,9 @@ function parseReleaseNotes(notes) {
     return s.replace(/\*\*/g, '').replace(/`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/^!+/, '').replace(/^[-*+]\s+/, '').replace(/^\|\s*|\s*\|$/g, '').trim();
   }
   out.headline = clean(out.headline);
-  out.items = out.items.map(clean).filter(Boolean);
+  out.items = out.items.map(clean).filter(Boolean).filter(function (item) {
+    return !/^(主要变化|主要更新|校验|验证)$/.test(item);
+  });
   if (out.headline && !out.items.length) {
     var parts = out.headline.split(/[；。]\s*/).map(function (part) { return part.trim(); }).filter(Boolean);
     if (parts.length > 1) {

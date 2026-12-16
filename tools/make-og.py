@@ -36,19 +36,23 @@ def font(size, bold=False):
 
 def wrap(draw, text, fnt, max_width):
     lines, line = [], ''
-    for ch in text:
-        if ch == '\n':
-            lines.append(line)
+    for tok in re.findall(r'[A-Za-z0-9]+(?:[._\-/][A-Za-z0-9]+)*|\s+|.', text):
+        if tok == '\n':
+            lines.append(line.rstrip())
             line = ''
             continue
-        trial = line + ch
+        if tok.isspace():
+            if line:
+                line += ' '
+            continue
+        trial = line + tok
         if draw.textlength(trial, font=fnt) > max_width and line:
-            lines.append(line)
-            line = ch
+            lines.append(line.rstrip())
+            line = tok
         else:
             line = trial
-    if line:
-        lines.append(line)
+    if line.strip():
+        lines.append(line.rstrip())
     return lines
 
 
