@@ -11,7 +11,7 @@ const sources = [
   ['photo-index', '菜鱼照片小助手', 7, 'caiyu-grid.jpg', 'assets/photo-index/brand/app-icon.png'],
   ['calendar_helper', '菜鱼日历小助手', 13, 'hero-three.jpg', 'assets/calendar-helper/brand/app-icon.png'],
   ['interview-board-mac', '菜鱼面试小助手', 11, 'mac-overview.jpg', 'assets/interview-board/brand/app-icon.png'],
-  ['cykx-ok.github.io', '菜鱼博客', 8],
+  ['cykx-ok.github.io', '菜鱼博客', 8, null, 'favicon.svg'],
 ];
 
 async function request(repo, path = '') {

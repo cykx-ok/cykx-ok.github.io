@@ -161,7 +161,7 @@ body:not(.articles-only) #plist .pi {
 }
 .assistant-pick { --ink: #236080; --disc: #ddf0ff; }
 .dark .assistant-pick { --ink: #a7daff; --disc: #233c58; }
-.journal-pick { display: block; padding: 18px 4%; margin-top: 20px; background: var(--panel); border-radius: 16px; }
+.journal-pick { --ink: var(--accent); }
 #project-picks {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

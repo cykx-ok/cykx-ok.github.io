@@ -590,6 +590,7 @@
     {
       "repo": "cykx-ok.github.io",
       "name": "菜鱼博客",
+      "icon": "favicon.svg",
       "description": "菜鱼博客 🐟 · 写代码，做工具，记录生活。开源项目故事、版本动态与 RSS，原生 HTML / CSS / JavaScript，支持昼夜主题。",
       "url": "https://github.com/cykx-ok/cykx-ok.github.io",
       "cover": "screenshots/01-home.jpg",
