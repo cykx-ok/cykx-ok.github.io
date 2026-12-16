@@ -86,6 +86,75 @@ async function showTrial(repo) {
   }, { signal });
   document.addEventListener('visibilitychange', schedule, { signal });
   signal.addEventListener('abort', () => clearTimeout(timer));
+  const dialog = trialDialog;
+  const tour = get('.tour');
+  const header = dialog.querySelector('.trial-head');
+  const tools = document.createElement('div');
+  tools.className = 'gallery-tools';
+  tools.innerHTML = `<button aria-pressed="false">总览 ${list.length}</button><button aria-pressed="false">全屏</button>`;
+  header.querySelector('[data-reset]').before(tools);
+  const [overview, expand] = tools.children;
+  const grid = document.createElement('div');
+  grid.className = 'gallery-grid';
+  grid.hidden = true;
+  trialStage.append(grid);
+  const sync = () => {
+    if (grid.hidden) return;
+    Array.from(grid.children).forEach((card,i) => card.setAttribute('aria-current', String(i === current)));
+  };
+  function toggleGrid(open) {
+    setPlaying(false);
+    grid.hidden = !open;
+    tour.hidden = open;
+    overview.setAttribute('aria-pressed',String(open));
+    overview.textContent = open ? '返回单图' : `总览 ${list.length}`;
+    dialog.scrollTop = 0;
+    if (open && !grid.children.length) {
+      list.forEach(([section,title,file], i) => {
+        const card = document.createElement('button');
+        card.innerHTML = '<img loading="lazy" alt=""><small></small><strong></strong>';
+        card.firstChild.src = base + encodeURIComponent(file);
+        card.children[1].textContent = `${String(i+1).padStart(2,'0')}  /  ${section}`;
+        card.lastChild.textContent = title;
+        card.onclick = () => { choose(i); toggleGrid(false); overview.focus(); };
+        grid.append(card);
+      });
+    }
+    sync();
+    if (open) grid.children[current].scrollIntoView({block:'nearest'});
+  }
+  overview.onclick = () => toggleGrid(grid.hidden);
+  function wide(on) {
+    dialog.classList.toggle('gallery-wide',on);
+    expand.textContent = on ? '退出全屏' : '全屏';
+    expand.setAttribute('aria-pressed',String(on));
+    dialog.scrollTop = 0;
+  }
+  function leave() {
+    wide(false);
+    if (document.fullscreenElement === document.documentElement) document.exitFullscreen().catch(()=>{});
+  }
+  expand.onclick = () => {
+    if (dialog.classList.contains('gallery-wide')) return leave();
+    wide(true);
+    if (!document.fullscreenElement && document.fullscreenEnabled) document.documentElement.requestFullscreen().catch(()=>{});
+  };
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) wide(false);
+  }, {signal});
+  dialog.addEventListener('cancel', event => {
+    if (dialog.classList.contains('gallery-wide')) {event.preventDefault();leave();}
+    else if (!grid.hidden) {event.preventDefault();toggleGrid(false);}
+  }, {signal});
+  dialog.addEventListener('keydown', event => {
+    if (event.target === jump || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key.toLowerCase() === 'f') expand.click();
+    if (event.key.toLowerCase() === 'g') overview.click();
+    if (!grid.hidden && ['ArrowLeft','ArrowRight'].includes(event.key)) {
+      sync(); grid.children[current].focus();
+    }
+  }, {signal});
+  signal.addEventListener('abort', () => { if (dialog.classList.contains('gallery-wide')) leave(); tools.remove(); });
   display(0);
 }
 trialDialog.querySelector('[data-dismiss]').onclick = () => trialDialog.close();
