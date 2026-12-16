@@ -56,6 +56,7 @@ async function showTrial(repo) {
     schedule();
   }
   function display(index) {
+    resetZoom();
     current = (index + list.length) % list.length;
     const [category,title,file,action,result] = list[current];
     jump.value = current;
@@ -66,6 +67,8 @@ async function showTrial(repo) {
     get('article p').textContent = action;
     get('article p:last-child').textContent = result;
     get('article').scrollTop = 0;
+    caption.textContent = title;
+    position.textContent = `${current+1} / ${list.length}`;
     image.alt = `${name} · ${title}`;
     get('.tour-visual p').hidden = true;
     get('a').hidden = false;
@@ -104,6 +107,8 @@ async function showTrial(repo) {
   };
   function toggleGrid(open) {
     setPlaying(false);
+    resetZoom();
+    dialog.classList.toggle('is-grid', open);
     grid.hidden = !open;
     tour.hidden = open;
     overview.setAttribute('aria-pressed',String(open));
@@ -125,6 +130,7 @@ async function showTrial(repo) {
   }
   overview.onclick = () => toggleGrid(grid.hidden);
   function wide(on) {
+    resetZoom();
     dialog.classList.toggle('gallery-wide',on);
     expand.textContent = on ? '退出全屏' : '全屏';
     expand.setAttribute('aria-pressed',String(on));
@@ -155,6 +161,66 @@ async function showTrial(repo) {
     }
   }, {signal});
   signal.addEventListener('abort', () => { if (dialog.classList.contains('gallery-wide')) leave(); tools.remove(); });
+  const visual = get('.tour-visual');
+  const link = get('.tour-visual a');
+  const bar = document.createElement('div');
+  bar.className = 'cinema';
+  bar.innerHTML = `<button aria-label="上一张">‹</button><div><small></small><strong></strong></div><button aria-label="下一张">›</button><button aria-label="放大图片">放大</button><button aria-pressed="false">说明</button>`;
+  tour.append(bar);
+  const caption = bar.querySelector('strong'), position = bar.querySelector('small');
+  const [prevSlide,nextSlide,zoom,info] = bar.querySelectorAll('button');
+  const isWide = () => dialog.classList.contains('gallery-wide');
+  let enlarged = false, start;
+  function resetZoom() {
+    enlarged = false;
+    link.classList.remove('magnified');
+    zoom.textContent = '放大';
+    zoom.setAttribute('aria-label','放大图片');
+    link.scrollTo(0,0);
+  }
+  function magnify(x=.5,y=.5) {
+    if (enlarged) return resetZoom();
+    setPlaying(false);
+    enlarged = true;
+    link.classList.add('magnified');
+    zoom.textContent = '还原';
+    zoom.setAttribute('aria-label','还原图片');
+    link.scrollTo(x*link.scrollWidth-link.clientWidth/2,y*link.scrollHeight-link.clientHeight/2);
+  }
+  zoom.onclick = () => magnify();
+  info.onclick = () => {
+    resetZoom();
+    setPlaying(false);
+    info.setAttribute('aria-pressed',String(tour.classList.toggle('with-notes')));
+  };
+  prevSlide.onclick = () => choose(current-1);
+  nextSlide.onclick = () => choose(current+1);
+  image.draggable = link.draggable = false;
+  link.onclick = e => {
+    if (!isWide() || e.metaKey || e.ctrlKey) return;
+    e.preventDefault();
+    if (start?.moved) return;
+    const rect = image.getBoundingClientRect();
+    const scale = Math.min(rect.width/image.naturalWidth,rect.height/image.naturalHeight);
+    magnify(.5+(e.clientX-rect.left-rect.width/2)/(image.naturalWidth*scale),.5+(e.clientY-rect.top-rect.height/2)/(image.naturalHeight*scale));
+  };
+  link.onpointerdown = e => {
+    if (!isWide() || !e.isPrimary) return;
+    start={x:e.clientX,y:e.clientY,left:link.scrollLeft,top:link.scrollTop};
+    link.setPointerCapture(e.pointerId);
+  };
+  link.onpointermove = e => {
+    if (!start || !link.hasPointerCapture(e.pointerId)) return;
+    const dx=e.clientX-start.x, dy=e.clientY-start.y;
+    if (Math.hypot(dx,dy)>7) start.moved=true;
+    if (enlarged) link.scrollTo(start.left-dx,start.top-dy);
+  };
+  link.onpointerup = e => {
+    if (!start || !isWide() || enlarged) return;
+    const dx=e.clientX-start.x;
+    if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(e.clientY-start.y)) {start.moved=true;choose(current+(dx<0?1:-1));}
+  };
+  signal.addEventListener('abort',()=>dialog.classList.remove('is-grid'));
   display(0);
 }
 trialDialog.querySelector('[data-dismiss]').onclick = () => trialDialog.close();
