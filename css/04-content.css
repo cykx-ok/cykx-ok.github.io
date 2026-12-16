@@ -1226,6 +1226,13 @@ body.visitor #ci-form-wrap {
 .mb .gal-jump button[aria-pressed=true] { background:var(--accent); color:var(--bg); }
 #pdetail .gal-card { flex:0 0 100%; }
 #pdetail .gal-card img { height:clamp(210px,42vw,460px); object-fit:contain; }
+/* 竖屏截图：卡片收窄到手机比例，避免在横图框里缩成一条 */
+.mb .gal-track { align-items:flex-start; }
+#pdetail .gal-card.portrait { flex:0 0 auto; width:min(42%, 272px); }
+#pdetail .gal-card.portrait img { height:auto; object-fit:initial; }
+@media (max-width:720px) {
+  #pdetail .gal-card.portrait { width:min(62%, 232px); }
+}
 #pdetail .gal-card img:focus-visible { outline:3px solid var(--accent); outline-offset:-4px; }
 @media (prefers-reduced-motion: reduce) {
   .mb .gal-track { scroll-behavior:auto; }

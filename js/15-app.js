@@ -114,6 +114,16 @@ function initCarousels(root) {
       });
       track.before(jumps);
     }
+    track.querySelectorAll('.gal-card img').forEach(function (image) {
+      var mark = function () {
+        var card = image.closest('.gal-card');
+        if (!card || !image.naturalWidth) return;
+        card.classList.toggle('portrait', image.naturalHeight > image.naturalWidth * 1.12);
+        updateGalIndex(track);
+      };
+      if (image.complete && image.naturalWidth) mark();
+      else image.addEventListener('load', mark, { once: true });
+    });
     updateGalIndex(track);
   });
 }

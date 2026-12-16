@@ -141,7 +141,7 @@ var PROJECT_TAGLINES = {
   'caiyu-mac': '菜单栏里的电池、剪贴板、风扇与键盘记录',
   calendar_helper: '农历生日、纪念日与待办，放在桌面卡片上',
   'photo-index': '本地照片整理：人脸、文字搜索与实况互转',
-  'interview-board-mac': '面试轮次一条线，记录、追问与复盘',
+  'interview-board-mac': '下一场倒计时、投递看板、Offer 对比与分享卡片',
   'cykx-ok.github.io': '这座博客本身：原生 HTML/CSS/JS',
 };
 function projectTagline(project) {
@@ -215,10 +215,20 @@ function parseReleaseNotes(notes) {
   var cut = text.search(/\n#{1,4}\s*(安装|Install|English|English version)/i);
   if (cut > -1) text = text.slice(0, cut);
   var out = { headline: '', items: [] };
-  text.split('\n').forEach(function (raw) {
+  var lines = text.split('\n');
+  lines.forEach(function (raw, idx) {
     var line = raw.trim();
+    var next = idx + 1 < lines.length ? lines[idx + 1].trim() : '';
     if (!line || /^#{1,4}\s*(中文|changelog)/i.test(line)) return;
-    line = line.replace(/^#{1,4}\s*/, '');
+    if (/^\|.*\|$/.test(line) && /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?$/.test(next)) return;
+    if (/^!\[/.test(line) || /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?$/.test(line)) return;
+    if (/^\|.*\|$/.test(line)) {
+      var cells = line.split('|').slice(1, -1).map(function (cell) { return cell.trim(); }).filter(Boolean);
+      if (cells.length >= 2) out.items.push(cells[0] + '：' + cells.slice(1).join(' · '));
+      else if (cells.length === 1) out.items.push(cells[0]);
+      return;
+    }
+    line = line.replace(/^#{1,4}\s*/, '').replace(/^[-*+]\s+/, function (m) { return m; });
     var bullet = line.match(/^[-*+]\s+(.+)/);
     if (bullet) { out.items.push(bullet[1]); return; }
     var bold = line.match(/^\*\*(.+?)\*\*\s*[：:]\s*([\s\S]+)$/);
@@ -230,7 +240,7 @@ function parseReleaseNotes(notes) {
     });
   });
   function clean(s) {
-    return s.replace(/\*\*/g, '').replace(/`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/^[-*+]\s+/, '').trim();
+    return s.replace(/\*\*/g, '').replace(/`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/^!+/, '').replace(/^[-*+]\s+/, '').replace(/^\|\s*|\s*\|$/g, '').trim();
   }
   out.headline = clean(out.headline);
   out.items = out.items.map(clean).filter(Boolean);
@@ -497,7 +507,17 @@ function projectDetail(project) {
   var release = project.releases[0];
   var article = articleFor(project);
   var dl = choosePrimaryDownload(project);
-  var downloads = dl ? dl.downloads : [];
+  var downloads = dl ? dl.downloads.slice().sort(function (a, b) {
+    function rank(name) {
+      if (/\.(dmg|pkg)$/i.test(name)) return 1;
+      if (/mac.*\.zip$|\.zip$/i.test(name)) return 2;
+      if (/\.exe$/i.test(name)) return 3;
+      if (/\.apk$/i.test(name)) return 4;
+      if (/\.ipa$/i.test(name)) return 5;
+      return 6;
+    }
+    return rank(a.name) - rank(b.name);
+  }) : [];
   var ctaHTML = '';
   if (dl) {
     ctaHTML =

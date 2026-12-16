@@ -197,7 +197,7 @@ async function landingPages(data, projects) {
   const labItems = [
     ['菜鱼 Mac 小助手 · 22 项功能图解', '/?tour=caiyu-mac#lab', '菜单栏、电池功率、剪贴板、键盘记录'],
     ['菜鱼日历小助手 · 23 项功能图解', '/?tour=calendar_helper#lab', '农历生日、待办、桌面卡片与月历'],
-    ['菜鱼面试小助手 · 25 项功能图解', '/?tour=interview-board-mac#lab', '轮次箭头、筛选、改期与下一轮'],
+    ['菜鱼面试小助手 · 23 项功能图解', '/?tour=interview-board-mac#lab', '轮次箭头、筛选、改期与下一轮'],
     ['菜鱼照片小助手 · 16 项功能图解', '/?tour=photo-index#lab', 'Live Photo、图中文字搜索、人脸聚类'],
     ['视觉实验 · 7 个', '/#lab', '极光、群体、磁吸、玻璃、文字、滚动与变形'],
   ].map(([title, url, desc]) => `<li><a href="${url}">${escapeHTML(title)}</a><p>${escapeHTML(desc)}</p></li>`).join('\n        ');

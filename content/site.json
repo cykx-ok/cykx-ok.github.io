@@ -208,11 +208,11 @@
       "series": "s3",
       "seriesOrder": 4,
       "pinned": false,
-      "title": "下一场不用记：菜鱼面试小助手 1.12",
+      "title": "下一场不用记：菜鱼面试小助手 1.12.1",
       "blocks": [
         {
           "type": "p",
-          "content": "菜鱼面试小助手 1.12 把面试之外的两条线也接上了：一场接一场的面试，和一条从投递走到 Offer 的进度。下一场会自己倒计时、能一键入会；投递、Offer、时间轴和分享卡片，电脑和手机都能用。"
+          "content": "菜鱼面试小助手 1.12.1 把面试之外的两条线也接上了：一场接一场的面试，和一条从投递走到 Offer 的进度。下一场会自己倒计时、能一键入会；投递、Offer、时间轴和分享卡片，电脑和手机都能用，动效也能按喜好调成标准、轻柔或关闭。"
         },
         {
           "type": "h2",
@@ -405,7 +405,49 @@
         },
         {
           "type": "h2",
-          "content": "五、三个平台，同一套体验"
+          "content": "五、1.12.1：动效更顺手，手机 Offer 更好读"
+        },
+        {
+          "type": "p",
+          "content": "1.12.1 不加新功能，只把每个界面重新打磨：面板和底部抽屉滑入、下一场倒计时呼吸点、转化条生长、时间轴节点依次出现、分享卡片切换轻弹、主题渐变、按钮按压缩放。设置里新增「动效」三档。"
+        },
+        {
+          "type": "p",
+          "content": "三个实际体验修正：手机 Offer 对比从 7 列硬挤改成每家一张卡片；公司时间轴改为时间正序并显示「第 N 轮」；渠道转化的绿条改为叠在蓝条上，不再把面试率和 Offer 率相加。"
+        },
+        {
+          "type": "gallery",
+          "title": "1.12.1 的三处修正与动效设置",
+          "items": [
+            {
+              "src": "/assets/posts/interview-v112/mobile-offers-dark.png",
+              "alt": "手机 Offer 对比改为卡片布局",
+              "caption": "手机 Offer 对比：每家一张卡片，总包在右，各项薪资分标签排布。",
+              "label": "手机 Offer 卡片"
+            },
+            {
+              "src": "/assets/posts/interview-v112/desktop-timeline-dark.jpg",
+              "alt": "公司进度时间轴按时间正序排列",
+              "caption": "时间轴按投递 → 笔试 → 第 1 轮 → 第 2 轮正序排列。",
+              "label": "时间轴正序"
+            },
+            {
+              "src": "/assets/posts/interview-v112/desktop-funnel-dark.jpg",
+              "alt": "渠道与简历版本转化条，绿色 Offer 占比叠加在蓝色面试率上",
+              "caption": "绿条叠在蓝条上：蓝 = 面试率，绿 = Offer 占比。",
+              "label": "转化条叠加"
+            },
+            {
+              "src": "/assets/posts/interview-v112/desktop-settings-light.jpg",
+              "alt": "设置抽屉中的动效三档选项",
+              "caption": "设置 → 动效：标准 / 轻柔 / 关闭；系统减弱动态效果时自动全关。",
+              "label": "动效三档"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "content": "六、三个平台，同一套体验"
         },
         {
           "type": "p",
@@ -443,16 +485,17 @@
         },
         {
           "type": "p",
-          "content": "下载：[GitHub Release v1.12.0](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.0) · 源码：[cykx-ok/interview-board-mac](https://github.com/cykx-ok/interview-board-mac) · 发布说明：[1.12.0](https://github.com/cykx-ok/interview-board-mac/blob/main/%E5%8F%91%E5%B8%83%E8%AF%B4%E6%98%8E-1.12.0.md)"
+          "content": "下载：[GitHub Release v1.12.1](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.1) · 源码：[cykx-ok/interview-board-mac](https://github.com/cykx-ok/interview-board-mac) · 发布说明：[1.12.1](https://github.com/cykx-ok/interview-board-mac/blob/main/%E5%8F%91%E5%B8%83%E8%AF%B4%E6%98%8E-1.12.1.md)"
         }
       ],
       "updatedAt": "2026-12-17",
       "cover": "/assets/stories/11.svg",
-      "tldr": "菜鱼面试小助手 1.12 把面试和投递进度接在一起：下一场自己倒计时、到点一键入会；投递看板、Offer 对比、公司时间轴和分享卡片，Mac / Android / iOS 都能用。",
+      "tldr": "菜鱼面试小助手 1.12.1：下一场自己倒计时、到点一键入会；投递看板、Offer 对比、公司时间轴和分享卡片，Mac / Android / iOS 都能用；这一版补齐动效三档，并把手机 Offer 对比改成卡片、时间轴改为正序。",
       "takeaways": [
-        "「下一场」常驻：桌面卡片、Mac 菜单栏、Android 通知、iOS 本地通知",
+        "下一场常驻：桌面卡片、Mac 菜单栏、Android 通知、iOS 本地通知",
         "投递看板 + Offer 对比 + 时间轴 + 渠道转化，四种进度视图",
-        "手机左滑改结果，电脑和手机都能导出 PNG / PDF 分享卡片"
+        "手机 Offer 对比改卡片、左滑改结果；电脑和手机都能导出 PNG / PDF 分享卡片",
+        "设置 → 动效：标准 / 轻柔 / 关闭三档"
       ]
     },
     {
