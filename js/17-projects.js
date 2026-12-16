@@ -2,6 +2,12 @@ var projectList = [];
 var projectStatus = '正在读取项目…';
 var trialProjects = new Set(['caiyu-mac', 'calendar_helper', 'interview-board-mac', 'photo-index']);
 var trialRequest;
+var pendingTrial;
+
+function clearPendingTrial() {
+  pendingTrial?.trigger.removeAttribute('aria-busy');
+  pendingTrial = null;
+}
 
 function loadProjectTrials() {
   if (typeof showTrial === 'function') return Promise.resolve();
@@ -22,20 +28,22 @@ function loadProjectTrials() {
 }
 
 document.addEventListener('click', async function (event) {
-  var trigger = event.target.closest('.project-meta [data-try]');
+  var trigger = event.target.closest('.project-meta [data-try], .lab-products [data-try]');
   if (!trigger || !trialProjects.has(trigger.dataset.try)) return;
   var dialog = document.getElementById('tryout');
-  if (!dialog || dialog.open || trigger.getAttribute('aria-busy') === 'true') return;
+  if (!dialog || dialog.open || pendingTrial?.trigger === trigger) return;
+  clearPendingTrial();
+  var selection = pendingTrial = { trigger: trigger };
   trigger.setAttribute('aria-busy', 'true');
   try {
     await loadProjectTrials();
-    if (!trigger.isConnected || !trigger.closest('.pg.on') || dialog.open) return;
-    showTrial(trigger.dataset.try);
+    if (pendingTrial !== selection || !trigger.isConnected || !trigger.closest('.pg.on') || dialog.open) return;
+    showTrial(trigger.dataset.try, !!trigger.closest('.lab-products'));
     dialog.showModal();
   } catch (error) {
-    if (trigger.isConnected) toast('演示暂时无法加载，请重试', 'err');
+    if (pendingTrial === selection && trigger.closest('.pg.on')) toast('演示暂时无法加载，请重试', 'err');
   } finally {
-    trigger.removeAttribute('aria-busy');
+    if (pendingTrial === selection) clearPendingTrial();
   }
 });
 var projectPlatforms = {
@@ -152,6 +160,7 @@ function projectCard(project) {
   var opening = article?.blocks.find(block => block.type === 'p')?.content;
   return projectLink(project, '<img loading="lazy" src="' + esc(project.cover) + '" alt="" />' +
     '<div class="project-copy"><small>' + escText(projectPlatforms[project.repo]) + '</small><h2>' +
+    (project.icon ? '<img class="project-mark" src="' + esc(project.icon) + '" alt="" />' : '') +
     escText(project.name) + '</h2><p>' + (opening ? escText(stripInline(opening)) : projectIntro(project)) +
     '</p><b>项目详情 →</b></div>', 'project-card');
 }
@@ -185,7 +194,8 @@ function projectDetail(project) {
   return (
     '<button class="back" onclick="goNav(\'projects\')">← 全部项目</button>' +
     '<div class="project-detail"><div><small>' + escText(projectPlatforms[project.repo] || '') + '</small>' +
-    '<h1 class="page-title">' + escText(project.name) + '</h1><p>' +
+    '<h1 class="page-title">' + (project.icon ? '<img class="project-title-mark" src="' + esc(project.icon) + '" alt="" />' : '') +
+    escText(project.name) + '</h1><p>' +
     (article ? escText(stripInline(article.blocks[0].content)) : projectIntro(project)) + '</p>' +
     '<div class="project-meta">' + projectVersion(project) +
     (trialProjects.has(project.repo) ? '<button class="try-link" aria-haspopup="dialog" data-try="' + esc(project.repo) + '">体验示例 ↗</button>' : '') +

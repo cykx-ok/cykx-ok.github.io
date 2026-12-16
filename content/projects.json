@@ -101,6 +101,7 @@
       "description": "🐟 菜鱼照片小助手 v0.6.12：本地照片整理、人物分组、文字与相似搜索、实况互转；Mac 支持组合筛选和可暂停任务。macOS · Android · iOS | Local-first photo management, OCR, face clustering and Live/Motion Photo conversion.",
       "url": "https://github.com/cykx-ok/photo-index",
       "cover": "screenshots/photo-index.jpg",
+      "icon": "assets/photo-index/brand/app-icon.png",
       "stars": 0,
       "forks": 0,
       "language": "Dart",

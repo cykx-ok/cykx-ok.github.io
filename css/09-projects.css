@@ -291,6 +291,21 @@ body:not(.articles-only) #plist .pi {
   align-items: center;
   flex-wrap: wrap;
 }
+.project-copy h2 img.project-mark {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  padding: 0;
+  border-radius: 9px;
+  object-fit: cover;
+}
+#project-content .project-title-mark {
+  width: 52px;
+  height: 52px;
+  margin-right: 12px;
+  border-radius: 14px;
+  vertical-align: middle;
+}
 #project-content p, .release-row p {
   margin: 12px 0 18px;
   font-size: 15px;

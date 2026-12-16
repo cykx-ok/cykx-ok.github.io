@@ -7,6 +7,22 @@
 .lab-head { margin: 8px 0 28px; }
 .lab-head h1 { margin: 10px 0 6px; font-size: clamp(30px, 4vw, 46px); letter-spacing: -.04em; }
 .lab-head p, .lab-desc { margin: 0; color: var(--text3); line-height: 1.65; }
+.lab-products { margin-block: 0 32px; }
+.lab-products h2 { font-size: 18px; }
+.lab-products p { margin: 6px 0 14px; color: var(--text3); font-size: 13px; }
+.lab-products-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.lab-products-grid button {
+  display: grid; grid-template-rows: auto 1fr; align-content: start; min-width: 0; overflow: hidden; padding: 0;
+  text-align: left; color: var(--text); background: var(--bg2); border: 1px solid var(--border); border-radius: 12px;
+}
+.lab-products-grid img { display: block; width: 100%; height: auto; aspect-ratio: 3/1; object-fit: cover; }
+.lab-product-copy { display: grid; grid-template-rows: auto auto 1fr auto; gap: 5px; padding: 12px; }
+.lab-product-action { color: var(--accent); font-weight: 600; font-size: 12px; margin-top: 4px; }
+.lab-products-grid button:hover { border-color: var(--accent); }
+.lab-products-grid button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lab-products-grid button[aria-busy='true'] { cursor: progress; }
+.lab-products-grid small { color: var(--text3); font-size: 12px; line-height: 1.5; }
+@media (max-width: 760px) { .lab-products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .lab-kicker, .lab-idx { font: 600 11px/1.4 var(--mono); letter-spacing: .12em; color: var(--accent); }
 .lab-pulse { display: inline-block; width: 7px; height: 7px; margin-right: 9px; border-radius: 50%; background: currentColor; }
 .lab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }

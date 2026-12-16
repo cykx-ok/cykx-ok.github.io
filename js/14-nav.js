@@ -40,6 +40,7 @@ function saveListState() {
   history.replaceState({ list: list, top: scrollY, tag: atag, savedOnly: savedOnly, sort: document.getElementById('sort-sel').value }, '');
 }
 function showPg(id) {
+  clearPendingTrial();
   stopArticleMedia();
   closeLightbox();
   document.getElementById('tryout')?.close();
