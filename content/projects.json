@@ -26,17 +26,17 @@
           "tag": "v0.9.0",
           "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.9.0",
           "date": "2026-12-16T14:50:10Z",
-          "notes": "电池页新增「功率怎么算」，讲清电池净功率与适配器额定/协商上限；键盘记录修复权限续接与 Caps Lock 计数，界面改为键帽与里程碑；发布 Apple Silicon 与 Intel 双架构安装包，均要求 macOS 13 Ventura 及以上。",
+          "notes": "## 菜鱼 Mac 小助手 v0.9.0（功率说明、键盘记录修复、Intel + Apple Silicon）\n\n### 主要变化\n- **电池页把适配器功率讲清楚了**\n  - 顶部卡片改为「电源适配器」：使用电池时显示「未接电源 · 当前由电池供电」，插电时显示「67 W · 额定功率 · 非实时耗电」（系统未报告瓦数时显示「已接电源 · 系统未报告瓦数」）。\n  - 「充电与电池寿命」卡新增「功率怎么算」：电池净功率 = 电池电压 × 电池电流（正数充进电池，负数从电池流出）；充电器标称功率与协商档位上限（电压 × 电流，如 20 V × 3.35 A ≈ 67 W）只说明最多能供多少，不是此刻实际耗电；macOS 不提供墙插实时输入功率。\n  - 预计时间按来源标注「系统剩余时间估算」或「按容量与电流粗估」；桌面电池卡同步使用「电源适配器」文案。\n- **键盘记录修复与清理**\n  - 修复点击「开启统计」前往系统设置授权后返回仍显示「需输入监控权限」、需要再点一次的问题；从系统设置或权限向导返回、重新打开键盘记录页会自动同步权限并续上此前请求的统计。\n  - 修复 Caps Lock 只记录一半次数（打开算、关闭不算）。\n  - 完成去鱼塘化：概览与桌面键盘卡改为键帽图案；「图鉴」改为「里程碑」，用键帽徽标替代鱼形插画；「进化」改为「阶段」；成就、空状态、报告、热力图和里程碑文案改为键盘/记录用语。内部存储 ID 与已有数据保持不变。\n- **多架构发布**\n  - `CaiyuAssistant-0.9.0-arm64.dmg/.zip`：Apple Silicon（M1 及以后）。\n  - `CaiyuAssistant-0.9.0-intel.dmg/.zip`：Intel（x86_64）。\n  - **两个版本都要求 macOS 13 Ventura 及以上**（Intel 版需要机型支持升级到 Ventura）；不提供 Windows 版，macOS 12 及更早不支持。两个 App 都是 ad-hoc 本地签名、未公证。\n  - `build.sh` 支持 `CAIYU_ARCH=arm64|x86_64` 和 `CAIYU_OUT_DIR`，方便按芯片构建。\n\n### 校验（SHA-256）\n- `CaiyuAssistant-0.9.0-arm64.dmg`：`6ff0d891bc0128698742ea0555d8bbe4c9a31832e1a83d55fd554b19133bf621`\n- `CaiyuAssistant-0.9.0-intel.dmg`：`ddec9861e3b5b32ba929a25df89aad6a9f1dbd9cee96195f2136d590df67704b`\n- `CaiyuAssistant-0.9.0-arm64.zip`：`69d4744a9a10402515981d2a1c63f10cbce24f96855e558cda4e5cbb7b8b63f9`\n- `CaiyuAssistant-0.9.0-intel.zip`：`98e6aebdcf4216b4b80af33463666266503918d53ede260fc39bd42683380323`\n\n### 验证\n- 两种架构分别用 Xcode 16.4 编译，`lipo -archs` 确认 Caiyu 与 FanSession 均为对应架构，`LC_BUILD_VERSION minos 13.0`，`Info.plist LSMinimumSystemVersion 13.0`，`codesign --verify --deep --strict` 通过。\n- arm64 版：`--check`、`--check --activity-only`、`--check --menu-only`、`--pond-check`、`--pond-ui-check`、`--pond-desktop-check`、`--pond-snapshots`（82 张）全部通过。\n- Intel 版：在 Apple Silicon 上通过 Rosetta 2 运行上述全部检查（含 82 张快照、焦点与桌面卡审计）均通过；未在实体 Intel 硬件上测试。\n- 截图覆盖日间/深海、356/276 pt、电池使用中与插电状态、键帽式键盘记录与里程碑。\n",
           "assets": [
             {
               "name": "CaiyuAssistant-0.9.0-arm64.dmg",
               "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.9.0/CaiyuAssistant-0.9.0-arm64.dmg",
-              "downloads": 2
+              "downloads": 3
             },
             {
               "name": "CaiyuAssistant-0.9.0-arm64.zip",
               "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.9.0/CaiyuAssistant-0.9.0-arm64.zip",
-              "downloads": 2
+              "downloads": 3
             },
             {
               "name": "CaiyuAssistant-0.9.0-intel.dmg",
@@ -46,7 +46,7 @@
             {
               "name": "CaiyuAssistant-0.9.0-intel.zip",
               "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.9.0/CaiyuAssistant-0.9.0-intel.zip",
-              "downloads": 2
+              "downloads": 3
             }
           ]
         },
@@ -54,7 +54,7 @@
           "tag": "v0.8.0",
           "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.8.0",
           "date": "2026-12-16T14:19:48Z",
-          "notes": "新增首次进入自动弹出的新手设置与权限向导，逐项检测并申请输入监控等权限；可随时从设置或右键菜单重新打开。仍为 macOS 13+、Apple Silicon（arm64）。",
+          "notes": "## 菜鱼 Mac 小助手 v0.8.0（新手设置与权限向导）\n\n### 新增\n- **新手设置 / 权限向导**：首次启动（以及从 0.7 升级后的第一次进入）自动弹出一次；之后可从「设置 → 新手设置与权限 → 打开向导」或菜单栏右键「新手设置与权限…」重新打开。\n- **逐项检测与申请**：一张卡处理一项权限——输入监控（键盘记录）、辅助功能（窗口标签管理与充电上限）、屏幕录制（区域截图）、通知（断网提醒）。卡片写明用途、数据边界与系统设置路径，并实时显示「待申请 / 已授权 / 未授权 / 不可用」。\n- **按状态变化的操作**：主按钮在「申请…」「打开系统设置」「下一步」之间切换；另提供跳过此项、上一步、稍后设置、直接打开系统设置、重新检测。完成后进入权限总览，可点击任意一项回看，或重新检查全部。\n- **只读检测，不主动弹窗**：启动与轮询只调用只读预检；只有点击「申请」才会调用系统授权 API。轮询仅在向导打开且面板可见时运行，离开或关闭面板即停止；从系统设置返回或应用重新激活也会立即刷新。\n- **全部可选**：不授权也能使用电池、硬件、活动、剪贴板与桌面组件。屏幕录制授权后 macOS 可能要求重新打开应用，向导会明确提示；通知授权后断网提醒仍需在设置里单独开启。\n- 设置页顶部显示当前已授权数量和「打开向导」入口；新增 `OnboardingCheck`，并加入 6 张新手向导截图（共 80 张隔离样本）。\n\n### 安装包\n- `CaiyuAssistant-0.8.0.dmg` / `CaiyuAssistant-0.8.0.zip`：macOS 13+，Apple Silicon，本地 ad-hoc 签名、未公证。\n- DMG SHA-256：`53e3149f4b69ec01e7347622d564f332b265e0c9b5c627b731345815f652cdbe`\n- ZIP SHA-256：`85ae65e66f6d65d33309b480e4c4fc9fb4c02552a762d0a1f10cf8cb21bf9391`\n\n### 验证\n- `--check`（含 `OnboardingCheck` 状态机、申请/设置跳转、持久化、步骤导航与预览隔离）、`--check --activity-only`、`--check --menu-only`（含右键进入向导与跳转退出）、`--pond-check`、`--pond-ui-check`、`--pond-desktop-check`、`--pond-snapshots`（80 张）均通过；`codesign --verify --deep --strict` 通过。\n- 实际 macOS TCC 授权弹窗需在系统界面点击确认，本轮未代替用户点击系统弹窗；所有权限均为可选，可在向导中逐项开启或跳过。\n",
           "assets": [
             {
               "name": "CaiyuAssistant-0.8.0.dmg",
@@ -72,7 +72,7 @@
           "tag": "v0.7.0",
           "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.7.0",
           "date": "2026-12-16T13:47:40Z",
-          "notes": "菜单栏固定宽度不再抖动；键盘记录改名并下线桌面鱼缸；新增内核/硬件、屏幕亮度、点击统计、电池与帧率等实验室能力；7 页信息架构与 4 个桌面组件。",
+          "notes": "## 菜鱼 Mac 小助手 v0.7.0（结项版）\n\n### 主要变化\n- **菜单栏稳定**：状态项固定宽度（图标 30 pt / 实时网速 118 pt），网速文本左对齐、等宽数字；读数每秒刷新时不再左右抖动。\n- **七个页面**：电池 / 硬件（内核、风扇、温度、屏幕、点击）/ 键盘记录 / 活动（今日、应用、网络）/ 组件 / 剪贴板 / 实验室（Wi‑Fi、窗口、截图）。「鱼塘」全部改名「键盘记录」。\n- **桌面鱼缸下线**：移除鱼缸卡片、模板、设置与右键项；组件存储升级为 `desktopWidgets.v3`，从 0.6 的 v2 归档迁移时保留其余卡片/选项并过滤 `aquarium`，旧 v1 键也不会复活鱼缸或键盘统计卡。\n- **硬件 → 内核**：逐核 P/E 负载、内核态/用户态/空闲占比、1/5/15 分钟 load average、运行时间、Darwin 版本、常驻/压缩内存、swap、热状态与低电量模式；只在内核子页可见时采样。\n- **硬件 → 屏幕**：亮度、显示模式、约 1 秒窗口的连续 `CVDisplayLink` 帧率与帧间隔（不是游戏渲染 FPS）；亮度时间流在应用运行期间每 60 秒采样，变化立即记录、平稳每 5 分钟留点，最多 24 小时 / 512 点。\n- **硬件 → 点击**：今日左/右/其他键、本次会话与近 7 天柱状图；每 5 秒记录系统计数增量，本机保留 14 天，首次启动只建基线，不记录位置/目标（系统不区分鼠标与触控板）。\n- **电池页**：健康度、满充/设计容量、电池净功率（V×I）、预计续航/充满（系统时间优先，否则容量÷电流粗估）、适配器额定与协商上限（如 20 V × 3.39 A ≈ 67.8 W）；不把额定值当成墙插实时输入。\n- 组件中心保留系统资源、网络、电池、屏幕、时钟五张卡与「我的组件 / 探索模板」、原生预览、二级配置、⌘F 搜索、吸附与复位。\n\n### 安装包\n- `CaiyuAssistant-0.7.0.dmg` / `CaiyuAssistant-0.7.0.zip`：macOS 13+，Apple Silicon，本地 ad-hoc 签名、未公证；首次打开按 README 指引放行。\n- DMG SHA-256：`ce8a9d4554b4268c643e0c28e8bc077325e759362e2c96ad0f4c2f3b1b27d5e3`\n- ZIP SHA-256：`2d2a57cb4992617292b71fcc2fbcd0dda68f0f0ac41b377b36c78e0a9b41b056`\n\n### 验证\n- `--check`、`--check --activity-only`、`--check --menu-only`、`--pond-check`、`--pond-ui-check`、`--pond-desktop-check`、`--pond-snapshots`（74 张隔离样本）均通过，`codesign --verify --deep --strict` 通过。\n- 本机真实内核探测输出：Darwin 24.4.0、8 核、kernel/user/idle 比例与 load/memory/swap 均可读。\n- 说明：窗口辅助功能读取与区域截屏交互需要用户授权后手动触发；无 Intel 与多显示器实机验证；实时帧率是显示刷新回调节奏而非单应用渲染帧率。\n",
           "assets": [
             {
               "name": "CaiyuAssistant-0.7.0.dmg",
@@ -90,7 +90,7 @@
           "tag": "v0.6.0",
           "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.6.0",
           "date": "2026-12-16T12:27:25Z",
-          "notes": "状态页新增设备详情：逐核 P/E 负载、屏幕亮度与刷新率、按需帧率测试、24 小时亮度时间流与点击计数；历史安装包为 macOS 13+、Apple Silicon（arm64）。",
+          "notes": "## 菜鱼 Mac 小助手 v0.6.0\n\n### 新功能\n- **状态 → 设备**：逐核 P/E 负载、屏幕亮度与刷新率、按需 2 秒帧率测试、24 小时亮度时间流、会话鼠标/触控板点击计数（不记录位置）。\n- **实验室（⌘8）**：\n  - **Wi‑Fi**：位置标签与手动测点、RSSI 校准距离粗估（明确提示单点不能定方向，不扫描/不读热点名）。\n  - **窗口标签管理**：显式读取窗口后搜索（`app:`、`title:`、`-排除`、引号、`/正则/`）、切换、并排（第二窗拒绝自动回滚）、临时收起与跨屏恢复；离开页面清空标题与列表，不写历史、不自动关窗；无辅助功能权限时降级。\n  - **截图工作台**：系统区域截图 → 钉桌面（最多 5 张内存浮窗）→ 复制/本机 Vision OCR；只有显式点击才读取剪贴板图片；取消不会粘贴上一张。\n- **组件中心升级**：我的组件 / 探索模板、真实原生卡片预览、二级配置、⌘F 搜索、模板非破坏补齐、边缘吸附与复位。卡片为系统资源、网络、电池、屏幕、时钟，鱼缸可选。旧「今日鱼塘」桌面卡下线并强制停用迁移。\n- **后台键盘统计修复**：改用被动会话级 `CGEvent.tap`（只监听不拦截），关闭面板后继续统计，自动处理系统禁用恢复、唤醒与重新授权检查。\n- **温度**：Apple Silicon 的 `PMU tdie*` / `PMU2 tdie*` 晶粒测点归入 CPU/SoC；本机无独立 GPU / 键盘测点时隐藏对应卡片，不再显示占位 `—`。\n- **电池**：分开显示电池净功率与适配器额定功率（保留真实 0 W，适配器不是实时输入）。\n- 新的「潮汐 C」图标、桌面卡视觉、截图样本、演示 GIF 与 [产品调研笔记](https://github.com/cykx-ok/caiyu-mac/blob/main/docs/caiyu/RESEARCH.md)。\n\n### 安装包\n- `CaiyuAssistant-0.6.0.dmg` / `CaiyuAssistant-0.6.0.zip`：macOS 13+，Apple Silicon。应用为本地 ad-hoc 签名、未公证；首次打开请按 README 的说明在隐私与安全性中放行。\n- DMG SHA-256: `3aa661b737e1965aba2eca49031ee78f906d0d536dcba0b4a0bddbfbae25d16f`\n- ZIP SHA-256: `80c0fba55e7b730cd9f71acb9146495b62e03c37f4639f9994095b4db5b4a475`\n\n### 验证\n- `--check`（含设备、Wi‑Fi、后台 tap、窗口回滚、截图/OCR、组件迁移与吸附）、`--check --activity-only`、`--check --menu-only`、`--pond-check`、`--pond-ui-check`、`--pond-desktop-check` 与 `--pond-snapshots`（60 张隔离样本）均通过。\n- 说明：窗口辅助功能真实读取与区域截屏交互需要用户授权后手动触发；自动化以隔离假驱动/本机合成图片验证回滚、解析与 OCR。Intel 与多显示器实机未验证。\n",
           "assets": [
             {
               "name": "CaiyuAssistant-0.6.0.dmg",
@@ -108,7 +108,7 @@
           "tag": "v0.5.0",
           "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.5.0",
           "date": "2026-12-15T06:13:12Z",
-          "notes": "每日敲击目标同步到桌面卡片；新增风扇转速趋势、组件批量显隐和剪贴板搜索高亮。历史安装包为 macOS 13+、Apple Silicon（arm64）。",
+          "notes": "## 中文\n\n**菜鱼 Mac 小助手 v0.5.0**：每日敲击目标同步到桌面鱼塘，达标后出现杏色环和勾章；新增风扇转速趋势、组件批量显隐和剪贴板搜索高亮。\n\n- **今日目标**：在「鱼塘」进化卡里选 5,000 / 8,000 / 12,000 / 20,000 次，默认 8,000。桌面「今日鱼塘」同步显示进度，切到近 7 天或累计时目标仍只算今天。\n- **风扇趋势**：有可读传感器时显示最近最多 40 个转速样本，只供查看，不改变风扇设定。\n- **组件一键开关**：「组件」页和菜单栏右键都能全部开启或收起，也能重置位置；收起不丢拖动位置。\n- **剪贴板更好找**：搜索高亮、匹配计数、一键清除搜索词；回车复制第一条结果，置顶项优先。\n\n### 安装\n\n| 平台 | 下载 | 系统要求 |\n| --- | --- | --- |\n| macOS | `CaiyuAssistant-0.5.0.dmg` / `.zip` | macOS 13+ · Apple 芯片（M1 及以后） |\n\n安装包为 ad-hoc 签名、未公证。首次打开如遇「无法验证开发者」，在应用图标上右键 → 打开，之后正常双击。当前不提供 Intel 或 Windows 安装包。\n\n### 隐私\n\n应用无需账号，没有运行时第三方依赖，核心功能离线可用。鱼塘统计单独授权（输入监控），只累计键位次数，不保存输入内容。\n\n## English\n\n**Caiyu Assistant v0.5.0** syncs the daily key goal to the desktop pond with an apricot ring and stamp when you reach it, and adds fan RPM trends, bulk widget toggles and clipboard search highlighting.\n\n- **Daily goal**: pick 5,000 / 8,000 / 12,000 / 20,000 in the Pond evolution card (default 8,000). The desktop Today Pond shows progress; the goal still counts today only when you switch to 7 days or cumulative.\n- **Fan trends**: shows up to 40 recent RPM samples when readable sensors exist. View only — it never changes the fan setting.\n- **Bulk widget toggles**: show or hide all from the Widgets page or the menu bar right-click, and reset positions. Collapsing keeps the dragged layout.\n- **Clipboard**: search highlighting, match counts, clear-search; Return copies the first result, pinned items first.\n\n### Install\n\n| Platform | Download | Requirement |\n| --- | --- | --- |\n| macOS | `CaiyuAssistant-0.5.0.dmg` / `.zip` | macOS 13+ · Apple Silicon (M1 or later) |\n\nThe build is ad-hoc signed and not notarized. If macOS blocks it, right-click the app → Open the first time. No Intel or Windows installer is published.\n\n### Privacy\n\nNo account, no third-party runtime dependencies, core features work offline. The pond is opt-in (Input Monitoring) and counts key presses only — never what you type.",
           "assets": [
             {
               "name": "CaiyuAssistant-0.5.0.dmg",
@@ -127,7 +127,7 @@
     {
       "repo": "photo-index",
       "name": "菜鱼照片小助手",
-      "description": "菜鱼照片小助手：本地照片整理、人物分组、文字与相似搜索、实况互转。macOS 仅支持 Apple 芯片（M1 及以后），另有 Android 与 iOS。 | Local-first photo management, OCR, face clustering and Live/Motion Photo conversion.",
+      "description": "🐟 菜鱼照片小助手 v0.6.12：本地照片整理、人物分组、文字与相似搜索、实况互转；Mac 支持组合筛选和可暂停任务。macOS · Android · iOS | Local-first photo management, OCR, face clustering and Live/Motion Photo conversion.",
       "url": "https://github.com/cykx-ok/photo-index",
       "cover": "screenshots/photo-index.jpg",
       "icon": "assets/photo-index/brand/app-icon.webp",
@@ -148,44 +148,44 @@
         "photo-gallery"
       ],
       "license": "MIT",
-      "updatedAt": "2026-12-16T05:45:41Z",
+      "updatedAt": "2026-12-15T19:40:11Z",
       "postId": 7,
       "releases": [
         {
           "tag": "v0.6.13",
           "url": "https://github.com/cykx-ok/photo-index/releases/tag/v0.6.13",
-          "date": "2026-12-16T05:45:41Z",
-          "notes": "## 中文\n\n**菜鱼照片小助手 v0.6.13（build 20）**：修复 macOS 照片详情页在无障碍场景下可能崩溃的问题。\n\n- 详情页的大图预览与关闭按钮在 VoiceOver 开启时保持稳定，不再因节点重建触发崩溃。\n- 三端安装包同步为 0.6.13；Android 仍提供 arm64-v8a / armeabi-v7a / x86_64 三个 ABI，iOS 为未签名 IPA。\n\n### 安装\n\n| 平台 | 下载 | 系统要求 |\n| --- | --- | --- |\n| macOS | `photo-index-macos-v0.6.13.dmg` / `.zip` | macOS 13+ · Apple 芯片（M1 及以后） |\n| Android | `photo-index-android-arm64-v0.6.13.apk`（不确定选这个） | Android 8.0+ |\n| iOS | `photo-index-ios-v0.6.13-unsigned.ipa` | iOS 15+，未签名，需自签 |\n\nmacOS 安装包只面向 Apple 芯片（M1 及以后），不提供 Intel 版本。首次启动如被系统拦截，在应用图标上右键 → 打开。\n\n人脸与文字识别都在本机完成，不用注册账号，不上传照片。人脸识别使用的 ArcFace `w600k_r50` 模型遵循 InsightFace 的非商业许可，详见仓库 `NOTICE.md`。\n\n## English\n\n**Caiyu Photo Index v0.6.13 (build 20)** fixes a crash on the macOS photo detail page when accessibility features are enabled.\n\n- The large preview and its close control stay stable under VoiceOver and no longer crash while nodes are rebuilt.\n- All three platforms ship 0.6.13; Android keeps arm64-v8a / armeabi-v7a / x86_64 and iOS remains an unsigned IPA.\n\n### Install\n\n| Platform | Download | Requirement |\n| --- | --- | --- |\n| macOS | `photo-index-macos-v0.6.13.dmg` / `.zip` | macOS 13+ · Apple Silicon (M1 or later) |\n| Android | `photo-index-android-arm64-v0.6.13.apk` (pick this if unsure) | Android 8.0+ |\n| iOS | `photo-index-ios-v0.6.13-unsigned.ipa` | iOS 15+, unsigned, sign it yourself |\n\nThe macOS build targets Apple Silicon (M1 or later) only; no Intel build is published. Right-click → Open the first time if Gatekeeper blocks it.\n\nFace and text recognition run on-device. No account or photo upload is required. The ArcFace `w600k_r50` model is subject to InsightFace's non-commercial terms; see `NOTICE.md`.",
+          "date": "2026-12-16T08:47:28Z",
+          "notes": "## 中文\n\n**菜鱼照片小助手 v0.6.13（build 20）**：修复 macOS 照片详情页在辅助功能开启时可能崩溃的问题。\n\n- 详情页的大图预览与关闭按钮在 VoiceOver 开启时保持稳定，不再因节点重建触发崩溃。\n- 三端安装包同步为 0.6.13；Android 提供 arm64-v8a / armeabi-v7a / x86_64 三个 ABI，iOS 为未签名 IPA。\n\n### 安装\n\n| 平台 | 下载 | 系统要求 |\n| --- | --- | --- |\n| macOS | `photo-index-macos-v0.6.13.dmg` / `.zip` | macOS 13+ · Apple 芯片（M1 及以后） |\n| Android | `photo-index-android-arm64-v0.6.13.apk`（不确定选这个） | Android 8.0+ |\n| iOS | `photo-index-ios-v0.6.13-unsigned.ipa` | iOS 15+，未签名，需自签 |\n\nmacOS 安装包只面向 Apple 芯片（M1 及以后），不提供 Intel 版本。首次启动被系统拦截时，在应用图标上右键 → 打开。\n\n人脸与文字识别都在本机完成，不用注册账号，不上传照片。人脸识别使用的 ArcFace `w600k_r50` 模型遵循 InsightFace 的非商业许可，详见仓库 `NOTICE.md`。\n\n## English\n\n**Caiyu Photo Index v0.6.13 (build 20)** fixes a crash on the macOS photo detail page when accessibility features are enabled.\n\n- The large preview and its close control stay stable under VoiceOver and no longer crash while nodes are rebuilt.\n- All three platforms ship 0.6.13; Android keeps arm64-v8a / armeabi-v7a / x86_64 and iOS remains an unsigned IPA.\n\n### Install\n\n| Platform | Download | Requirement |\n| --- | --- | --- |\n| macOS | `photo-index-macos-v0.6.13.dmg` / `.zip` | macOS 13+ · Apple Silicon (M1 or later) |\n| Android | `photo-index-android-arm64-v0.6.13.apk` (pick this if unsure) | Android 8.0+ |\n| iOS | `photo-index-ios-v0.6.13-unsigned.ipa` | iOS 15+, unsigned, sign it yourself |\n\nThe macOS build targets Apple Silicon (M1 or later) only; no Intel build is published. Right-click → Open the first time if Gatekeeper blocks it.\n\nFace and text recognition run on-device. No account or photo upload is required. The ArcFace `w600k_r50` model is subject to InsightFace's non-commercial terms; see `NOTICE.md`.",
           "assets": [
-            {
-              "name": "photo-index-macos-v0.6.13.dmg",
-              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.13/photo-index-macos-v0.6.13.dmg",
-              "downloads": 0
-            },
-            {
-              "name": "photo-index-macos-v0.6.13.zip",
-              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.13/photo-index-macos-v0.6.13.zip",
-              "downloads": 0
-            },
             {
               "name": "photo-index-android-arm64-v0.6.13.apk",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.13/photo-index-android-arm64-v0.6.13.apk",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "photo-index-android-armeabi-v7a-v0.6.13.apk",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.13/photo-index-android-armeabi-v7a-v0.6.13.apk",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "photo-index-android-x86_64-v0.6.13.apk",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.13/photo-index-android-x86_64-v0.6.13.apk",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "photo-index-ios-v0.6.13-unsigned.ipa",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.13/photo-index-ios-v0.6.13-unsigned.ipa",
-              "downloads": 0
+              "downloads": 2
+            },
+            {
+              "name": "photo-index-macos-v0.6.13.dmg",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.13/photo-index-macos-v0.6.13.dmg",
+              "downloads": 2
+            },
+            {
+              "name": "photo-index-macos-v0.6.13.zip",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.13/photo-index-macos-v0.6.13.zip",
+              "downloads": 3
             }
           ]
         },
@@ -213,7 +213,7 @@
             {
               "name": "photo-index-ios-v0.6.12-unsigned.ipa",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.12/photo-index-ios-v0.6.12-unsigned.ipa",
-              "downloads": 1
+              "downloads": 3
             },
             {
               "name": "photo-index-macos-v0.6.12.dmg",
@@ -299,7 +299,7 @@
             {
               "name": "photo-index-macos-v0.6.7.zip",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.7/photo-index-macos-v0.6.7.zip",
-              "downloads": 2
+              "downloads": 3
             }
           ]
         },
@@ -346,12 +346,13 @@
     {
       "repo": "calendar_helper",
       "name": "菜鱼日历小助手",
-      "description": "菜鱼日历小助手：macOS 原生菜单栏与桌面卡片，Android 主屏组件，iPhone 日历。待办、农历生日和纪念日保存在本机。macOS 13+ · Apple 芯片（M1 及以后）。 | Native macOS menu bar calendar and desktop cards, Android widgets and an iPhone app. No account or cloud sync.",
+      "description": "菜鱼日历小助手：macOS 菜单栏、桌面卡片（含大数字倒计时卡、14 款模板）与桌面组件，Android 主屏组件，iPhone 日历。待办、农历生日和纪念日保存在本机。 / Native macOS menu bar, desktop cards (Big Number countdown, 14 templates), Android widgets and an iPhone app. Todos, lunar birthdays and anniversaries stay on-device.",
       "url": "https://github.com/cykx-ok/calendar_helper",
       "cover": "screenshots/calendar_helper.jpg",
+      "icon": "assets/calendar-helper/brand/app-icon.webp",
       "stars": 0,
       "forks": 0,
-      "language": "Kotlin",
+      "language": "Swift",
       "topics": [
         "android",
         "calendar",
@@ -367,264 +368,388 @@
         "widgets"
       ],
       "license": "MIT",
-      "updatedAt": "2026-12-16T05:27:57Z",
+      "updatedAt": "2026-12-16T18:55:33Z",
       "postId": 13,
       "releases": [
+        {
+          "tag": "v3.15.0",
+          "url": "https://github.com/cykx-ok/calendar_helper/releases/tag/v3.15.0",
+          "date": "2026-12-16T18:55:35Z",
+          "notes": "### macOS v3.15.0\n\n- 大数字卡点「换一个」切换节点时，数字、标题和日期以 0.26 秒缓动淡入上移；系统开启「减少动态效果」时直接切换。\n- 「设置 → 数据 → 关于」读取应用包真实版本号，不再写死为 v3.3。\n- 重制三端主视觉与产品体验截图（14 款模板、大数字筛选、照片背景大数字卡）。\n- Cycling Big Number nodes fades and rises the number, title and date over 0.26 s, honouring Reduce Motion; About shows the real app version.\n\n**下载 / Download:** `calendar-helper-macos-v3.15.0.dmg` · macOS 13+ · Apple 芯片 (M1 及以后)\n\nAndroid 3.5.0 与 iOS 3.4.0 沿用 [v3.5.0](https://github.com/cykx-ok/calendar_helper/releases/tag/v3.5.0) / [v3.4.0](https://github.com/cykx-ok/calendar_helper/releases/tag/v3.4.0)。",
+          "assets": [
+            {
+              "name": "calendar-helper-macos-v3.15.0.dmg",
+              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.15.0/calendar-helper-macos-v3.15.0.dmg",
+              "downloads": 0
+            }
+          ]
+        },
+        {
+          "tag": "v3.14.0",
+          "url": "https://github.com/cykx-ok/calendar_helper/releases/tag/v3.14.0",
+          "date": "2026-12-16T18:32:04Z",
+          "notes": "**macOS v3.14.0**\n- 新增 300×300「大数字」桌面卡片：生日 / 纪念日 / 待办的日期、星期与倒数，点「换一个」循环，右键选节点、固定或选背景照片。\n- 列表卡点击整行打开对应记录；勾选待办先打勾、划掉标题再保存。\n- 统一卡片圆角、描边、hover / press 视觉 token；模板库增至 14 款（新增大数字倒计时、生日大数字）。\n\n**Android v3.5.0**\n- 新增 4×4「大数字卡」桌面组件，点「换一个」循环切换节点；同步包含组件翻页与月历选日。\n\n**English**\n- macOS: 300×300 Big Number card (nearest node, full date + countdown, cycle/pin/photo background), row-click reveal, completion strike animation, shared visual tokens, 14 templates.\n- Android: 4×4 Big Number widget with cycle control.",
+          "assets": [
+            {
+              "name": "calendar-helper-android-v3.5.0.apk",
+              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.14.0/calendar-helper-android-v3.5.0.apk",
+              "downloads": 2
+            },
+            {
+              "name": "calendar-helper-macos-v3.14.0.dmg",
+              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.14.0/calendar-helper-macos-v3.14.0.dmg",
+              "downloads": 1
+            }
+          ]
+        },
         {
           "tag": "v3.13.0",
           "url": "https://github.com/cykx-ok/calendar_helper/releases/tag/v3.13.0",
           "date": "2026-12-16T05:27:57Z",
-          "notes": "## 中文\n\n**菜鱼日历小助手 v3.13.0**：菜单栏「快速添加待办」可选精确截止时刻，默认仍为全天日期；「添加并继续」连续录入时保留日期、时间与重复设置。月历卡支持触控板横向轻扫切换月份，箭头与「今」按钮仍可用。\n\n- 「设置 → 卡片」原位展开 12 款真实桌面预览，直接添加；按本地日程类型生成推荐，并按内容或布局筛选。\n- `⌘F` 在工作台任意位置快速打开模板搜索，`Esc` 先清筛选、再返回。推荐只读取类别计数，不读取日程标题。\n- 「我的组件」支持按名称/布局搜索和按显示状态筛选；选中组件后可改名、换布局、调整内容与外观，预览后保存，也可复制、隐藏、快速摆放或移除；移除不会删除日程。\n\n### 安装\n\n- **macOS**：macOS 13 及以上 · Apple 芯片（M1 及以后）。打开 DMG，把「菜鱼日历小助手」拖进「应用程序」。安装包为 ad-hoc 签名，首次打开如被拦截，在应用图标上右键 → 打开。\n- **Android**：Android 8.0+，公开 APK 保持 v3.3 以兼容原安装签名。\n- **iOS**：iOS 17+，IPA 未签名，需自行签名。\n\n## English\n\n**Caiyu Calendar Helper v3.13.0** adds an exact due time to the menu bar quick-add (all-day stays the default) and keeps date, time and repeat settings when you add several in a row. The month card pages sideways with a trackpad swipe; the arrows and the Today button still work.\n\n- Settings → Cards shows 12 real desktop previews in place, added straight from the gallery and recommended from local schedule categories.\n- `⌘F` opens template search anywhere in the workspace; `Esc` clears filters first, then closes. Recommendations read category counts only, never schedule titles.\n- My Widgets supports search by name or layout and filtering by visibility; a selected widget can be renamed, restyled, copied, hidden, repositioned or removed without deleting schedules.\n\n### Install\n\n- **macOS**: macOS 13+ · Apple Silicon (M1 or later). Open the DMG and drag the app into Applications. The build is ad-hoc signed; right-click → Open the first time if Gatekeeper blocks it.\n- **Android**: Android 8.0+; the public APK stays on v3.3 to keep the original signing key.\n- **iOS**: iOS 17+; the IPA is unsigned and needs your own signature.",
+          "notes": "## 中文\n\n**菜鱼日历小助手 v3.13.0**：菜单栏「快速添加待办」可选精确截止时刻；月历卡支持触控板横向轻扫切换月份；「设置 → 卡片」原位展开 12 款真实桌面预览。\n\n- **快速添加**：可选精确截止时刻，默认仍为全天日期；「添加并继续」连续录入时保留日期、时间与重复设置。\n- **月历卡**：触控板横向轻扫切换月份，箭头与「今」按钮仍可用。\n- **组件工作台**：12 款方案覆盖随身日程、任务清单、逾期清单、生日与周年、家庭总览、宽屏待办和多类型月历；`⌘F` 快速搜索，`Esc` 先清筛选再返回。\n- **我的组件**：按名称/布局搜索、按显示状态筛选；可改名、换布局、调整内容与外观，预览后保存，也可复制、隐藏、快速摆放或移除；移除不会删除日程。\n\n### 安装\n\n| 平台 | 下载 | 系统要求 |\n| --- | --- | --- |\n| macOS | `calendar-helper-macos-v3.13.0.dmg` | macOS 13+ · Apple 芯片（M1 及以后） |\n| Android | 公开 APK 保持 v3.3 | Android 8.0+ |\n| iOS | `calendar-helper-ios-v3.4.0.ipa` | iOS 17+，未签名，需自签 |\n\nmacOS 安装包为 ad-hoc 签名。首次打开如被拦截，在应用图标上右键 → 打开。当前不提供 Intel 版本。\n\n## English\n\n**Caiyu Calendar Helper v3.13.0** adds an exact due time to the menu bar quick-add, trackpad swipe paging to the month card, and 12 real desktop previews in place under Settings → Cards.\n\n- **Quick add**: optional exact due time (all-day stays the default); Add and continue keeps date, time and repeat settings.\n- **Month card**: pages sideways with a trackpad swipe; the arrows and Today button still work.\n- **Widget workspace**: 12 templates covering a daily agenda, task lists, overdue lists, birthdays and anniversaries, family overview, wide todos and month views; `⌘F` to search, `Esc` clears filters first.\n- **My widgets**: search by name or layout, filter by visibility; rename, restyle, adjust content and appearance, preview and save, or copy, hide, reposition and remove — removing never deletes schedules.\n\n### Install\n\n| Platform | Download | Requirement |\n| --- | --- | --- |\n| macOS | `calendar-helper-macos-v3.13.0.dmg` | macOS 13+ · Apple Silicon (M1 or later) |\n| Android | public APK stays on v3.3 | Android 8.0+ |\n| iOS | `calendar-helper-ios-v3.4.0.ipa` | iOS 17+, unsigned, sign it yourself |\n\nThe macOS build is ad-hoc signed. Right-click → Open the first time if Gatekeeper blocks it. No Intel build is published.",
           "assets": [
             {
               "name": "calendar-helper-macos-v3.13.0.dmg",
               "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.13.0/calendar-helper-macos-v3.13.0.dmg",
-              "downloads": 0
-            }
-          ]
-        },
-        {
-          "tag": "v3.4.0",
-          "url": "https://github.com/cykx-ok/calendar_helper/releases/tag/v3.4.0",
-          "date": "2026-12-15T06:16:07Z",
-          "notes": "\n- macOS：重做小卡、宽卡和月历，支持双向翻页、翻月、一键回到本月、按日期查看和新增；修复滚动后勾到错误待办的问题。\n- Android 源码：双向翻页、桌面月历选日、跨月和回到今天；系统添加预览不展示私人日程。公开 APK 暂留 v3.3，以保留原安装签名。\n- 三端源码版本统一为 3.4.0（macOS / Android 构建号 34，iOS 52）；iOS 仍为未签名 IPA，无主屏组件。\n\n- macOS: refreshed small, wide and month cards; page in both directions, browse months, jump to the current month, and open or add tasks by date. Fixed toggling the wrong task after scrolling.\n- Android source: two-way paging, interactive month dates and a picker preview without personal schedules. Public APK stays on v3.3 for compatible upgrades.\n- Source versions are all 3.4.0 (macOS / Android build 34, iOS 52). The iOS IPA remains unsigned and does not include a home screen widget.\n\n\n**Android v3.3:** [兼容覆盖安装的 APK / Upgrade-compatible APK](https://github.com/cykx-ok/calendar_helper/releases/tag/v3.3)。\n",
-          "assets": [
-            {
-              "name": "calendar-helper-ios-v3.4.0.ipa",
-              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.4.0/calendar-helper-ios-v3.4.0.ipa",
-              "downloads": 0
-            },
-            {
-              "name": "calendar-helper-macos-v3.4.0.dmg",
-              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.4.0/calendar-helper-macos-v3.4.0.dmg",
-              "downloads": 0
-            }
-          ]
-        },
-        {
-          "tag": "v3.3",
-          "url": "https://github.com/cykx-ok/calendar_helper/releases/tag/v3.3",
-          "date": "2026-12-14T20:57:39Z",
-          "notes": "## v3.3 · 2026-12-15\n\n**桌面卡片这次讲清楚了：每行有日期，有「几天后」，还不折叠。**\n\n- 每行右侧两行：`12/22` + `7 天后`（宽卡、大卡）；小卡一行 `12/15 · 今天`\n- 去掉「还有 N 个」——超出部分翻页查看，不再藏内容\n- 组件从 4 张扩到 8 张：小卡、横条、大卡、月历 + 待办 / 生日 / 纪念日 / 汇总四张整卡\n- 加完可长按重配；添加时预览就是真卡片，可左右滑\n- 修掉未来日期显示成「-7 天后」的符号错误、大卡第五行被裁、预览下半张丢失\n\n---\n\n## v3.3 · 2026-12-15\n\n**The desktop card finally says it plainly: a date on every row, days-to-go, and nothing folded away.**\n\n- Two lines per row on wide/large cards: `12/22` + `in 7 days`; small card shows `12/15 · today`\n- The \"还有 N 个\" fold is gone — extra rows page instead of hiding\n- Eight widgets instead of four: small, wide, large, month + ready-made To-do / Birthdays / Anniversaries / Summary cards\n- Long-press to reconfigure; the picker previews the real card and pages sideways\n- Fixed future dates showing as \"-7 days\", the clipped fifth row, and previews losing their bottom half\n\nAssets: `calendar-helper-macos-v3.3.dmg` · `calendar-helper-android-v3.3.apk` · `calendar-helper-ios-v3.3.ipa`",
-          "assets": [
-            {
-              "name": "calendar-helper-android-v3.3.apk",
-              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-android-v3.3.apk",
-              "downloads": 4
-            },
-            {
-              "name": "calendar-helper-ios-v3.3.ipa",
-              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-ios-v3.3.ipa",
-              "downloads": 4
-            },
-            {
-              "name": "calendar-helper-macos-v3.3.dmg",
-              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.3/calendar-helper-macos-v3.3.dmg",
-              "downloads": 1
-            }
-          ]
-        },
-        {
-          "tag": "v3.2",
-          "url": "https://github.com/cykx-ok/calendar_helper/releases/tag/v3.2",
-          "date": "2026-12-14T16:54:53Z",
-          "notes": "## 3.2 · 一张卡只讲一件事\n\n组件拆成四种内容，每个组件自己记一种，桌面上可以同时摆几张：\n\n| 汇总 | 待办 | 生日 | 纪念日 |\n|:---:|:---:|:---:|:---:|\n| 生日、纪念日、待办混排，今天在最上面 | 只有清单，逾期标红 | 姓名、岁数、剩余天数 | 已经多少天、还有多少天 |\n\n- 添加组件时先翻页挑内容：每页都是真卡片预览，左右滑或点箭头，选好再放桌面；桌面上的组件右键 →「显示内容」随时改。\n- 版式改成「一行标签 + 两列行」：标签说明这张卡讲什么，每行左边标记、中间标题、右边右对齐天数，底部只留一句统计。待办再也不会被生日挤掉。\n- 四档尺寸重画：小卡 2×2、横条 4×2、概览 4×4、月历 4×4。\n- 修掉：逾期天数算成负数、纪念日超过三个月只写「N 个月后」、月历卡底部被裁。\n- macOS 卡片右键菜单同步四种内容。\n\n## 3.2 · One card, one job\n\nWidgets now come in four contents, stored per instance, so a desktop can hold several cards at once: overview (everything mixed, today first), todos (list only, overdue in red), birthdays and anniversaries (days left on the right).\n\n- When adding a widget you page through the contents — every page is a real card preview — then place it; right-click → \"显示内容\" to change it later.\n- Layout rebuilt as one label line plus two-column rows: a marker, a title, a right-aligned day count, and a single footer summary. Todos are no longer displaced by birthdays.\n- All four sizes redrawn: small 2×2, wide 4×2, large 4×4, month 4×4.\n- Fixed: negative overdue days, anniversaries beyond a quarter labelled \"N 个月后\", clipped last row on the month card.\n- The macOS card menu offers the same four contents.\n\nmacOS 14+ · Android 8.0+ · iOS 17+（IPA 未签名，需 AltStore / Sideloadly 自签）\n",
-          "assets": [
-            {
-              "name": "calendar-helper-android-v3.2.apk",
-              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.2/calendar-helper-android-v3.2.apk",
-              "downloads": 3
-            },
-            {
-              "name": "calendar-helper-ios-v3.2.ipa",
-              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.2/calendar-helper-ios-v3.2.ipa",
-              "downloads": 5
-            },
-            {
-              "name": "calendar-helper-macos-v3.2.dmg",
-              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.2/calendar-helper-macos-v3.2.dmg",
               "downloads": 2
             }
           ]
         },
         {
-          "tag": "v3.1",
-          "url": "https://github.com/cykx-ok/calendar_helper/releases/tag/v3.1",
-          "date": "2026-12-14T14:53:13Z",
-          "notes": "## 3.1 · 生日与纪念日装进同一张卡\n\n**中文**\n\n- 生日和纪念日合并成「特殊节点」，按距离今天的天数升序排列，今天到期的排最上面；今天正好是纪念日当天，就算下一个周年还远，也提到第一行。\n- 设置 → 桌面组件新增「生日与纪念日」：1 个 / 2 个（默认）/ 3 个 / 全部。放不下的折成一行「共 N 个 · 还有 M 个」，点这行进应用看全部。\n- 小卡显示最近的一个，两天内的事会盖过待办先露脸；宽卡三行内混排特殊节点与待办；大卡五行混排，空位用待办补上。\n- 月历组件三色圆点：待办薄荷、生日朱砂、纪念日陶土，同一天可以并排打点。\n- 特殊节点用实心圆点（生日）和空心圆圈（纪念日）区分，不再画勾选圈，不怕误点完成。\n- 修掉两处老问题：引导页在部分机型打开即崩（状态栏着色早于窗口挂载），大卡只有一两行内容时上挤下空。\n\n**English**\n\n- Birthdays and anniversaries now merge into one \"special dates\" list, sorted by days from today, with anything landing today on top — an anniversary whose date is today jumps ahead even if the next round is a year away.\n- Settings → Desktop card gained **Birthdays & anniversaries**: 1, 2 (default), 3 or all. Leftovers fold into one line, \"共 N 个 · 还有 M 个\", which opens the full list in the app.\n- The small card shows the nearest special date, and anything within two days outranks todos. The wide card mixes special dates and todos across three rows; the large card uses five rows and fills the rest with todos.\n- The month widget draws three dot colours — mint for todos, terracotta for birthdays, clay for anniversaries — side by side when a day has several.\n- Special dates use a filled dot for birthdays and a hollow ring for anniversaries instead of the completion circle, so they cannot be completed by accident.\n- Two long-standing bugs fixed: the widget guide crashed on some devices because the status bar was tinted before the window attached, and the large card hugged the top when it only had one or two rows.\n\n## 下载 · Downloads\n\n| 平台 | 文件 | 说明 |\n|---|---|---|\n| macOS 14+ · Apple Silicon | `calendar-helper-macos-v3.1.dmg` | 拖进「应用程序」 |\n| Android 8.0+ | `calendar-helper-android-v3.1.apk` | 覆盖安装，数据保留 |\n| iOS 17+ | `calendar-helper-ios-v3.1.ipa` | 未签名，需自签 |",
+          "tag": "v3.12.0",
+          "url": "https://github.com/cykx-ok/calendar_helper/releases/tag/v3.12.0",
+          "date": "2026-12-15T20:40:20Z",
+          "notes": "## 更新\n- 菜单栏快速新增支持可选的分钟级截止时间；默认仍为全天日期。\n- 连续添加保留日期、时刻和重复设置。\n- 竞品复盘与产品边界记录见源码仓库 docs/COMPETITIVE-REVIEW-2026-12-16.md。\n\nmacOS 14+，Apple Silicon。当前构建为 ad-hoc 签名，首次打开可能需在系统设置中允许。",
           "assets": [
             {
-              "name": "calendar-helper-android-v3.1.apk",
-              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.1/calendar-helper-android-v3.1.apk",
+              "name": "calendar-helper-macos-v3.12.0.dmg",
+              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.12.0/calendar-helper-macos-v3.12.0.dmg",
               "downloads": 2
-            },
+            }
+          ]
+        },
+        {
+          "tag": "v3.11.0",
+          "url": "https://github.com/cykx-ok/calendar_helper/releases/tag/v3.11.0",
+          "date": "2026-12-15T20:13:48Z",
+          "notes": "## macOS 3.11.0- 菜单栏快速新增新增「添加并继续」，逐条保存后清空标题，保留日期与重复周期供下一条沿用。- 普通「添加」仍保存并关闭；校验或保存失败保留输入；Escape 取消。- 更新中英 README、变更记录与竞品复盘。## 验证- 隔离 AppKit 对话框回归：同一 NSAlert 连续呈现、按钮响应、标题清空、日期和重复周期保留。- macOS App 构建、ad-hoc 签名检查和 DMG 校验通过。安装：下载下方 DMG，退出旧版后拖入 Applications。此版本未经 Apple 公证。",
+          "assets": [
             {
-              "name": "calendar-helper-ios-v3.1.ipa",
-              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.1/calendar-helper-ios-v3.1.ipa",
+              "name": "calendar-helper-macos-v3.11.0.dmg",
+              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.11.0/calendar-helper-macos-v3.11.0.dmg",
               "downloads": 2
-            },
-            {
-              "name": "calendar-helper-macos-v3.1.dmg",
-              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.1/calendar-helper-macos-v3.1.dmg",
-              "downloads": 1
             }
           ]
         }
-      ],
-      "icon": "assets/calendar-helper/brand/app-icon.webp"
+      ]
     },
     {
       "repo": "interview-board-mac",
       "name": "菜鱼面试小助手",
-      "description": "菜鱼面试小助手：本地面试看板，记录预约、跟进和多轮反馈。macOS 13+ · Apple 芯片（M1 及以后），另有 Android 与 iOS。 | Offline interview tracking, follow-ups and round notes.",
+      "description": "菜鱼面试小助手：下一场倒计时、一键入会、投递看板、Offer 对比、进度时间轴、左滑操作与 PNG/PDF 分享卡片，本地存储，覆盖 macOS / Android / iOS。 | Local-first interview tracker with next-up countdown, one-tap meeting join, application board, offer comparison, timeline, swipe actions and PNG/PDF share cards for macOS, Android and iOS.",
       "url": "https://github.com/cykx-ok/interview-board-mac",
       "cover": "screenshots/interview-board-mac.jpg",
+      "icon": "assets/interview-board/brand/app-icon.webp",
       "stars": 0,
       "forks": 0,
       "language": "HTML",
       "topics": [],
       "license": "MIT",
-      "updatedAt": "2026-12-16T07:10:39Z",
+      "updatedAt": "2026-12-16T18:54:43Z",
       "postId": 11,
       "releases": [
+        {
+          "tag": "v1.12.0",
+          "url": "https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.0",
+          "date": "2026-12-16T18:54:02Z",
+          "notes": "# 菜鱼面试小助手 1.12.0 · 从「记下来」到「看得清、带得走」\n\n![桌面首页：下一场倒计时与一键入会](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.0/screenshots/1.12/桌面-首页与下一场-深色.png)\n\n这一版把面试前后的八件事一次补齐：下一场不再靠记，投递进度不再靠脑内表格，面完的结果可以直接导出成一张图发给朋友。\n\n## 八项新能力\n\n| 能力 | 你会看到什么 |\n| --- | --- |\n| **「下一场」常驻倒计时** | 桌面首页顶部固定显示最近一场：公司、时间、距开始还有多久。Mac 菜单栏常驻倒计时，关窗不退出；Android 显示常驻倒计时通知，到点前自动提醒；iOS 预约本地通知。设置里可一键关闭 |\n| **会议信息与一键入会** | 每场面试可填会议平台、会议号、会议链接。到点前直接点「一键入会」打开会议，或一键复制会议号 / 链接。Mac 菜单栏、Android 通知动作里也能直接入会 |\n| **投递阶段看板** | 新「看板」页：意愿 → 已投递 → 面试中 → Offer → 已结束。卡片可新建、编辑、拖动或点「移动」换列，自动保存；手机首次打开自动定位到「面试中」 |\n| **Offer 对比表** | 多个 Offer 并排比较：公司、岗位、城市、Base、奖金、股票、意向星级，自动算年包合计并高亮最高项 |\n| **公司进度时间轴** | 点任意投递卡片的「时间轴」，把投递、笔试、各轮面试、Offer 串成一条竖向时间线，一眼看到卡在哪一轮 |\n| **渠道 / 简历版本转化** | 按渠道（内推、官网、猎头…）和简历版本统计投递数、面试率、Offer 数，找出哪个渠道真的回消息 |\n| **列表左滑操作** | 手机端在面试列表向左滑，直接露出「改结果 / 下一轮 / 删除」；误删可撤销 |\n| **导出图片 / PDF 分享** | 电脑和手机都可生成分享卡片：进度总览 / 公司时间轴 / Offer 对比，可勾选「隐藏公司名」，导出 PNG 或 PDF；Mac 保存到「下载」，手机走系统分享 |\n\n## 截图与演示\n\n| 投递看板 + Offer 对比 | 手机左滑 + 看板 |\n| --- | --- |\n| ![看板移动卡片到 Offer、打开 Offer 对比与分享卡片](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.0/screenshots/1.12/01-看板与Offer对比.gif) | ![手机左滑改结果，看板自动定位面试中](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.0/screenshots/1.12/02-手机左滑与看板.gif) |\n\n![分享卡片切换并导出 PNG](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.0/screenshots/1.12/03-分享卡片导出.gif)\n\n| 桌面 Offer 对比 | 渠道 / 简历转化 | 公司进度时间轴 |\n| --- | --- | --- |\n| ![Offer 对比](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.0/screenshots/1.12/桌面-Offer对比-深色.png) | ![渠道与简历转化](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.0/screenshots/1.12/桌面-渠道简历转化.png) | ![公司进度时间轴](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.0/screenshots/1.12/桌面-公司进度时间轴.png) |\n\n| 白天模式首页 | 手机首页 | 手机看板 |\n| --- | --- | --- |\n| ![浅色首页](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.0/screenshots/1.12/桌面-首页-浅色.png) | ![手机首页](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.0/screenshots/1.12/手机-首页-深色.png) | ![手机看板](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.0/screenshots/1.12/手机-看板-深色.png) |\n\n导出的 Offer 对比分享卡片（1080×1440）：\n\n![Offer 对比分享卡片](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.0/screenshots/1.12/分享卡片-Offer对比.png)\n\n## 安装\n\n| 平台 | 文件 | 系统要求 |\n| --- | --- | --- |\n| macOS | `CaiyuInterview-1.12.0.dmg` | macOS 13+ · Apple 芯片（M1 及以后） |\n| Android | `CaiyuInterview-1.12.0-Android-preview.apk` | Android 7.0+ |\n| iOS | `CaiyuInterview-1.12.0-unsigned.ipa` | iOS 15+，未签名，需自签 |\n\nmacOS 安装包为 ad-hoc 签名、未公证，首次打开请右键 → 打开。Android 体验包与正式包数据隔离，升级前请确认 JSON 备份可读。iOS IPA 需自行签名。\n\n升级说明：数据格式向后兼容，旧版本 `data.json` 可直接打开；首次进入「看板」会保留原有面试记录，投递卡片单独存放并随 JSON 一起导出备份。\n\n## 验证\n\n- 自动化测试 42 项全部通过（含新增 7 项 1.12 用例：下一场同步、会议按钮、看板增改移、Offer / 转化、时间轴、PNG/PDF 导出、手机左滑与撤销）。\n- 三端包内 `index.html` 与 `源码/index.html` 逐字节一致。\n- Mac 版已本机安装并启动验证；菜单栏倒计时、通知与分享导出均可用。\n\n---\n\n# Caiyu Interview 1.12.0 · From \"write it down\" to \"see it clearly and take it with you\"\n\n![Desktop home: next interview countdown and one-tap join](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.0/screenshots/1.12/桌面-首页与下一场-深色.png)\n\nThis release fills in eight gaps around the interview itself: the next one no longer relies on memory, your pipeline no longer lives in a mental spreadsheet, and results can be exported as a shareable card.\n\n## Eight new capabilities\n\n| Capability | What you get |\n| --- | --- |\n| **Always-on \"Next up\" countdown** | Pinned card at the top of the home screen with company, time and how long until it starts. macOS shows a live menu-bar countdown and keeps running when the window closes; Android shows an ongoing countdown notification and reminds you before the start; iOS schedules a local notification. Can be turned off in Settings |\n| **Meeting details & one-tap join** | Each interview can store platform, meeting ID and link. Join from the card, the Mac menu bar or an Android notification action, or copy the ID / link in one tap |\n| **Application stage board** | New Board view: Wishlist → Applied → Interviewing → Offer → Closed. Add, edit, drag or \"Move\" cards between columns with auto-save; mobile opens focused on Interviewing |\n| **Offer comparison table** | Compare offers side by side: company, role, city, base, bonus, equity, priority stars; totals are computed and the best package is highlighted |\n| **Company timeline** | Tap \"Timeline\" on any application to see applied → online test → each round → offer as a vertical timeline |\n| **Source / résumé conversion** | Conversion by channel (referral, careers page, recruiter…) and résumé version: applications, interview rate, offers — see what actually replies |\n| **Swipe actions** | Swipe left on mobile interview rows to reveal Change result / Next round / Delete, with undo |\n| **Image / PDF share cards** | On desktop and mobile: overview, company timeline or offer comparison cards, with an optional \"hide company names\" toggle; export PNG or PDF — saved to Downloads on Mac, shared via the system sheet on mobile |\n\n## Screenshots & demos\n\nThe GIFs above show the board, Offer comparison and share card on desktop and mobile; the table below lists the static captures.\n\n| Desktop Offer comparison | Source / résumé conversion | Company timeline |\n| --- | --- | --- |\n| ![Offer comparison](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.0/screenshots/1.12/桌面-Offer对比-深色.png) | ![Conversion](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.0/screenshots/1.12/桌面-渠道简历转化.png) | ![Timeline](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.0/screenshots/1.12/桌面-公司进度时间轴.png) |\n\n| Light home | Mobile home | Mobile board |\n| --- | --- | --- |\n| ![Light home](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.0/screenshots/1.12/桌面-首页-浅色.png) | ![Mobile home](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.0/screenshots/1.12/手机-首页-深色.png) | ![Mobile board](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.0/screenshots/1.12/手机-看板-深色.png) |\n\nExported Offer comparison share card (1080×1440):\n\n![Offer comparison share card](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.0/screenshots/1.12/分享卡片-Offer对比.png)\n\n## Install\n\n| Platform | File | Requirement |\n| --- | --- | --- |\n| macOS | `CaiyuInterview-1.12.0.dmg` | macOS 13+ · Apple Silicon (M1 or later) |\n| Android | `CaiyuInterview-1.12.0-Android-preview.apk` | Android 7.0+ |\n| iOS | `CaiyuInterview-1.12.0-unsigned.ipa` | iOS 15+, unsigned — sign it yourself |\n\nThe macOS build is ad-hoc signed and not notarized; right-click → Open the first time. The Android preview keeps its data separate from release builds; confirm your JSON backup is readable before upgrading. The iOS IPA needs your own signature.\n\nUpgrade notes: the data format is backward compatible and opens existing `data.json` files. The first time you open Board, your interview records stay intact; application cards are stored separately and travel with JSON backups.\n\n## Verification\n\n- All 42 automated tests pass, including 7 new 1.12 cases (next-up sync, meeting buttons, board CRUD and move, Offer/conversion, timeline, PNG/PDF export, mobile swipe and undo).\n- The bundled `index.html` in all three installers is byte-identical to `源码/index.html`.\n- The macOS build was installed and launched locally; menu-bar countdown, notifications and share export verified.",
+          "assets": [
+            {
+              "name": "CaiyuInterview-1.12.0-Android-preview.apk",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.0/CaiyuInterview-1.12.0-Android-preview.apk",
+              "downloads": 0
+            },
+            {
+              "name": "CaiyuInterview-1.12.0-unsigned.ipa",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.0/CaiyuInterview-1.12.0-unsigned.ipa",
+              "downloads": 0
+            },
+            {
+              "name": "CaiyuInterview-1.12.0.dmg",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.0/CaiyuInterview-1.12.0.dmg",
+              "downloads": 0
+            },
+            {
+              "name": "kanban-offer-demo.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.0/kanban-offer-demo.gif",
+              "downloads": 0
+            },
+            {
+              "name": "mobile-swipe-demo.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.0/mobile-swipe-demo.gif",
+              "downloads": 0
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.0/SHA256SUMS.txt",
+              "downloads": 0
+            },
+            {
+              "name": "share-card-export-demo.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.0/share-card-export-demo.gif",
+              "downloads": 0
+            }
+          ]
+        },
         {
           "tag": "v1.11.0",
           "url": "https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.11.0",
           "date": "2026-12-16T07:10:39Z",
-          "notes": "## 中文\n\n**菜鱼面试小助手 1.11.0 · 星海面试气泡图标**：全平台统一采用面试气泡图标，以「面试」字样直接表达产品用途，并沿用菜鱼星海的薄荷鱼、杏色星光与水纹。\n\n- 图标提供 1024 与 512 px 两档 PNG，以及可继续编辑的 SVG 与 `design/DESIGN.md` 说明。\n- macOS / iOS / Android 三端安装包同步为 1.11.0。\n\n### 安装\n\n| 平台 | 下载 | 系统要求 |\n| --- | --- | --- |\n| macOS | `CaiyuInterview-1.11.0.dmg` | macOS 13+ · Apple 芯片（M1 及以后） |\n| Android | `CaiyuInterview-1.11.0-Android-preview.apk` | Android 7.0+ |\n| iOS | `CaiyuInterview-1.11.0-unsigned.ipa` | iOS 15+，未签名，需自签 |\n\nmacOS 安装包为 ad-hoc 签名、未公证，首次打开请右键 → 打开。当前不提供 Intel 版本。\n\n## English\n\n**Caiyu Interview 1.11.0 · Star-Sea interview bubble icon**: one icon across all platforms, using the word \"面试\" to state the purpose, with the Caiyu Star-Sea mint fish, apricot stars and water lines.\n\n- The icon ships as 1024 and 512 px PNG plus an editable SVG and `design/DESIGN.md`.\n- macOS, iOS and Android installers are all 1.11.0.\n\n### Install\n\n| Platform | Download | Requirement |\n| --- | --- | --- |\n| macOS | `CaiyuInterview-1.11.0.dmg` | macOS 13+ · Apple Silicon (M1 or later) |\n| Android | `CaiyuInterview-1.11.0-Android-preview.apk` | Android 7.0+ |\n| iOS | `CaiyuInterview-1.11.0-unsigned.ipa` | iOS 15+, unsigned, sign it yourself |\n\nThe macOS build is ad-hoc signed and not notarized; right-click → Open the first time. No Intel build is published.",
+          "notes": "## 中文\n\n**菜鱼面试小助手 1.11.0 · 星海面试气泡图标**：全平台统一采用面试气泡图标，以「面试」字样直接表达产品用途，并沿用菜鱼星海的薄荷鱼、杏色星光与水纹。\n\n- 图标提供 1024 与 512 px PNG，以及可继续编辑的 SVG 与 `design/DESIGN.md` 说明。\n- macOS / iOS / Android 三端安装包同步为 1.11.0。\n\n### 安装\n\n| 平台 | 下载 | 系统要求 |\n| --- | --- | --- |\n| macOS | `CaiyuInterview-1.11.0.dmg` | macOS 13+ · Apple 芯片（M1 及以后） |\n| Android | `CaiyuInterview-1.11.0-Android-preview.apk` | Android 7.0+ |\n| iOS | `CaiyuInterview-1.11.0-unsigned.ipa` | iOS 15+，未签名，需自签 |\n\nmacOS 安装包为 ad-hoc 签名、未公证，首次打开请右键 → 打开。当前不提供 Intel 版本。\n\n## English\n\n**Caiyu Interview 1.11.0 · Star-Sea interview bubble icon**: one icon across all platforms, using the word \"面试\" to state the purpose, with the Caiyu Star-Sea mint fish, apricot stars and water lines.\n\n- The icon ships as 1024 and 512 px PNG plus an editable SVG and `design/DESIGN.md`.\n- macOS, iOS and Android installers are all 1.11.0.\n\n### Install\n\n| Platform | Download | Requirement |\n| --- | --- | --- |\n| macOS | `CaiyuInterview-1.11.0.dmg` | macOS 13+ · Apple Silicon (M1 or later) |\n| Android | `CaiyuInterview-1.11.0-Android-preview.apk` | Android 7.0+ |\n| iOS | `CaiyuInterview-1.11.0-unsigned.ipa` | iOS 15+, unsigned, sign it yourself |\n\nThe macOS build is ad-hoc signed and not notarized; right-click → Open the first time. No Intel build is published.",
           "assets": [
             {
-              "name": "CaiyuInterview-1.11.0.dmg",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0.dmg",
+              "name": "01-interview-flow.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/01-interview-flow.gif",
+              "downloads": 0
+            },
+            {
+              "name": "02-smart-scheduling.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/02-smart-scheduling.gif",
+              "downloads": 0
+            },
+            {
+              "name": "03-todo-progress.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/03-todo-progress.gif",
+              "downloads": 0
+            },
+            {
+              "name": "04-follow-up.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/04-follow-up.gif",
+              "downloads": 0
+            },
+            {
+              "name": "05-review.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/05-review.gif",
+              "downloads": 0
+            },
+            {
+              "name": "06-deadlines.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/06-deadlines.gif",
+              "downloads": 0
+            },
+            {
+              "name": "07-preparation.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/07-preparation.gif",
+              "downloads": 0
+            },
+            {
+              "name": "08-review.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/08-review.gif",
               "downloads": 0
             },
             {
               "name": "CaiyuInterview-1.11.0-Android-preview.apk",
               "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0-Android-preview.apk",
-              "downloads": 0
+              "downloads": 2
             },
             {
               "name": "CaiyuInterview-1.11.0-unsigned.ipa",
               "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0-unsigned.ipa",
-              "downloads": 0
+              "downloads": 5
             },
             {
-              "name": "SHA256SUMS.txt",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/SHA256SUMS.txt",
-              "downloads": 0
+              "name": "CaiyuInterview-1.11.0.dmg",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/CaiyuInterview-1.11.0.dmg",
+              "downloads": 2
             },
             {
               "name": "icon-concepts-v2.png",
               "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/icon-concepts-v2.png",
-              "downloads": 0
+              "downloads": 1
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/SHA256SUMS.txt",
+              "downloads": 2
             }
           ]
         },
         {
-          "tag": "v1.7.0",
-          "url": "https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.7.0",
-          "date": "2026-12-15T06:18:07Z",
-          "notes": "手机端单击编辑、安排下一轮、多选筛选、撤销和待办重开。Mac 通用 DMG 未公证；Android 体验包与 1.6.0 正式包并存，不覆盖旧数据；iOS IPA 需自行签名，未做真机验收。",
+          "tag": "v1.10.0",
+          "url": "https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.10.0",
+          "date": "2026-12-15T17:02:20Z",
+          "notes": "# 菜鱼面试小助手 1.10.0 · 面试准备与复盘\n\n点公司名进入编辑，展开「面试准备」。资料按轮次保存在本机。\n\n![面前准备](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/8edbcf263d67684b467b3370c4ddfe2462cd4898/screenshots/07-preparation.gif)\n\n- 岗位与行程：应聘职位、岗位要求快照、面试方式候选、自定义方式、会议号或地址、反问备忘。\n- 准备清单：六个可独立勾选的项目、分段进度条、剩余数、全部确认、清空勾选、完成提示、手机卡片摘要。\n- 移动交互：窄屏单列、宽屏双列、整块标签可点、长职位名截断、进度优先展示。\n- 面后复盘：亮点、卡点、改进方案、折叠时显示记录数。\n- 数据：新字段可搜、CSV 往返、旧表兼容、JSON 保留、下一轮复用职位与要求、隔离会场与复盘。\n\n![面后复盘](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/8edbcf263d67684b467b3370c4ddfe2462cd4898/screenshots/08-review.gif)\n\n升级前请导出 JSON。macOS 通用包未公证；Android 为独立体验包，签名可能不同；iOS IPA 未签名，需自行签名。导出文件含个人资料，请妥善保管。\n",
           "assets": [
             {
-              "name": "CaiyuInterview-1.7.0.dmg",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0.dmg",
-              "downloads": 0
+              "name": "01-interview-flow.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/01-interview-flow.gif",
+              "downloads": 1
             },
             {
-              "name": "CaiyuInterview-1.7.0-Android-preview.apk",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0-Android-preview.apk",
-              "downloads": 0
+              "name": "02-smart-scheduling.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/02-smart-scheduling.gif",
+              "downloads": 1
             },
             {
-              "name": "CaiyuInterview-1.7.0-unsigned.ipa",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.7.0/CaiyuInterview-1.7.0-unsigned.ipa",
-              "downloads": 0
+              "name": "03-todo-progress.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/03-todo-progress.gif",
+              "downloads": 1
+            },
+            {
+              "name": "04-follow-up.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/04-follow-up.gif",
+              "downloads": 1
+            },
+            {
+              "name": "05-review.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/05-review.gif",
+              "downloads": 1
+            },
+            {
+              "name": "06-deadlines.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/06-deadlines.gif",
+              "downloads": 2
+            },
+            {
+              "name": "07-preparation.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/07-preparation.gif",
+              "downloads": 2
+            },
+            {
+              "name": "08-review.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/08-review.gif",
+              "downloads": 2
+            },
+            {
+              "name": "CaiyuInterview-1.10.0-Android-preview.apk",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/CaiyuInterview-1.10.0-Android-preview.apk",
+              "downloads": 2
+            },
+            {
+              "name": "CaiyuInterview-1.10.0-unsigned.ipa",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/CaiyuInterview-1.10.0-unsigned.ipa",
+              "downloads": 4
+            },
+            {
+              "name": "CaiyuInterview-1.10.0.dmg",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/CaiyuInterview-1.10.0.dmg",
+              "downloads": 2
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/SHA256SUMS.txt",
+              "downloads": 3
             }
           ]
         },
         {
-          "tag": "v1.6.0",
-          "url": "https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.6.0",
-          "date": "2026-12-14T21:45:06Z",
-          "notes": "## 手机端第二轮重构 / Phone UI, second pass\n\n1.5.0 把手机端推倒重来，1.6.0 把它磨平：设置、筛选、改结果、行菜单全部变成带抓手的底部面板；日期顶对齐，时间与结果各自成列；极简一行 28dp，总览一行 50dp。\n\n1.5.0 rebuilt the phone UI. 1.6.0 sands it flat: settings, filters, status and the row menu are bottom sheets; dates top-align; time and result each get a column; minimal rows are 28dp, overview rows 50dp.\n\n### 主要改动 / Highlights\n\n- 设置、筛选、改结果、行菜单统一底部面板；设置项改上下排，窄屏不再裁「跟随系统」\n- 筛选补底部吸附「完成」；状态三列并高亮当前状态；公司颜色两列\n- 分段选中态主色实心；筛选图标改漏斗；日期顶对齐；时间右对齐去斜体\n- 极简 28dp / 总览 50dp；展开详情整行虚线；列表底部留白 96dp；隐藏滚动条\n- 修复 FAB 被 `backdrop-filter` 劫持、`.page` 左移、状态列贴边\n- 三端版本 1.6.0：macOS build 6 / iOS build 18 / Android versionCode 18\n\n| 平台 | 文件 | 说明 |\n| --- | --- | --- |\n| macOS 13+ | `CaiyuInterview-1.6.0.dmg` | 1.1 MB，拖进「应用程序」，首次右键打开 |\n| Android 7+ | `CaiyuInterview-1.6.0.apk` | 113 KB，允许未知来源，可覆盖 1.5.0 |\n| iOS 15+ | `CaiyuInterview-1.6.0-unsigned.ipa` | 2.2 MB，未签名，需自行重签 |\n\n完整 30 条中英对照见仓库 `发布说明-1.6.0.md`。\n\nFull 30-item bilingual changelog: `发布说明-1.6.0.md` in the repo.\n",
+          "tag": "v1.9.0",
+          "url": "https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.9.0",
+          "date": "2026-12-15T14:46:30Z",
+          "notes": "# 菜鱼面试小助手 1.9.0 · 联系人、跟进与复盘\n\n**升级前请先导出 JSON 备份。** 数据继续仅保存在本机；联系人资料可能包含个人信息，导出的 CSV/JSON 请妥善保管。Android 为独立预览 APK，iOS IPA 未签名，需自行签名。\n\n![从面试联系人创建跟进待办](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/299bd19ffe9a5f6de03788c9ee4d3dd09d1ffb88/screenshots/04-follow-up.gif)\n![待办期限与复盘](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/299bd19ffe9a5f6de03788c9ee4d3dd09d1ffb88/screenshots/05-review.gif)\n\n以下三支为 1.8.0 的排期和待办基础操作。所有演示均使用模拟手机视口和虚构数据。\n\n![面试流程演示](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/299bd19ffe9a5f6de03788c9ee4d3dd09d1ffb88/screenshots/01-interview-flow.gif)\n![智能排期演示](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/299bd19ffe9a5f6de03788c9ee4d3dd09d1ffb88/screenshots/02-smart-scheduling.gif)\n![待办进度演示](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/299bd19ffe9a5f6de03788c9ee4d3dd09d1ffb88/screenshots/03-todo-progress.gif)\n\n## 本次升级\n\n- 面试记录支持招聘联系人姓名、邮箱、电话和职位链接，字段默认折叠，不影响快速录入。\n- 联系人资料纳入搜索和 CSV 导入导出；旧版 JSON/CSV 仍可导入，缺失字段自动留空。\n- 行菜单可创建「跟进反馈」待办，带入公司、部门和联系人姓名。建议期限为今天和面试日中较晚者的三天后，不发送系统通知。\n- 面试看板新增结果分布和通过率复盘；待反馈、放弃场次不进入已出结果的通过率分母。\n- 待办支持逾期、今天到期、未来七天快捷筛选，并突出逾期和今日任务。\n- 联系人信息仅保存在本机；CSV/JSON 导出会包含联系人字段，请注意文件安全。\n\n## 发布包\n\nGitHub Actions 从 `v1.9.0` 标签构建 macOS 通用 DMG、Android 预览 APK、iOS arm64 未签名 IPA，并附 SHA-256 校验清单。Android 预览版与正式版数据隔离；iOS 需自行签名。尚未进行 Android/iOS 真机测试。\n\n## 验收\n\nMac 已安装并启动，签名、双架构及数据一致性检查通过。针对安装包内页面的 Chromium 离线回归 25 项全部通过，包括日期边界、通过率计算和旧 CSV 导入。\n\n## 竞品调研参考\n\n本次参考 [Huntr 求职追踪器](https://huntr.co/job-tracker) 与 [Teal 求职追踪器](https://www.tealhq.com/tools/job-tracker) 强调的联系人/求职关系记录、申请阶段管理和跟进工作流，将轻量联系人和跟进待办整合进本应用已有离线数据模型；不引入账号、云同步或第三方追踪，保持本地优先。\n",
           "assets": [
             {
-              "name": "CaiyuInterview-1.6.0-unsigned.ipa",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.6.0/CaiyuInterview-1.6.0-unsigned.ipa",
-              "downloads": 5
+              "name": "01-interview-flow.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/01-interview-flow.gif",
+              "downloads": 0
             },
             {
-              "name": "CaiyuInterview-1.6.0.apk",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.6.0/CaiyuInterview-1.6.0.apk",
+              "name": "02-smart-scheduling.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/02-smart-scheduling.gif",
+              "downloads": 0
+            },
+            {
+              "name": "03-todo-progress.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/03-todo-progress.gif",
+              "downloads": 0
+            },
+            {
+              "name": "04-follow-up.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/04-follow-up.gif",
+              "downloads": 1
+            },
+            {
+              "name": "05-review.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/05-review.gif",
+              "downloads": 1
+            },
+            {
+              "name": "CaiyuInterview-1.9.0-Android-preview.apk",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/CaiyuInterview-1.9.0-Android-preview.apk",
               "downloads": 2
             },
             {
-              "name": "CaiyuInterview-1.6.0.dmg",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.6.0/CaiyuInterview-1.6.0.dmg",
-              "downloads": 1
+              "name": "CaiyuInterview-1.9.0-unsigned.ipa",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/CaiyuInterview-1.9.0-unsigned.ipa",
+              "downloads": 6
+            },
+            {
+              "name": "CaiyuInterview-1.9.0.dmg",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/CaiyuInterview-1.9.0.dmg",
+              "downloads": 2
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/SHA256SUMS.txt",
+              "downloads": 2
             }
           ]
         },
         {
-          "tag": "v1.5.0",
-          "url": "https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.5.0",
-          "date": "2026-12-14T20:13:01Z",
-          "notes": "## 手机端推倒重做 / Phones, rebuilt\n\n- 底部五个页签取代左侧图标栏，页面不再左右分栏\n- 彻底扁平：去掉卡片、阴影和胶囊底色，只剩 1px 行分隔线\n- 极简压到 30dp 单行，一屏 24 场面试（1.4 是 18 场）\n- 总览副标题单行截断，结果改圆点 + 文字；同一天多场时日期跨行对齐，今天高亮\n- 搜索收进右上角，提醒改成可横滑标签，设置改底部半屏面板\n- 长按一行呼出「更多」：连线、部门标红、拆分分组、安排下一轮\n- 修复整页右移 / 横向溢出：`.page` 不再继承桌面端 52px 左边距\n- 浅色模式状态栏与导航栏同步反色\n\n| 平台 | 文件 | 说明 |\n| --- | --- | --- |\n| macOS 13+ | `CaiyuInterview-1.5.0.dmg` | 拖进「应用程序」，首次右键打开 |\n| Android 7+ | `CaiyuInterview-1.5.0.apk` | 113 KB，允许未知来源 |\n| iOS 15+ | `CaiyuInterview-1.5.0-unsigned.ipa` | 未签名，需自行重签 |\n",
+          "tag": "v1.8.0",
+          "url": "https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.8.0",
+          "date": "2026-12-15T14:04:26Z",
+          "notes": "# 菜鱼面试小助手 1.8.0 · 发布说明\n\n**安装前请备份。** Android 体验包使用独立构建签名，可能无法直接覆盖 1.7.0 体验版。请先导出并确认 JSON 备份可用，再考虑更换版本。macOS 为未公证的通用包，iOS 需自行签名。下方三支 GIF 可从附件单独下载。\n\n![面试流程、排期和准备的高清产品演示](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/6965fae2e8ab03392a2d0d161e874e42c3854a21/screenshots/01-interview-flow.gif)\n![新增面试与时间重叠提醒](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/6965fae2e8ab03392a2d0d161e874e42c3854a21/screenshots/02-smart-scheduling.gif)\n![待办筛选和完成进度](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/6965fae2e8ab03392a2d0d161e874e42c3854a21/screenshots/03-todo-progress.gif)\n\nGitHub Release 由标签 `v1.8.0` 自动构建三端文件：macOS 通用 DMG、Android 独立预览 APK、iOS arm64 未签名 IPA。Android 预览包与商店正式包数据隔离；iOS 需自行签名。\n\nAndroid 与 iOS 的看板按月份分组，每张卡片独立显示日期、公司、时间、轮次和结果。轻点公司编辑，点结果更新状态，点 `⋯` 安排下一轮。新增按钮移到顶部工具栏，不再覆盖列表。\n\n点「下一场」定位记录；「未来七天」显示当前筛选范围内从今天到第六天后的所有记录，再点一次取消。新增或编辑时可直接选今天、明天、后天。原有数据格式和已保存的视图偏好不变。\n\n## 24 项体验升级\n\n1. 按月显示场次，每场面试使用独立日程卡。\n2. 同一天多轮面试也各自显示日期和星期。\n3. 极简视图保留轮次，未定时间明确标注。\n4. 明细视图允许长反馈、题目换行阅读。\n5. 下一场面试突出显示时间和公司，可直接定位。\n6. 新增按钮移入吸顶工具栏，不再遮挡行尾菜单。\n7. 放大更多操作、清空搜索及关闭面板的触控区域。\n8. 底部导航突出当前分类，保留未完成待办角标。\n9. 切换排序时同步翻转图标并公开按下状态。\n10. iOS 使用移动网页模式，横屏避开左右安全区。\n11. 支持未来七天快速跟进，包含今天。\n12. 筛选支持最近七天、本月和不限日期。\n13. 筛选确认按钮显示当前分类匹配的场次。\n14. 允许以空格分隔多个关键词跨字段联合搜索。\n15. 支持按周几搜索，如「海星 周三」。\n16. 搜索匹配词逐一高亮，回车收起软键盘。\n17. 录入可选今天、明天、后天，并与手动日期同步。\n18. 提示与其他待面试、约面记录的时间冲突，不阻断保存。\n19. 提示超出范围或结束早于开始的时段，保留自由文本。\n20. 长备注随输入增高，输入焦点和滚动留白更明显。\n21. 待办新增完成进度条和完成状态筛选。\n22. 待办支持搜索公司、部门、日期、类型和备注。\n23. 待办无匹配时可一键恢复全部，保存后清除旧查询。\n24. 待办可一键选择今天、明天截止或清空期限。\n\n时间提示按同一天的 24 小时制解析，例如 `13:00-14:00`。仅填写开始时间时，只检查该分钟，不推测面试时长。跨日时段及自由文字不做冲突计算。\n\n以下为浏览器模拟手机视口截图，使用虚构数据，不是原生设备实拍。\n\n| 深海 | 白天 | 新增面试 |\n| --- | --- | --- |\n| ![深海看板](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/6965fae2e8ab03392a2d0d161e874e42c3854a21/screenshots/mobile-18-dark.png) | ![白天看板](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/6965fae2e8ab03392a2d0d161e874e42c3854a21/screenshots/mobile-18-light.png) | ![新增面试](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/6965fae2e8ab03392a2d0d161e874e42c3854a21/screenshots/mobile-18-add.png) |\n\n![待办筛选与搜索](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/6965fae2e8ab03392a2d0d161e874e42c3854a21/screenshots/mobile-18-tasks.png)\n",
           "assets": [
             {
-              "name": "CaiyuInterview-1.5.0-unsigned.ipa",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.5.0/CaiyuInterview-1.5.0-unsigned.ipa",
+              "name": "01-interview-flow.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.8.0/01-interview-flow.gif",
               "downloads": 2
             },
             {
-              "name": "CaiyuInterview-1.5.0.apk",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.5.0/CaiyuInterview-1.5.0.apk",
+              "name": "02-smart-scheduling.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.8.0/02-smart-scheduling.gif",
               "downloads": 2
             },
             {
-              "name": "CaiyuInterview-1.5.0.dmg",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.5.0/CaiyuInterview-1.5.0.dmg",
-              "downloads": 1
-            }
-          ]
-        },
-        {
-          "tag": "v1.4.0",
-          "url": "https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.4.0",
-          "date": "2026-12-14T19:38:48Z",
-          "notes": "## 手机端重做 / Rebuilt for phones\n\n- 列表收成三列：日期、公司·时间、结果；部门、轮次、摘要作为第二行\n- 表头收起，新增改为右下角悬浮按钮，待办列表同款重排\n- 浅色模式下状态栏与导航栏跟随主题\n- 同类箭头与「挂了」横杠保留\n\n| 平台 | 文件 | 说明 |\n| --- | --- | --- |\n| macOS 13+ | `CaiyuInterview-1.4.0.dmg` | 拖进「应用程序」，首次右键打开 |\n| Android 7+ | `CaiyuInterview-1.4.0.apk` | 109 KB，允许未知来源 |\n| iOS 15+ | `CaiyuInterview-1.4.0-unsigned.ipa` | 未签名，需自行重签 |\n",
-          "assets": [
-            {
-              "name": "CaiyuInterview-1.4.0-unsigned.ipa",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.4.0/CaiyuInterview-1.4.0-unsigned.ipa",
+              "name": "03-todo-progress.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.8.0/03-todo-progress.gif",
               "downloads": 2
             },
             {
-              "name": "CaiyuInterview-1.4.0.apk",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.4.0/CaiyuInterview-1.4.0.apk",
-              "downloads": 1
+              "name": "CaiyuInterview-1.8.0-Android-preview.apk",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.8.0/CaiyuInterview-1.8.0-Android-preview.apk",
+              "downloads": 2
             },
             {
-              "name": "CaiyuInterview-1.4.0.dmg",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.4.0/CaiyuInterview-1.4.0.dmg",
-              "downloads": 1
+              "name": "CaiyuInterview-1.8.0-unsigned.ipa",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.8.0/CaiyuInterview-1.8.0-unsigned.ipa",
+              "downloads": 4
+            },
+            {
+              "name": "CaiyuInterview-1.8.0.dmg",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.8.0/CaiyuInterview-1.8.0.dmg",
+              "downloads": 2
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.8.0/SHA256SUMS.txt",
+              "downloads": 2
             }
           ]
         }
-      ],
-      "icon": "assets/interview-board/brand/app-icon.webp"
+      ]
     },
     {
       "repo": "cykx-ok.github.io",
       "name": "菜鱼博客",
-      "icon": "favicon.svg",
       "description": "菜鱼博客 🐟 · 写代码，做工具，记录生活。开源项目故事、版本动态与 RSS，原生 HTML / CSS / JavaScript，支持昼夜主题。",
       "url": "https://github.com/cykx-ok/cykx-ok.github.io",
       "cover": "screenshots/01-home.jpg",
+      "icon": "favicon.svg",
       "stars": 0,
       "forks": 0,
-      "language": "HTML",
+      "language": "JavaScript",
       "topics": [
         "blog",
         "chinese",
@@ -637,7 +762,7 @@
         "vanilla-js"
       ],
       "license": "MIT",
-      "updatedAt": "2026-12-14T14:24:23Z",
+      "updatedAt": "2026-12-15T15:07:19Z",
       "postId": 8,
       "releases": []
     }

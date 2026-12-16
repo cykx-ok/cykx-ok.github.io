@@ -171,126 +171,251 @@
       "series": "s3",
       "seriesOrder": 4,
       "pinned": false,
-      "title": "周三那场二面，从周一伸出一条线",
+      "title": "下一场不用记：菜鱼面试小助手 1.12",
       "blocks": [
         {
           "type": "p",
-          "content": "周三要去极目科技二面。翻到周三那一行，时间、部门都在，可我想找的是周一没答好的那道题。往上翻，先碰到周二另一家公司的电话面试。"
+          "content": "菜鱼面试小助手 1.12 把面试之外的两条线也接上了：一场接一场的面试，和一条从投递走到 Offer 的进度。下一场会自己倒计时、能一键入会；投递、Offer、时间轴和分享卡片，电脑和手机都能用。"
         },
         {
           "type": "h2",
-          "content": "一张表，得能顺着两个方向读"
+          "content": "一、下一场，不再靠记"
         },
         {
           "type": "p",
-          "content": "按公司把记录排在一起，复盘很方便，却看不出周二下午有没有空。按日期排好，每天的空档一目了然，代价是同一个岗位的几轮面试被拆散了。"
+          "content": "首页顶部常驻最近一场：公司、时间、还剩多久。会议平台、会议号和链接都存在这一场里，到点直接「一键入会」，或者复制会议号发给朋友。"
         },
         {
           "type": "image",
-          "src": "/assets/posts/films/lines.mp4",
-          "poster": "/assets/posts/films/lines.webp",
-          "alt": "沿着虚线箭头，从第一轮看到第三轮。",
-          "caption": "跳过夹在中间的其他邀约，沿左侧虚线从一面读到三面。",
-          "wide": true,
-          "width": 1280,
-          "height": 720
-        },
-        {
-          "type": "p",
-          "content": "我留下日期顺序，把另一种顺序画在表格左侧。视线从第一行向左，顺着虚线往下走，箭头指向下一轮。不同部门可以分开跟进，分错组也能手动调整。"
-        },
-        {
-          "type": "quote",
-          "content": "沿着箭头读，是一个岗位的进展。顺着日期读，是你的一周。"
-        },
-        {
-          "type": "demo",
-          "name": "interview-timeline"
-        },
-        {
-          "type": "h2",
-          "content": "趁还记得追问的原话"
-        },
-        {
-          "type": "p",
-          "content": "比如讲一次产品改版，报完改版前后的数据，对方问：「如何区分改版和营销活动的影响？」要是周一只记下「数据没讲好」，到了周三，我很可能会把那两个数字背得更熟，再卡在同一个地方。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/trials/interview-board-mac/review.jpg",
-          "alt": "手机面后复盘表单，分列答得好的地方、卡住的问题和下次怎么答",
-          "caption": "把追问原样留在中间一栏。最下面写给下一次练习：「补充分组对照和同期数据，再演练一遍。」",
-          "wide": true
-        },
-        {
-          "type": "h2",
-          "content": "等消息的下午"
-        },
-        {
-          "type": "p",
-          "content": "如果现在只想知道该跟谁联系，先选「待反馈」。再选两家公司、前两轮，最后缩小日期范围。公司之间取其一，轮次之间取其一，两组条件得同时满足。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/posts/films/filter.mp4",
-          "poster": "/assets/posts/films/filter.webp",
-          "alt": "同时选中两家公司和前两轮，再限定面试日期。",
-          "caption": "两家公司任选其一，轮次限一面或二面，再用日期框住要跟进的那几天。",
-          "wide": true,
-          "width": 1280,
-          "height": 720
-        },
-        {
-          "type": "p",
-          "content": "收起面板后，生效的条件仍留在列表上。找不到某道题时，先看一眼这些条件。清掉筛选，刚才输入的题目关键词还在。"
-        },
-        {
-          "type": "h2",
-          "content": "改期，还是下一轮？"
-        },
-        {
-          "type": "p",
-          "content": "“周三的二面挪到周五”，改原记录的时间就够了。“周五再见一位部门负责人”，才从行尾菜单约下一轮。前一种情况不会多出一场面试，后一种情况保留了上一轮写下的反馈。"
-        },
-        {
-          "type": "image",
-          "src": "/assets/trials/interview-board-mac/03-next-round.jpg",
-          "alt": "橙果科技电商中台的下一轮表单，轮次为 4，状态为待面试",
-          "caption": "另一个例子：左侧三行已经连在一起，新表单从第 4 轮接着排。公司和部门沿用，上一轮的题目、反馈和复盘留在原处。",
+          "src": "/assets/posts/interview-v112/desktop-home-dark.jpg",
+          "alt": "桌面首页顶部的下一场倒计时与一键入会按钮",
+          "caption": "下一场还有 1 小时 20 分：一键入会、复制会议号、复制链接都在手边。",
           "wide": true
         },
         {
           "type": "p",
-          "content": "这样，周三出门前，顺着线回到周一，能再练一遍那句追问。等周三面完，才在周三这一行写下这回是怎么答的。"
+          "content": "关掉窗口也不怕：Mac 菜单栏持续倒计时，点开就能入会；Android 通知栏常驻倒计时通知；iOS 提前预约本地通知。设置里一个开关就能关掉。"
+        },
+        {
+          "type": "gallery",
+          "title": "三个平台，同一个下一场",
+          "items": [
+            {
+              "src": "/assets/posts/interview-v112/desktop-home-light.jpg",
+              "alt": "白天模式首页的下一场倒计时",
+              "caption": "白天模式同样常驻下一场。",
+              "label": "白天首页"
+            },
+            {
+              "src": "/assets/posts/interview-v112/mobile-home-dark.png",
+              "alt": "手机首页的下一场卡片与入会按钮",
+              "caption": "手机上下一场在最上面，按钮更好点。",
+              "label": "手机首页"
+            },
+            {
+              "src": "/assets/posts/interview-v112/mobile-appedit-dark.png",
+              "alt": "手机投递编辑面板",
+              "caption": "会议平台、会议号、会议链接在编辑面板里。",
+              "label": "会议信息"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "content": "二、投递进度，一屏看清"
+        },
+        {
+          "type": "p",
+          "content": "新「投递看板」分五列：意愿 → 已投递 → 面试中 → Offer → 已结束。卡片可以新建、编辑，拖动或点「移动」换列，手机首次打开自动停在「面试中」。"
         },
         {
           "type": "image",
-          "src": "/assets/posts/interview/mac-demo.mp4",
-          "alt": "面试看板切换视图、组合筛选并安排下一轮的动图",
-          "caption": "Mac 操作演示，使用虚构数据。",
-          "wide": true,
-          "poster": "/assets/posts/interview/mac-demo-poster.jpg"
+          "src": "/assets/posts/interview-v112/01-kanban-offer.gif",
+          "alt": "把卡片移到 Offer、打开 Offer 对比并生成分享卡片",
+          "caption": "把卡片移到 Offer，顺手就能对比和分享。",
+          "wide": true
+        },
+        {
+          "type": "gallery",
+          "title": "看板与卡片",
+          "items": [
+            {
+              "src": "/assets/posts/interview-v112/desktop-kanban-dark.jpg",
+              "alt": "深色模式的五列投递看板",
+              "caption": "五列一屏看全，卡片带岗位、城市、渠道和薪资。",
+              "label": "深色看板"
+            },
+            {
+              "src": "/assets/posts/interview-v112/desktop-kanban-light.jpg",
+              "alt": "白天模式的五列投递看板",
+              "caption": "白天模式同样清晰。",
+              "label": "白天看板"
+            },
+            {
+              "src": "/assets/posts/interview-v112/desktop-appedit-dark.jpg",
+              "alt": "投递卡片编辑表单",
+              "caption": "薪资、渠道、简历版本、意向星级都在这里填。",
+              "label": "投递编辑"
+            },
+            {
+              "src": "/assets/posts/interview-v112/mobile-kanban-dark.png",
+              "alt": "手机看板自动定位到面试中列",
+              "caption": "手机打开自动定位「面试中」，左右滑看其他列。",
+              "label": "手机看板"
+            },
+            {
+              "src": "/assets/posts/interview-v112/mobile-swipe-dark.png",
+              "alt": "手机列表左滑露出改结果、下一轮、删除",
+              "caption": "列表左滑：改结果、下一轮、删除，误删可撤销。",
+              "label": "左滑操作"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "content": "三、Offer、时间轴与转化"
         },
         {
           "type": "p",
-          "content": "示例里的公司和日期都是虚构的。自己的记录留在本机，Mac、Android 和 iOS 客户端可以导入导出。"
+          "content": "三家 Offer 并排比 Base、奖金、股票和意向星级，年包自动算好并高亮最高项；点任意卡片「时间轴」，投递、笔试、每一轮和 Offer 串成一条竖线；「渠道 / 简历转化」告诉你哪个渠道、哪版简历真的在回消息。"
+        },
+        {
+          "type": "gallery",
+          "title": "三个决策视图",
+          "items": [
+            {
+              "src": "/assets/posts/interview-v112/desktop-offers-dark.jpg",
+              "alt": "Offer 对比面板，列出三家公司的 Base、奖金、股票和合计",
+              "caption": "Offer 对比：年包合计与最高项一眼可见。",
+              "label": "Offer 对比"
+            },
+            {
+              "src": "/assets/posts/interview-v112/desktop-funnel-dark.jpg",
+              "alt": "渠道与简历版本转化统计",
+              "caption": "渠道和简历版本，各自的面试率与 Offer 数。",
+              "label": "渠道 / 简历转化"
+            },
+            {
+              "src": "/assets/posts/interview-v112/desktop-timeline-dark.jpg",
+              "alt": "深澜智能的公司进度时间轴",
+              "caption": "从投递到二面，卡在哪一轮一目了然。",
+              "label": "公司时间轴"
+            },
+            {
+              "src": "/assets/posts/interview-v112/mobile-offers-dark.png",
+              "alt": "手机上的 Offer 对比",
+              "caption": "手机上也能横滑对比 Offer。",
+              "label": "手机 Offer 对比"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "content": "四、把结果带出去"
         },
         {
           "type": "p",
-          "content": "[试试筛选和安排下一轮](/?tour=interview-board-mac#lab)"
+          "content": "进度总览、公司时间轴、Offer 对比都能生成分享卡片，勾选「隐藏公司名」就能直接发朋友圈。导出 PNG 或 PDF：Mac 存到「下载」，手机走系统分享。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview-v112/03-share-export.gif",
+          "alt": "在分享面板切换内容并导出 PNG",
+          "caption": "选内容、选公司、隐藏公司名，一键导出 PNG。",
+          "wide": true
+        },
+        {
+          "type": "gallery",
+          "title": "分享卡片长什么样",
+          "items": [
+            {
+              "src": "/assets/posts/interview-v112/sharecard-offers.jpg",
+              "alt": "1080×1440 的 Offer 对比分享卡片",
+              "caption": "导出的 Offer 对比卡片，带总包对比条。",
+              "label": "Offer 卡片"
+            },
+            {
+              "src": "/assets/posts/interview-v112/desktop-share-dark.jpg",
+              "alt": "桌面分享卡片面板",
+              "caption": "三种内容随选随看。",
+              "label": "分享面板"
+            },
+            {
+              "src": "/assets/posts/interview-v112/desktop-share-mask.jpg",
+              "alt": "勾选隐藏公司名后的分享卡片",
+              "caption": "勾选「隐藏公司名」，对外分享更安心。",
+              "label": "隐藏公司名"
+            },
+            {
+              "src": "/assets/posts/interview-v112/desktop-share-stats.jpg",
+              "alt": "进度总览分享卡片",
+              "caption": "进度总览：面试场次、通过率与分布。",
+              "label": "进度总览"
+            },
+            {
+              "src": "/assets/posts/interview-v112/desktop-share-timeline.jpg",
+              "alt": "公司时间轴分享卡片",
+              "caption": "公司时间轴：投递到 Offer 一条线。",
+              "label": "公司时间轴"
+            },
+            {
+              "src": "/assets/posts/interview-v112/mobile-share-dark.png",
+              "alt": "手机上的分享卡片面板",
+              "caption": "手机上生成后直接调起系统分享。",
+              "label": "手机分享"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "content": "五、三个平台，同一套体验"
         },
         {
           "type": "p",
-          "content": "[菜鱼面试小助手 · 查看项目与下载 →](/#project-interview-board-mac)"
+          "content": "界面只有一份，Mac、iPhone、Android 共用。白天 / 深海主题、设置项和三端数据都保持一致；安装包在 GitHub Release，源码和发布说明在仓库里。"
+        },
+        {
+          "type": "gallery",
+          "title": "白天与手机",
+          "items": [
+            {
+              "src": "/assets/posts/interview-v112/desktop-settings-light.jpg",
+              "alt": "白天模式的设置抽屉，包含下一场提醒开关",
+              "caption": "设置里可开关下一场提醒、主题与公司底色。",
+              "label": "设置"
+            },
+            {
+              "src": "/assets/posts/interview-v112/mobile-home-light.png",
+              "alt": "手机白天模式首页",
+              "caption": "手机白天模式。",
+              "label": "手机白天"
+            },
+            {
+              "src": "/assets/posts/interview-v112/mobile-kanban-light.png",
+              "alt": "手机白天模式看板",
+              "caption": "手机白天看板。",
+              "label": "手机看板"
+            },
+            {
+              "src": "/assets/posts/interview-v112/02-mobile-swipe.gif",
+              "alt": "手机左滑改结果后看板自动定位面试中",
+              "caption": "左滑改结果，再切到看板看进度。",
+              "label": "手机演示"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "content": "下载：[GitHub Release v1.12.0](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.0) · 源码：[cykx-ok/interview-board-mac](https://github.com/cykx-ok/interview-board-mac) · 发布说明：[1.12.0](https://github.com/cykx-ok/interview-board-mac/blob/main/%E5%8F%91%E5%B8%83%E8%AF%B4%E6%98%8E-1.12.0.md)"
         }
       ],
-      "updatedAt": "2026-12-16",
+      "updatedAt": "2026-12-17",
       "cover": "/assets/stories/11.svg",
-      "tldr": "面试按公司排方便复盘，按日期排方便看空档。菜鱼面试小助手保留日期顺序，在表格左侧画出一条箭头线——顺着线读是一个岗位的进展，顺着日期读是你的一周。",
+      "tldr": "菜鱼面试小助手 1.12 把面试和投递进度接在一起：下一场自己倒计时、到点一键入会；投递看板、Offer 对比、公司时间轴和分享卡片，Mac / Android / iOS 都能用。",
       "takeaways": [
-        "同一岗位的多轮面试怎么连成一条线，改期和约下一轮怎么分",
-        "「待反馈 + 公司 + 轮次 + 日期」四层筛选怎么组合",
-        "面试记录怎么在 Mac / Android / iOS 之间携带"
+        "「下一场」常驻：桌面卡片、Mac 菜单栏、Android 通知、iOS 本地通知",
+        "投递看板 + Offer 对比 + 时间轴 + 渠道转化，四种进度视图",
+        "手机左滑改结果，电脑和手机都能导出 PNG / PDF 分享卡片"
       ]
     },
     {
@@ -549,6 +674,10 @@
           "height": 720
         },
         {
+          "type": "p",
+          "content": "模型全在本机跑：YuNet 负责人脸检测，ArcFace R50 提取 512 维特征，按 0.865 的距离阈值把同一个人归到一组，不需要联网，也不上传相册。"
+        },
+        {
           "type": "h2",
           "content": "拷贝完成以后，打开看一眼"
         },
@@ -559,6 +688,30 @@
         {
           "type": "p",
           "content": "单看封面，一张完好的实况和一张只剩静帧的照片，可能一模一样。换机前多留几秒，恰好是为了留下这几秒。"
+        },
+        {
+          "type": "gallery",
+          "title": "同一套体验，Mac、Android、iOS 都能用",
+          "items": [
+            {
+              "src": "/assets/trials/photo-index/caiyu-library-daylight.jpg",
+              "label": "Mac · 白天",
+              "alt": "Mac 图库白天主题下的按天浏览界面",
+              "caption": "按天分组、年份定位、右侧照片信息，桌面端适合整理大图库。"
+            },
+            {
+              "src": "/assets/trials/photo-index/07-mobile.jpg",
+              "label": "Android · 按天",
+              "alt": "手机相册按天浏览的示例图库",
+              "caption": "手机上同样按天浏览，筛选、搜索和人物页一个不少。"
+            },
+            {
+              "src": "/assets/trials/photo-index/caiyu-mobile-light.jpg",
+              "label": "Android · 白天",
+              "alt": "手机白天主题下的相册与实况标记",
+              "caption": "深海和白天主题随时切换；实况照片带「实况」标记。"
+            }
+          ]
         },
         {
           "type": "h2",

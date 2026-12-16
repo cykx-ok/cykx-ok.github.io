@@ -7,10 +7,10 @@ const run = promisify(execFile);
 
 const output = new URL('../content/projects.json', import.meta.url);
 const sources = [
-  ['caiyu-mac', '菜鱼 Mac 小助手', 10, 'caiyu-grid.jpg', 'assets/caiyu-mac/brand/app-icon.png'],
-  ['photo-index', '菜鱼照片小助手', 7, 'caiyu-grid.jpg', 'assets/photo-index/brand/app-icon.png'],
-  ['calendar_helper', '菜鱼日历小助手', 13, 'hero-three.jpg', 'assets/calendar-helper/brand/app-icon.png'],
-  ['interview-board-mac', '菜鱼面试小助手', 11, 'mac-overview.jpg', 'assets/interview-board/brand/app-icon.png'],
+  ['caiyu-mac', '菜鱼 Mac 小助手', 10, 'caiyu-grid.jpg', 'assets/caiyu-mac/brand/app-icon.webp'],
+  ['photo-index', '菜鱼照片小助手', 7, 'caiyu-grid.jpg', 'assets/photo-index/brand/app-icon.webp'],
+  ['calendar_helper', '菜鱼日历小助手', 13, 'hero-three.jpg', 'assets/calendar-helper/brand/app-icon.webp'],
+  ['interview-board-mac', '菜鱼面试小助手', 11, 'mac-overview.jpg', 'assets/interview-board/brand/app-icon.webp'],
   ['cykx-ok.github.io', '菜鱼博客', 8, null, 'favicon.svg'],
 ];
 
