@@ -3,9 +3,10 @@
     {
       "repo": "caiyu-mac",
       "name": "菜鱼 Mac 小助手",
-      "description": "菜鱼 Mac 小助手：macOS 菜单栏本地工具箱，剪贴板、系统状态、桌面卡片与键盘鱼塘。macOS 13+ · Apple 芯片（M1 及以后）。 | Local-first macOS menu bar toolkit with clipboard, system status, desktop widgets and a keyboard pond.",
+      "description": "菜鱼 Mac 小助手：macOS 菜单栏本地工具箱，电池与适配器功率说明、剪贴板、桌面组件、风扇温度、键盘记录与里程碑。macOS 13+ · Apple Silicon 与 Intel。 | Local-first macOS menu bar toolkit: battery and adapter info, clipboard, desktop widgets, sensors, and a privacy-first keyboard log. macOS 13+ on Apple Silicon and Intel.",
       "url": "https://github.com/cykx-ok/caiyu-mac",
       "cover": "screenshots/caiyu-mac.jpg",
+      "icon": "assets/caiyu-mac/brand/app-icon.png",
       "stars": 0,
       "forks": 0,
       "language": "Swift",
@@ -18,83 +19,110 @@
         "typing-stats"
       ],
       "license": "MIT",
-      "updatedAt": "2026-12-15T06:13:12Z",
+      "updatedAt": "2026-12-16T16:26:44Z",
       "postId": 10,
       "releases": [
+        {
+          "tag": "v0.9.0",
+          "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.9.0",
+          "date": "2026-12-16T14:50:10Z",
+          "notes": "电池页新增「功率怎么算」，讲清电池净功率与适配器额定/协商上限；键盘记录修复权限续接与 Caps Lock 计数，界面改为键帽与里程碑；发布 Apple Silicon 与 Intel 双架构安装包，均要求 macOS 13 Ventura 及以上。",
+          "assets": [
+            {
+              "name": "CaiyuAssistant-0.9.0-arm64.dmg",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.9.0/CaiyuAssistant-0.9.0-arm64.dmg",
+              "downloads": 2
+            },
+            {
+              "name": "CaiyuAssistant-0.9.0-arm64.zip",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.9.0/CaiyuAssistant-0.9.0-arm64.zip",
+              "downloads": 2
+            },
+            {
+              "name": "CaiyuAssistant-0.9.0-intel.dmg",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.9.0/CaiyuAssistant-0.9.0-intel.dmg",
+              "downloads": 2
+            },
+            {
+              "name": "CaiyuAssistant-0.9.0-intel.zip",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.9.0/CaiyuAssistant-0.9.0-intel.zip",
+              "downloads": 2
+            }
+          ]
+        },
+        {
+          "tag": "v0.8.0",
+          "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.8.0",
+          "date": "2026-12-16T14:19:48Z",
+          "notes": "新增首次进入自动弹出的新手设置与权限向导，逐项检测并申请输入监控等权限；可随时从设置或右键菜单重新打开。仍为 macOS 13+、Apple Silicon（arm64）。",
+          "assets": [
+            {
+              "name": "CaiyuAssistant-0.8.0.dmg",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.8.0/CaiyuAssistant-0.8.0.dmg",
+              "downloads": 2
+            },
+            {
+              "name": "CaiyuAssistant-0.8.0.zip",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.8.0/CaiyuAssistant-0.8.0.zip",
+              "downloads": 2
+            }
+          ]
+        },
+        {
+          "tag": "v0.7.0",
+          "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.7.0",
+          "date": "2026-12-16T13:47:40Z",
+          "notes": "菜单栏固定宽度不再抖动；键盘记录改名并下线桌面鱼缸；新增内核/硬件、屏幕亮度、点击统计、电池与帧率等实验室能力；7 页信息架构与 4 个桌面组件。",
+          "assets": [
+            {
+              "name": "CaiyuAssistant-0.7.0.dmg",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.7.0/CaiyuAssistant-0.7.0.dmg",
+              "downloads": 2
+            },
+            {
+              "name": "CaiyuAssistant-0.7.0.zip",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.7.0/CaiyuAssistant-0.7.0.zip",
+              "downloads": 2
+            }
+          ]
+        },
+        {
+          "tag": "v0.6.0",
+          "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.6.0",
+          "date": "2026-12-16T12:27:25Z",
+          "notes": "状态页新增设备详情：逐核 P/E 负载、屏幕亮度与刷新率、按需帧率测试、24 小时亮度时间流与点击计数；历史安装包为 macOS 13+、Apple Silicon（arm64）。",
+          "assets": [
+            {
+              "name": "CaiyuAssistant-0.6.0.dmg",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.6.0/CaiyuAssistant-0.6.0.dmg",
+              "downloads": 3
+            },
+            {
+              "name": "CaiyuAssistant-0.6.0.zip",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.6.0/CaiyuAssistant-0.6.0.zip",
+              "downloads": 3
+            }
+          ]
+        },
         {
           "tag": "v0.5.0",
           "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.5.0",
           "date": "2026-12-15T06:13:12Z",
-          "notes": "每日敲击目标同步到桌面鱼塘，达标有杏色勾章；新增风扇转速趋势、组件批量显隐和剪贴板搜索高亮。DMG / ZIP 需要 macOS 13+、Apple Silicon（arm64）。",
+          "notes": "每日敲击目标同步到桌面卡片；新增风扇转速趋势、组件批量显隐和剪贴板搜索高亮。历史安装包为 macOS 13+、Apple Silicon（arm64）。",
           "assets": [
             {
               "name": "CaiyuAssistant-0.5.0.dmg",
               "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.5.0/CaiyuAssistant-0.5.0.dmg",
-              "downloads": 0
+              "downloads": 2
             },
             {
               "name": "CaiyuAssistant-0.5.0.zip",
               "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.5.0/CaiyuAssistant-0.5.0.zip",
-              "downloads": 0
-            }
-          ]
-        },
-        {
-          "tag": "v0.4.0",
-          "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.4.0",
-          "date": "2026-12-15T05:46:28Z",
-          "notes": "v0.4.0 带来日间 / 深海双主题、四个桌面组件、新组件中心、风扇预设和剪贴板置顶。历史安装包为 macOS 13+、Apple Silicon（arm64）。",
-          "assets": [
-            {
-              "name": "CaiyuAssistant-0.4.0.dmg",
-              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.4.0/CaiyuAssistant-0.4.0.dmg",
-              "downloads": 1
-            },
-            {
-              "name": "CaiyuAssistant-0.4.0.zip",
-              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.4.0/CaiyuAssistant-0.4.0.zip",
-              "downloads": 1
-            }
-          ]
-        },
-        {
-          "tag": "v0.3.0",
-          "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.3.0",
-          "date": "2026-12-15T04:13:34Z",
-          "notes": "v0.3.0 新增设置中心、开机启动、鱼塘 JSON 备份与合并恢复，并在不可见时减少资源采样和动画。历史安装包为 macOS 13+、Apple Silicon（arm64）。",
-          "assets": [
-            {
-              "name": "CaiyuAssistant-0.3.0.dmg",
-              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.3.0/CaiyuAssistant-0.3.0.dmg",
-              "downloads": 1
-            },
-            {
-              "name": "CaiyuAssistant-0.3.0.zip",
-              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.3.0/CaiyuAssistant-0.3.0.zip",
-              "downloads": 1
-            }
-          ]
-        },
-        {
-          "tag": "v0.2.0",
-          "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.2.0",
-          "date": "2026-12-14T13:01:51Z",
-          "notes": "v0.2.0 带来键盘鱼塘、Mac / Windows 键位热力图、成就、图鉴、习惯报告和桌面鱼缸。历史安装包为 macOS 13+、Apple Silicon（arm64）。",
-          "assets": [
-            {
-              "name": "CaiyuAssistant-0.2.0.dmg",
-              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.2.0/CaiyuAssistant-0.2.0.dmg",
-              "downloads": 1
-            },
-            {
-              "name": "CaiyuAssistant-0.2.0.zip",
-              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.2.0/CaiyuAssistant-0.2.0.zip",
-              "downloads": 1
+              "downloads": 2
             }
           ]
         }
-      ],
-      "icon": "assets/caiyu-mac/brand/app-icon.png"
+      ]
     },
     {
       "repo": "photo-index",

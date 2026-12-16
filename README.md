@@ -62,7 +62,7 @@ node tools/build.mjs
 
 面试助手的 [项目介绍](https://cykx-ok.github.io/#project-interview-board-mac) 收录 Mac 看板截图和可点播的操作 GIF；首屏只加载静态封面。
 
-[菜鱼小助手 v0.5.0](https://cykx-ok.github.io/#project-caiyu-mac) 收录四个桌面组件、今日敲击目标和键盘热力图；[结项文章](https://cykx-ok.github.io/posts/10/) 有三段可点播 GIF 和 Apple Silicon 下载说明。
+[菜鱼小助手 v0.9.0](https://cykx-ok.github.io/#project-caiyu-mac) 收录电池适配器功率说明、键帽式键盘记录与里程碑、权限向导和四个桌面组件；[作品手记](https://cykx-ok.github.io/posts/10/) 有演示 GIF 与 Apple Silicon / Intel 双架构下载说明（均要求 macOS 13 Ventura 及以上）。
 
 ## 功能
 

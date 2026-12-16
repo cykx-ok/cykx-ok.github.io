@@ -53,14 +53,17 @@ var projectPlatforms = {
   'cykx-ok.github.io': 'Web',
   'caiyu-mac': 'macOS',
 };
-/* macOS 安装包统一只面向 Apple 芯片，下载区必须逐字标注 */
+/* 各 macOS 安装包的系统/芯片要求，下载区必须逐字标注 */
 var projectChip = {
-  'caiyu-mac': 'macOS 13+ · Apple 芯片（M1 及以后）',
+  'caiyu-mac': 'macOS 13+ · Apple Silicon 与 Intel',
   'photo-index': 'macOS 13+ · Apple 芯片（M1 及以后）',
   calendar_helper: 'macOS 13+ · Apple 芯片（M1 及以后）',
   'interview-board-mac': 'macOS 13+ · Apple 芯片（M1 及以后）',
 };
 var chipNote = 'macOS 安装包仅支持 Apple 芯片（M1 及以后），不提供 Intel 版本。';
+var projectChipNote = {
+  'caiyu-mac': 'Apple Silicon 版适用于 M1 及以后；Intel 版适用于可升级到 macOS 13 Ventura 的 Intel Mac。两个版本都要求 macOS 13 Ventura 及以上，不提供 Windows 版。',
+};
 
 async function fetchProjects() {
   if (window.__PUBLIC_DATA__) return window.__PUBLIC_DATA__.projects || [];
@@ -221,7 +224,7 @@ function projectDetail(project) {
       ? '<div class="project-downloads" id="project-downloads" tabindex="-1"><h3>按平台下载 · 版本见文件名</h3>' +
         (projectChip[project.repo]
           ? '<p class="download-note"><b>系统要求</b> ' + escText(projectChip[project.repo]) +
-            '<br>' + escText(chipNote) + '</p>'
+            '<br>' + escText(projectChipNote[project.repo] || chipNote) + '</p>'
           : '') +
         downloads.map(function (asset) {
           return '<a class="asset-link" href="' + esc(asset.url) + '"><span>↓ ' + escText(asset.name) +
