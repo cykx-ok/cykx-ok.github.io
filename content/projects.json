@@ -409,7 +409,7 @@
     {
       "repo": "calendar_helper",
       "name": "菜鱼日历小助手",
-      "description": "菜鱼日历小助手：macOS 菜单栏、桌面卡片（含大数字倒计时卡、14 款模板）与桌面组件，Android 主屏组件，iPhone 日历。待办、农历生日和纪念日保存在本机。 / Native macOS menu bar, desktop cards (Big Number countdown, 14 templates), Android widgets and an iPhone app. Todos, lunar birthdays and anniversaries stay on-device.",
+      "description": "菜鱼日历小助手：macOS 菜单栏、桌面卡片（单击先预览、双击再打开，大数字卡与 14 款模板），Android 主屏组件，iPhone 日历。待办、农历生日和纪念日保存在本机。 / Native macOS menu bar and desktop cards with single-click preview and double-click open, Big Number card and 14 templates, Android widgets and an iPhone app. Todos, lunar birthdays and anniversaries stay on-device.",
       "url": "https://github.com/cykx-ok/calendar_helper",
       "cover": "screenshots/calendar_helper.jpg",
       "icon": "assets/calendar-helper/brand/app-icon.webp",
@@ -431,9 +431,22 @@
         "widgets"
       ],
       "license": "MIT",
-      "updatedAt": "2026-12-16T18:55:33Z",
+      "updatedAt": "2026-12-17T13:38:00Z",
       "postId": 13,
       "releases": [
+        {
+          "tag": "v3.16.0",
+          "url": "https://github.com/cykx-ok/calendar_helper/releases/tag/v3.16.0",
+          "date": "2026-12-17T13:09:00Z",
+          "notes": "### macOS v3.16.0\n\n- 桌面卡片改为**单击先看轻预览、双击再打开**：点行项、月历日期、月历标题、空白处或大数字节点，弹出贴合卡片配色的非激活小浮层，约 5 秒自动收起。\n- 轻预览给出具体日期、星期、农历、倒数与重复说明；月历日期列出当天全部安排（最多 4 条并提示剩余），空白处给出今日计数与最近三条，月历标题给出本月天数与项数。\n- 待办圆圈、+、换月、翻页、大数字「换一个」仍单击立即生效；Option 点日期仍快速添加。\n- Desktop cards separate single-click preview from double-click open, with palette-matched non-activating popovers covering rows, dates, the month header, empty space and Big Number nodes.\n\n**下载 / Download:** `calendar-helper-macos-v3.16.0.dmg` · macOS 13+ · Apple 芯片 (M1 及以后)\n\nAndroid 3.5.0 与 iOS 3.4.0 沿用 [v3.5.0](https://github.com/cykx-ok/calendar_helper/releases/tag/v3.5.0) / [v3.4.0](https://github.com/cykx-ok/calendar_helper/releases/tag/v3.4.0)。",
+          "assets": [
+            {
+              "name": "calendar-helper-macos-v3.16.0.dmg",
+              "url": "https://github.com/cykx-ok/calendar_helper/releases/download/v3.16.0/calendar-helper-macos-v3.16.0.dmg",
+              "downloads": 0
+            }
+          ]
+        },
         {
           "tag": "v3.15.0",
           "url": "https://github.com/cykx-ok/calendar_helper/releases/tag/v3.15.0",

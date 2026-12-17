@@ -262,17 +262,17 @@ async function landingPages(data, projects, slugMap) {
 
   const labItems = [
     ['菜鱼 Mac 小助手 · 36 项功能图解', '/?tour=caiyu-mac#lab', '菜单栏整理、全景调度台、风扇与窗口自动读取'],
-    ['菜鱼日历小助手 · 25 项功能图解', '/?tour=calendar_helper#lab', '农历生日、待办、桌面卡片与月历'],
+    ['菜鱼日历小助手 · 27 项功能图解', '/?tour=calendar_helper#lab', '农历生日、待办、桌面卡片与月历'],
     ['菜鱼面试小助手 · 23 项功能图解', '/?tour=interview-board-mac#lab', '轮次箭头、筛选、改期与下一轮'],
     ['菜鱼照片小助手 · 16 项功能图解', '/?tour=photo-index#lab', 'Live Photo、图中文字搜索、人脸聚类'],
     ['视觉实验 · 7 个', '/#lab', '极光、群体、磁吸、玻璃、文字、滚动与变形'],
   ].map(([title, url, desc]) => `<li><a href="${url}">${escapeHTML(title)}</a><p>${escapeHTML(desc)}</p></li>`).join('\n        ');
   pages['lab'] = landingShell({
     title: '交互实验室 · 菜鱼博客',
-    description: '用示例数据试用四款菜鱼助手，共 100 项功能图解；另有 7 个视觉实验。',
+    description: '用示例数据试用四款菜鱼助手，共 102 项功能图解；另有 7 个视觉实验。',
     canonical: `${SITE}/#lab`, redirect: '/#lab',
     heading: '交互实验室',
-    lead: '产品体验的 100 项功能图解，加上 7 个视觉实验：都能点、能拖、能分享。',
+    lead: '产品体验的 102 项功能图解，加上 7 个视觉实验：都能点、能拖、能分享。',
     sections: [`<ul>\n        ${labItems}\n      </ul>`],
   });
 
@@ -285,7 +285,7 @@ async function landingPages(data, projects, slugMap) {
     sections: [`<ul>
         <li><a href="https://github.com/cykx-ok">GitHub · @cykx-ok</a><p>源代码、Release 与反馈都在这里。</p></li>
         <li><a href="/feed.xml">RSS 订阅</a> · <a href="/feed.json">JSON Feed</a><p>全文输出，可导入任意阅读器。</p></li>
-        <li><a href="/#lab">交互实验室</a><p>100 项产品功能图解与 7 个视觉实验。</p></li>
+        <li><a href="/#lab">交互实验室</a><p>102 项产品功能图解与 7 个视觉实验。</p></li>
       </ul>`],
   });
 
@@ -420,7 +420,7 @@ async function llmsTxt(data, projects, groups, slugMap) {
     '> 菜鱼（cykx）的个人站：四件本地优先的日常工具（菜鱼 Mac 小助手、菜鱼照片小助手、菜鱼日历小助手、菜鱼面试小助手）与这个博客。日常小事，写进代码，留在这里。',
     '',
     '站点首页：https://cykx-ok.github.io/',
-    '交互实验室（100 项产品功能图解 + 7 个视觉实验）：https://cykx-ok.github.io/#lab',
+    '交互实验室（102 项产品功能图解 + 7 个视觉实验）：https://cykx-ok.github.io/#lab',
     '全文 RSS：https://cykx-ok.github.io/feed.xml',
     'JSON Feed：https://cykx-ok.github.io/feed.json',
     '全部文章 Markdown 合集：https://cykx-ok.github.io/llms-full.txt',
