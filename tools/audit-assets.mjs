@@ -106,6 +106,7 @@ async function main() {
   scanText(await readIf(path.join(ROOT, '404.html')), '404.html');
   scanText(await readIf(path.join(ROOT, 'content', 'site.json')), 'content/site.json');
   scanText(await readIf(path.join(ROOT, 'content', 'projects.json')), 'content/projects.json');
+  scanText(await readIf(path.join(ROOT, 'content', 'lab-manifest.json')), 'content/lab-manifest.json');
   for (const dir of ['css', 'js']) {
     const files = await readdir(path.join(ROOT, dir));
     for (const f of files) scanText(await readIf(path.join(ROOT, dir, f)), `${dir}/${f}`);

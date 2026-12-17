@@ -232,6 +232,7 @@ document.addEventListener('DOMContentLoaded', async function () {
   ensureLib('lucide');
 
   loadProjects();
+  if (typeof startLabPreloader === 'function') startLabPreloader();
   await Promise.all([loadImageManifest(), loadStorage()]);
   updateSeriesSelect();
   renderTagBar();
@@ -258,6 +259,7 @@ function ensureLabModule() {
   _labPromise = loadFeature('lab', 'js/lab.min.js?v=' + blogBuild, ['css/lab.min.css?v=' + blogBuild])
     .then(function () {
       window.__LAB_LOADED__ = true;
+      if (window.__labPreload) window.__labPreload.boost('caiyu-mac');
       return true;
     })
     .catch(function () {

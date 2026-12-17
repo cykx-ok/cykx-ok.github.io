@@ -9,7 +9,7 @@ const CORE_CSS = [
   '07-overlays.css', '08-journal.css', '09-projects.css', '10-bilingual.css', '11-playground.css', '13-iter.css',
 ];
 const CORE_JS = [
-  'icons.js', '00-boot.js', '00-libs.js', '01-data.js', '02-core.js', '20-site-tools.js',
+  'icons.js', '00-boot.js', '00-libs.js', '01-data.js', '02-core.js', '20-site-tools.js', '20-lab-preload.js',
   '03-storage.js', '04-auth.js', '05-checkins.js', '06-reader.js', '07-home.js', '09-post.js',
   '11-command.js', '12-export.js', '13-series.js', '14-nav.js', '17-projects.js',
   'github-tour.js', '19-fish.js', '15-app.js', '16-sync.js',
@@ -19,6 +19,7 @@ const GROUPS = {
   trials: { js: ['18-trials.js'], css: ['12-trials.css'] },
   editor: { js: ['10-editor.js'], css: ['06-editor.css'] },
   demos: { js: ['19-demos.js'], css: [] },
+  fish: { js: ['19-fish-plus.js'], css: ['18-fish.css'] },
 };
 
 function readList(root, dir, files) {

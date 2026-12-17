@@ -122,3 +122,11 @@
  #tryout.gallery-wide .feature-menu button:nth-child(n){font-size:13px;gap:6px;padding:6px;min-height:38px}
  .gallery-wide .feature-hint{font-size:13px;text-align:left;padding:7px 12px;max-height:14dvh;overflow:auto}
 }
+
+/* 预加载命中后即时呈现；未命中时显示低干扰骨架，避免大图空白 */
+.tour-visual img {transition:opacity .18s var(--ease)}
+.tour-visual.loading img {opacity:.18}
+.tour-visual.loading::after {content:"";position:absolute;left:50%;top:calc(50% - 18px);width:26px;height:26px;margin:-13px;border:2px solid #ffffff2e;border-top-color:#83edda;border-radius:50%;animation:try-spin .8s linear infinite;pointer-events:none}
+@keyframes try-spin {to{transform:rotate(360deg)}}
+.gallery-grid img {content-visibility:auto;contain-intrinsic-size:220px 180px}
+@media(prefers-reduced-motion:reduce){.tour-visual.loading::after{animation:none}}

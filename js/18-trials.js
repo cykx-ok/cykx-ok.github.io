@@ -14,15 +14,26 @@ async function showTrial(repo, startIndex) {
   if (mark) heading.prepend(mark.cloneNode());
   trialStage.dataset.repo = repo;
   trialStage.textContent = '正在加载功能目录…';
-  let list;
-  try {
-    const response = await fetch(`${base}guide.json?v=${blogBuild}`, { signal });
-    if (!response.ok) throw Error();
-    list = await response.json();
-    if (!list.length) throw Error();
-  } catch {
-    if (!signal.aborted) trialStage.textContent = '目录加载失败，请点「重置」重试。';
-    return;
+  const preloader = window.__labPreload;
+  if (preloader && preloader.boost) preloader.boost(repo);
+  let list = preloader && preloader.getGuide ? preloader.getGuide(repo) : null;
+  if (!list && preloader && preloader.whenReady) {
+    const manifest = await Promise.race([
+      preloader.whenReady().catch(() => null),
+      new Promise(resolve => setTimeout(() => resolve(null), 700)),
+    ]);
+    list = manifest && manifest.guides ? manifest.guides[repo] : null;
+  }
+  if (!list || !list.length) {
+    try {
+      const response = await fetch(`${base}guide.json?v=${blogBuild}`, { signal });
+      if (!response.ok) throw Error();
+      list = await response.json();
+      if (!list.length) throw Error();
+    } catch {
+      if (!signal.aborted) trialStage.textContent = '目录加载失败，请点「重置」重试。';
+      return;
+    }
   }
   if (signal.aborted) return;
   trialStage.innerHTML = `<div class="tour">
@@ -72,8 +83,10 @@ async function showTrial(repo, startIndex) {
     resetZoom();
     current = (index + list.length) % list.length;
     const [category,title,file,action,result] = list[current];
-    const fileUrl = base + encodeURIComponent(file);
+    const meta = preloader && preloader.getMeta ? preloader.getMeta(repo, file) : null;
+    const fileUrl = meta ? meta.url : base + encodeURIComponent(file) + '?v=' + blogBuild;
     const isVideo = /\.mp4$/i.test(file);
+    const visualBox = get('.tour-visual');
     jump.value = current;
     get('.tour-position span').textContent = category;
     get('output').textContent = `${current+1} / ${list.length}`;
@@ -91,18 +104,22 @@ async function showTrial(repo, startIndex) {
     get('.tour-visual p').hidden = true;
     get('a').hidden = false;
     if (isVideo) {
-      const poster = base + encodeURIComponent(file.replace(/\.mp4$/i, '.jpg'));
+      const poster = (meta && meta.poster) || (base + encodeURIComponent(file.replace(/\.mp4$/i, '.jpg')) + '?v=' + blogBuild);
       image.hidden = true;
-      image.onerror = null;
+      image.onload = image.onerror = null;
+      image.removeAttribute('srcset');
+      image.removeAttribute('sizes');
       image.removeAttribute('src');
       video.hidden = false;
+      visualBox.classList.add('loading');
+      video.onloadeddata = () => visualBox.classList.remove('loading');
       video.poster = poster;
-      video.onerror = () => { get('a').hidden = true; get('.tour-visual p').hidden = false; };
+      video.onerror = () => { visualBox.classList.remove('loading'); get('a').hidden = true; get('.tour-visual p').hidden = false; };
       if (video.getAttribute('src') !== fileUrl) video.src = fileUrl;
       try { video.currentTime = 0; } catch (e) {}
       const playPromise = video.play();
       if (playPromise && playPromise.catch) playPromise.catch(() => {});
-      get('a').href = fileUrl;
+      get('a').href = meta && meta.url ? meta.url : fileUrl;
       get('a').title = '在新标签页查看视频';
       get('.tour-visual a span').textContent = '查看视频 ↗';
     } else {
@@ -113,11 +130,35 @@ async function showTrial(repo, startIndex) {
       video.removeAttribute('src');
       if (typeof video.load === 'function') video.load();
       image.hidden = false;
-      image.onerror = () => { get('a').hidden = true; get('.tour-visual p').hidden = false; };
+      image.onload = () => { visualBox.classList.remove('loading'); image.classList.add('is-ready'); };
+      image.onerror = () => { visualBox.classList.remove('loading'); image.classList.add('is-ready'); get('a').hidden = true; get('.tour-visual p').hidden = false; };
+      image.loading = 'eager';
+      image.decoding = 'async';
+      try { image.fetchPriority = 'high'; } catch (e) {}
+      if (meta && meta.type === 'image' && meta.variants && meta.variants.length) {
+        image.srcset = meta.variants.map(v => `${v.url} ${v.w}w`).join(', ');
+        image.sizes = '(max-width: 800px) 96vw, min(68vw, 860px)';
+        if (meta.width) image.width = meta.width;
+        if (meta.height) image.height = meta.height;
+      } else {
+        image.removeAttribute('srcset');
+        image.removeAttribute('sizes');
+        image.removeAttribute('width');
+        image.removeAttribute('height');
+      }
+      image.classList.remove('is-ready');
+      visualBox.classList.add('loading');
       image.src = fileUrl;
-      get('a').href = fileUrl;
+      if (image.complete && image.naturalWidth) { visualBox.classList.remove('loading'); image.classList.add('is-ready'); }
+      get('a').href = meta && meta.url ? meta.url : fileUrl;
       get('a').title = '在新标签页查看原图';
       get('.tour-visual a span').textContent = '查看原图 ↗';
+    }
+    if (preloader && preloader.ensure) {
+      [current - 1, current + 1].forEach(offset => {
+        const item = list[(offset + list.length) % list.length];
+        if (item) preloader.ensure(repo, item[2]);
+      });
     }
     schedule();
     syncTrialUrl();
@@ -163,8 +204,9 @@ async function showTrial(repo, startIndex) {
     if (open && !grid.children.length) {
       list.forEach(([section,title,file], i) => {
         const card = document.createElement('button');
-        card.innerHTML = '<img loading="lazy" alt=""><small></small><strong></strong>';
-        card.firstChild.src = base + encodeURIComponent(/\.mp4$/i.test(file) ? file.replace(/\.mp4$/i, '.jpg') : file);
+        card.innerHTML = '<img loading="lazy" decoding="async" draggable="false" alt=""><small></small><strong></strong>';
+        const meta = preloader && preloader.getMeta ? preloader.getMeta(repo, file) : null;
+        card.firstChild.src = (meta && meta.thumb) || base + encodeURIComponent(/\.mp4$/i.test(file) ? file.replace(/\.mp4$/i, '.jpg') : file) + '?v=' + blogBuild;
         card.children[1].textContent = `${String(i+1).padStart(2,'0')}  /  ${section}`;
         card.lastChild.textContent = title;
         card.onclick = () => { choose(i); toggleGrid(false); overview.focus(); };

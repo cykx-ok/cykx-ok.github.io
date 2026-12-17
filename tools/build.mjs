@@ -3,7 +3,7 @@
  * 内容构建：校验 content/site.json，打包压缩 JS/CSS，生成文章页、标签页、系列页、
  * RSS/JSON Feed、站点地图、实体落地页、llms.txt 与 llms-full.txt。
  */
-import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -461,6 +461,101 @@ async function llmsTxt(data, projects, groups, slugMap) {
   return lines.length;
 }
 
+
+/* ── 交互实验室清单：内容哈希 + 响应式变体 + 缩略图 + 内嵌 guide，供后台静默预加载与及时换新 ── */
+async function fileDigest(rel) {
+  try {
+    return createHash('sha256').update(await readFile(path.join(ROOT, rel))).digest('hex').slice(0, 10);
+  } catch {
+    return '';
+  }
+}
+
+async function buildLabManifest(build) {
+  const trialsDir = path.join(ROOT, 'assets', 'trials');
+  const indexHtml = await readFile(path.join(ROOT, 'index.html'), 'utf8');
+  let images = {};
+  try { images = JSON.parse(await readFile(path.join(ROOT, 'content', 'images.json'), 'utf8')).images || {}; } catch {}
+  const products = [...indexHtml.matchAll(/<button[^>]*data-try="([^"]+)"[\s\S]*?<\/button>/g)].map((m) => {
+    const block = m[0];
+    const cover = (block.match(/<img[^>]+src="([^"]+)"/) || [])[1] || '';
+    const icon = (block.match(/<img[^>]+class="app-mark"[^>]+src="([^"]+)"[^>]*>/) || block.match(/<img[^>]+src="([^"]+)"[^>]+class="app-mark"/) || [])[1] || '';
+    return { repo: m[1], cover, icon };
+  });
+  if (!products.length) products.push(...['caiyu-mac', 'calendar_helper', 'interview-board-mac', 'photo-index'].map((repo) => ({ repo, cover: '', icon: '' })));
+  const guides = {};
+  const files = {};
+  const usedRepos = products.map((p) => p.repo);
+  const extraRepos = existsSync(trialsDir) ? (await readdirNames(trialsDir)).filter((repo) => !usedRepos.includes(repo) && existsSync(path.join(trialsDir, repo, 'guide.json'))) : [];
+  for (const repo of [...usedRepos, ...extraRepos]) {
+    const guidePath = path.join(trialsDir, repo, 'guide.json');
+    if (!existsSync(guidePath)) continue;
+    let rows;
+    try { rows = JSON.parse(await readFile(guidePath, 'utf8')); } catch { continue; }
+    guides[repo] = rows;
+    files[repo] = {};
+    const seen = new Set();
+    for (const row of rows) {
+      const file = Array.isArray(row) ? row[2] : '';
+      if (!file || seen.has(file)) continue;
+      seen.add(file);
+      const rel = `assets/trials/${repo}/${file}`;
+      if (!existsSync(path.join(ROOT, rel))) continue;
+      const hash = await fileDigest(rel);
+      const ext = path.extname(file).toLowerCase();
+      const type = ext === '.mp4' ? 'video' : ext === '.gif' ? 'gif' : 'image';
+      const urlPath = `/assets/trials/${repo}/${encodeURIComponent(file)}`;
+      const entry = {
+        url: `${urlPath}?v=${hash}`,
+        hash,
+        type,
+        bytes: (await stat(rel)).size,
+      };
+      if (type === 'image') {
+        const info = images[`/assets/trials/${repo}/${file}`];
+        if (info && Array.isArray(info.variants) && info.variants.length) {
+          entry.width = info.w;
+          entry.height = info.h;
+          entry.variants = [];
+          for (const v of info.variants) {
+            const vrel = String(v.src).replace(/^\//, '');
+            if (!existsSync(path.join(ROOT, vrel))) continue;
+            const vh = await fileDigest(vrel);
+            entry.variants.push({ w: v.w, url: `${v.src}?v=${vh}`, hash: vh });
+          }
+          if (entry.variants.length) {
+            // 总览网格优先用 960w WebP：与桌面端预载的变体一致，打开总览基本直接命中缓存
+            entry.thumb = (entry.variants.find((v) => v.w >= 960) || entry.variants[0]).url;
+          }
+        }
+      }
+      if (type === 'gif' || type === 'video') {
+        const thumbRel = `assets/lab-thumbs/${createHash('sha1').update(rel).digest('hex').slice(0, 10)}.webp`;
+        if (existsSync(path.join(ROOT, thumbRel))) {
+          entry.thumb = `/${thumbRel}?v=${await fileDigest(thumbRel)}`;
+        }
+        if (type === 'video') {
+          const posterRel = rel.replace(/\.mp4$/i, '.jpg');
+          if (existsSync(path.join(ROOT, posterRel))) {
+            entry.poster = `/assets/trials/${repo}/${encodeURIComponent(file.replace(/\.mp4$/i, '.jpg'))}?v=${await fileDigest(posterRel)}`;
+          }
+        }
+      }
+      if (!entry.thumb) entry.thumb = entry.url;
+      files[repo][file] = entry;
+    }
+  }
+  const manifest = { build, generated: new Date().toISOString().slice(0, 10), products, guides, files };
+  await writeFile(path.join(ROOT, 'content', 'lab-manifest.json'), JSON.stringify(manifest) + '\n', 'utf8');
+  const count = Object.values(files).reduce((n, group) => n + Object.keys(group).length, 0);
+  console.log(`✓ 实验室清单：${products.length} 个产品、${count} 个唯一媒体（内容哈希 + 缩略图）`);
+}
+
+async function readdirNames(dir) {
+  const { readdir } = await import('node:fs/promises');
+  return readdir(dir);
+}
+
 async function versionAssets() {
   const index = path.join(ROOT, 'index.html');
   const original = await readFile(index, 'utf8');
@@ -472,7 +567,7 @@ async function versionAssets() {
   const files = Array.from(template.matchAll(assets), (match) => match[2]);
   const lazyFiles = [
     'js/lab.min.js', 'css/lab.min.css', 'js/editor.min.js', 'css/editor.min.css',
-    'js/trials.min.js', 'css/trials.min.css', 'js/demos.min.js',
+    'js/trials.min.js', 'css/trials.min.css', 'js/demos.min.js', 'js/fish.min.js', 'css/fish.min.css',
   ];
   for (const file of [...files, ...lazyFiles]) {
     hash.update(file).update(await readFile(path.join(ROOT, file)));
@@ -518,6 +613,8 @@ async function main() {
     }
   }
   const template = await versionAssets();
+  const buildMatch = template.match(/<meta name="blog-build" content="([\w-]+)"/);
+  await buildLabManifest(buildMatch ? buildMatch[1] : 'dev');
   await publishPosts(ROOT, SITE, template, published, data);
   const groups = tagGroups(data);
   const n = await sitemap(data, published, projects, groups, slugMap);

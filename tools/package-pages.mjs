@@ -12,7 +12,7 @@ const copy = file => cp(path.join(root, file), path.join(destination, file), { r
 await rm(destination, { recursive: true, force: true });
 await mkdir(path.join(destination, 'content'), { recursive: true });
 for (const file of ['index.html', '404.html', 'robots.txt', 'favicon.svg', 'apple-touch-icon.png', 'og-cover.svg', 'og-cover.png', 'feed.xml', 'feed.json', 'sitemap.xml',
-  'llms.txt', 'llms-full.txt', 'content/projects.json', 'content/tag-slugs.json', 'content/images.json', 'js', 'css', 'screenshots', 'tags', 'series', 'og']) await copy(file);
+  'llms.txt', 'llms-full.txt', 'content/projects.json', 'content/tag-slugs.json', 'content/images.json', 'content/lab-manifest.json', 'js', 'css', 'screenshots', 'tags', 'series', 'og']) await copy(file);
 for (const optional of ['assets', 'CNAME']) {
   if (await access(path.join(root, optional)).then(() => true, () => false)) await copy(optional);
 }
