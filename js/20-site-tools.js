@@ -88,51 +88,6 @@ function tagPageURL(tag) {
   return slug ? '/tags/' + slug + '/' : '/#tags';
 }
 
-/* ── 隐私统计：GoatCounter（仅生产域名加载，本地/测试不发请求） ── */
-var gcLoaded = false;
-var gcQueue = [];
-var gcLastPath = null;
-
-function gcSend(payload) {
-  if (gcLoaded && window.goatcounter && typeof window.goatcounter.count === 'function') {
-    try {
-      window.goatcounter.count(payload);
-    } catch (e) {}
-  } else {
-    gcQueue.push(payload);
-  }
-}
-function initAnalytics() {
-  if (location.hostname !== 'cykx-ok.github.io' || window.__GC_INIT__) return;
-  window.__GC_INIT__ = true;
-  window.goatcounter = { no_onload: true };
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://gc.zgo.at/count.js';
-  s.setAttribute('data-goatcounter', 'https://cykx-ok.goatcounter.com/count');
-  s.onload = function () {
-    gcLoaded = true;
-    var q = gcQueue.splice(0);
-    q.forEach(function (payload) {
-      try {
-        window.goatcounter.count(payload);
-      } catch (e) {}
-    });
-  };
-  document.head.appendChild(s);
-}
-function trackPageview(force) {
-  if (location.hostname !== 'cykx-ok.github.io') return;
-  var path = location.pathname + location.search + location.hash;
-  if (!force && path === gcLastPath) return;
-  gcLastPath = path;
-  gcSend({ path: path, title: document.title });
-}
-function trackEvent(name) {
-  if (location.hostname !== 'cykx-ok.github.io' || !name) return;
-  gcSend({ path: '/event/' + name, title: name, event: true });
-}
-
 /* ── 按需加载脚本 / 样式（实验室、功能图解、编辑器、文章 Demo） ── */
 var _featureCache = {};
 window.__loadedFeatures = window.__loadedFeatures || {};
@@ -283,7 +238,6 @@ function toggleShareMenu(event, id, button) {
 function runShareAction(kind, id) {
   var info = postShareInfo(id);
   closeShareMenu();
-  trackEvent('share/' + kind);
   if (kind === 'link') {
     copyTextToClipboard(info.url, '链接已复制');
   } else if (kind === 'fragment') {

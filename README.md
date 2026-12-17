@@ -28,9 +28,7 @@ CHROME_PATH=/usr/local/bin/chromium npm run smoke   # 无头浏览器验收
 - **标签页** `tags/<slug>/index.html` + `feed.xml`、**系列页** `series/<id>/index.html` + `feed.xml`，并收录进 `sitemap.xml`；博客内仍可用 `/#tag-<slug>`、`/#series-<id>` 深链。
 - **响应式图片**：`tools/responsive-images.py` 扫描 `assets/`、`screenshots/`，生成 WebP 多宽度变体到 `assets/resp/` 与清单 `content/images.json`；页面用 `<picture>` + `srcset` 输出，原图兜底。新增/替换大图后可重跑 `python3 tools/responsive-images.py`。
 - **AI / 爬虫入口**：`llms.txt`（文章指向 `.md`）与 `llms-full.txt`（全站 Markdown 合集）。
-- **统计**：GoatCounter 只在 `cykx-ok.github.io` 域名加载（`https://cykx-ok.goatcounter.com/count`），本地与测试零外链；点击事件用 `data-track` 或 `trackEvent()`。
 - **IndexNow**：仓库根目录 `<32位key>.txt` + `tools/indexnow.mjs`；`.github/workflows/indexnow.yml` 在 main 推送、Pages 构建完成后提交变更 URL。可本地 `node tools/indexnow.mjs --dry-run --all` 检查。
-- **SEO 验证占位**：`index.html` 里保留了 Google Search Console 与 Bing Webmaster 的注释占位，把账号里拿到的验证 meta 贴进去即可。
 
 ## 内容怎么改
 

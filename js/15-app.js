@@ -147,15 +147,6 @@ document.addEventListener('compositionend', function () {
   isComposing = false;
 });
 document.addEventListener('click', function (e) {
-  var tracked = e.target.closest('[data-track]');
-  if (tracked) trackEvent(tracked.getAttribute('data-track'));
-  else {
-    var outLink = e.target.closest('a[href]');
-    if (outLink && /^https?:\/\//.test(outLink.href) && /(^|\.)github\.com$/i.test(outLink.hostname)) {
-      var path = outLink.pathname.length > 1 ? outLink.pathname : '';
-      trackEvent('outbound/github' + path);
-    }
-  }
   var imageLink = e.target.closest('[data-image-zoom]');
   if (imageLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
     e.preventDefault();
@@ -240,7 +231,6 @@ document.addEventListener('DOMContentLoaded', async function () {
   refreshIcons();
   ensureLib('lucide');
 
-  initAnalytics();
   loadProjects();
   await Promise.all([loadImageManifest(), loadStorage()]);
   updateSeriesSelect();

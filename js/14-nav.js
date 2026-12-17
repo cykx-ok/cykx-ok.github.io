@@ -150,7 +150,6 @@ function _nav(route, el) {
     }
   }
   refreshIcons();
-  if (typeof trackPageview === 'function') trackPageview();
 }
 function initFreshWritePage() {
   document.getElementById('etitle').value = '';

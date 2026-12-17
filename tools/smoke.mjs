@@ -204,7 +204,7 @@ async function main() {
     check('首页：移动底栏 5 个入口', (await cdp.eval(`document.querySelectorAll('#mobile-tabbar [data-mnav]').length`)) === 5);
     check('首页：鱼彩蛋已挂载', await cdp.eval(`!!document.getElementById('fish-pet')`));
     check('首页：JS+CSS 传输体积在预算内', state.codeBytes <= HOME_CODE_BUDGET, `${(state.codeBytes / 1024).toFixed(1)} KB / ${(HOME_CODE_BUDGET / 1024).toFixed(0)} KB`);
-    check('统计：只在生产域名加载 GoatCounter（本地零外链）', await cdp.eval(`typeof window.goatcounter === 'undefined'`));
+    check('无第三方统计：首屏不加载任何外部脚本', await cdp.eval(`Array.from(document.scripts).every(function(s){return !s.src || new URL(s.src).origin === location.origin})`));
     check('懒加载：首屏不加载编辑器/图解/实验室脚本', await cdp.eval(`typeof showTrial === 'undefined' && typeof editPost === 'undefined' && !document.querySelector('script[data-feature]')`));
 
     // 鱼彩蛋：连点 5 次

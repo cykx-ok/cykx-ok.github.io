@@ -161,7 +161,6 @@ function openPost(id, restoring) {
     if (typeof setPostSocialMeta === 'function') setPostSocialMeta(p);
     if (typeof scheduleCommentsAutoLoad === 'function') scheduleCommentsAutoLoad();
     window.scrollTo({ top: 0, behavior: 'instant' });
-    if (typeof trackPageview === 'function') trackPageview();
   }
   if (useVT) {
     vtCard.style.viewTransitionName = 'post-cover';

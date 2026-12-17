@@ -34,7 +34,6 @@ document.addEventListener('click', async function (event) {
     if (pendingTrial !== selection || !trigger.isConnected || !trigger.closest('.pg.on') || dialog.open) return;
     showTrial(trigger.dataset.try, !!trigger.closest('.lab-products'));
     dialog.showModal();
-    if (typeof trackEvent === 'function') trackEvent('lab/trial/' + trigger.dataset.try);
   } catch (error) {
     if (pendingTrial === selection && trigger.closest('.pg.on')) toast('演示暂时无法加载，请重试', 'err');
   } finally {
@@ -383,7 +382,7 @@ function renderTimeline() {
         '<span class="tl-tag">' + escText(r.tag) + '</span><span class="tl-kind">版本发布</span></div>' +
         '<p class="tl-text">' + escText(releaseSummary(r)) + '</p>' +
         '<div class="tl-links"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">发布说明 ↗</a>' +
-        (dl ? '<a href="' + esc(dl.asset.url) + '" data-track="download/' + esc(p.repo) + '/' + esc(dl.asset.name) + '">下载 ' + escText(dl.platformLabel) + '</a>' : '') +
+        (dl ? '<a href="' + esc(dl.asset.url) + '">下载 ' + escText(dl.platformLabel) + '</a>' : '') +
         '<button type="button" onclick="goNav(\'project-' + esc(p.repo) + '\')">看详情 →</button></div>' +
         '</div></article>'
       );
@@ -436,7 +435,7 @@ function projectCompareTable() {
         '<td>' + escText(projectPlatforms[p.repo] || '') + '</td>' +
         '<td>' + escText(projectTagline(p)) + '</td>' +
         '<td>' + escText(p.releases[0] ? p.releases[0].tag : '—') + '</td>' +
-        '<td class="cmp-act">' + (dl ? '<a class="cmp-dl" href="' + esc(dl.asset.url) + '" data-track="download/' + esc(p.repo) + '/' + esc(dl.asset.name) + '">下载</a>' : '') +
+        '<td class="cmp-act">' + (dl ? '<a class="cmp-dl" href="' + esc(dl.asset.url) + '">下载</a>' : '') +
         '<a class="cmp-more" href="#project-' + esc(p.repo) + '" onclick="followProject(event)">详情 →</a></td></tr>';
     }).join('') +
     '</tbody></table></div></section>'
@@ -527,7 +526,7 @@ function projectDetail(project) {
   if (dl) {
     ctaHTML =
       '<div class="project-cta">' +
-      '<a class="cta-main" href="' + esc(dl.asset.url) + '" data-cta-download data-track="download/' + esc(project.repo) + '/' + esc(dl.asset.name) + '">↓ 下载 ' + escText(dl.platformLabel) +
+      '<a class="cta-main" href="' + esc(dl.asset.url) + '" data-cta-download>↓ 下载 ' + escText(dl.platformLabel) +
       (dl.variant ? ' · ' + escText(dl.variant) : '') + ' · ' + escText(release.tag) + '</a>' +
       '<div class="cta-sub">' + escText(release.tag) + ' · ' + escText(date10(release.date)) + ' · ' +
       escText(projectChip[project.repo] || projectPlatforms[project.repo] || '') +
@@ -559,12 +558,12 @@ function projectDetail(project) {
             '<br>' + escText(projectChipNote[project.repo] || chipNote) + '</p>'
           : '') +
         downloads.map(function (asset) {
-          return '<a class="asset-link" href="' + esc(asset.url) + '" data-track="download/' + esc(project.repo) + '/' + esc(asset.name) + '"><span>↓ ' + escText(asset.name) +
+          return '<a class="asset-link" href="' + esc(asset.url) + '"><span>↓ ' + escText(asset.name) +
             '</span><small>' + asset.downloads + ' 次下载</small></a>';
         }).join('') + '</div>'
       : '') +
     releaseNotesHTML(project) +
-    (dl ? '<div class="mobile-dl-bar"><a href="' + esc(dl.asset.url) + '" data-track="download/' + esc(project.repo) + '/' + esc(dl.asset.name) + '">↓ 下载 ' + escText(dl.platformLabel) + ' · ' + escText(release.tag) + '</a></div>' : '')
+    (dl ? '<div class="mobile-dl-bar"><a href="' + esc(dl.asset.url) + '">↓ 下载 ' + escText(dl.platformLabel) + ' · ' + escText(release.tag) + '</a></div>' : '')
   );
 }
 
