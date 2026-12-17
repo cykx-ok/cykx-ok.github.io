@@ -208,11 +208,11 @@
       "series": "s3",
       "seriesOrder": 4,
       "pinned": false,
-      "title": "下一场不用记：菜鱼面试小助手 1.12.2",
+      "title": "下一场不用记：菜鱼面试小助手 1.12.3",
       "blocks": [
         {
           "type": "p",
-          "content": "菜鱼面试小助手 1.12.2 把面试之外的两条线也接上了：一场接一场的面试，和一条从投递走到 Offer 的进度。下一场会自己倒计时、能一键入会；投递、Offer、时间轴和分享卡片，电脑和手机都能用，动效也能按喜好调成标准、轻柔或关闭——打开有进场，关闭也有退场。"
+          "content": "菜鱼面试小助手 1.12.3 把面试之外的两条线也接上了：一场接一场的面试，和一条从投递走到 Offer 的进度。下一场会自己倒计时、能一键入会；投递、Offer、时间轴和分享卡片，电脑和手机都能用，动效也能按喜好调成标准、轻柔或关闭——打开有进场，关闭也有退场。1.12.3 起默认安静：菜单栏图标与下一场常驻提醒默认关闭，需要时在设置里打开。"
         },
         {
           "type": "h2",
@@ -231,7 +231,7 @@
         },
         {
           "type": "p",
-          "content": "关掉窗口也不怕：Mac 菜单栏持续倒计时，点开就能入会；Android 通知栏常驻倒计时通知；iOS 提前预约本地通知。设置里一个开关就能关掉。"
+          "content": "需要常驻时再打开：设置 → 提醒 →「下一场常驻倒计时」默认关闭；开启后 Mac 才会创建菜单栏倒计时图标，Android 显示通知栏常驻倒计时，iOS 在面试前发送本地提醒。关闭开关会立即移除 Mac 菜单栏图标并清掉系统通知；应用内首页顶部的下一场倒计时不受影响，始终显示。"
         },
         {
           "type": "gallery",
@@ -500,7 +500,29 @@
         },
         {
           "type": "h2",
-          "content": "七、三个平台，同一套体验"
+          "content": "七、1.12.3：默认安静，按需开启"
+        },
+        {
+          "type": "p",
+          "content": "1.12.3 把存在感收回来：新安装不再往菜单栏放图标，「下一场常驻倒计时」默认关闭。需要菜单栏 / 通知栏常驻时，在设置 → 提醒里手动打开，Mac 菜单栏图标这时才出现；关闭开关立即移除。未开启图标时关闭主窗口会直接退出，不留后台进程；应用内首页顶部的下一场倒计时始终保留。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview-v112/desktop-settings-version.jpg",
+          "alt": "深色模式设置抽屉，下一场常驻倒计时默认关闭，版本 v1.12.3",
+          "caption": "设置 → 提醒：开关默认关闭；底部版本 v1.12.3。",
+          "wide": true
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview-v112/mobile-settings-reminder.png",
+          "alt": "手机设置抽屉的提醒分区，下一场常驻倒计时开关处于关闭状态",
+          "caption": "手机端同一个开关也默认关闭，打开后才常驻通知栏。",
+          "portrait": true
+        },
+        {
+          "type": "h2",
+          "content": "八、三个平台，同一套体验"
         },
         {
           "type": "p",
@@ -512,8 +534,8 @@
           "items": [
             {
               "src": "/assets/posts/interview-v112/desktop-settings-light.jpg",
-              "alt": "白天模式的设置抽屉，包含下一场提醒开关",
-              "caption": "设置里可开关下一场提醒、主题与公司底色。",
+              "alt": "白天模式的设置抽屉，下一场常驻倒计时默认关闭",
+              "caption": "白天设置抽屉：主题、动效与下一场常驻倒计时（默认关闭）。",
               "label": "设置"
             },
             {
@@ -538,14 +560,14 @@
         },
         {
           "type": "p",
-          "content": "下载：[GitHub Release v1.12.2](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.2) · 源码：[cykx-ok/interview-board-mac](https://github.com/cykx-ok/interview-board-mac) · 发布说明：[1.12.2](https://github.com/cykx-ok/interview-board-mac/blob/main/%E5%8F%91%E5%B8%83%E8%AF%B4%E6%98%8E-1.12.2.md)"
+          "content": "下载：[GitHub Release v1.12.3](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.3) · 源码：[cykx-ok/interview-board-mac](https://github.com/cykx-ok/interview-board-mac) · 发布说明：[1.12.3](https://github.com/cykx-ok/interview-board-mac/blob/main/%E5%8F%91%E5%B8%83%E8%AF%B4%E6%98%8E-1.12.3.md)"
         }
       ],
       "updatedAt": "2026-12-17",
       "cover": "/assets/stories/11.svg",
-      "tldr": "菜鱼面试小助手 1.12.2：下一场自己倒计时、到点一键入会；投递看板、Offer 对比、公司时间轴和分享卡片，Mac / Android / iOS 都能用；弹层与表单进退、看板换列、分段回弹都有细腻动效，三档可调。",
+      "tldr": "菜鱼面试小助手 1.12.3：下一场自己倒计时、到点一键入会；投递看板、Offer 对比、公司时间轴和分享卡片，Mac / Android / iOS 都能用；弹层与表单进退、看板换列动效三档可调；1.12.3 起菜单栏图标与下一场常驻提醒默认关闭，按需开启。",
       "takeaways": [
-        "下一场常驻：桌面卡片、Mac 菜单栏、Android 通知、iOS 本地通知",
+        "下一场常驻：桌面卡片始终显示；Mac 菜单栏图标、Android 通知、iOS 本地通知默认关闭，设置里按需开启",
         "投递看板 + Offer 对比 + 时间轴 + 渠道转化，四种进度视图",
         "手机 Offer 对比改卡片、左滑改结果；电脑和手机都能导出 PNG / PDF 分享卡片",
         "设置 → 动效：标准 / 轻柔 / 关闭三档；1.12.2 起弹层关闭、看板换列也有收尾动画"

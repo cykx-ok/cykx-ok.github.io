@@ -3,7 +3,7 @@
     {
       "repo": "caiyu-mac",
       "name": "菜鱼 Mac 小助手",
-      "description": "菜鱼 Mac 小助手：本地优先的 macOS 菜单栏工具箱——菜单栏图标整理、电池与风扇调速、硬件内核、键盘记录、剪贴板、组件、窗口自动读取、全景调度台、截图与 Wi-Fi。macOS 13+，Apple Silicon 与 Intel。 | Local-first macOS menu bar toolkit: icon organizer, battery/fan controls, hardware, keyboard log, clipboard, widgets, window switcher, full-screen overview and screenshot/Wi-Fi tools.",
+      "description": "菜鱼 Mac 小助手：本地优先的 macOS 菜单栏工具箱——菜单栏整理 3.0、全景调度台 3.0、命令面板、风扇曲线、电池养护、剪贴板片段/加密、键盘记录、窗口、截图与 Wi-Fi。macOS 13+，Apple Silicon 与 Intel。 | Local-first macOS menu bar toolkit: organizer 3.0, overview 3.0, command palette, fan curves, battery care, clipboard vault, keyboard log, windows, screenshots and Wi-Fi.",
       "url": "https://github.com/cykx-ok/caiyu-mac",
       "cover": "screenshots/caiyu-mac.jpg",
       "icon": "assets/caiyu-mac/brand/app-icon.webp",
@@ -24,9 +24,37 @@
         "window-management"
       ],
       "license": "MIT",
-      "updatedAt": "2026-12-16T20:06:23Z",
+      "updatedAt": "2026-12-17T12:36:59Z",
       "postId": 10,
       "releases": [
+        {
+          "tag": "v0.11.0",
+          "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.11.0",
+          "date": "2026-12-17T12:33:14Z",
+          "notes": "## 菜鱼 Mac 小助手 0.11.0 / Caiyu Mac Assistant 0.11.0\n\n### 中文\n\n这一版围绕 33 项竞品审计清单持续推进：菜单栏整理升级为三分区 + 槽位热键 + 拥挤预警，网速状态项改为固定 40pt 竖排两行（箭头与数字分列对齐，不再歪斜或随位数跳动）；全景调度台 3.0 加入按需缩略预览、当前桌面过滤、数字键 1–9 直达与命名窗口工作区；新增全局命令面板 `⌥⌘K`；风扇加入四段温控曲线与交直流预设；电池加入养护计划与 90 天健康趋势；剪贴板加入片段、粘贴栈、隐私暂停与可选 AES-GCM 加密落盘；新增统一提醒中心、截后预览 / 拖拽打码 / OCR 直复制、Wi‑Fi 连接健康评分、设置搜索与备份 / 诊断导出、12 个 `caiyu://` 页面链接和只读 CLI。\n\n- 双架构：Apple Silicon（arm64）与 Intel（x86_64）DMG / ZIP，macOS 13 Ventura 及以上\n- 两个架构均通过 `--check --menu-only`、`--check`、`--pond-check`，并重新生成 90 张隔离快照\n- **已知边界**：ad-hoc 本地签名、未做 Apple 公证，未内置 Sparkle 自动更新；手动检查更新；App Intents / 完整英文界面与多显示器独立隐藏区留待后续\n- 隐私：默认开关保持键盘监听 / 用机记录 / 网络历史 / 断网提示 / 剪贴板开启，桌面组件与菜单栏整理默认关闭；剪贴板默认仅内存，加密落盘需主动开启\n\n### English\n\n0.11.0 upgrades the menu bar organizer (visible / expandable hidden / always hidden zones, drag ordering, per-item hotkey slots, presets and crowding estimate) and replaces the status item speed readout with a fixed 40 pt two-line layout whose arrows and values are separately aligned. Full-screen overview 3.0 adds on-demand in-memory thumbnails, current-Space filtering, number keys 1–9 and saved window workspaces. Also new: global command palette (`⌥⌘K`), four-point fan curves with AC/battery presets, battery care plan and 90-day health trend, clipboard snippets/paste stack/privacy pause/optional AES-GCM persistence, unified alert center, post-capture preview bar with drag-to-redact and auto OCR copy, Wi-Fi connection health score, settings search, backup/diagnostics export, 12 `caiyu://` links and a read-only CLI.\n\n**Known boundaries.** Ad-hoc signed and not notarized; no Sparkle auto-update (manual update check); App Intents, full English UI and per-display menu bar zones remain future work. Both arm64 and x86_64 builds require macOS 13 Ventura or later.\n\n### SHA-256\n\n- `CaiyuAssistant-0.11.0-arm64.dmg` — `7c9d7f0f05efa5abd988cfb91a48a24cea82b3cb235bc4e2f8cd724aa84eb3f0`\n- `CaiyuAssistant-0.11.0-arm64.zip` — `2dba2fa1cd6e32e36f88aac9fadd705cbca31272eee3c5ff96d41497ced6c496`\n- `CaiyuAssistant-0.11.0-intel.dmg` — `cfe7a4c3cc9481faba2fb775e6be4d34737e9a128c3129ca51c41f6bc23a5e55`\n- `CaiyuAssistant-0.11.0-intel.zip` — `1cfbf5b518fba066e2f5d58f993c1bd91ef8273aae2629de8e5e357df6c4d65a`\n",
+          "assets": [
+            {
+              "name": "CaiyuAssistant-0.11.0-arm64.dmg",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.11.0/CaiyuAssistant-0.11.0-arm64.dmg",
+              "downloads": 0
+            },
+            {
+              "name": "CaiyuAssistant-0.11.0-arm64.zip",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.11.0/CaiyuAssistant-0.11.0-arm64.zip",
+              "downloads": 0
+            },
+            {
+              "name": "CaiyuAssistant-0.11.0-intel.dmg",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.11.0/CaiyuAssistant-0.11.0-intel.dmg",
+              "downloads": 0
+            },
+            {
+              "name": "CaiyuAssistant-0.11.0-intel.zip",
+              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.11.0/CaiyuAssistant-0.11.0-intel.zip",
+              "downloads": 0
+            }
+          ]
+        },
         {
           "tag": "v0.10.0",
           "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.10.0",
@@ -118,24 +146,6 @@
               "downloads": 2
             }
           ]
-        },
-        {
-          "tag": "v0.6.0",
-          "url": "https://github.com/cykx-ok/caiyu-mac/releases/tag/v0.6.0",
-          "date": "2026-12-16T12:27:25Z",
-          "notes": "## 菜鱼 Mac 小助手 v0.6.0\n\n### 新功能\n- **状态 → 设备**：逐核 P/E 负载、屏幕亮度与刷新率、按需 2 秒帧率测试、24 小时亮度时间流、会话鼠标/触控板点击计数（不记录位置）。\n- **实验室（⌘8）**：\n  - **Wi‑Fi**：位置标签与手动测点、RSSI 校准距离粗估（明确提示单点不能定方向，不扫描/不读热点名）。\n  - **窗口标签管理**：显式读取窗口后搜索（`app:`、`title:`、`-排除`、引号、`/正则/`）、切换、并排（第二窗拒绝自动回滚）、临时收起与跨屏恢复；离开页面清空标题与列表，不写历史、不自动关窗；无辅助功能权限时降级。\n  - **截图工作台**：系统区域截图 → 钉桌面（最多 5 张内存浮窗）→ 复制/本机 Vision OCR；只有显式点击才读取剪贴板图片；取消不会粘贴上一张。\n- **组件中心升级**：我的组件 / 探索模板、真实原生卡片预览、二级配置、⌘F 搜索、模板非破坏补齐、边缘吸附与复位。卡片为系统资源、网络、电池、屏幕、时钟，鱼缸可选。旧「今日鱼塘」桌面卡下线并强制停用迁移。\n- **后台键盘统计修复**：改用被动会话级 `CGEvent.tap`（只监听不拦截），关闭面板后继续统计，自动处理系统禁用恢复、唤醒与重新授权检查。\n- **温度**：Apple Silicon 的 `PMU tdie*` / `PMU2 tdie*` 晶粒测点归入 CPU/SoC；本机无独立 GPU / 键盘测点时隐藏对应卡片，不再显示占位 `—`。\n- **电池**：分开显示电池净功率与适配器额定功率（保留真实 0 W，适配器不是实时输入）。\n- 新的「潮汐 C」图标、桌面卡视觉、截图样本、演示 GIF 与 [产品调研笔记](https://github.com/cykx-ok/caiyu-mac/blob/main/docs/caiyu/RESEARCH.md)。\n\n### 安装包\n- `CaiyuAssistant-0.6.0.dmg` / `CaiyuAssistant-0.6.0.zip`：macOS 13+，Apple Silicon。应用为本地 ad-hoc 签名、未公证；首次打开请按 README 的说明在隐私与安全性中放行。\n- DMG SHA-256: `3aa661b737e1965aba2eca49031ee78f906d0d536dcba0b4a0bddbfbae25d16f`\n- ZIP SHA-256: `80c0fba55e7b730cd9f71acb9146495b62e03c37f4639f9994095b4db5b4a475`\n\n### 验证\n- `--check`（含设备、Wi‑Fi、后台 tap、窗口回滚、截图/OCR、组件迁移与吸附）、`--check --activity-only`、`--check --menu-only`、`--pond-check`、`--pond-ui-check`、`--pond-desktop-check` 与 `--pond-snapshots`（60 张隔离样本）均通过。\n- 说明：窗口辅助功能真实读取与区域截屏交互需要用户授权后手动触发；自动化以隔离假驱动/本机合成图片验证回滚、解析与 OCR。Intel 与多显示器实机未验证。\n",
-          "assets": [
-            {
-              "name": "CaiyuAssistant-0.6.0.dmg",
-              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.6.0/CaiyuAssistant-0.6.0.dmg",
-              "downloads": 3
-            },
-            {
-              "name": "CaiyuAssistant-0.6.0.zip",
-              "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.6.0/CaiyuAssistant-0.6.0.zip",
-              "downloads": 3
-            }
-          ]
         }
       ]
     },
@@ -190,7 +200,7 @@
             {
               "name": "photo-index-ios-v0.6.15-unsigned.ipa",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.15/photo-index-ios-v0.6.15-unsigned.ipa",
-              "downloads": 1
+              "downloads": 3
             },
             {
               "name": "photo-index-macos-v0.6.15.dmg",
@@ -461,7 +471,7 @@
     {
       "repo": "interview-board-mac",
       "name": "菜鱼面试小助手",
-      "description": "菜鱼面试小助手：下一场倒计时、一键入会、投递看板、Offer 对比、进度时间轴、左滑操作、PNG/PDF 分享卡片，以及进退与换列动效（三档可调），本地存储，覆盖 macOS / Android / iOS。 | Local-first interview tracker with next-up countdown, one-tap meeting join, application board, offer comparison, timeline, swipe actions, PNG/PDF share cards, and adjustable motion for overlays and board moves on macOS, Android and iOS.",
+      "description": "菜鱼面试小助手：下一场提醒默认关闭、Mac 菜单栏图标按需开启；投递看板、Offer 对比、时间轴、左滑、PNG/PDF 分享与三档动效，本地存储，覆盖 macOS / Android / iOS。 | Local-first interview tracker: next-up reminders off by default, opt-in macOS menu bar, application board, offer comparison, timeline, swipe actions, PNG/PDF share cards and motion levels on macOS, Android and iOS.",
       "url": "https://github.com/cykx-ok/interview-board-mac",
       "cover": "screenshots/interview-board-mac.jpg",
       "icon": "assets/interview-board/brand/app-icon.webp",
@@ -481,9 +491,52 @@
         "productivity"
       ],
       "license": "MIT",
-      "updatedAt": "2026-12-17T09:45:02Z",
+      "updatedAt": "2026-12-17T12:30:16Z",
       "postId": 11,
       "releases": [
+        {
+          "tag": "v1.12.3",
+          "url": "https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.3",
+          "date": "2026-12-17T12:30:36Z",
+          "notes": "# 菜鱼面试小助手 1.12.3 · 默认安静：菜单栏图标按需开启\n\n1.12.3 只改默认行为与 Mac 菜单栏图标的创建方式：安装后默认不再往菜单栏放图标，「下一场常驻倒计时」默认关闭；需要时在设置里打开，图标才会出现。\n\n## 这次改了什么\n\n| 位置 | 现在的行为 |\n| --- | --- |\n| 默认设置 | 「设置 → 提醒 → 下一场常驻倒计时」默认关闭；新安装不会主动在菜单栏放图标，也不会主动发 Android 常驻通知或预约 iOS 本地通知 |\n| Mac 菜单栏图标 | 启动时不创建菜单栏图标；打开「下一场常驻倒计时」后才创建图标，并显示下一场倒计时与菜单 |\n| 关闭开关 | 关闭「下一场常驻倒计时」时立即移除 Mac 菜单栏图标，并通知 Android / iOS 清掉下一场通知 |\n| 关闭主窗口 | 未开启菜单栏图标时，关闭主窗口直接退出应用，不留后台空进程；开启图标时仍驻留菜单栏 |\n| 应用内下一场 | 首页顶部常驻的「下一场」倒计时不受影响，始终显示 |\n\n## 兼容与升级\n\n- 数据格式不变，直接覆盖安装即可；已有面试、待办、投递看板与外观设置都会保留。\n- 曾手动打开过「下一场常驻倒计时」的旧数据会保留开启状态；未开启或缺少该字段的旧数据按关闭处理。\n\n## 安装与升级\n\n| 平台 | 文件 | 系统要求 |\n| --- | --- | --- |\n| macOS | `CaiyuInterview-1.12.3.dmg` | macOS 13+ · Apple 芯片（M1 及以后） |\n| Android | `CaiyuInterview-1.12.3-Android-preview.apk` | Android 7.0+ |\n| iOS | `CaiyuInterview-1.12.3-unsigned.ipa` | iOS 15+，未签名，需自签 |\n\n三端包内页面与 `源码/index.html` 逐字节一致；Mac 版已本机安装并启动验证。\n\n## 验证\n\n- 自动化测试 50 项全部通过；新增 1 项「下一场提醒默认关闭，不向原生外壳发送倒计时」，并补充关闭开关时的 `enabled:false` 断言。\n- 原生 Mac 外壳编译通过：启动不创建 `NSStatusItem`，开启设置后才创建，关闭设置立即移除。\n\n---\n\n# Caiyu Interview 1.12.3 · Quiet by default\n\n1.12.3 changes only the default and how the macOS menu-bar icon is created. A fresh install no longer puts an icon in the menu bar and leaves \"Next-up countdown\" off; enable it in Settings when you want the extra surface.\n\n## What changed\n\n| Where | New behaviour |\n| --- | --- |\n| Defaults | Settings → Reminders → \"Next-up countdown\" starts off. A fresh install does not add a macOS menu-bar icon, does not post an ongoing Android notification, and does not schedule an iOS local notification |\n| macOS menu-bar icon | No icon is created at launch. Enabling \"Next-up countdown\" creates the icon and shows the live countdown and menu |\n| Turning it off | Turning the switch off removes the macOS menu-bar icon immediately and clears the next-interview notification on Android / iOS |\n| Closing the window | With the menu-bar icon off, closing the main window quits the app instead of leaving a hidden background process; with the icon on, the app stays in the menu bar |\n| In-app next-up | The pinned next-interview countdown at the top of the app is unchanged and always visible |\n\n## Compatibility\n\n- Data format is unchanged; install over the previous version. Existing interviews, to-dos, application board and appearance settings are kept.\n- Existing data that explicitly enabled \"Next-up countdown\" stays enabled; missing or off values are treated as off.\n\n## Install\n\n| Platform | File | Requirements |\n| --- | --- | --- |\n| macOS | `CaiyuInterview-1.12.3.dmg` | macOS 13+ · Apple Silicon (M1 or later) |\n| Android | `CaiyuInterview-1.12.3-Android-preview.apk` | Android 7.0+ |\n| iOS | `CaiyuInterview-1.12.3-unsigned.ipa` | iOS 15+, unsigned, self-sign required |\n\nThe bundled page in all three builds is byte-identical to `源码/index.html`; the macOS build is installed and launched locally for verification.\n\n## Verification\n\n- All 50 automated tests pass, including a new test asserting that next-up reminders default off and send no countdown to native shells, plus `enabled:false` assertions when turning the switch off.\n- The native macOS shell compiles: it does not create an `NSStatusItem` at launch, creates it only after the setting is enabled, and removes it immediately when disabled.\n\n\n## 下载与校验 / Downloads & checksums\n\n三端安装包与 `SHA256SUMS.txt` 位于本页 Assets；演示 GIF 为 1.12 系列共用。 / All three installers and `SHA256SUMS.txt` are attached below; demo GIFs are shared across the 1.12 line.\n",
+          "assets": [
+            {
+              "name": "CaiyuInterview-1.12.3-Android-preview.apk",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.3/CaiyuInterview-1.12.3-Android-preview.apk",
+              "downloads": 0
+            },
+            {
+              "name": "CaiyuInterview-1.12.3-unsigned.ipa",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.3/CaiyuInterview-1.12.3-unsigned.ipa",
+              "downloads": 0
+            },
+            {
+              "name": "CaiyuInterview-1.12.3.dmg",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.3/CaiyuInterview-1.12.3.dmg",
+              "downloads": 0
+            },
+            {
+              "name": "kanban-offer-demo.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.3/kanban-offer-demo.gif",
+              "downloads": 0
+            },
+            {
+              "name": "mobile-swipe-demo.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.3/mobile-swipe-demo.gif",
+              "downloads": 0
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.3/SHA256SUMS.txt",
+              "downloads": 0
+            },
+            {
+              "name": "share-card-export-demo.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.3/share-card-export-demo.gif",
+              "downloads": 0
+            }
+          ]
+        },
         {
           "tag": "v1.12.2",
           "url": "https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.2",
@@ -493,17 +546,17 @@
             {
               "name": "CaiyuInterview-1.12.2-Android-preview.apk",
               "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2-Android-preview.apk",
-              "downloads": 1
+              "downloads": 2
             },
             {
               "name": "CaiyuInterview-1.12.2-unsigned.ipa",
               "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2-unsigned.ipa",
-              "downloads": 2
+              "downloads": 3
             },
             {
               "name": "CaiyuInterview-1.12.2.dmg",
               "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2.dmg",
-              "downloads": 1
+              "downloads": 2
             },
             {
               "name": "kanban-offer-demo.gif",
@@ -683,74 +736,6 @@
               "name": "SHA256SUMS.txt",
               "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.11.0/SHA256SUMS.txt",
               "downloads": 2
-            }
-          ]
-        },
-        {
-          "tag": "v1.10.0",
-          "url": "https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.10.0",
-          "date": "2026-12-15T17:02:20Z",
-          "notes": "# 菜鱼面试小助手 1.10.0 · 面试准备与复盘\n\n点公司名进入编辑，展开「面试准备」。资料按轮次保存在本机。\n\n![面前准备](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/8edbcf263d67684b467b3370c4ddfe2462cd4898/screenshots/07-preparation.gif)\n\n- 岗位与行程：应聘职位、岗位要求快照、面试方式候选、自定义方式、会议号或地址、反问备忘。\n- 准备清单：六个可独立勾选的项目、分段进度条、剩余数、全部确认、清空勾选、完成提示、手机卡片摘要。\n- 移动交互：窄屏单列、宽屏双列、整块标签可点、长职位名截断、进度优先展示。\n- 面后复盘：亮点、卡点、改进方案、折叠时显示记录数。\n- 数据：新字段可搜、CSV 往返、旧表兼容、JSON 保留、下一轮复用职位与要求、隔离会场与复盘。\n\n![面后复盘](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/8edbcf263d67684b467b3370c4ddfe2462cd4898/screenshots/08-review.gif)\n\n升级前请导出 JSON。macOS 通用包未公证；Android 为独立体验包，签名可能不同；iOS IPA 未签名，需自行签名。导出文件含个人资料，请妥善保管。\n",
-          "assets": [
-            {
-              "name": "01-interview-flow.gif",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/01-interview-flow.gif",
-              "downloads": 1
-            },
-            {
-              "name": "02-smart-scheduling.gif",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/02-smart-scheduling.gif",
-              "downloads": 1
-            },
-            {
-              "name": "03-todo-progress.gif",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/03-todo-progress.gif",
-              "downloads": 1
-            },
-            {
-              "name": "04-follow-up.gif",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/04-follow-up.gif",
-              "downloads": 1
-            },
-            {
-              "name": "05-review.gif",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/05-review.gif",
-              "downloads": 1
-            },
-            {
-              "name": "06-deadlines.gif",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/06-deadlines.gif",
-              "downloads": 2
-            },
-            {
-              "name": "07-preparation.gif",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/07-preparation.gif",
-              "downloads": 2
-            },
-            {
-              "name": "08-review.gif",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/08-review.gif",
-              "downloads": 2
-            },
-            {
-              "name": "CaiyuInterview-1.10.0-Android-preview.apk",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/CaiyuInterview-1.10.0-Android-preview.apk",
-              "downloads": 2
-            },
-            {
-              "name": "CaiyuInterview-1.10.0-unsigned.ipa",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/CaiyuInterview-1.10.0-unsigned.ipa",
-              "downloads": 4
-            },
-            {
-              "name": "CaiyuInterview-1.10.0.dmg",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/CaiyuInterview-1.10.0.dmg",
-              "downloads": 2
-            },
-            {
-              "name": "SHA256SUMS.txt",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/SHA256SUMS.txt",
-              "downloads": 3
             }
           ]
         }
