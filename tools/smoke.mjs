@@ -252,7 +252,8 @@ async function main() {
     check('项目详情：信任条（版本数/最近更新/下载次数）', /5\s*个版本/.test(detail.trust) && /次/.test(detail.trust), detail.trust.replace(/\s+/g, ' ').trim().slice(0, 60));
     check('项目详情：Release Notes 结构化卡片', detail.rn === 5 && detail.rnOpen >= 2 && detail.rnLead.length > 8, `${detail.rn} 张，首张 ${detail.rnOpen} 条要点`);
     check('项目详情：下载区含系统要求与多资产', detail.assets >= 2 && /macOS 13\+/.test(detail.note), `${detail.assets} 个资产`);
-    check('项目详情：专属 OG 图 + SoftwareApplication JSON-LD', /og\/projects-caiyu-mac\.png$/.test(detail.og) && detail.ldType === 'SoftwareApplication' && detail.ldVer === '0.9.0', `v${detail.ldVer}`);
+    const expectVer = await cdp.eval(`(function(){try{return projectList.find(function(p){return p.repo==='caiyu-mac'}).releases[0].tag.replace(/^v/,'')}catch(e){return ''}})()`);
+    check('项目详情：专属 OG 图 + SoftwareApplication JSON-LD', /og\/projects-caiyu-mac\.png$/.test(detail.og) && detail.ldType === 'SoftwareApplication' && expectVer && detail.ldVer === expectVer, `v${detail.ldVer}`);
     check('项目详情：移动端悬浮下载条存在', detail.bar);
 
     // 三端项目（照片小助手）：系统要求 + Release Notes 解析
@@ -293,7 +294,7 @@ async function main() {
       return {lab:/极光网格/.test(lab)&&/交互实验/.test(lab), guide:/产品图解/.test(guide), proj:/项目 · photo-index/.test(proj), tag:/标签/.test(tag), post:/cmd-item/.test(post)};
     })()`);
     check('⌘K：搜实验', cmd.lab);
-    check('⌘K：搜 86 项产品图解', cmd.guide);
+    check('⌘K：搜产品图解（四款助手 100 项）', cmd.guide);
     check('⌘K：搜项目', cmd.proj);
     check('⌘K：搜标签', cmd.tag);
     check('⌘K：搜文章', cmd.post);
@@ -339,12 +340,13 @@ async function main() {
     })()`);
     check('文章 13：单 h1 + 30 秒导读卡', post13.h1 === 1 && post13.tldr && /导读/.test(post13.tldrLabel), post13.tldrLabel);
     check('文章 13：农历生日 Demo 12 格、可切换、闰六月正确', post13.years === 12 && post13.demoChanged && post13.leapOk, `now ${post13.nowCells}`);
-    // 点图播视频（静态页延迟创建 <video>）
-    await cdp.eval(`document.querySelector('figure.fig-video .image-zoom[data-video-zoom]').click()`);
-    await sleep(500);
-    const video = await cdp.eval(`(function(){var v=document.querySelector('figure.fig-video video.block-video');var img=document.querySelector('figure.fig-video img');return {exists:!!v,hidden:v?v.hidden:null,src:v?v.getAttribute('src'):'',imgHidden:img?img.hidden:null,poster:v?v.getAttribute('poster'):''};})()`);
-    check('文章 13：点击海报惰性创建 MP4 视频并隐藏图片', video.exists && !video.hidden && /\.mp4$/.test(video.src) && video.imgHidden === true, video.src.split('/').pop());
-    check('文章 13：静态视频海报已就位', /\.(jpg|jpeg|png|webp)$/i.test(post13.videoPoster), post13.videoPoster.split('/').pop());
+    // 文章 13 已改版为图集：逐屏滚动触发懒加载，检查图片全部正常加载、竖图套用手机比例
+    const pageH = await cdp.eval(`document.documentElement.scrollHeight`);
+    for (let y = 0; y <= pageH; y += 600) { await cdp.eval(`window.scrollTo(0, ${y})`); await sleep(140); }
+    await cdp.eval(`window.scrollTo(0, document.documentElement.scrollHeight); document.querySelectorAll('#pdetail .gal-card img').forEach(function(i){ i.loading='eager'; })`);
+    await sleep(1800);
+    const gal = await cdp.eval(`(function(){var imgs=[].slice.call(document.querySelectorAll('#pdetail .gal-card img'));return {n:imgs.length, ok:imgs.filter(function(i){return i.complete&&i.naturalWidth>0}).length, portrait:document.querySelectorAll('#pdetail .gal-card.portrait').length};})()`);
+    check('文章 13：图集图片全部加载 · 竖图自动收窄为手机比例', gal.n >= 6 && gal.ok === gal.n && gal.portrait >= 1, `${gal.ok}/${gal.n} 张，竖图 ${gal.portrait}`);
     check('文章 13：系列导航进度条 + @graph JSON-LD', post13.snav && /BlogPosting/.test(post13.ldTypes) && /BreadcrumbList/.test(post13.ldTypes), post13.ldTypes);
     check('文章 13：评论入口（滚动自动加载钩子已挂）', post13.giscusBtn && (await cdp.eval(`typeof scheduleCommentsAutoLoad === 'function'`)));
 

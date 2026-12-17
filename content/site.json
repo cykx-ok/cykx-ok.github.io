@@ -309,6 +309,10 @@
           ]
         },
         {
+          "type": "demo",
+          "name": "interview-timeline"
+        },
+        {
           "type": "h2",
           "content": "三、Offer、时间轴与转化"
         },
