@@ -1,0 +1,16 @@
+{
+  "macOS": "macos",
+  "生日提醒": "birthday-reminder",
+  "桌面组件": "desktop-widget",
+  "大数字卡": "big-number-card",
+  "面试管理": "interview-manager",
+  "交互设计": "interaction-design",
+  "独立开发": "indie-dev",
+  "效率工具": "productivity",
+  "开源项目": "open-source-project",
+  "Android": "android",
+  "iOS": "ios",
+  "照片管理": "photo-management",
+  "博客": "blog",
+  "开源": "open-source"
+}

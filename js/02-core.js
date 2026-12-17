@@ -115,6 +115,23 @@ function uid() {
   return 'b' + Date.now() + Math.random().toString(36).slice(2, 6);
 }
 
+function newBlock(type) {
+  var id = uid();
+  if (type === 'code') return { id: id, type: 'code', lang: 'python', content: '' };
+  if (type === 'table')
+    return {
+      id: id,
+      type: 'table',
+      rows: [
+        ['', '', ''],
+        ['', '', ''],
+        ['', '', ''],
+      ],
+    };
+  if (type === 'image') return { id: id, type: 'image', src: '' };
+  return { id: id, type: type, content: '' };
+}
+
 /* ═══ Toasts (stackable + undo) ═══ */
 function toast(msg, kind, opts) {
   opts = opts || {};

@@ -1,5 +1,6 @@
 /* ═══ Post detail ═══ */
 function openPost(id, restoring) {
+  if (typeof closeShareMenu === 'function') closeShareMenu();
   var currentPg = document.querySelector('.pg.on').id.replace('pg-', '');
   var p = posts.find(function (x) {
     return x.id === id;
@@ -39,7 +40,7 @@ function openPost(id, restoring) {
     (ser ? '<span class="badge badge-series">' + escText(ser.name) + '</span>' : '') +
     p.tags
       .map(function (t) {
-        return '<span class="tag">' + escText(t) + '</span>';
+        return '<a class="tag" href="' + tagPageURL(t) + '" onclick="event.preventDefault();filterTag(\'' + t + '\')">' + escText(t) + '</a>';
       })
       .join('') +
     '<span style="font-size:12px;color:var(--text4);display:inline-flex;align-items:center;gap:3px"><i data-lucide="clock" class="icon-sm"></i>' +
@@ -47,13 +48,15 @@ function openPost(id, restoring) {
     '</span>' +
     '<span class="fm-r">' +
     (p.draft ? '' : bookmarkButton(p.id)) +
+    (p.draft ? '' : '<button class="edit-btn share-btn" type="button" aria-haspopup="dialog" aria-expanded="false" onclick="toggleShareMenu(event,' + p.id + ',this)" aria-label="分享文章" data-tip="分享"><i data-lucide="share-2" class="icon-sm"></i></button>') +
+    (p.draft ? '' : '<a class="edit-btn post-md-link" href="/posts/' + p.id + '.md" target="_blank" rel="noopener" aria-label="Markdown 原稿" data-tip="Markdown 原稿">MD</a>') +
     '<button class="edit-btn type-toggle" onclick="toggleReaderSize(this)" aria-label="放大正文字号" aria-pressed="' +
     document.body.classList.contains('large-type') + '">Aa</button>' +
     '<button class="edit-btn" onclick="toggleImmersive()" aria-label="沉浸阅读" data-tip="沉浸阅读"><i data-lucide="maximize-2" class="icon-sm">⛶</i></button>' +
-    '<button class="edit-btn admin-only" onclick="editPost(' +
+    '<button class="edit-btn admin-only" onclick="openEditPost(' +
     p.id +
     ')" data-tip="编辑"><i data-lucide="edit-3" class="icon-sm"></i>编辑</button>' +
-    '<button class="del admin-only" onclick="delPost(' +
+    '<button class="del admin-only" onclick="removePost(' +
     p.id +
     ')" data-tip="删除"><i data-lucide="trash-2" class="icon-sm"></i></button>' +
     '</span></div>';
@@ -145,9 +148,20 @@ function openPost(id, restoring) {
     setupTocObserver();
     initCarousels(document.getElementById('pdetail'));
     enhanceArticle(document.querySelector('#pdetail .mb'), blocks);
-    if (typeof hydratePostDemos === 'function') hydratePostDemos(document.getElementById('pdetail'));
+    var demoHost = document.getElementById('pdetail');
+    if (typeof hydratePostDemos === 'function') hydratePostDemos(demoHost);
+    else if (
+      blocks.some(function (b) { return b.type === 'demo'; }) &&
+      typeof ensureDemosModule === 'function'
+    ) {
+      ensureDemosModule().then(function (ok) {
+        if (ok && typeof hydratePostDemos === 'function' && demoHost.isConnected) hydratePostDemos(demoHost);
+      });
+    }
+    if (typeof setPostSocialMeta === 'function') setPostSocialMeta(p);
     if (typeof scheduleCommentsAutoLoad === 'function') scheduleCommentsAutoLoad();
     window.scrollTo({ top: 0, behavior: 'instant' });
+    if (typeof trackPageview === 'function') trackPageview();
   }
   if (useVT) {
     vtCard.style.viewTransitionName = 'post-cover';
@@ -160,6 +174,57 @@ function openPost(id, restoring) {
   } else {
     paintPost();
   }
+}
+
+function setPostSocialMeta(p) {
+  var head = document.head;
+  function setMeta(name, value) {
+    var isProp = /^(og|article):/.test(name);
+    var el = head.querySelector('meta[property="' + name + '"]') || head.querySelector('meta[name="' + name + '"]');
+    if (!el) {
+      el = document.createElement('meta');
+      el.setAttribute(isProp ? 'property' : 'name', name);
+      head.appendChild(el);
+    }
+    el.setAttribute('content', value);
+  }
+  var url = absolutePostURL(p.id);
+  var cover = location.origin + '/og/posts-' + p.id + '.png';
+  var desc = String(p.tldr || excerptFromBlocks(p.blocks || [])).replace(/\s+/g, ' ').slice(0, 180);
+  setMeta('og:type', 'article');
+  setMeta('og:title', p.title + ' · 菜鱼博客');
+  setMeta('og:description', desc);
+  setMeta('og:url', url);
+  setMeta('og:image', cover);
+  setMeta('og:image:width', '1200');
+  setMeta('og:image:height', '630');
+  setMeta('og:image:alt', p.title + ' · 菜鱼博客');
+  setMeta('twitter:card', 'summary_large_image');
+  setMeta('twitter:title', p.title);
+  setMeta('twitter:description', desc);
+  setMeta('twitter:image', cover);
+  setMeta('article:published_time', p.date);
+  setMeta('article:modified_time', p.updatedAt || p.date);
+  setMeta('article:author', '菜鱼（cykx）');
+  var mdLink = document.getElementById('post-md-alternate');
+  if (!mdLink) {
+    mdLink = document.createElement('link');
+    mdLink.id = 'post-md-alternate';
+    mdLink.rel = 'alternate';
+    mdLink.type = 'text/markdown';
+    head.appendChild(mdLink);
+  }
+  mdLink.href = '/posts/' + p.id + '.md';
+  mdLink.title = 'Markdown 原稿';
+  head.querySelectorAll('meta[property="article:tag"]').forEach(function (m) {
+    m.remove();
+  });
+  (p.tags || []).forEach(function (t) {
+    var m = document.createElement('meta');
+    m.setAttribute('property', 'article:tag');
+    m.setAttribute('content', t);
+    head.appendChild(m);
+  });
 }
 
 function toggleReaderSize(button) {

@@ -200,20 +200,17 @@ function renderBlocksHTML(blocks) {
         escText(b.content) +
         '</div></div>';
     } else if (b.type === 'image') {
-      var imageSrc = esc(b.poster || b.src || '');
+      var imageRaw = b.poster || b.src || '';
+      var imageSrc = esc(imageRaw);
       var isVideo = /\.mp4(\?|$)/i.test(b.src || '');
-      var imageSize = Number.isSafeInteger(b.width) && b.width > 0 && Number.isSafeInteger(b.height) && b.height > 0
-        ? ' width="' + b.width + '" height="' + b.height + '"' : '';
       html +=
         '<figure class="fig' +
         (b.wide ? ' fig-wide' : '') +
         (b.portrait ? ' fig-portrait' : '') +
         (isVideo ? ' fig-video' : '') +
-        '"><a class="image-zoom" data-image-zoom' + (isVideo ? ' data-video-zoom' : '') + ' href="' + imageSrc + '"><img loading="lazy" decoding="async" src="' +
-        imageSrc +
-        '" alt="' +
-        esc(b.alt || '放大图片') +
-        '"' + imageSize + '></a>' +
+        '"><a class="image-zoom" data-image-zoom' + (isVideo ? ' data-video-zoom' : '') + ' href="' + imageSrc + '">' +
+        pictureHTML(imageRaw, b.alt || '放大图片', { sizes: '(max-width: 820px) 100vw, 760px', width: b.width, height: b.height }) +
+        '</a>' +
         (b.caption ? '<figcaption>' + inlineMd(b.caption) + '</figcaption>' : '') +
         (b.poster ? '<div class="media-actions"><button type="button" data-media-play="' + escText(b.src) +
           '" data-media-poster="' + imageSrc + '" aria-pressed="false">' + (isVideo ? '播放动图' : '播放 GIF') + '</button>' +
@@ -229,8 +226,12 @@ function renderBlocksHTML(blocks) {
         '<div class="gal-track" tabindex="0" role="region" aria-label="' + escText(b.title || '文章图片') + '，可用方向键浏览">' +
         items.map(function (item) {
           var source = esc(item.src || '');
-          return '<figure class="gal-card"><a class="image-zoom" data-image-zoom href="' + source + '"><img loading="lazy" decoding="async" src="' + source +
-            '" data-label="' + esc(item.label || '') + '" alt="' + esc(item.alt || '放大图片') + '"></a>' +
+          return '<figure class="gal-card"><a class="image-zoom" data-image-zoom href="' + source + '">' +
+            pictureHTML(item.src || '', item.alt || '放大图片', {
+              sizes: '(max-width: 820px) 82vw, 640px',
+              attrs: 'data-label="' + escAttr(item.label || '') + '"',
+            }) +
+            '</a>' +
             (item.caption ? '<figcaption>' + inlineMd(item.caption) + '</figcaption>' : '') +
             '</figure>';
         }).join('') +

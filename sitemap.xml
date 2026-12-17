@@ -1,13 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://cykx-ok.github.io/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://cykx-ok.github.io/posts/10/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://cykx-ok.github.io/posts/13/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://cykx-ok.github.io/posts/11/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://cykx-ok.github.io/posts/10/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://cykx-ok.github.io/posts/7/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://cykx-ok.github.io/posts/8/</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://cykx-ok.github.io/projects/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cykx-ok.github.io/articles/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cykx-ok.github.io/lab/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cykx-ok.github.io/about/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cykx-ok.github.io/tags/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cykx-ok.github.io/tags/macos/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://cykx-ok.github.io/tags/indie-dev/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://cykx-ok.github.io/tags/blog/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://cykx-ok.github.io/tags/big-number-card/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://cykx-ok.github.io/tags/interaction-design/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://cykx-ok.github.io/tags/open-source/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://cykx-ok.github.io/tags/open-source-project/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://cykx-ok.github.io/tags/interview-manager/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://cykx-ok.github.io/tags/birthday-reminder/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://cykx-ok.github.io/tags/productivity/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://cykx-ok.github.io/tags/photo-management/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://cykx-ok.github.io/tags/desktop-widget/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://cykx-ok.github.io/tags/android/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://cykx-ok.github.io/tags/ios/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://cykx-ok.github.io/series/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cykx-ok.github.io/series/s3/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
 </urlset>

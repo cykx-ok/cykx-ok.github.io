@@ -1268,3 +1268,129 @@ html.theme-vt::view-transition-new(root) {
     animation: none;
   }
 }
+/* ── 响应式图片容器 ── */
+picture {
+  display: block;
+}
+.pi-thumb picture,
+.story-frame picture,
+.project-zoom picture {
+  width: 100%;
+  height: 100%;
+}
+.gal-card picture {
+  width: 100%;
+}
+
+/* ── 文章分享菜单 ── */
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.share-menu {
+  position: fixed;
+  z-index: 1400;
+  padding: 8px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+  animation: share-menu-in 0.16s var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+@keyframes share-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.share-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px 8px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--text2);
+}
+.share-close {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text2);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.share-close:hover {
+  background: var(--bg2);
+  color: var(--text);
+}
+.share-list {
+  display: grid;
+  gap: 2px;
+}
+.share-list button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.share-list button:hover,
+.share-list button:focus-visible {
+  background: var(--bg2);
+  outline: none;
+}
+.share-list button i {
+  flex: 0 0 auto;
+  color: var(--accent);
+}
+.share-list button span {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.share-list button b {
+  font-size: 13px;
+  font-weight: 600;
+}
+.share-list button small {
+  font-size: 11px;
+  color: var(--text4, var(--text2));
+}
+.post-md-link {
+  text-decoration: none;
+}
+
+/* ── 第二轮：分享菜单 / 标签与系列静态页入口 / Markdown 链接 ── */
+.fm a.tag, .post-tags-static a.tag, .pi a.tag { text-decoration: none; color: inherit; }
+.post-tags-static { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 4px; }
+.post-tags-static .tag { font-size: 12.5px; padding: 4px 11px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.09); color: var(--muted, #8b95ad); }
+html:not(.dark) .post-tags-static .tag { background: #f3f4f6; border-color: #e5e7eb; color: #4b5563; }
+.sc-static-link, .tag-static-link { font-size: 12px; color: var(--accent, #83e8d0); text-decoration: none; white-space: nowrap; }
+.sc-static-link:hover, .tag-static-link:hover { text-decoration: underline; }
+.sc-static-link { margin-left: auto; margin-right: 8px; }
+.tag-static-link { font-weight: 500; }
+.post-md-link { font-size: 11px; font-weight: 700; letter-spacing: .02em; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.fm-r { gap: 6px; }
+.share-btn[aria-expanded="true"] { color: var(--accent, #83e8d0); border-color: var(--accent, #83e8d0); }
+@media (max-width: 560px) {
+  .share-menu { width: min(260px, calc(100vw - 24px)); }
+  .post-md-link { display: none; }
+}

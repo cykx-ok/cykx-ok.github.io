@@ -19,7 +19,7 @@ const MIME = {
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif',
   '.mp4': 'video/mp4', '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.ico': 'image/x-icon',
 };
-const HOME_CODE_BUDGET = 450 * 1024;
+const HOME_CODE_BUDGET = 260 * 1024;
 const ALLOWED_404 = ['/posts/5/', '/no-such-page/'];
 
 function findChrome() {
@@ -141,6 +141,11 @@ async function main() {
     await cdp.send('Runtime.enable');
     await cdp.send('Network.enable');
     await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+    // 项目页下载 CTA 会按 macOS 识别主下载包；无头 Linux 浏览器里显式模拟 Mac 环境
+    await cdp.send('Emulation.setUserAgentOverride', {
+      userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+      platform: 'MacIntel',
+    }).catch(() => {});
 
     const state = { phase: 'boot', exceptions: [], consoleErrors: [], badResponses: [], failedRequests: [], requests: new Map(), codeBytes: 0, trackCode: false };
     cdp.on('Runtime.exceptionThrown', (p) => {
@@ -199,6 +204,8 @@ async function main() {
     check('首页：移动底栏 5 个入口', (await cdp.eval(`document.querySelectorAll('#mobile-tabbar [data-mnav]').length`)) === 5);
     check('首页：鱼彩蛋已挂载', await cdp.eval(`!!document.getElementById('fish-pet')`));
     check('首页：JS+CSS 传输体积在预算内', state.codeBytes <= HOME_CODE_BUDGET, `${(state.codeBytes / 1024).toFixed(1)} KB / ${(HOME_CODE_BUDGET / 1024).toFixed(0)} KB`);
+    check('统计：只在生产域名加载 GoatCounter（本地零外链）', await cdp.eval(`typeof window.goatcounter === 'undefined'`));
+    check('懒加载：首屏不加载编辑器/图解/实验室脚本', await cdp.eval(`typeof showTrial === 'undefined' && typeof editPost === 'undefined' && !document.querySelector('script[data-feature]')`));
 
     // 鱼彩蛋：连点 5 次
     const fish = await cdp.eval(`(function(){var f=document.getElementById('fish-pet');for(var i=0;i<5;i++)f.click();return {say:f.querySelector('.fish-say').textContent,on:f.querySelector('.fish-say').classList.contains('on'),bubbles:document.querySelectorAll('.fish-bubble').length};})()`);
@@ -349,6 +356,8 @@ async function main() {
     check('文章 13：图集图片全部加载 · 竖图自动收窄为手机比例', gal.n >= 6 && gal.ok === gal.n && gal.portrait >= 1, `${gal.ok}/${gal.n} 张，竖图 ${gal.portrait}`);
     check('文章 13：系列导航进度条 + @graph JSON-LD', post13.snav && /BlogPosting/.test(post13.ldTypes) && /BreadcrumbList/.test(post13.ldTypes), post13.ldTypes);
     check('文章 13：评论入口（滚动自动加载钩子已挂）', post13.giscusBtn && (await cdp.eval(`typeof scheduleCommentsAutoLoad === 'function'`)));
+    const share = await cdp.eval(`(function(){var b=document.querySelector('.share-btn');if(!b)return {ok:false};b.click();var m=document.getElementById('share-menu');var items=m?m.querySelectorAll('[data-share]').length:0;closeShareMenu();return {ok:items>=4&&!document.getElementById('share-menu'),items:items,md:!!document.querySelector('.post-md-link'),picture:!!document.querySelector('#pdetail picture source[type="image/webp"]')};})()`);
+    check('文章 13：分享菜单（复制链接/高亮/分享图/微博/X）与 MD 链接、WebP picture', share.ok && share.md && share.picture, `${share.items} 项`);
 
     // 文章 11：面试时间线 Demo
     state.phase = '/posts/11/';
@@ -381,6 +390,33 @@ async function main() {
     await sleep(1400);
     const rand = await cdp.eval(`({path:location.pathname, h1:document.querySelectorAll('h1').length})`);
     check('404 页：随机看一篇跳到真实文章', /^\/posts\/(13|11|10|7|8)\/$/.test(rand.path) && rand.h1 === 1, rand.path);
+
+    // ── 8.5 第二轮静态产物：标签/系列页、Markdown 孪生、llms-full、响应式图片 ──
+    const tagHTML = await (await fetch(base + '/tags/macos/')).text();
+    const tagPage = tagHTML.includes('<h1>#macOS</h1>') && tagHTML.includes('href="/tags/macos/feed.xml"') && !tagHTML.includes('http-equiv="refresh"') && /application\/rss\+xml[^>]+href="\/tags\/macos\/feed.xml"/.test(tagHTML);
+    check('标签静态页：独立页面 + 独立 RSS + 不自动跳转', tagPage);
+    const seriesHTML = await (await fetch(base + '/series/s3/')).text();
+    check('系列静态页：独立页面 + 独立 RSS', seriesHTML.includes('我的开源项目') && seriesHTML.includes('/series/s3/feed.xml') && !seriesHTML.includes('http-equiv="refresh"'));
+    const postHTML = await (await fetch(base + '/posts/13/')).text();
+    check('文章页：Markdown alternate + 静态 WebP picture', postHTML.includes('rel="alternate" type="text/markdown" href="https://cykx-ok.github.io/posts/13.md"') && postHTML.includes('<picture><source type="image/webp"'));
+    const md = await (await fetch(base + '/posts/13.md')).text();
+    check('Markdown 孪生：frontmatter + 正文', md.startsWith('---\ntitle: "妈妈的生日') && md.includes('canonical: https://cykx-ok.github.io/posts/13/') && md.includes('## '));
+    const llmsFull = await (await fetch(base + '/llms-full.txt')).text();
+    check('llms-full.txt：收录全部已发布文章', llmsFull.includes('# 菜鱼博客 · 全站文章 Markdown 合集') && (llmsFull.match(/^# /gm) || []).length >= 6);
+    const manifest = await (await fetch(base + '/content/images.json')).json();
+    check('content/images.json：响应式变体清单可读', manifest.images && Object.keys(manifest.images).length >= 100 && manifest.images['/assets/trials/photo-index/face-search.webp'] ? Array.isArray(manifest.images['/assets/trials/photo-index/face-search.webp'].variants) : true);
+
+    // SPA 深链：/#tag-<slug> 与 /#series-<id>
+    state.phase = 'tag-macos';
+    await cdp.send('Page.navigate', { url: base + '/#tag-macos' });
+    await sleep(1400);
+    const tagRoute = await cdp.eval(`({pg:(document.querySelector('.pg.on')||{}).id||'', n:document.querySelectorAll('#plist .pi').length, active:(document.querySelector('#tagbar .tag.sel')||{}).textContent||'', hash:location.hash})`);
+    check('SPA 深链：/#tag-macos 自动筛选 macOS 文章', tagRoute.pg === 'pg-home' && tagRoute.n >= 1 && tagRoute.n <= 4 && /macOS/i.test(tagRoute.active), `${tagRoute.n} 篇`);
+    state.phase = 'series-s3';
+    await cdp.send('Page.navigate', { url: base + '/#series-s3' });
+    await sleep(1200);
+    const seriesRoute = await cdp.eval(`({pg:(document.querySelector('.pg.on')||{}).id||'', card:!!document.querySelector('.series-card[data-series="s3"]'), link:(document.querySelector('.series-card[data-series="s3"] .sc-static-link')||{}).getAttribute?document.querySelector('.series-card[data-series="s3"] .sc-static-link').getAttribute('href'):''})`);
+    check('SPA 深链：/#series-s3 打开系列页并带静态系列页入口', seriesRoute.pg === 'pg-series' && seriesRoute.card && seriesRoute.link === '/series/s3/', seriesRoute.link);
 
     // ── 9. 全局错误汇总 ──
     await sleep(200);

@@ -13,14 +13,7 @@ function clearPendingTrial() {
 function loadProjectTrials() {
   if (typeof showTrial === 'function') return Promise.resolve();
   if (!trialRequest) {
-    trialRequest = new Promise(function (resolve, reject) {
-      var script = document.createElement('script');
-      script.src = 'js/18-trials.js?v=' + blogBuild;
-      script.dataset.trialModule = '';
-      script.onload = resolve;
-      script.onerror = function () { script.remove(); reject(new Error('演示加载失败')); };
-      document.head.append(script);
-    }).catch(function (error) {
+    trialRequest = loadFeature('trials', 'js/trials.min.js?v=' + blogBuild, ['css/trials.min.css?v=' + blogBuild]).catch(function (error) {
       trialRequest = null;
       throw error;
     });
@@ -41,6 +34,7 @@ document.addEventListener('click', async function (event) {
     if (pendingTrial !== selection || !trigger.isConnected || !trigger.closest('.pg.on') || dialog.open) return;
     showTrial(trigger.dataset.try, !!trigger.closest('.lab-products'));
     dialog.showModal();
+    if (typeof trackEvent === 'function') trackEvent('lab/trial/' + trigger.dataset.try);
   } catch (error) {
     if (pendingTrial === selection && trigger.closest('.pg.on')) toast('演示暂时无法加载，请重试', 'err');
   } finally {
@@ -389,7 +383,7 @@ function renderTimeline() {
         '<span class="tl-tag">' + escText(r.tag) + '</span><span class="tl-kind">版本发布</span></div>' +
         '<p class="tl-text">' + escText(releaseSummary(r)) + '</p>' +
         '<div class="tl-links"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">发布说明 ↗</a>' +
-        (dl ? '<a href="' + esc(dl.asset.url) + '">下载 ' + escText(dl.platformLabel) + '</a>' : '') +
+        (dl ? '<a href="' + esc(dl.asset.url) + '" data-track="download/' + esc(p.repo) + '/' + esc(dl.asset.name) + '">下载 ' + escText(dl.platformLabel) + '</a>' : '') +
         '<button type="button" onclick="goNav(\'project-' + esc(p.repo) + '\')">看详情 →</button></div>' +
         '</div></article>'
       );
@@ -403,7 +397,7 @@ function renderTimeline() {
       '<span class="tl-name">' + escText(tm.label) + '</span>' +
       (c.tags && c.tags.length ? '<span class="tl-tags">' + c.tags.map(function (t) { return '#' + escText(t); }).join(' ') + '</span>' : '') +
       '</div><p class="tl-text">' + escText(c.content) + '</p>' +
-      (c.img ? '<img class="tl-img" src="' + esc(c.img) + '" alt="" loading="lazy" onclick="openLightbox(this.src)">' : '') +
+      (c.img ? pictureHTML(c.img, '', { sizes: '(max-width: 820px) 100vw, 640px', className: 'tl-img', attrs: 'onclick="openLightbox(this.src)"' }) : '') +
       '</div></article>'
     );
   }).join('') || '<div class="no-results">这个筛选下还没有记录。</div>';
@@ -417,10 +411,10 @@ function projectStats(project) {
     '</div>';
 }
 
-function projectCard(project) {
+function projectCard(project, index) {
   var article = articleFor(project);
   var opening = article?.blocks.find(block => block.type === 'p')?.content;
-  return projectLink(project, '<img loading="lazy" src="' + esc(project.cover) + '" alt="" />' +
+  return projectLink(project, pictureHTML(project.cover, '', { sizes: '(max-width: 720px) 100vw, 420px', priority: index === 0 }) +
     '<div class="project-copy"><small>' + escText(projectPlatforms[project.repo]) + '</small><h2>' +
     (project.icon ? '<img class="project-mark" src="' + esc(project.icon) + '" alt="" />' : '') +
     escText(project.name) + '</h2><p>' + (opening ? escText(stripInline(opening)) : projectIntro(project)) +
@@ -442,7 +436,7 @@ function projectCompareTable() {
         '<td>' + escText(projectPlatforms[p.repo] || '') + '</td>' +
         '<td>' + escText(projectTagline(p)) + '</td>' +
         '<td>' + escText(p.releases[0] ? p.releases[0].tag : '—') + '</td>' +
-        '<td class="cmp-act">' + (dl ? '<a class="cmp-dl" href="' + esc(dl.asset.url) + '">下载</a>' : '') +
+        '<td class="cmp-act">' + (dl ? '<a class="cmp-dl" href="' + esc(dl.asset.url) + '" data-track="download/' + esc(p.repo) + '/' + esc(dl.asset.name) + '">下载</a>' : '') +
         '<a class="cmp-more" href="#project-' + esc(p.repo) + '" onclick="followProject(event)">详情 →</a></td></tr>';
     }).join('') +
     '</tbody></table></div></section>'
@@ -453,8 +447,8 @@ function projectStory(article) {
   if (!article) return '';
   var gallery = article.blocks.find(block => block.type === 'gallery');
   var frames = (gallery?.items || []).slice(0, 3).map(function (item, index) {
-    return '<button class="story-frame" onclick="openLightbox(this.firstElementChild.src,this.firstElementChild.alt)">' +
-      '<img loading="lazy" src="' + esc(item.src) + '" alt="' + esc(item.alt || item.label) + '">' +
+    return '<button class="story-frame" onclick="var i=this.querySelector(\'img\');openLightbox(i.src,i.alt)">' +
+      pictureHTML(item.src, item.alt || item.label || '', { sizes: '(max-width: 720px) 80vw, 260px' }) +
       '<span>0' + (index + 1) + '　' + escText(item.label) + '</span></button>';
   });
   return '<a class="story-launch" href="' + postUrl(article.id) + '" onclick="handlePostLink(event,' + article.id + ')">' +
@@ -472,14 +466,23 @@ function projectMeta(project) {
   var absCover = 'https://cykx-ok.github.io' + cover;
   setMeta('meta[property="og:image"]', absCover);
   setMeta('meta[name="twitter:image"]', absCover);
+  setMeta('meta[property="og:type"]', project ? 'article' : 'website');
+  setMeta('meta[name="twitter:card"]', 'summary_large_image');
   if (project) {
+    var pdesc = stripInline(projectIntro(project)).slice(0, 120);
     setMeta('meta[property="og:title"]', project.name + ' · 菜鱼博客');
-    setMeta('meta[property="og:description"]', stripInline(projectIntro(project)).slice(0, 120));
+    setMeta('meta[property="og:description"]', pdesc);
     setMeta('meta[property="og:url"]', 'https://cykx-ok.github.io/#project-' + project.repo);
+    setMeta('meta[name="twitter:title"]', project.name + ' · 菜鱼博客');
+    setMeta('meta[name="twitter:description"]', pdesc);
   } else {
     setMeta('meta[property="og:title"]', '菜鱼博客 · 技术笔记与生活碎片');
     setMeta('meta[property="og:url"]', 'https://cykx-ok.github.io/');
+    setMeta('meta[name="twitter:title"]', '菜鱼博客 · 技术笔记与生活碎片');
   }
+  var mdAlt = document.getElementById('post-md-alternate');
+  if (mdAlt) mdAlt.remove();
+  head.querySelectorAll('meta[property="article:tag"]').forEach(function (m) { m.remove(); });
   var old = document.getElementById('ld-project');
   if (old) old.remove();
   if (project) {
@@ -524,7 +527,7 @@ function projectDetail(project) {
   if (dl) {
     ctaHTML =
       '<div class="project-cta">' +
-      '<a class="cta-main" href="' + esc(dl.asset.url) + '" data-cta-download>↓ 下载 ' + escText(dl.platformLabel) +
+      '<a class="cta-main" href="' + esc(dl.asset.url) + '" data-cta-download data-track="download/' + esc(project.repo) + '/' + esc(dl.asset.name) + '">↓ 下载 ' + escText(dl.platformLabel) +
       (dl.variant ? ' · ' + escText(dl.variant) : '') + ' · ' + escText(release.tag) + '</a>' +
       '<div class="cta-sub">' + escText(release.tag) + ' · ' + escText(date10(release.date)) + ' · ' +
       escText(projectChip[project.repo] || projectPlatforms[project.repo] || '') +
@@ -540,8 +543,9 @@ function projectDetail(project) {
     '<div class="project-meta">' + projectVersion(project) +
     (trialProjects.has(project.repo) ? '<button class="try-link" aria-haspopup="dialog" data-try="' + esc(project.repo) + '">体验示例 ↗</button>' : '') +
     '</div>' + ctaHTML + trustBarHTML(project) +
-    '</div><button class="project-zoom" onclick="openLightbox(this.firstElementChild.src,this.firstElementChild.alt)">' +
-    '<img src="' + esc(project.cover) + '" alt="放大查看' + esc(project.name) + '截图" /></button></div>' +
+    '</div><button class="project-zoom" onclick="var i=this.querySelector(\'img\');openLightbox(i.src,i.alt)">' +
+    pictureHTML(project.cover, '放大查看' + project.name + '截图', { sizes: '(max-width: 820px) 100vw, 560px', priority: true }) +
+    '</button></div>' +
     projectStory(article) +
     '<div class="project-facts"><p>' + projectIntro(project) + '</p>' + projectStats(project) +
     '<div class="profile-links"><a href="' + esc(project.url) + '">GitHub 源码 ↗</a>' +
@@ -555,12 +559,12 @@ function projectDetail(project) {
             '<br>' + escText(projectChipNote[project.repo] || chipNote) + '</p>'
           : '') +
         downloads.map(function (asset) {
-          return '<a class="asset-link" href="' + esc(asset.url) + '"><span>↓ ' + escText(asset.name) +
+          return '<a class="asset-link" href="' + esc(asset.url) + '" data-track="download/' + esc(project.repo) + '/' + esc(asset.name) + '"><span>↓ ' + escText(asset.name) +
             '</span><small>' + asset.downloads + ' 次下载</small></a>';
         }).join('') + '</div>'
       : '') +
     releaseNotesHTML(project) +
-    (dl ? '<div class="mobile-dl-bar"><a href="' + esc(dl.asset.url) + '">↓ 下载 ' + escText(dl.platformLabel) + ' · ' + escText(release.tag) + '</a></div>' : '')
+    (dl ? '<div class="mobile-dl-bar"><a href="' + esc(dl.asset.url) + '" data-track="download/' + esc(project.repo) + '/' + esc(dl.asset.name) + '">↓ 下载 ' + escText(dl.platformLabel) + ' · ' + escText(release.tag) + '</a></div>' : '')
   );
 }
 
@@ -574,5 +578,5 @@ function renderProjects(repo) {
     (repo && projectList.length ? '未找到该项目，以下是全部项目。' : '我的日常工具、源代码和开发笔记。') +
     '</p></div></div>' +
     (projectList.length ? projectCompareTable() : '') +
-    '<div class="project-grid">' + (projectList.map(projectCard).join('') || projectStatus) + '</div>';
+    '<div class="project-grid">' + (projectList.map(function (p, i) { return projectCard(p, i); }).join('') || projectStatus) + '</div>';
 }

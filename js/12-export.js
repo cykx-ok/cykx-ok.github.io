@@ -115,7 +115,7 @@ async function exportPublicHTML() {
     trialDialogCopy.removeAttribute('open');
     trialDialogCopy.querySelector('.try-stage').replaceChildren();
     var trialScript = document.createElement('script');
-    trialScript.src = 'js/18-trials.js?v=' + blogBuild;
+    trialScript.src = 'js/trials.min.js?v=' + blogBuild;
     trialDialogCopy.after(trialScript);
     // 把 css/ 与 js/ 外部文件内联，导出结果仍是「一个文件就能跑」
     var failedCount = await inlineLocalAssets(clone);

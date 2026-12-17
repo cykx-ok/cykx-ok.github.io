@@ -6,6 +6,7 @@
 交互实验室（100 项产品功能图解 + 7 个视觉实验）：https://cykx-ok.github.io/#lab
 全文 RSS：https://cykx-ok.github.io/feed.xml
 JSON Feed：https://cykx-ok.github.io/feed.json
+全部文章 Markdown 合集：https://cykx-ok.github.io/llms-full.txt
 
 ## 项目
 
@@ -15,17 +16,40 @@ JSON Feed：https://cykx-ok.github.io/feed.json
 - [菜鱼面试小助手](https://github.com/cykx-ok/interview-board-mac): 菜鱼面试小助手：下一场倒计时、一键入会、投递看板、Offer 对比、进度时间轴、左滑操作、PNG/PDF 分享卡片与三档动效，本地存储，覆盖 macOS / Android / iOS。 最新版本 v1.12.1。详情页：https://cykx-ok.github.io/#project-interview-board-mac
 - [菜鱼博客](https://github.com/cykx-ok/cykx-ok.github.io): 菜鱼博客 🐟。详情页：https://cykx-ok.github.io/#project-cykx-ok.github.io
 
-## 文章
+## 文章（Markdown 原稿）
 
-- [屏幕上沿有一条鱼：菜鱼 Mac 小助手](https://cykx-ok.github.io/posts/10/): 从一块菜单栏面板长成 11 个功能页与 5 张桌面卡片：0.10.0 加入菜单栏图标整理、一级风扇页、窗口自动读取与 2.0 全景调度台，并把键盘、剪贴板、电池和权限边界继续讲清楚。
-- [妈妈的生日，每年落在不同的一格](https://cykx-ok.github.io/posts/13/): 妈妈按农历过生日，每年对应的公历日期都不一样。菜鱼日历小助手把农历生日留成记录，每年自动换算；待办、纪念日和生日分开成卡，Mac 桌面、菜单栏和 Android、iPhone 各就各位。
-- [下一场不用记：菜鱼面试小助手 1.12.1](https://cykx-ok.github.io/posts/11/): 菜鱼面试小助手 1.12.1：下一场自己倒计时、到点一键入会；投递看板、Offer 对比、公司时间轴和分享卡片，Mac / Android / iOS 都能用；这一版补齐动效三档，并把手机 Offer 对比改成卡片、时间轴改为正序。
-- [换了手机，那几秒还在吗？](https://cykx-ok.github.io/posts/7/): Live Photo 导出后是一张照片加一段配套视频，Motion Photo 把动态片段放进同一个文件——只看文件数很难判断有没有漏。菜鱼照片小助手识别、播放并互转两种实况，还能在本机搜图片里的字、按人脸归类。
-- [把首页上最亮的那个按钮拿掉](https://cykx-ok.github.io/posts/8/): 首页四张项目卡片上最亮的「一键体验」被拿掉了——先看详情，想试再去「体验示例」。这一篇讲这个博客为什么这样设计，以及演示留下了哪扇小窗。
+- [屏幕上沿有一条鱼：菜鱼 Mac 小助手](https://cykx-ok.github.io/posts/10.md): 从一块菜单栏面板长成 11 个功能页与 5 张桌面卡片：0.10.0 加入菜单栏图标整理、一级风扇页、窗口自动读取与 2.0 全景调度台，并把键盘、剪贴板、电池和权限边界继续讲清楚。（HTML：https://cykx-ok.github.io/posts/10/）
+- [妈妈的生日，每年落在不同的一格](https://cykx-ok.github.io/posts/13.md): 妈妈按农历过生日，每年对应的公历日期都不一样。菜鱼日历小助手把农历生日留成记录，每年自动换算；待办、纪念日和生日分开成卡，Mac 桌面、菜单栏和 Android、iPhone 各就各位。（HTML：https://cykx-ok.github.io/posts/13/）
+- [下一场不用记：菜鱼面试小助手 1.12.1](https://cykx-ok.github.io/posts/11.md): 菜鱼面试小助手 1.12.1：下一场自己倒计时、到点一键入会；投递看板、Offer 对比、公司时间轴和分享卡片，Mac / Android / iOS 都能用；这一版补齐动效三档，并把手机 Offer 对比改成卡片、时间轴改为正序。（HTML：https://cykx-ok.github.io/posts/11/）
+- [换了手机，那几秒还在吗？](https://cykx-ok.github.io/posts/7.md): Live Photo 导出后是一张照片加一段配套视频，Motion Photo 把动态片段放进同一个文件——只看文件数很难判断有没有漏。菜鱼照片小助手识别、播放并互转两种实况，还能在本机搜图片里的字、按人脸归类。（HTML：https://cykx-ok.github.io/posts/7/）
+- [把首页上最亮的那个按钮拿掉](https://cykx-ok.github.io/posts/8.md): 首页四张项目卡片上最亮的「一键体验」被拿掉了——先看详情，想试再去「体验示例」。这一篇讲这个博客为什么这样设计，以及演示留下了哪扇小窗。（HTML：https://cykx-ok.github.io/posts/8/）
+
+## 标签
+
+- [macOS](https://cykx-ok.github.io/tags/macos/): 4 篇 · RSS：https://cykx-ok.github.io/tags/macos/feed.xml
+- [独立开发](https://cykx-ok.github.io/tags/indie-dev/): 2 篇 · RSS：https://cykx-ok.github.io/tags/indie-dev/feed.xml
+- [博客](https://cykx-ok.github.io/tags/blog/): 1 篇 · RSS：https://cykx-ok.github.io/tags/blog/feed.xml
+- [大数字卡](https://cykx-ok.github.io/tags/big-number-card/): 1 篇 · RSS：https://cykx-ok.github.io/tags/big-number-card/feed.xml
+- [交互设计](https://cykx-ok.github.io/tags/interaction-design/): 1 篇 · RSS：https://cykx-ok.github.io/tags/interaction-design/feed.xml
+- [开源](https://cykx-ok.github.io/tags/open-source/): 1 篇 · RSS：https://cykx-ok.github.io/tags/open-source/feed.xml
+- [开源项目](https://cykx-ok.github.io/tags/open-source-project/): 1 篇 · RSS：https://cykx-ok.github.io/tags/open-source-project/feed.xml
+- [面试管理](https://cykx-ok.github.io/tags/interview-manager/): 1 篇 · RSS：https://cykx-ok.github.io/tags/interview-manager/feed.xml
+- [生日提醒](https://cykx-ok.github.io/tags/birthday-reminder/): 1 篇 · RSS：https://cykx-ok.github.io/tags/birthday-reminder/feed.xml
+- [效率工具](https://cykx-ok.github.io/tags/productivity/): 1 篇 · RSS：https://cykx-ok.github.io/tags/productivity/feed.xml
+- [照片管理](https://cykx-ok.github.io/tags/photo-management/): 1 篇 · RSS：https://cykx-ok.github.io/tags/photo-management/feed.xml
+- [桌面组件](https://cykx-ok.github.io/tags/desktop-widget/): 1 篇 · RSS：https://cykx-ok.github.io/tags/desktop-widget/feed.xml
+- [Android](https://cykx-ok.github.io/tags/android/): 1 篇 · RSS：https://cykx-ok.github.io/tags/android/feed.xml
+- [iOS](https://cykx-ok.github.io/tags/ios/): 1 篇 · RSS：https://cykx-ok.github.io/tags/ios/feed.xml
+
+## 系列
+
+- [我的开源项目](https://cykx-ok.github.io/series/s3/): 四件日常工具和一座博客。每一篇，从一个具体的麻烦说起。 · RSS：https://cykx-ok.github.io/series/s3/feed.xml
 
 ## 其他
 
 - [开源项目列表](https://cykx-ok.github.io/projects/)
 - [文章列表](https://cykx-ok.github.io/articles/)
+- [标签总览](https://cykx-ok.github.io/tags/)
+- [系列总览](https://cykx-ok.github.io/series/)
 - [交互实验室](https://cykx-ok.github.io/lab/)
 - [关于](https://cykx-ok.github.io/about/)

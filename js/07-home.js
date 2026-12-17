@@ -82,7 +82,8 @@ function sortPosts(list) {
   return arr;
 }
 function postThumb(post) {
-  if (post.cover) return '<div class="pi-thumb"><img loading="lazy" decoding="async" src="' + esc(post.cover) + '" alt=""></div>';
+  if (post.cover)
+    return '<div class="pi-thumb">' + pictureHTML(post.cover, '', { sizes: '168px' }) + '</div>';
   var imgs = (post.blocks || []).filter(function (b) {
     return b.type === 'image' && b.src;
   });
@@ -90,7 +91,7 @@ function postThumb(post) {
     return !/\.gif$/i.test(b.src);
   })[0] || imgs[0];
   if (!pick) return '';
-  return '<div class="pi-thumb"><img loading="lazy" decoding="async" src="' + esc(pick.src) + '" alt=""></div>';
+  return '<div class="pi-thumb">' + pictureHTML(pick.src, '', { sizes: '168px' }) + '</div>';
 }
 function articleMark(id) {
   const mark = document.querySelector('.lab-products .app-mark[data-article="' + Number(id) + '"]');
@@ -183,7 +184,7 @@ function renderHome(list, searchQ) {
         ')" data-tip="' +
         (p.pinned ? '取消置顶' : '置顶') +
         '"><i data-lucide="pin" class="icon-sm" style="width:12px;height:12px"></i></button>' +
-        '<button class="pi-qa-btn" onclick="event.stopPropagation();editPost(' +
+        '<button class="pi-qa-btn" onclick="event.stopPropagation();openEditPost(' +
         p.id +
         ')" data-tip="编辑"><i data-lucide="edit-3" class="icon-sm" style="width:12px;height:12px"></i></button>' +
         '</div>' +
@@ -213,7 +214,7 @@ function openDraftModal() {
       drafts
         .map(function (p) {
           return (
-            '<div class="draft-item" onclick="closeDraftModal();editPost(' +
+            '<div class="draft-item" onclick="closeDraftModal();openEditPost(' +
             p.id +
             ')">' +
             '<div class="draft-item-title">' +
@@ -225,7 +226,7 @@ function openDraftModal() {
             wcFromBlocks(p.blocks || []) +
             '字</div>' +
             '<div class="draft-item-actions">' +
-            '<button onclick="event.stopPropagation();closeDraftModal();editPost(' +
+            '<button onclick="event.stopPropagation();closeDraftModal();openEditPost(' +
             p.id +
             ')">继续编辑</button>' +
             '<button class="delete" onclick="event.stopPropagation();delDraft(' +
@@ -256,7 +257,7 @@ function renderDraftModal() {
       drafts
         .map(function (p) {
           return (
-            '<div class="draft-item" onclick="closeDraftModal();editPost(' +
+            '<div class="draft-item" onclick="closeDraftModal();openEditPost(' +
             p.id +
             ')">' +
             '<div class="draft-item-title">' +
@@ -268,7 +269,7 @@ function renderDraftModal() {
             wcFromBlocks(p.blocks || []) +
             '字</div>' +
             '<div class="draft-item-actions">' +
-            '<button onclick="event.stopPropagation();closeDraftModal();editPost(' +
+            '<button onclick="event.stopPropagation();closeDraftModal();openEditPost(' +
             p.id +
             ')">继续编辑</button>' +
             '<button class="delete" onclick="event.stopPropagation();delDraft(' +
@@ -325,7 +326,9 @@ function renderTags() {
         escText(tag) +
         '</div><div class="tag-card-count">' +
         count +
-        ' 篇</div></div>' +
+        ' 篇' +
+        (tagToSlug(tag) ? ' · <a class="tag-static-link" href="' + tagPageURL(tag) + '" onclick="event.stopPropagation()" title="打开独立标签页">独立页 ↗</a>' : '') +
+        '</div></div>' +
         '<div class="tag-card-posts">' +
         displayPosts
           .map(function (p) {
@@ -355,10 +358,11 @@ function renderSeries() {
         return (a.seriesOrder || 0) - (b.seriesOrder || 0);
       });
     html +=
-      '<div class="series-card">' +
+      '<div class="series-card" data-series="' + esc(s.id) + '">' +
       '<div class="sc-header"><div class="sc-title">' +
       escText(s.name) +
       '</div>' +
+      '<a class="sc-static-link" href="/series/' + encodeURIComponent(s.id) + '/" onclick="event.stopPropagation()">系列页 ↗</a>' +
       '<button class="sc-manage-btn admin-only" onclick="openSeriesPostModal(\'' +
       s.id +
       '\')"><i data-lucide="settings-2" class="icon-sm"></i>管理</button></div>' +

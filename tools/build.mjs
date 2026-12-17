@@ -1,17 +1,19 @@
 #!/usr/bin/env node
 /**
- * 内容构建：校验 content/site.json，生成文章页、RSS/JSON Feed、站点地图、
- * 实体落地页与 llms.txt。无第三方依赖，node tools/build.mjs 即可。
+ * 内容构建：校验 content/site.json，打包压缩 JS/CSS，生成文章页、标签页、系列页、
+ * RSS/JSON Feed、站点地图、实体落地页、llms.txt 与 llms-full.txt。
  */
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { publishPosts, postLink } from './publish-posts.mjs';
+import { publishPosts, postLink, postMarkdown, postDescription, feedXML } from './publish-posts.mjs';
+import { bundleAssets } from './bundle.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CONTENT = path.join(ROOT, 'content', 'site.json');
 const PROJECTS = path.join(ROOT, 'content', 'projects.json');
+const TAG_SLUGS = path.join(ROOT, 'content', 'tag-slugs.json');
 const SITE = 'https://cykx-ok.github.io';
 
 const BLOCK_TYPES = new Set(['h1', 'h2', 'h3', 'p', 'quote', 'ul', 'ol', 'hr', 'code', 'math', 'mermaid', 'table', 'image', 'gallery', 'demo']);
@@ -50,7 +52,7 @@ function validate(data) {
       }
       if (b && b.type === 'image') {
         if (!b.src) problems.push(`${at} blocks[${j}] image 缺少 src`);
-        else if (b.src.startsWith('/') && !existsSync(path.join(ROOT, b.src))) problems.push(`${at} blocks[${j}] 图片不存在：${b.src}`);
+        else if (b.src.startsWith('/') && !existsSync(path.join(ROOT, b.src))) problems.push(`${at} blocks[${j}] image 不存在：${b.src}`);
         if (b.poster !== undefined && (typeof b.poster !== 'string' || !b.poster.startsWith('/assets/') || !existsSync(path.join(ROOT, b.poster)))) {
           problems.push(`${at} blocks[${j}] poster 必须指向本地 assets 中的图片`);
         }
@@ -70,7 +72,55 @@ function validate(data) {
   return problems;
 }
 
-async function sitemap(data, published, projects) {
+function escapeHTML(value) {
+  return String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+}
+
+/* 标签 slug 映射：已有映射保持不变；新出现的标签自动补一个稳定短 slug 并写回文件。 */
+async function ensureTagSlugs(data) {
+  let map = {};
+  try { map = JSON.parse(await readFile(TAG_SLUGS, 'utf8')); } catch {}
+  const tags = new Set();
+  for (const p of data.posts || []) (p.tags || []).forEach(t => tags.add(t));
+  let dirty = false;
+  for (const tag of tags) {
+    if (!map[tag]) {
+      map[tag] = 'tag-' + createHash('sha1').update(tag).digest('hex').slice(0, 6);
+      dirty = true;
+    }
+  }
+  if (dirty) await writeFile(TAG_SLUGS, JSON.stringify(map, null, 2) + '\n', 'utf8');
+  return map;
+}
+
+function sortedPublished(data) {
+  return (data.posts || []).filter(p => !p.draft).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+}
+
+function tagGroups(data) {
+  const published = sortedPublished(data);
+  const counts = new Map();
+  for (const post of published) for (const tag of post.tags || []) {
+    if (!counts.has(tag)) counts.set(tag, []);
+    counts.get(tag).push(post);
+  }
+  return Array.from(counts, ([tag, posts]) => ({ tag, posts }))
+    .sort((a, b) => b.posts.length - a.posts.length || a.tag.localeCompare(b.tag, 'zh-CN'));
+}
+
+function postListItem(p) {
+  return `<li><a href="/posts/${p.id}/">${escapeHTML(p.title)}</a> <small>${escapeHTML(p.date)}${p.updatedAt && p.updatedAt !== p.date ? ' · 更新于 ' + escapeHTML(p.updatedAt) : ''} · ${(p.tags || []).map(escapeHTML).join(' / ')}</small><p>${escapeHTML(p.tldr || '')}</p></li>`;
+}
+
+function itemListLd(items) {
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, url: item.url, name: item.name })),
+  }).replaceAll('<', '\\u003c');
+}
+
+async function sitemap(data, published, projects, groups, slugMap) {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [`  <url><loc>${SITE}/</loc><lastmod>${data.updatedAt || today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>`];
   for (const post of published) {
@@ -78,6 +128,17 @@ async function sitemap(data, published, projects) {
   }
   for (const page of ['projects', 'articles', 'lab', 'about']) {
     urls.push(`  <url><loc>${SITE}/${page}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`);
+  }
+  urls.push(`  <url><loc>${SITE}/tags/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>`);
+  for (const group of groups) {
+    const slug = slugMap[group.tag];
+    urls.push(`  <url><loc>${SITE}/tags/${slug}/</loc><lastmod>${group.posts[0].updatedAt || group.posts[0].date || today}</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>`);
+  }
+  urls.push(`  <url><loc>${SITE}/series/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>`);
+  for (const s of data.series || []) {
+    const sp = published.filter(p => p.series === s.id);
+    const last = sp.map(p => p.updatedAt || p.date).sort().pop() || today;
+    urls.push(`  <url><loc>${SITE}/series/${encodeURIComponent(s.id)}/</loc><lastmod>${last}</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>`);
   }
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -88,28 +149,35 @@ ${urls.join('\n')}
   return urls.length;
 }
 
-/* ── 实体落地页：/projects/ /articles/ /lab/ /about/ ───────────────────────
-   给爬虫和不想等 JS 的人一份服务端可读的列表；浏览器打开会立刻跳回对应的
-   hash 路由，进入交互版。 */
-function landingShell({ title, description, canonical, redirect, heading, lead, sections, jsonLd }) {
+/* ── 落地页 / 标签页 / 系列页的共用外壳 ─────────────────────────────── */
+function landingShell({ title, description, canonical, redirect, heading, lead, sections, jsonLd, feed, ctaHref, ctaLabel }) {
+  const desc = escapeHTML(description);
+  const feedHref = feed || '/feed.xml';
   return `<!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${title}</title>
-    <meta name="description" content="${description}" />
+    <meta name="description" content="${desc}" />
     <link rel="canonical" href="${canonical}" />
-    <meta http-equiv="refresh" content="0;url=${redirect}" />
-    <meta property="og:type" content="website" />
+${redirect ? `    <meta http-equiv="refresh" content="0;url=${redirect}" />\n` : ''}    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:title" content="${title}" />
-    <meta property="og:description" content="${description}" />
+    <meta property="og:description" content="${desc}" />
     <meta property="og:url" content="${canonical}" />
     <meta property="og:image" content="${SITE}/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${title}" />
+    <meta name="twitter:description" content="${desc}" />
+    <meta name="twitter:image" content="${SITE}/og-cover.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="菜鱼博客 · 最新文章" href="/feed.xml" />
-${jsonLd ? `    <script type="application/ld+json">${jsonLd}</script>\n` : ''}    <style>
+${feed ? `    <link rel="alternate" type="application/rss+xml" title="${title} · RSS" href="${feed}" />\n` : ''}${jsonLd ? `    <script type="application/ld+json">${jsonLd}</script>\n` : ''}    <style>
       :root { color-scheme: light dark; --bg: #fff; --text: #15171c; --muted: #5b6270; --accent: #086879; --line: #e8e7e3; --card: #f7f7f5; }
       @media (prefers-color-scheme: dark) { :root { --bg: #0e1529; --text: #f4f6ff; --muted: #a9b4cf; --accent: #83e8d0; --line: #24304d; --card: #141d38; } }
       * { box-sizing: border-box; }
@@ -125,6 +193,8 @@ ${jsonLd ? `    <script type="application/ld+json">${jsonLd}</script>\n` : ''}  
       li a { color: var(--accent); text-decoration: none; font-weight: 650; }
       li small { color: var(--muted); display: block; margin-top: 4px; font-size: 13px; }
       li p { margin: 4px 0 0; color: var(--text); opacity: .86; font-size: 14px; }
+      .feed-line { margin: 0 0 18px; font-size: 14px; }
+      .feed-line a { color: var(--accent); font-weight: 650; text-decoration: none; }
       .cta { display: inline-block; margin-top: 26px; padding: 11px 20px; border-radius: 999px; background: var(--accent); color: var(--bg); text-decoration: none; font-weight: 650; }
       footer { margin-top: 44px; color: var(--muted); font-size: 13px; }
       footer a { color: var(--accent); }
@@ -136,20 +206,17 @@ ${jsonLd ? `    <script type="application/ld+json">${jsonLd}</script>\n` : ''}  
       <h1>${heading}</h1>
       <p class="lead">${lead}</p>
       ${sections.join('\n      ')}
-      <a class="cta" href="${redirect}">进入交互版 →</a>
-      <footer>菜鱼博客 · <a href="/feed.xml">RSS</a> · <a href="/feed.json">JSON Feed</a> · <a href="https://github.com/cykx-ok">GitHub</a></footer>
+      ${redirect || ctaHref ? `<a class="cta" href="${ctaHref || redirect}">${ctaLabel || '进入交互版 →'}</a>` : ''}
+      <footer>菜鱼博客 · <a href="/feed.xml">RSS</a> · <a href="/feed.json">JSON Feed</a> · <a href="https://github.com/cykx-ok">GitHub</a>${feed ? ` · <a href="${feed}">本页 RSS</a>` : ''}</footer>
     </main>
   </body>
 </html>
 `;
 }
 
-function escapeHTML(value) {
-  return String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-}
-
-async function landingPages(data, projects) {
-  const published = (data.posts || []).filter(p => !p.draft).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+async function landingPages(data, projects, slugMap) {
+  const published = sortedPublished(data);
+  const groups = tagGroups(data);
   const pages = {};
 
   const projectItems = projects.map(p => {
@@ -182,17 +249,15 @@ async function landingPages(data, projects) {
     jsonLd: softwareLd,
   });
 
-  const postItems = published.map(p =>
-    `<li><a href="/posts/${p.id}/">${escapeHTML(p.title)}</a> <small>${escapeHTML(p.date)}${p.updatedAt && p.updatedAt !== p.date ? ' · 更新于 ' + escapeHTML(p.updatedAt) : ''} · ${(p.tags || []).map(escapeHTML).join(' / ')}</small><p>${escapeHTML(p.tldr || '')}</p></li>`
-  ).join('\n        ');
+  const postItems = published.map(postListItem).join('\n        ');
   pages['articles'] = landingShell({
     title: '文章 · 菜鱼博客',
     description: '菜鱼博客的全部文章：每篇从一个具体的麻烦说起，带实机截图、动图与可交互示例。',
     canonical: `${SITE}/#articles`, redirect: '/#articles',
     heading: '文章',
     lead: '每篇作品手记都从一个具体的麻烦说起，配实机截图与动图；部分文章里还有可以直接上手拖的示例。',
-    sections: [`<ul>\n        ${postItems}\n      </ul>`],
-    jsonLd: JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: published.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: postLink(SITE, p), name: p.title })) }).replaceAll('<', '\\u003c'),
+    sections: [`<ul>\n        ${postItems}\n      </ul>`, `<p class="feed-line">按 <a href="/tags/">标签</a> 或 <a href="/series/">系列</a> 浏览 · <a href="/feed.xml">RSS 订阅</a></p>`],
+    jsonLd: itemListLd(published.map(p => ({ url: postLink(SITE, p), name: p.title }))),
   });
 
   const labItems = [
@@ -224,16 +289,131 @@ async function landingPages(data, projects) {
       </ul>`],
   });
 
+  // 标签总览与每个标签的独立静态页 + 独立 RSS
+  await rm(path.join(ROOT, 'tags'), { recursive: true, force: true });
+  await rm(path.join(ROOT, 'series'), { recursive: true, force: true });
+  const tagListItems = groups.map(g => {
+    const slug = slugMap[g.tag];
+    return `<li><a href="/tags/${slug}/">${escapeHTML(g.tag)}</a> <small>${g.posts.length} 篇 · <a href="/tags/${slug}/feed.xml">RSS</a></small><p>${escapeHTML(g.posts[0].tldr || g.posts[0].title)}</p></li>`;
+  }).join('\n        ');
+  const tagIndexHTML = landingShell({
+    title: '标签 · 菜鱼博客',
+    description: '按标签浏览菜鱼博客的全部文章，每个标签都有独立页面与 RSS 订阅。',
+    canonical: `${SITE}/tags/`,
+    heading: '标签',
+    lead: `共 ${groups.length} 个标签、${published.length} 篇文章。每个标签都有独立页面和 RSS，方便只订阅你关心的主题。`,
+    sections: [`<ul>\n        ${tagListItems}\n      </ul>`],
+    jsonLd: itemListLd(groups.map(g => ({ url: `${SITE}/tags/${slugMap[g.tag]}/`, name: g.tag }))),
+    ctaHref: '/#tags', ctaLabel: '在博客里浏览全部标签 →',
+  });
+  await mkdir(path.join(ROOT, 'tags'), { recursive: true });
+  await writeFile(path.join(ROOT, 'tags/index.html'), tagIndexHTML, 'utf8');
+
+  for (const g of groups) {
+    const slug = slugMap[g.tag];
+    const dir = path.join(ROOT, 'tags', slug);
+    await mkdir(dir, { recursive: true });
+    const url = `${SITE}/tags/${slug}/`;
+    const feedURL = `${SITE}/tags/${slug}/feed.xml`;
+    const html = landingShell({
+      title: `${g.tag} · 标签 · 菜鱼博客`,
+      description: `菜鱼博客中与「${g.tag}」相关的 ${g.posts.length} 篇文章，附全文 RSS 订阅。`,
+      canonical: url,
+      heading: `#${escapeHTML(g.tag)}`,
+      lead: `与「${escapeHTML(g.tag)}」相关的 ${g.posts.length} 篇文章。订阅这个标签的 RSS，只接收这个主题的新内容。`,
+      sections: [
+        `<p class="feed-line"><a href="/tags/${slug}/feed.xml">RSS · 订阅「${escapeHTML(g.tag)}」</a> · <a href="/#tag-${slug}">在交互版筛选 →</a></p>`,
+        `<ul>\n        ${g.posts.map(postListItem).join('\n        ')}\n      </ul>`,
+      ],
+      jsonLd: JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'CollectionPage',
+        name: `${g.tag} · 菜鱼博客`, url, description: `菜鱼博客中与「${g.tag}」相关的文章`,
+        isPartOf: { '@id': `${SITE}/#website` },
+        hasPart: {
+          '@type': 'ItemList',
+          itemListElement: g.posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: postLink(SITE, p), name: p.title })),
+        },
+      }).replaceAll('<', '\\u003c'),
+      feed: `/tags/${slug}/feed.xml`,
+      ctaHref: `/#tag-${slug}`,
+      ctaLabel: `在博客里筛选「${escapeHTML(g.tag)}」→`,
+    });
+    await writeFile(path.join(dir, 'index.html'), html, 'utf8');
+    await writeFile(path.join(dir, 'feed.xml'), feedXML(SITE, g.posts, {
+      title: `${g.tag} · 菜鱼博客`, link: url, self: feedURL,
+      description: `菜鱼博客中与「${g.tag}」相关的文章`,
+    }), 'utf8');
+  }
+
+  // 系列总览与每个系列的独立静态页 + RSS
+  const seriesList = data.series || [];
+  const seriesListItems = seriesList.map(s => {
+    const count = published.filter(p => p.series === s.id).length;
+    return `<li><a href="/series/${encodeURIComponent(s.id)}/">${escapeHTML(s.name)}</a> <small>${count} 篇 · <a href="/series/${encodeURIComponent(s.id)}/feed.xml">RSS</a></small><p>${escapeHTML(s.desc || '')}</p></li>`;
+  }).join('\n        ');
+  await mkdir(path.join(ROOT, 'series'), { recursive: true });
+  await writeFile(path.join(ROOT, 'series/index.html'), landingShell({
+    title: '系列 · 菜鱼博客',
+    description: '菜鱼博客的长篇系列：按顺序读完一个主题。每个系列有独立页面与 RSS 订阅。',
+    canonical: `${SITE}/series/`,
+    heading: '系列',
+    lead: `共 ${seriesList.length} 个系列。系列页按推荐顺序列出全部篇章，并提供独立 RSS。`,
+    sections: [`<ul>\n        ${seriesListItems}\n      </ul>`],
+    jsonLd: itemListLd(seriesList.map(s => ({ url: `${SITE}/series/${encodeURIComponent(s.id)}/`, name: s.name }))),
+    ctaHref: '/#series', ctaLabel: '在博客里查看系列 →',
+  }), 'utf8');
+
+  for (const s of seriesList) {
+    const sp = published.filter(p => p.series === s.id).sort((a, b) => (a.seriesOrder || 0) - (b.seriesOrder || 0) || (a.date || '').localeCompare(b.date || ''));
+    const enc = encodeURIComponent(s.id);
+    const dir = path.join(ROOT, 'series', s.id);
+    await mkdir(dir, { recursive: true });
+    const url = `${SITE}/series/${enc}/`;
+    const feedURL = `${SITE}/series/${enc}/feed.xml`;
+    const html = landingShell({
+      title: `${s.name} · 系列 · 菜鱼博客`,
+      description: `${s.desc || s.name} 共 ${sp.length} 篇，附全文 RSS 订阅。`,
+      canonical: url,
+      heading: escapeHTML(s.name),
+      lead: `${escapeHTML(s.desc || '')} 共 ${sp.length} 篇，按推荐顺序排列。订阅这个系列的 RSS，追更整个系列。`,
+      sections: [
+        `<p class="feed-line"><a href="/series/${enc}/feed.xml">RSS · 订阅「${escapeHTML(s.name)}」</a> · <a href="/#series-${escAttr(s.id)}">在交互版查看 →</a></p>`,
+        `<ul>\n        ${sp.map(postListItem).join('\n        ')}\n      </ul>`,
+      ],
+      jsonLd: JSON.stringify({
+        '@context': 'https://schema.org', '@type': 'CollectionPage',
+        name: `${s.name} · 菜鱼博客`, url, description: s.desc || s.name,
+        mainEntity: {
+          '@type': 'CreativeWorkSeries', name: s.name, description: s.desc || '',
+          numberOfEpisodes: sp.length,
+          hasPart: sp.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: postLink(SITE, p), name: p.title })),
+        },
+      }).replaceAll('<', '\\u003c'),
+      feed: `/series/${enc}/feed.xml`,
+      ctaHref: `/#series-${escAttr(s.id)}`,
+      ctaLabel: `在博客里查看「${escapeHTML(s.name)}」→`,
+    });
+    await writeFile(path.join(dir, 'index.html'), html, 'utf8');
+    await writeFile(path.join(dir, 'feed.xml'), feedXML(SITE, sp, {
+      title: `${s.name} · 菜鱼博客`, link: url, self: feedURL,
+      description: s.desc || `菜鱼博客系列：${s.name}`,
+    }), 'utf8');
+  }
+
   for (const [slug, html] of Object.entries(pages)) {
     const dir = path.join(ROOT, slug);
     await mkdir(dir, { recursive: true });
     await writeFile(path.join(dir, 'index.html'), html, 'utf8');
   }
-  return Object.keys(pages).length;
+  return Object.keys(pages).length + 2 + groups.length + seriesList.length;
 }
 
-async function llmsTxt(data, projects) {
-  const published = (data.posts || []).filter(p => !p.draft).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+function escAttr(s) {
+  return String(s ?? '').replace(/[^\w.-]/g, '');
+}
+
+async function llmsTxt(data, projects, groups, slugMap) {
+  const published = sortedPublished(data);
   const lines = [
     '# 菜鱼博客',
     '',
@@ -243,6 +423,7 @@ async function llmsTxt(data, projects) {
     '交互实验室（100 项产品功能图解 + 7 个视觉实验）：https://cykx-ok.github.io/#lab',
     '全文 RSS：https://cykx-ok.github.io/feed.xml',
     'JSON Feed：https://cykx-ok.github.io/feed.json',
+    '全部文章 Markdown 合集：https://cykx-ok.github.io/llms-full.txt',
     '',
     '## 项目',
     '',
@@ -252,12 +433,31 @@ async function llmsTxt(data, projects) {
     const tag = p.releases?.[0]?.tag || '';
     lines.push(`- [${p.name}](${p.url}): ${desc}${tag ? ` 最新版本 ${tag}` : ''}。详情页：https://cykx-ok.github.io/#project-${p.repo}`);
   }
-  lines.push('', '## 文章', '');
+  lines.push('', '## 文章（Markdown 原稿）', '');
   for (const post of published) {
-    lines.push(`- [${post.title}](${postLink(SITE, post)}): ${post.tldr || ''}`);
+    lines.push(`- [${post.title}](${SITE}/posts/${post.id}.md): ${post.tldr || ''}（HTML：${postLink(SITE, post)}）`);
   }
-  lines.push('', '## 其他', '', '- [开源项目列表](https://cykx-ok.github.io/projects/)', '- [文章列表](https://cykx-ok.github.io/articles/)', '- [交互实验室](https://cykx-ok.github.io/lab/)', '- [关于](https://cykx-ok.github.io/about/)', '');
+  lines.push('', '## 标签', '');
+  for (const g of groups) {
+    lines.push(`- [${g.tag}](${SITE}/tags/${slugMap[g.tag]}/): ${g.posts.length} 篇 · RSS：${SITE}/tags/${slugMap[g.tag]}/feed.xml`);
+  }
+  lines.push('', '## 系列', '');
+  for (const s of data.series || []) {
+    lines.push(`- [${s.name}](${SITE}/series/${encodeURIComponent(s.id)}/): ${s.desc || ''} · RSS：${SITE}/series/${encodeURIComponent(s.id)}/feed.xml`);
+  }
+  lines.push('', '## 其他', '', '- [开源项目列表](https://cykx-ok.github.io/projects/)', '- [文章列表](https://cykx-ok.github.io/articles/)', '- [标签总览](https://cykx-ok.github.io/tags/)', '- [系列总览](https://cykx-ok.github.io/series/)', '- [交互实验室](https://cykx-ok.github.io/lab/)', '- [关于](https://cykx-ok.github.io/about/)', '');
   await writeFile(path.join(ROOT, 'llms.txt'), lines.join('\n'), 'utf8');
+
+  const full = [
+    '# 菜鱼博客 · 全站文章 Markdown 合集',
+    '',
+    '> 由 tools/build.mjs 自动生成，与线上文章一一对应。',
+    '',
+  ];
+  for (const post of published) {
+    full.push('---', '', postMarkdown(SITE, post).trimEnd(), '');
+  }
+  await writeFile(path.join(ROOT, 'llms-full.txt'), full.join('\n') + '\n', 'utf8');
   return lines.length;
 }
 
@@ -270,7 +470,11 @@ async function versionAssets() {
   const template = original.replace(marker, '$1dev"').replace(assets, '$1$2"');
   const hash = createHash('sha256').update(template);
   const files = Array.from(template.matchAll(assets), (match) => match[2]);
-  for (const file of [...files, 'js/08-lab.js', 'js/18-trials.js']) {
+  const lazyFiles = [
+    'js/lab.min.js', 'css/lab.min.css', 'js/editor.min.js', 'css/editor.min.css',
+    'js/trials.min.js', 'css/trials.min.css', 'js/demos.min.js',
+  ];
+  for (const file of [...files, ...lazyFiles]) {
     hash.update(file).update(await readFile(path.join(ROOT, file)));
   }
   const build = hash.digest('hex').slice(0, 12);
@@ -302,16 +506,25 @@ async function main() {
   }
 
   const { projects } = JSON.parse(await readFile(PROJECTS, 'utf8'));
-  const published = (data.posts || []).filter((p) => !p.draft);
+  const published = sortedPublished(data);
   const drafts = (data.posts || []).length - published.length;
   const bytes = Buffer.byteLength(raw);
+  const slugMap = await ensureTagSlugs(data);
+  const stats = await bundleAssets(ROOT, { tagSlugs: slugMap });
+  for (const [group, rawBytes, file] of stats) {
+    if (file.endsWith('.js') || file.endsWith('.css')) {
+      const size = (await readFile(path.join(ROOT, file))).length;
+      console.log(`  bundle ${group.padEnd(6)} ${file.padEnd(19)} ${(rawBytes / 1024).toFixed(1)}KB → ${(size / 1024).toFixed(1)}KB`);
+    }
+  }
   const template = await versionAssets();
   await publishPosts(ROOT, SITE, template, published, data);
-  const n = await sitemap(data, published, projects);
-  const pages = await landingPages(data, projects);
-  const llmsLines = await llmsTxt(data, projects);
-  console.log(`✓ posts/、feed.xml、feed.json 已更新（${published.length} 篇文章，全文输出）`);
-  console.log(`✓ 实体落地页 ${pages} 个、llms.txt ${llmsLines} 行`);
+  const groups = tagGroups(data);
+  const n = await sitemap(data, published, projects, groups, slugMap);
+  const pages = await landingPages(data, projects, slugMap);
+  const llmsLines = await llmsTxt(data, projects, groups, slugMap);
+  console.log(`✓ posts/、posts/*.md、feed.xml、feed.json 已更新（${published.length} 篇文章，全文输出）`);
+  console.log(`✓ 静态页 ${pages} 个（含 /tags/ 与 /series/）、llms.txt ${llmsLines} 行、llms-full.txt 已更新`);
 
   console.log(`✓ 校验通过：${published.length} 篇已发布${drafts ? `、${drafts} 篇草稿` : ''}，${(data.checkins || []).length} 条动态，${(data.series || []).length} 个系列`);
   console.log(`✓ content/site.json ${(bytes / 1024).toFixed(1)} KB`);

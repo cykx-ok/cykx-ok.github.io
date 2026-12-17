@@ -18,23 +18,6 @@ var BLOCK_TYPES = [
   { type: 'table', label: '表格', desc: '可编辑', icon: 'table-2' },
 ];
 
-function newBlock(type) {
-  var id = uid();
-  if (type === 'code') return { id: id, type: 'code', lang: 'python', content: '' };
-  if (type === 'table')
-    return {
-      id: id,
-      type: 'table',
-      rows: [
-        ['', '', ''],
-        ['', '', ''],
-        ['', '', ''],
-      ],
-    };
-  if (type === 'image') return { id: id, type: 'image', src: '' };
-  return { id: id, type: type, content: '' };
-}
-
 function pushHistory() {
   // simple state snapshot
   editorHistory = editorHistory.slice(0, historyCursor + 1);

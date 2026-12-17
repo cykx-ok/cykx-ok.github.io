@@ -11,12 +11,18 @@ site.posts = site.posts.filter(post => !post.draft);
 const copy = file => cp(path.join(root, file), path.join(destination, file), { recursive: true });
 await rm(destination, { recursive: true, force: true });
 await mkdir(path.join(destination, 'content'), { recursive: true });
-for (const file of ['index.html', '404.html', 'robots.txt', 'favicon.svg', 'apple-touch-icon.png', 'og-cover.svg', 'og-cover.png', 'feed.xml', 'sitemap.xml',
-  'content/projects.json', 'js', 'css', 'screenshots']) await copy(file);
+for (const file of ['index.html', '404.html', 'robots.txt', 'favicon.svg', 'apple-touch-icon.png', 'og-cover.svg', 'og-cover.png', 'feed.xml', 'feed.json', 'sitemap.xml',
+  'llms.txt', 'llms-full.txt', 'content/projects.json', 'content/tag-slugs.json', 'content/images.json', 'js', 'css', 'screenshots', 'tags', 'series', 'og']) await copy(file);
 for (const optional of ['assets', 'CNAME']) {
   if (await access(path.join(root, optional)).then(() => true, () => false)) await copy(optional);
 }
-for (const post of site.posts) await copy(`posts/${post.id}/index.html`);
+for (const entry of await readdir(root)) {
+  if (/^[a-f0-9]{32}\.txt$/.test(entry)) await copy(entry);
+}
+for (const post of site.posts) {
+  await copy(`posts/${post.id}/index.html`);
+  await copy(`posts/${post.id}.md`);
+}
 for (const project of projects) {
   if (!/^screenshots\/[\w.-]+\.jpg$/.test(project.cover)) throw new Error('项目封面路径不正确');
   await access(path.join(destination, project.cover));

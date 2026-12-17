@@ -2,8 +2,8 @@
 /* 资源审计：引用统计 + 未引用大文件清单 + 体积预算 gate
    用法：node tools/audit-assets.mjs [--verbose] [--json]
    预算（超限即退出码 1）：
-     - 单个被引用资源 ≤ 500 KB
-     - 首页引用的 JS + CSS 合计 ≤ 450 KB（含懒加载的 08-lab.js / 18-trials.js）
+     - 单个被引用资源 ≤ 500 KB（大 PNG 若已有 ≤ 200 KB 的 WebP 响应式变体则放行）
+     - 首屏核心 bundle（css/core.min.css + js/core.min.js）≤ 260 KB
      - 文章页共享资源 + 封面 ≤ 1.5 MB
 */
 import { readFile, readdir, stat } from 'node:fs/promises';
@@ -16,7 +16,8 @@ const JSON_OUT = process.argv.includes('--json');
 
 const LIMITS = {
   single: 500 * 1024,
-  homeCode: 450 * 1024,
+  variant: 200 * 1024,
+  homeCode: 260 * 1024,
   article: 1.5 * 1024 * 1024,
 };
 const MEDIA_EXT = /\.(png|jpe?g|gif|webp|avif|svg|ico|mp4|webm|mov|woff2?|ttf|otf)$/i;
@@ -70,6 +71,29 @@ async function readIf(file) {
 }
 
 async function main() {
+  let manifest = { images: {} };
+  try { manifest = JSON.parse(await readFile(path.join(ROOT, 'content', 'images.json'), 'utf8')); } catch {}
+  const manifestImages = manifest.images || {};
+  const maxVariant = {};
+  for (const [imgPath, info] of Object.entries(manifestImages)) {
+    const rel = String(imgPath).replace(/^\//, '');
+    let biggest = 0;
+    for (const v of info.variants || []) {
+      const variantRel = String(v.src).replace(/^\//, '');
+      if (!referenced.has(variantRel)) referenced.set(variantRel, new Set());
+      referenced.get(variantRel).add('images.json');
+      if (existsSync(path.join(ROOT, variantRel))) {
+        biggest = Math.max(biggest, (await stat(path.join(ROOT, variantRel))).size);
+      }
+      if (biggest > LIMITS.variant) warnings.push(`响应式变体偏大：${variantRel} ${(biggest / 1024).toFixed(0)} KB > 200 KB`);
+    }
+    maxVariant[rel] = biggest;
+  }
+  if (existsSync(path.join(ROOT, 'content', 'images.json'))) {
+    if (!referenced.has('content/images.json')) referenced.set('content/images.json', new Set());
+    referenced.get('content/images.json').add('manifest');
+  }
+
   // 1) 收集引用来源
   for (const repo of existsSync(path.join(ROOT, 'assets', 'trials')) ? await readdir(path.join(ROOT, 'assets', 'trials')) : []) {
     const guide = `assets/trials/${repo}/guide.json`;
@@ -88,7 +112,15 @@ async function main() {
   }
   const postsDir = path.join(ROOT, 'posts');
   for (const id of existsSync(postsDir) ? await readdir(postsDir) : []) {
+    if (!/^\d+$/.test(id)) continue;
     scanText(await readIf(path.join(postsDir, id, 'index.html')), `posts/${id}`);
+  }
+  for (const dir of ['tags', 'series']) {
+    const base = path.join(ROOT, dir);
+    for (const sub of existsSync(base) ? await readdir(base, { withFileTypes: true }) : []) {
+      if (sub.isDirectory()) scanText(await readIf(path.join(base, sub.name, 'index.html')), `${dir}/${sub.name}`);
+    }
+    scanText(await readIf(path.join(base, 'index.html')), `${dir}/index.html`);
   }
   const trialsDir = path.join(ROOT, 'assets', 'trials');
   for (const repo of existsSync(trialsDir) ? await readdir(trialsDir) : []) {
@@ -121,14 +153,19 @@ async function main() {
     const st = await stat(full);
     if (!st.isFile()) continue;
     refStats.push({ rel, bytes: st.size, sources: [...sources] });
-    if (st.size > LIMITS.single) errors.push(`单文件超预算：${rel} ${(st.size / 1024).toFixed(0)} KB > 500 KB`);
+    if (st.size > LIMITS.single) {
+      const variant = maxVariant[rel] || 0;
+      if (variant > 0 && variant <= LIMITS.variant) {
+        warnings.push(`原图 ${rel} ${(st.size / 1024).toFixed(0)} KB，已由 WebP 变体交付（最大 ${(variant / 1024).toFixed(0)} KB）`);
+      } else {
+        errors.push(`单文件超预算：${rel} ${(st.size / 1024).toFixed(0)} KB > 500 KB`);
+      }
+    }
   }
 
   // 3) 首页代码预算（JS + CSS，含懒加载的 08-lab / 18-trials）
   const indexHtml = await readIf(path.join(ROOT, 'index.html'));
   const homeCodeFiles = new Set([...indexHtml.matchAll(/(?:href|src)="(css\/[^"?]+\.css|js\/[^"?]+\.js)/g)].map((m) => m[1]));
-  homeCodeFiles.add('js/08-lab.js');
-  homeCodeFiles.add('js/18-trials.js');
   let homeCodeBytes = 0;
   const homeCodeList = [];
   for (const rel of homeCodeFiles) {
@@ -139,7 +176,7 @@ async function main() {
     homeCodeList.push({ rel, size });
   }
   if (homeCodeBytes > LIMITS.homeCode) {
-    errors.push(`首页 JS+CSS 超预算：${(homeCodeBytes / 1024).toFixed(1)} KB > 450 KB`);
+    errors.push(`首屏核心 bundle 超预算：${(homeCodeBytes / 1024).toFixed(1)} KB > 260 KB`);
   }
 
   // 4) 文章页共享资源 + 封面预算
@@ -149,7 +186,7 @@ async function main() {
   for (const id of posts) {
     const html = await readIf(path.join(postsDir, id, 'index.html'));
     if (!html) continue;
-    const cover = (html.match(/class="story-opening"[^>]*src="([^"]+)"/) || [])[1] || '';
+    const cover = (html.match(/<img[^>]*class="story-opening"[^>]*src="([^"]+)"/) || [])[1] || (html.match(/<img[^>]*src="([^"]+)"[^>]*class="story-opening"/) || [])[1] || '';
     let coverBytes = 0;
     if (cover) {
       const full = path.join(ROOT, cover.replace(/^\//, '').split('?')[0]);
@@ -189,7 +226,7 @@ async function main() {
   } else {
     console.log('── 资源审计 ──');
     console.log(`被引用资源：${refStats.length} 个，合计 ${(refStats.reduce((s, f) => s + f.bytes, 0) / 1024).toFixed(1)} KB`);
-    console.log(`首页 JS+CSS：${(homeCodeBytes / 1024).toFixed(1)} KB / 预算 ${(LIMITS.homeCode / 1024).toFixed(0)} KB（${homeCodeList.length} 个文件）`);
+    console.log(`首屏核心 bundle：${(homeCodeBytes / 1024).toFixed(1)} KB / 预算 ${(LIMITS.homeCode / 1024).toFixed(0)} KB（${homeCodeList.length} 个文件）`);
     console.log('最大的 8 个被引用资源：');
     for (const f of report.referenced.slice(0, 8)) {
       console.log(`  ${(f.bytes / 1024).toFixed(0).padStart(4)} KB  ${f.rel}`);

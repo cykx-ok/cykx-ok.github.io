@@ -1,7 +1,7 @@
 /* 说明：页面里的内联 onclick 依赖全局函数。
    这些都是经典脚本里的顶层 function 声明，本身已经是 window 上的属性，
    所以以前那一长串 window.xxx = xxx 已经删掉，不再维护两份清单。
-   实验室（js/08-lab.js）是按需加载的，它的函数在脚本加载时自动成为全局。 */
+   实验室（js/lab.min.js）、编辑器（js/editor.min.js）与文章 Demo（js/demos.min.js）是按需加载的，加载后函数自动成为全局。 */
 
 function setArticleMedia(button, playing) {
   var figure = button.closest('figure');
@@ -147,6 +147,15 @@ document.addEventListener('compositionend', function () {
   isComposing = false;
 });
 document.addEventListener('click', function (e) {
+  var tracked = e.target.closest('[data-track]');
+  if (tracked) trackEvent(tracked.getAttribute('data-track'));
+  else {
+    var outLink = e.target.closest('a[href]');
+    if (outLink && /^https?:\/\//.test(outLink.href) && /(^|\.)github\.com$/i.test(outLink.hostname)) {
+      var path = outLink.pathname.length > 1 ? outLink.pathname : '';
+      trackEvent('outbound/github' + path);
+    }
+  }
   var imageLink = e.target.closest('[data-image-zoom]');
   if (imageLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
     e.preventDefault();
@@ -231,8 +240,9 @@ document.addEventListener('DOMContentLoaded', async function () {
   refreshIcons();
   ensureLib('lucide');
 
+  initAnalytics();
   loadProjects();
-  await loadStorage();
+  await Promise.all([loadImageManifest(), loadStorage()]);
   updateSeriesSelect();
   renderTagBar();
   refreshHome();
@@ -248,26 +258,63 @@ document.addEventListener('DOMContentLoaded', async function () {
   refreshSyncHint();
 });
 
-/* 实验室脚本按需加载：不进首屏，第一次点进去才下载 */
+/* 按需模块：实验室 / 编辑器 / 文章 Demo；首屏只加载 core.min.js */
 var _labPromise = null;
+var _editorPromise = null;
+var _demosPromise = null;
 function ensureLabModule() {
   if (window.__LAB_LOADED__) return Promise.resolve(true);
   if (_labPromise) return _labPromise;
-  _labPromise = new Promise(function (resolve) {
-    var s = document.createElement('script');
-    s.src = 'js/08-lab.js?v=' + blogBuild;
-    s.onload = function () {
+  _labPromise = loadFeature('lab', 'js/lab.min.js?v=' + blogBuild, ['css/lab.min.css?v=' + blogBuild])
+    .then(function () {
       window.__LAB_LOADED__ = true;
-      resolve(true);
-    };
-    s.onerror = function () {
+      return true;
+    })
+    .catch(function () {
       _labPromise = null;
       toast('实验室脚本加载失败，请刷新重试', 'err');
-      resolve(false);
-    };
-    document.head.appendChild(s);
-  });
+      return false;
+    });
   return _labPromise;
+}
+function ensureEditorModule() {
+  if (window.__EDITOR_LOADED__) return Promise.resolve(true);
+  if (_editorPromise) return _editorPromise;
+  _editorPromise = loadFeature('editor', 'js/editor.min.js?v=' + blogBuild, ['css/editor.min.css?v=' + blogBuild])
+    .then(function () {
+      window.__EDITOR_LOADED__ = true;
+      return true;
+    })
+    .catch(function () {
+      _editorPromise = null;
+      toast('编辑器加载失败，请刷新重试', 'err');
+      return false;
+    });
+  return _editorPromise;
+}
+function ensureDemosModule() {
+  if (window.__DEMOS_LOADED__) return Promise.resolve(true);
+  if (_demosPromise) return _demosPromise;
+  _demosPromise = loadFeature('demos', 'js/demos.min.js?v=' + blogBuild, [])
+    .then(function () {
+      window.__DEMOS_LOADED__ = true;
+      return true;
+    })
+    .catch(function () {
+      _demosPromise = null;
+      return false;
+    });
+  return _demosPromise;
+}
+function openEditPost(id) {
+  ensureEditorModule().then(function (ok) {
+    if (ok && typeof editPost === 'function') editPost(id);
+  });
+}
+function removePost(id) {
+  ensureEditorModule().then(function (ok) {
+    if (ok && typeof delPost === 'function') delPost(id);
+  });
 }
 
 var blogBuild = document.querySelector('meta[name="blog-build"]').content;

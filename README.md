@@ -10,7 +10,27 @@
 - **看作品**：五个项目各有介绍、源码与版本记录；没有安装包的博客项目直接在线使用。
 - **换主题**：首次访问是暗夜。点右上角的太阳，或按 D 切换白天。偏好保存在本机；启用减少动态效果时，插画保持静止。
 
-Built with plain HTML, CSS and JavaScript. GitHub Pages serves the blog, project notes and RSS feed. No frontend framework or bundler required.
+Built with plain HTML, CSS and JavaScript; a small build step (`node tools/build.mjs`) bundles and minifies assets with esbuild and generates static pages. GitHub Pages serves the blog, project notes, feeds and machine-readable Markdown. No frontend framework or runtime required.
+
+## 构建与产物
+
+```bash
+npm install            # 仅安装 esbuild（devDependency）
+npm run build          # 校验内容 → 打包压缩 → 生成全部页面
+npm run check          # build + 资源预算审计 + 语法检查
+CHROME_PATH=/usr/local/bin/chromium npm run smoke   # 无头浏览器验收
+```
+
+构建会生成 / 更新：
+
+- **首屏核心包**：`css/core.min.css` + `js/core.min.js`（约 236 KB，预算 260 KB）；实验室、功能图解、编辑器、文章 Demo 按需懒加载（`*.min.js` / `*.min.css`）。
+- **静态文章页** `posts/<id>/index.html` 与 **Markdown 孪生** `posts/<id>.md`（带 frontmatter；`<link rel="alternate" type="text/markdown">`）。
+- **标签页** `tags/<slug>/index.html` + `feed.xml`、**系列页** `series/<id>/index.html` + `feed.xml`，并收录进 `sitemap.xml`；博客内仍可用 `/#tag-<slug>`、`/#series-<id>` 深链。
+- **响应式图片**：`tools/responsive-images.py` 扫描 `assets/`、`screenshots/`，生成 WebP 多宽度变体到 `assets/resp/` 与清单 `content/images.json`；页面用 `<picture>` + `srcset` 输出，原图兜底。新增/替换大图后可重跑 `python3 tools/responsive-images.py`。
+- **AI / 爬虫入口**：`llms.txt`（文章指向 `.md`）与 `llms-full.txt`（全站 Markdown 合集）。
+- **统计**：GoatCounter 只在 `cykx-ok.github.io` 域名加载（`https://cykx-ok.goatcounter.com/count`），本地与测试零外链；点击事件用 `data-track` 或 `trackEvent()`。
+- **IndexNow**：仓库根目录 `<32位key>.txt` + `tools/indexnow.mjs`；`.github/workflows/indexnow.yml` 在 main 推送、Pages 构建完成后提交变更 URL。可本地 `node tools/indexnow.mjs --dry-run --all` 检查。
+- **SEO 验证占位**：`index.html` 里保留了 Google Search Console 与 Bing Webmaster 的注释占位，把账号里拿到的验证 meta 贴进去即可。
 
 ## 内容怎么改
 

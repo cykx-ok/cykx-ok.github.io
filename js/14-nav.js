@@ -15,7 +15,7 @@ function hasUnsavedWork() {
 }
 var siteTitle = document.querySelector('meta[name="blog-title"]')?.content || document.title;
 var standaloneBlog = location.protocol === 'file:' || !!window.__PUBLIC_DATA__;
-var publicRoute = /^(home|articles|projects|project-[\w.-]+|life|tags|series|about|lab)$/;
+var publicRoute = /^(home|articles|projects|project-[\w.-]+|life|tags|series|about|lab|tag-[a-z0-9-]+|series-[\w.-]+)$/;
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 function prefersReducedMotion() {
   return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -142,23 +142,32 @@ function _nav(route, el) {
   }
   if (id === 'dash') renderDash();
   if (id === 'write' && editId === null) {
-    document.getElementById('etitle').value = '';
-    document.getElementById('etags').value = '';
-    document.getElementById('ecolor').value = '#6366f1';
-    document.getElementById('eseries').value = '';
-    editorBlocks = [newBlock('p')];
-    editorHistory = [];
-    historyCursor = -1;
-    pushHistory();
-    renderBlocks();
-    document.getElementById('write-title').textContent = '写作';
-    document.getElementById('write-sub').textContent = '点击空块按「/」唤起菜单 · 每个块可拖拽排序';
-    setAutosaveStatus('idle');
-    setTimeout(function () {
-      document.getElementById('etitle').focus();
-    }, 50);
+    if (window.__EDITOR_LOADED__) initFreshWritePage();
+    else if (typeof ensureEditorModule === 'function') {
+      ensureEditorModule().then(function (ok) {
+        if (ok && currentRoute() === 'write' && editId === null) initFreshWritePage();
+      });
+    }
   }
   refreshIcons();
+  if (typeof trackPageview === 'function') trackPageview();
+}
+function initFreshWritePage() {
+  document.getElementById('etitle').value = '';
+  document.getElementById('etags').value = '';
+  document.getElementById('ecolor').value = '#6366f1';
+  document.getElementById('eseries').value = '';
+  editorBlocks = [newBlock('p')];
+  editorHistory = [];
+  historyCursor = -1;
+  pushHistory();
+  renderBlocks();
+  document.getElementById('write-title').textContent = '写作';
+  document.getElementById('write-sub').textContent = '点击空块按「/」唤起菜单 · 每个块可拖拽排序';
+  setAutosaveStatus('idle');
+  setTimeout(function () {
+    document.getElementById('etitle').focus();
+  }, 50);
 }
 function goBack() {
   if (isVisitorMode && document.getElementById('pg-post').classList.contains('on')) {
@@ -209,6 +218,28 @@ function restoreReader(event) {
   var labMatch = route.match(/^lab\/([a-z0-9-]+)$/);
   if (labMatch) {
     _nav('lab/' + labMatch[1]);
+    return;
+  }
+  var tagMatch = route.match(/^tag-([a-z0-9-]+)$/);
+  if (tagMatch) {
+    var tag = typeof slugToTag === 'function' ? slugToTag(tagMatch[1]) : '';
+    if (tag) {
+      atag = tag;
+      savedOnly = false;
+      document.body.classList.add('articles-only');
+      _nav('articles');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    route = 'home';
+  }
+  var seriesMatch = route.match(/^series-([\w.-]+)$/);
+  if (seriesMatch) {
+    _nav('series');
+    setTimeout(function () {
+      var card = document.querySelector('.series-card[data-series="' + seriesMatch[1] + '"]');
+      if (card) card.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }, 60);
     return;
   }
   var state = history.state;
