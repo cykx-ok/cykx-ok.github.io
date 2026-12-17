@@ -461,7 +461,7 @@
     {
       "repo": "interview-board-mac",
       "name": "菜鱼面试小助手",
-      "description": "菜鱼面试小助手：下一场倒计时、一键入会、投递看板、Offer 对比、进度时间轴、左滑操作、PNG/PDF 分享卡片与三档动效，本地存储，覆盖 macOS / Android / iOS。 | Local-first interview tracker with next-up countdown, one-tap meeting join, application board, offer comparison, timeline, swipe actions, PNG/PDF share cards and adjustable motion for macOS, Android and iOS.",
+      "description": "菜鱼面试小助手：下一场倒计时、一键入会、投递看板、Offer 对比、进度时间轴、左滑操作、PNG/PDF 分享卡片，以及进退与换列动效（三档可调），本地存储，覆盖 macOS / Android / iOS。 | Local-first interview tracker with next-up countdown, one-tap meeting join, application board, offer comparison, timeline, swipe actions, PNG/PDF share cards, and adjustable motion for overlays and board moves on macOS, Android and iOS.",
       "url": "https://github.com/cykx-ok/interview-board-mac",
       "cover": "screenshots/interview-board-mac.jpg",
       "icon": "assets/interview-board/brand/app-icon.webp",
@@ -481,9 +481,52 @@
         "productivity"
       ],
       "license": "MIT",
-      "updatedAt": "2026-12-16T19:36:53Z",
+      "updatedAt": "2026-12-17T09:45:02Z",
       "postId": 11,
       "releases": [
+        {
+          "tag": "v1.12.2",
+          "url": "https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.2",
+          "date": "2026-12-17T09:36:23Z",
+          "notes": "# 菜鱼面试小助手 1.12.2 · 收尾动效与看板手感\n\n![桌面设置抽屉：动效三档](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.2/screenshots/1.12/桌面-设置抽屉.png)\n\n1.12.2 仍不加新功能，把 1.12.1 的动效收得更完整：打开有进场，关闭也有退场；看板卡片换列从旧位置滑到新位置；分段控件、展开详情和筛选条补上细微反馈。\n\n## 这次补上的手感\n\n| 位置 | 现在的感觉 |\n| --- | --- |\n| 弹层关闭 | Offer 对比、渠道转化、时间轴、分享卡片关闭时桌面淡出轻落，手机向下滑出；不再瞬间消失 |\n| 表单关闭 | 新建 / 编辑投递、新增待办取消或保存后淡出 / 下滑，再次打开会重置动画 |\n| 设置抽屉 | 关闭时滑出动画完整可见（此前关闭瞬间就被隐藏） |\n| 看板卡片换列 | 拖拽或点「移动」换阶段时，卡片从旧位置滑到新位置，目标列计数轻弹一下 |\n| 分段控件 | 极简 / 总览 / 明细，以及主题、密度、动效、公司底色的选中项点击后回弹 |\n| 展开详情 | 桌面展开多轮详情 `.more-fields` 时淡入，减少内容突然弹出的跳跃 |\n| 筛选条 | 桌面展开筛选面板、出现活动筛选条时淡入 |\n| 动效关闭 | 标准 / 轻柔 / 关闭三档继续生效：关闭时退场与看板 FLIP 立即完成，不产生 JS 动画；系统「减弱动态效果」同样生效 |\n\n## 兼容与升级\n\n- 数据格式不变，直接覆盖安装即可。\n- 1.12.1 的动效设置（标准 / 轻柔 / 关闭）继续保留，并同时作用于新增的退场与看板位移动画。\n- 弹层关闭动画时长 170ms，快速连续打开 / 关闭不会卡住；弹层内切换到另一个弹层时直接切换，不叠加退场动画。\n\n## 截图\n\n| 设置 · 动效三档（白天） | 桌面时间轴（正序） | 桌面 Offer 对比 |\n| --- | --- | --- |\n| ![设置抽屉](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.2/screenshots/1.12/桌面-设置抽屉.png) | ![桌面时间轴](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.2/screenshots/1.12/桌面-公司进度时间轴.png) | ![桌面 Offer 对比](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.2/screenshots/1.12/桌面-Offer对比-深色.png) |\n\n| 手机 Offer 对比 | 桌面投递看板 | 手机分享卡片 |\n| --- | --- | --- |\n| ![手机 Offer 对比](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.2/screenshots/1.12/手机-Offer对比.png) | ![桌面投递看板](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.2/screenshots/1.12/桌面-投递看板-深色.png) | ![手机分享卡片](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/v1.12.2/screenshots/1.12/手机-分享卡片.png) |\n\n## 安装与升级\n\n| 平台 | 文件 | 系统要求 |\n| --- | --- | --- |\n| macOS | `CaiyuInterview-1.12.2.dmg` | macOS 13+ · Apple 芯片（M1 及以后） |\n| Android | `CaiyuInterview-1.12.2-Android-preview.apk` | Android 7.0+ |\n| iOS | `CaiyuInterview-1.12.2-unsigned.ipa` | iOS 15+，未签名，需自签 |\n\n三端包内页面与 `源码/index.html` 逐字节一致；Mac 版已本机安装并启动验证。\n\n## 验证\n\n- 自动化测试 49 项全部通过，新增 4 项：弹层退场动画、动效关闭时立即隐藏且无 JS 动画、看板换列 FLIP + 列计数弹跳、分段控件回弹与手机表单关闭动画。\n- 逐张检查桌面 / 手机、深色 / 浅色关键截图与 3 支 GIF，无 JS 报错。\n\n---\n\n# Caiyu Interview 1.12.2 · Motion wrap-up & board feel\n\nNo new features in 1.12.2 — it finishes the motion pass from 1.12.1: overlays now exit as gracefully as they enter, board cards glide from their old slot to the new one, and segmented controls, expanded details and filter bars get small feedback touches.\n\n## What was added\n\n| Where | What it feels like |\n| --- | --- |\n| Closing overlays | Offer comparison, conversion, timeline and share cards fade and settle on desktop and slide down on mobile instead of vanishing |\n| Closing forms | New / edit application and to-do forms fade or slide out on cancel or save; reopening resets the animation |\n| Settings drawer | The slide-out is now visible on close (previously it was hidden instantly) |\n| Board cards | Dragging or using \"Move\" to change stage glides the card from its old position to the new one and bumps the target column count |\n| Segmented controls | Minimal / Overview / Detail and the theme, density, motion and company-tint segments pop on selection |\n| Expanded details | Desktop multi-round detail blocks fade in instead of snapping open |\n| Filter bar | Desktop filter panel and the active-filter summary fade in |\n| Motion off | The Standard / Soft / Off levels still apply: off completes exits and board FLIPs instantly with no JS animation; the OS \"Reduce Motion\" setting also applies |\n\n## Compatibility\n\n- Data format is unchanged — install over 1.12.1.\n- The 1.12.1 motion setting (Standard / Soft / Off) is kept and now also governs exit and board-move animations.\n- Overlay exit animations run for 170 ms; rapid open/close is safe, and switching directly between overlays skips the exit animation.\n\n## Verification\n\n- All 49 automated tests pass, including 4 new cases: overlay exit animation, instant close/no JS animation with motion off, board FLIP plus column-count bump, and segmented pop plus mobile form exit.\n- Desktop/mobile dark/light key screenshots and 3 GIFs re-checked with no JS errors.\n\n\n## 下载 / Downloads\n\n| 平台 / Platform | 文件 / File |\n| --- | --- |\n| macOS | [`CaiyuInterview-1.12.2.dmg`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2.dmg) |\n| Android | [`CaiyuInterview-1.12.2-Android-preview.apk`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2-Android-preview.apk) |\n| iOS | [`CaiyuInterview-1.12.2-unsigned.ipa`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2-unsigned.ipa) |\n| 校验和 / Checksums | [`SHA256SUMS.txt`](https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/SHA256SUMS.txt) |\n\n校验和：DMG `7bbd9f16…1bf0` · APK `1b5fe7a1…fc30` · IPA `885bb32e…c3a0`\n",
+          "assets": [
+            {
+              "name": "CaiyuInterview-1.12.2-Android-preview.apk",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2-Android-preview.apk",
+              "downloads": 1
+            },
+            {
+              "name": "CaiyuInterview-1.12.2-unsigned.ipa",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2-unsigned.ipa",
+              "downloads": 2
+            },
+            {
+              "name": "CaiyuInterview-1.12.2.dmg",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/CaiyuInterview-1.12.2.dmg",
+              "downloads": 1
+            },
+            {
+              "name": "kanban-offer-demo.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/kanban-offer-demo.gif",
+              "downloads": 0
+            },
+            {
+              "name": "mobile-swipe-demo.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/mobile-swipe-demo.gif",
+              "downloads": 0
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/SHA256SUMS.txt",
+              "downloads": 1
+            },
+            {
+              "name": "share-card-export-demo.gif",
+              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.2/share-card-export-demo.gif",
+              "downloads": 0
+            }
+          ]
+        },
         {
           "tag": "v1.12.1",
           "url": "https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.1",
@@ -493,12 +536,12 @@
             {
               "name": "CaiyuInterview-1.12.1-Android-preview.apk",
               "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.1/CaiyuInterview-1.12.1-Android-preview.apk",
-              "downloads": 2
+              "downloads": 3
             },
             {
               "name": "CaiyuInterview-1.12.1-unsigned.ipa",
               "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.1/CaiyuInterview-1.12.1-unsigned.ipa",
-              "downloads": 4
+              "downloads": 5
             },
             {
               "name": "CaiyuInterview-1.12.1.dmg",
@@ -541,7 +584,7 @@
             {
               "name": "CaiyuInterview-1.12.0-unsigned.ipa",
               "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.12.0/CaiyuInterview-1.12.0-unsigned.ipa",
-              "downloads": 2
+              "downloads": 3
             },
             {
               "name": "CaiyuInterview-1.12.0.dmg",
@@ -708,59 +751,6 @@
               "name": "SHA256SUMS.txt",
               "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.10.0/SHA256SUMS.txt",
               "downloads": 3
-            }
-          ]
-        },
-        {
-          "tag": "v1.9.0",
-          "url": "https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.9.0",
-          "date": "2026-12-15T14:46:30Z",
-          "notes": "# 菜鱼面试小助手 1.9.0 · 联系人、跟进与复盘\n\n**升级前请先导出 JSON 备份。** 数据继续仅保存在本机；联系人资料可能包含个人信息，导出的 CSV/JSON 请妥善保管。Android 为独立预览 APK，iOS IPA 未签名，需自行签名。\n\n![从面试联系人创建跟进待办](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/299bd19ffe9a5f6de03788c9ee4d3dd09d1ffb88/screenshots/04-follow-up.gif)\n![待办期限与复盘](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/299bd19ffe9a5f6de03788c9ee4d3dd09d1ffb88/screenshots/05-review.gif)\n\n以下三支为 1.8.0 的排期和待办基础操作。所有演示均使用模拟手机视口和虚构数据。\n\n![面试流程演示](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/299bd19ffe9a5f6de03788c9ee4d3dd09d1ffb88/screenshots/01-interview-flow.gif)\n![智能排期演示](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/299bd19ffe9a5f6de03788c9ee4d3dd09d1ffb88/screenshots/02-smart-scheduling.gif)\n![待办进度演示](https://raw.githubusercontent.com/cykx-ok/interview-board-mac/299bd19ffe9a5f6de03788c9ee4d3dd09d1ffb88/screenshots/03-todo-progress.gif)\n\n## 本次升级\n\n- 面试记录支持招聘联系人姓名、邮箱、电话和职位链接，字段默认折叠，不影响快速录入。\n- 联系人资料纳入搜索和 CSV 导入导出；旧版 JSON/CSV 仍可导入，缺失字段自动留空。\n- 行菜单可创建「跟进反馈」待办，带入公司、部门和联系人姓名。建议期限为今天和面试日中较晚者的三天后，不发送系统通知。\n- 面试看板新增结果分布和通过率复盘；待反馈、放弃场次不进入已出结果的通过率分母。\n- 待办支持逾期、今天到期、未来七天快捷筛选，并突出逾期和今日任务。\n- 联系人信息仅保存在本机；CSV/JSON 导出会包含联系人字段，请注意文件安全。\n\n## 发布包\n\nGitHub Actions 从 `v1.9.0` 标签构建 macOS 通用 DMG、Android 预览 APK、iOS arm64 未签名 IPA，并附 SHA-256 校验清单。Android 预览版与正式版数据隔离；iOS 需自行签名。尚未进行 Android/iOS 真机测试。\n\n## 验收\n\nMac 已安装并启动，签名、双架构及数据一致性检查通过。针对安装包内页面的 Chromium 离线回归 25 项全部通过，包括日期边界、通过率计算和旧 CSV 导入。\n\n## 竞品调研参考\n\n本次参考 [Huntr 求职追踪器](https://huntr.co/job-tracker) 与 [Teal 求职追踪器](https://www.tealhq.com/tools/job-tracker) 强调的联系人/求职关系记录、申请阶段管理和跟进工作流，将轻量联系人和跟进待办整合进本应用已有离线数据模型；不引入账号、云同步或第三方追踪，保持本地优先。\n",
-          "assets": [
-            {
-              "name": "01-interview-flow.gif",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/01-interview-flow.gif",
-              "downloads": 0
-            },
-            {
-              "name": "02-smart-scheduling.gif",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/02-smart-scheduling.gif",
-              "downloads": 0
-            },
-            {
-              "name": "03-todo-progress.gif",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/03-todo-progress.gif",
-              "downloads": 0
-            },
-            {
-              "name": "04-follow-up.gif",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/04-follow-up.gif",
-              "downloads": 1
-            },
-            {
-              "name": "05-review.gif",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/05-review.gif",
-              "downloads": 1
-            },
-            {
-              "name": "CaiyuInterview-1.9.0-Android-preview.apk",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/CaiyuInterview-1.9.0-Android-preview.apk",
-              "downloads": 2
-            },
-            {
-              "name": "CaiyuInterview-1.9.0-unsigned.ipa",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/CaiyuInterview-1.9.0-unsigned.ipa",
-              "downloads": 6
-            },
-            {
-              "name": "CaiyuInterview-1.9.0.dmg",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/CaiyuInterview-1.9.0.dmg",
-              "downloads": 2
-            },
-            {
-              "name": "SHA256SUMS.txt",
-              "url": "https://github.com/cykx-ok/interview-board-mac/releases/download/v1.9.0/SHA256SUMS.txt",
-              "downloads": 2
             }
           ]
         }
