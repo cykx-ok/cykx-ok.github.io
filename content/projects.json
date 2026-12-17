@@ -152,7 +152,7 @@
     {
       "repo": "photo-index",
       "name": "菜鱼照片小助手",
-      "description": "🐟 菜鱼照片小助手 v0.6.12：本地照片整理、人物分组、文字与相似搜索、实况互转；Mac 支持组合筛选和可暂停任务。macOS · Android · iOS | Local-first photo management, OCR, face clustering and Live/Motion Photo conversion.",
+      "description": "🐟 菜鱼照片小助手 v0.6.16：本地照片整理、人物分组、文字与相似搜索、实况互转，支持 macOS · Android · iOS。本次修复人脸分析、文字识别等后台任务刷新时，查看详情或点击照片容易串人物、串照片的问题，人物编号、姓名、头像与列表项在刷新中保持稳定。 | Caiyu Photo Index v0.6.16: local-first photo management with on-device face clustering, OCR, duplicate and similarity search, and Live/Motion Photo tools for macOS, Android and iOS. This release fixes cross-wired taps and detail views while face analysis or OCR refreshes in the background, keeping person IDs, names, covers and list items stable.",
       "url": "https://github.com/cykx-ok/photo-index",
       "cover": "screenshots/photo-index.jpg",
       "icon": "assets/photo-index/brand/app-icon.webp",
@@ -173,9 +173,47 @@
         "photo-gallery"
       ],
       "license": "MIT",
-      "updatedAt": "2026-12-15T19:40:11Z",
+      "updatedAt": "2026-12-17T13:36:57Z",
       "postId": 7,
       "releases": [
+        {
+          "tag": "v0.6.16",
+          "url": "https://github.com/cykx-ok/photo-index/releases/tag/v0.6.16",
+          "date": "2026-12-17T13:36:57Z",
+          "notes": "## 中文\n\n**菜鱼照片小助手 v0.6.16（build 24）**：修复人脸分析或其它后台任务刷新时，点击查看人物/照片容易串到别人、别张照片的问题。\n\n- **分析中不串台**：人物编号跨轮稳定继承（上一轮的重叠簇沿用原号，新人物才拿新号）；头像换新文件名避免缓存旧脸；名字、隐藏设置和封面始终跟着同一个人。\n- **点到哪张看哪张**：人物网格、人物详情、相似组、文字结果、按天视图和照片网格全部加上稳定 key，并以人物编号 / 图片路径实时解析最新数据，列表刷新重排时不会误开别的条目。\n- **细节**：人物详情打开期间称呼保持进入时的顺序编号（改过名字则实时跟新名字）；旧头像在新索引替换成功后才清理，刷新时不闪断。\n- **验证**：真实图库连续两轮聚类 + 中途一次 PARTIAL 快照，人物编号、成员、封面完全一致；最前面两位仍是 1,608 / 486 张人脸（1,511 / 474 张照片）。\n\n### 安装\n\n- **macOS**：Apple Silicon，macOS 13 或更新版本。打开 DMG，将应用拖入「应用程序」。首次启动如被系统拦截，右键应用并选择「打开」。\n- **Android**：Android 8 或更新版本，按设备架构下载 APK；不确定时选 arm64。APK 使用项目调试签名，不能直接提交应用商店。\n- **iOS**：提供未签名 IPA，需要自行签名后安装。\n\n照片索引和应用数据会保留；Android 更新安装时请使用与已安装版本相同的签名和架构。下载后请先确认备份可打开，再清理手机原件。\n\n源码与编译说明：<https://github.com/cykx-ok/photo-index> · <https://github.com/cykx-ok/photo-index/blob/main/BUILD.md>\n\n人脸识别使用的 ArcFace `w600k_r50` 模型遵循 InsightFace 的非商业许可；模型许可与应用源码许可不同，请先阅读仓库 `NOTICE.md`。\n\n## English\n\n**Caiyu Photo Index v0.6.16 (build 24)** fixes taps landing on the wrong person or photo while face analysis or other background jobs refresh the lists.\n\n- **No cross-wiring during analysis**: person IDs now persist across re-clustering rounds (overlapping clusters keep their previous IDs; only new people get new IDs), cover files get a fresh filename so cached old faces can't stick around, and names, hidden flags and avatars stay attached to the same person.\n- **Tap what you see**: person grid and detail, similarity groups, OCR results, day view and photo grid all use stable keys and resolve live data by person ID or photo path, so a list reshuffle never opens a different item.\n- **Details**: the label shown in an open person detail keeps its entry-time numbering (or follows a custom name live); old covers are removed only after the new index atomically replaces the old one, avoiding flicker.\n- **Verified**: two consecutive full clusterings plus a mid-run PARTIAL snapshot on a real library produce identical person IDs, memberships and covers; the top two people remain 1,608 / 486 faces (1,511 / 474 photos).\n\n### Install\n\n- **macOS**: Apple Silicon, macOS 13 or later. Open the DMG and drag the app into Applications; right-click → Open if Gatekeeper blocks the first launch.\n- **Android**: Android 8 or later. Pick the APK matching your device ABI (arm64 if unsure). APKs use the project debug signing key and are not store-ready.\n- **iOS**: unsigned IPA; sign it yourself before installing.\n\nLibrary indexes and app data are preserved. On Android, update with the same signing key and ABI. Verify your backup opens before deleting originals from your phone.\n\nSource and build instructions: <https://github.com/cykx-ok/photo-index> · <https://github.com/cykx-ok/photo-index/blob/main/BUILD.md>\n\nThe ArcFace `w600k_r50` model follows InsightFace's non-commercial license, which differs from the app source license; see `NOTICE.md`.\n",
+          "assets": [
+            {
+              "name": "photo-index-android-arm64-v0.6.16.apk",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.16/photo-index-android-arm64-v0.6.16.apk",
+              "downloads": 0
+            },
+            {
+              "name": "photo-index-android-armeabi-v7a-v0.6.16.apk",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.16/photo-index-android-armeabi-v7a-v0.6.16.apk",
+              "downloads": 0
+            },
+            {
+              "name": "photo-index-android-x86_64-v0.6.16.apk",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.16/photo-index-android-x86_64-v0.6.16.apk",
+              "downloads": 0
+            },
+            {
+              "name": "photo-index-ios-v0.6.16-unsigned.ipa",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.16/photo-index-ios-v0.6.16-unsigned.ipa",
+              "downloads": 0
+            },
+            {
+              "name": "photo-index-macos-v0.6.16.dmg",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.16/photo-index-macos-v0.6.16.dmg",
+              "downloads": 0
+            },
+            {
+              "name": "photo-index-macos-v0.6.16.zip",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.16/photo-index-macos-v0.6.16.zip",
+              "downloads": 0
+            }
+          ]
+        },
         {
           "tag": "v0.6.15",
           "url": "https://github.com/cykx-ok/photo-index/releases/tag/v0.6.15",
