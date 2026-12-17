@@ -175,32 +175,32 @@
             {
               "name": "photo-index-android-arm64-v0.6.15.apk",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.15/photo-index-android-arm64-v0.6.15.apk",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "photo-index-android-armeabi-v7a-v0.6.15.apk",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.15/photo-index-android-armeabi-v7a-v0.6.15.apk",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "photo-index-android-x86_64-v0.6.15.apk",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.15/photo-index-android-x86_64-v0.6.15.apk",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "photo-index-ios-v0.6.15-unsigned.ipa",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.15/photo-index-ios-v0.6.15-unsigned.ipa",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "photo-index-macos-v0.6.15.dmg",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.15/photo-index-macos-v0.6.15.dmg",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "photo-index-macos-v0.6.15.zip",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.15/photo-index-macos-v0.6.15.zip",
-              "downloads": 0
+              "downloads": 1
             }
           ]
         },

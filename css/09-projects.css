@@ -282,6 +282,7 @@ body:not(.articles-only) #plist .pi {
 .project-card img, .project-zoom img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: contain;
   padding: 12px;

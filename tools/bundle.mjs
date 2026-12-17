@@ -6,7 +6,7 @@ import { transform } from 'esbuild';
 
 const CORE_CSS = [
   '01-base.css', '02-components.css', '03-layout.css', '04-content.css',
-  '07-overlays.css', '08-journal.css', '09-projects.css', '10-bilingual.css', '13-iter.css',
+  '07-overlays.css', '08-journal.css', '09-projects.css', '10-bilingual.css', '11-playground.css', '13-iter.css',
 ];
 const CORE_JS = [
   'icons.js', '00-boot.js', '00-libs.js', '01-data.js', '02-core.js', '20-site-tools.js',
@@ -15,7 +15,7 @@ const CORE_JS = [
   'github-tour.js', '19-fish.js', '15-app.js', '16-sync.js',
 ];
 const GROUPS = {
-  lab: { js: ['08-lab.js'], css: ['05-lab.css', '11-playground.css'] },
+  lab: { js: ['08-lab.js'], css: ['05-lab.css'] },
   trials: { js: ['18-trials.js'], css: ['12-trials.css'] },
   editor: { js: ['10-editor.js'], css: ['06-editor.css'] },
   demos: { js: ['19-demos.js'], css: [] },

@@ -208,11 +208,11 @@
       "series": "s3",
       "seriesOrder": 4,
       "pinned": false,
-      "title": "下一场不用记：菜鱼面试小助手 1.12.1",
+      "title": "下一场不用记：菜鱼面试小助手 1.12.2",
       "blocks": [
         {
           "type": "p",
-          "content": "菜鱼面试小助手 1.12.1 把面试之外的两条线也接上了：一场接一场的面试，和一条从投递走到 Offer 的进度。下一场会自己倒计时、能一键入会；投递、Offer、时间轴和分享卡片，电脑和手机都能用，动效也能按喜好调成标准、轻柔或关闭。"
+          "content": "菜鱼面试小助手 1.12.2 把面试之外的两条线也接上了：一场接一场的面试，和一条从投递走到 Offer 的进度。下一场会自己倒计时、能一键入会；投递、Offer、时间轴和分享卡片，电脑和手机都能用，动效也能按喜好调成标准、轻柔或关闭——打开有进场，关闭也有退场。"
         },
         {
           "type": "h2",
@@ -451,7 +451,56 @@
         },
         {
           "type": "h2",
-          "content": "六、三个平台，同一套体验"
+          "content": "六、1.12.2：打开有进场，关闭也有退场"
+        },
+        {
+          "type": "p",
+          "content": "1.12.2 接着收尾动效：关闭 Offer 对比、渠道转化、时间轴、分享卡片或新建表单时，桌面先淡出轻落、手机向下滑出；设置抽屉关闭时能看到完整滑出。看板卡片换列会从旧位置滑到新位置，目标列计数轻弹一下；切换分段、展开多轮详情和筛选条也有细微反馈。"
+        },
+        {
+          "type": "p",
+          "content": "动效仍分「标准 / 轻柔 / 关闭」三档。选「关闭」或系统开启「减弱动态效果」时，退场和看板换列立即完成，不播放 JS 动画。"
+        },
+        {
+          "type": "image",
+          "src": "/assets/posts/interview-v112/motion122.gif",
+          "alt": "看板卡片从面试中滑到 Offer，随后 Offer 对比面板淡出退场",
+          "caption": "看板换列时卡片滑到新位置、列计数轻弹；随后 Offer 对比面板淡出退场。",
+          "wide": true
+        },
+        {
+          "type": "gallery",
+          "title": "1.12.2：进退与换列的手感",
+          "items": [
+            {
+              "src": "/assets/posts/interview-v112/desktop-settings-light.jpg",
+              "alt": "设置抽屉中的动效三档选项",
+              "caption": "设置 → 外观 → 动效：标准 / 轻柔 / 关闭，同时作用于弹层退场与看板换列。",
+              "label": "动效三档"
+            },
+            {
+              "src": "/assets/posts/interview-v112/desktop-share-dark.jpg",
+              "alt": "桌面分享卡片面板",
+              "caption": "关闭分享卡片时先淡出再隐藏；切换内容时卡片轻弹刷新。",
+              "label": "分享卡片"
+            },
+            {
+              "src": "/assets/posts/interview-v112/mobile-offers-dark.png",
+              "alt": "手机 Offer 对比卡片弹层",
+              "caption": "手机端弹层从底部滑入，关闭时向下滑出。",
+              "label": "手机 Offer"
+            },
+            {
+              "src": "/assets/posts/interview-v112/desktop-kanban-dark.jpg",
+              "alt": "深色模式的投递看板",
+              "caption": "换列时卡片从旧位置滑到新位置，目标列计数轻弹。",
+              "label": "看板换列"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "content": "七、三个平台，同一套体验"
         },
         {
           "type": "p",
@@ -489,17 +538,17 @@
         },
         {
           "type": "p",
-          "content": "下载：[GitHub Release v1.12.1](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.1) · 源码：[cykx-ok/interview-board-mac](https://github.com/cykx-ok/interview-board-mac) · 发布说明：[1.12.1](https://github.com/cykx-ok/interview-board-mac/blob/main/%E5%8F%91%E5%B8%83%E8%AF%B4%E6%98%8E-1.12.1.md)"
+          "content": "下载：[GitHub Release v1.12.2](https://github.com/cykx-ok/interview-board-mac/releases/tag/v1.12.2) · 源码：[cykx-ok/interview-board-mac](https://github.com/cykx-ok/interview-board-mac) · 发布说明：[1.12.2](https://github.com/cykx-ok/interview-board-mac/blob/main/%E5%8F%91%E5%B8%83%E8%AF%B4%E6%98%8E-1.12.2.md)"
         }
       ],
       "updatedAt": "2026-12-17",
       "cover": "/assets/stories/11.svg",
-      "tldr": "菜鱼面试小助手 1.12.1：下一场自己倒计时、到点一键入会；投递看板、Offer 对比、公司时间轴和分享卡片，Mac / Android / iOS 都能用；这一版补齐动效三档，并把手机 Offer 对比改成卡片、时间轴改为正序。",
+      "tldr": "菜鱼面试小助手 1.12.2：下一场自己倒计时、到点一键入会；投递看板、Offer 对比、公司时间轴和分享卡片，Mac / Android / iOS 都能用；弹层与表单进退、看板换列、分段回弹都有细腻动效，三档可调。",
       "takeaways": [
         "下一场常驻：桌面卡片、Mac 菜单栏、Android 通知、iOS 本地通知",
         "投递看板 + Offer 对比 + 时间轴 + 渠道转化，四种进度视图",
         "手机 Offer 对比改卡片、左滑改结果；电脑和手机都能导出 PNG / PDF 分享卡片",
-        "设置 → 动效：标准 / 轻柔 / 关闭三档"
+        "设置 → 动效：标准 / 轻柔 / 关闭三档；1.12.2 起弹层关闭、看板换列也有收尾动画"
       ]
     },
     {
