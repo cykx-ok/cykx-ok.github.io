@@ -24,7 +24,7 @@
         "window-management"
       ],
       "license": "MIT",
-      "updatedAt": "2026-12-16T19:53:15Z",
+      "updatedAt": "2026-12-16T20:06:23Z",
       "postId": 10,
       "releases": [
         {
@@ -36,22 +36,22 @@
             {
               "name": "CaiyuAssistant-0.10.0-arm64.dmg",
               "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.10.0/CaiyuAssistant-0.10.0-arm64.dmg",
-              "downloads": 0
+              "downloads": 2
             },
             {
               "name": "CaiyuAssistant-0.10.0-arm64.zip",
               "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.10.0/CaiyuAssistant-0.10.0-arm64.zip",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "CaiyuAssistant-0.10.0-intel.dmg",
               "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.10.0/CaiyuAssistant-0.10.0-intel.dmg",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "CaiyuAssistant-0.10.0-intel.zip",
               "url": "https://github.com/cykx-ok/caiyu-mac/releases/download/v0.10.0/CaiyuAssistant-0.10.0-intel.zip",
-              "downloads": 0
+              "downloads": 1
             }
           ]
         },
@@ -167,6 +167,44 @@
       "postId": 7,
       "releases": [
         {
+          "tag": "v0.6.15",
+          "url": "https://github.com/cykx-ok/photo-index/releases/tag/v0.6.15",
+          "date": "2026-12-17T10:02:24Z",
+          "notes": "## 中文\n\n**菜鱼照片小助手 v0.6.15（build 23）**：在人脸聚类更准、文字识别更快、看图不黑屏的基础上，继续打磨界面动效。\n\n- **动效打磨**：桌面网格缩略图悬停时轻微放大反馈；打开/关闭大图使用淡入 + 轻微缩放过渡；侧栏切换内容区 180 ms 淡入上移；原图加载完成后淡入。\n\n- **人脸聚类**：修复平均链接聚类的过期堆条目导致同一个人被拆成多组的问题；ArcFace R50（512 维）距离阈值统一为 **0.865**（Mac 与 Android），真实相册前两位人物由 1,185 / 349 变为 1,608 / 486。\n- **图中文字识别提速**：截图精确模式 1280 → 1024、照片快速模式 1024 → 640；每个识别进程改为单线程并降低优先级，吞吐持平、线程数减半，识别时看图不再卡。\n- **看图优先**：大图预览先显示缓存缩略图，原图按屏幕宽度解码并淡入；信息面板与横向小图改用缩略图；网格占位改为柔和底色，不再黑屏；自动预取相邻两张缩略图。\n- **文档**：同步更新任务耗时文案、README 与架构文档的阈值说明。\n\n### 安装\n\n- **macOS**：Apple Silicon，macOS 13 或更新版本。打开 DMG，将应用拖入「应用程序」。首次启动如被系统拦截，右键应用并选择「打开」。\n- **Android**：Android 8 或更新版本，按设备架构下载 APK；不确定时选 arm64。APK 使用项目调试签名，不能直接提交应用商店。\n- **iOS**：提供未签名 IPA，需要自行签名后安装。\n\n照片索引和应用数据会保留；Android 更新安装时请使用与已安装版本相同的签名和架构。下载后请先确认备份可打开，再清理手机原件。\n\n源码与编译说明：<https://github.com/cykx-ok/photo-index> · <https://github.com/cykx-ok/photo-index/blob/main/BUILD.md>\n\n人脸识别使用的 ArcFace `w600k_r50` 模型遵循 InsightFace 的非商业许可；模型许可与应用源码许可不同，请先阅读仓库 `NOTICE.md`。\n\n## English\n\n**Caiyu Photo Index v0.6.15 (build 23)** builds on better face grouping, faster OCR and non-black image loading with another pass of UI motion polish.\n\n- **Motion polish**: desktop grid thumbnails gently scale on hover; opening and closing the viewer fades and scales in; section switches use a 180 ms fade-and-rise; full images fade in once decoded.\n\n- **Face clustering**: fixed stale heap entries in average-link clustering that split one person into several groups; the ArcFace R50 (512-d) distance threshold is now **0.865** across macOS and Android, taking the two largest people in a real library from 1,185 / 349 to 1,608 / 486 photos.\n- **Faster OCR**: screenshot accuracy mode 1280 → 1024 and photo fast mode 1024 → 640; each recognizer process runs single-threaded at lower priority for the same throughput with half the threads, so browsing stays smooth while OCR runs.\n- **Images first**: the viewer shows the cached thumbnail immediately while the full image decodes at screen width and fades in; the info panel and filmstrip use thumbnails; grid placeholders use a soft surface color instead of black; adjacent thumbnails are prefetched.\n- **Docs**: task duration copy, README and architecture threshold notes updated.\n\n### Install\n\n- **macOS**: Apple Silicon, macOS 13 or later. Open the DMG and drag the app into Applications; right-click → Open if Gatekeeper blocks the first launch.\n- **Android**: Android 8 or later. Pick the APK matching your device ABI (arm64 if unsure). APKs use the project debug signing key and are not store-ready.\n- **iOS**: unsigned IPA; sign it yourself before installing.\n\nLibrary indexes and app data are preserved. On Android, update with the same signing key and ABI. Verify your backup opens before deleting originals from your phone.\n\nSource and build instructions: <https://github.com/cykx-ok/photo-index> · <https://github.com/cykx-ok/photo-index/blob/main/BUILD.md>\n\nThe ArcFace `w600k_r50` model follows InsightFace's non-commercial license, which differs from the app source license; see `NOTICE.md`.\n",
+          "assets": [
+            {
+              "name": "photo-index-android-arm64-v0.6.15.apk",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.15/photo-index-android-arm64-v0.6.15.apk",
+              "downloads": 0
+            },
+            {
+              "name": "photo-index-android-armeabi-v7a-v0.6.15.apk",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.15/photo-index-android-armeabi-v7a-v0.6.15.apk",
+              "downloads": 0
+            },
+            {
+              "name": "photo-index-android-x86_64-v0.6.15.apk",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.15/photo-index-android-x86_64-v0.6.15.apk",
+              "downloads": 0
+            },
+            {
+              "name": "photo-index-ios-v0.6.15-unsigned.ipa",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.15/photo-index-ios-v0.6.15-unsigned.ipa",
+              "downloads": 0
+            },
+            {
+              "name": "photo-index-macos-v0.6.15.dmg",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.15/photo-index-macos-v0.6.15.dmg",
+              "downloads": 0
+            },
+            {
+              "name": "photo-index-macos-v0.6.15.zip",
+              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.15/photo-index-macos-v0.6.15.zip",
+              "downloads": 0
+            }
+          ]
+        },
+        {
           "tag": "v0.6.14",
           "url": "https://github.com/cykx-ok/photo-index/releases/tag/v0.6.14",
           "date": "2026-12-16T19:38:31Z",
@@ -175,32 +213,32 @@
             {
               "name": "photo-index-android-arm64-v0.6.14.apk",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.14/photo-index-android-arm64-v0.6.14.apk",
-              "downloads": 0
+              "downloads": 2
             },
             {
               "name": "photo-index-android-armeabi-v7a-v0.6.14.apk",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.14/photo-index-android-armeabi-v7a-v0.6.14.apk",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "photo-index-android-x86_64-v0.6.14.apk",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.14/photo-index-android-x86_64-v0.6.14.apk",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "photo-index-ios-v0.6.14-unsigned.ipa",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.14/photo-index-ios-v0.6.14-unsigned.ipa",
-              "downloads": 1
+              "downloads": 3
             },
             {
               "name": "photo-index-macos-v0.6.14.dmg",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.14/photo-index-macos-v0.6.14.dmg",
-              "downloads": 0
+              "downloads": 1
             },
             {
               "name": "photo-index-macos-v0.6.14.zip",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.14/photo-index-macos-v0.6.14.zip",
-              "downloads": 0
+              "downloads": 1
             }
           ]
         },
@@ -213,22 +251,22 @@
             {
               "name": "photo-index-android-arm64-v0.6.13.apk",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.13/photo-index-android-arm64-v0.6.13.apk",
-              "downloads": 1
+              "downloads": 2
             },
             {
               "name": "photo-index-android-armeabi-v7a-v0.6.13.apk",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.13/photo-index-android-armeabi-v7a-v0.6.13.apk",
-              "downloads": 1
+              "downloads": 2
             },
             {
               "name": "photo-index-android-x86_64-v0.6.13.apk",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.13/photo-index-android-x86_64-v0.6.13.apk",
-              "downloads": 1
+              "downloads": 2
             },
             {
               "name": "photo-index-ios-v0.6.13-unsigned.ipa",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.13/photo-index-ios-v0.6.13-unsigned.ipa",
-              "downloads": 2
+              "downloads": 3
             },
             {
               "name": "photo-index-macos-v0.6.13.dmg",
@@ -315,44 +353,6 @@
               "name": "photo-index-macos-v0.6.11.zip",
               "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.11/photo-index-macos-v0.6.11.zip",
               "downloads": 1
-            }
-          ]
-        },
-        {
-          "tag": "v0.6.7",
-          "url": "https://github.com/cykx-ok/photo-index/releases/tag/v0.6.7",
-          "date": "2026-12-15T13:08:22Z",
-          "notes": "## 中文\n\n**菜鱼照片小助手 v0.6.7（build 14）**：三端界面与后台任务体验全面升级。目录扫描、相似分析、实况扫描与批量拆分、安卓 ZIP 备份支持暂停/继续/停止；桌面扫描中断保留上一次完整索引。\n\n- 桌面侧栏可查看活跃任务并直接暂停、继续；任务卡持续显示进度。\n- 手机增加全局任务进度条，快速查看、暂停和继续后台工作。\n- 手机图库搜索防抖，筛选无结果时可一键清除；照片分类与日期分组复用缓存。\n- 相似照片聚类移至后台线程，重复指纹减少冗余比对。\n- 安卓备份支持真正暂停 ZIP 写入，继续或取消后安全清理未完成文件。\n- 人脸与文字识别均在本机运行，不用注册账号，不上传照片。\n\n### 安装\n\n- **macOS**：Apple Silicon，macOS 13 或更新版本。打开 DMG，将应用拖入「应用程序」。首次启动如被系统拦截，右键应用并选择「打开」。\n- **Android**：Android 8 或更新版本，按设备架构下载 APK；不确定时选 arm64。APK 使用项目调试签名，不能直接提交应用商店。\n- **iOS**：提供未签名 IPA，需要自行签名后安装。\n\n照片索引和应用数据会保留；Android 更新安装时请使用与已安装版本相同的签名和架构。下载后请先确认备份可打开，再清理手机原件。\n\n源码与编译说明：<https://github.com/cykx-ok/photo-index> · <https://github.com/cykx-ok/photo-index/blob/main/BUILD.md>\n\n人脸识别使用的 ArcFace `w600k_r50` 模型遵循 InsightFace 的非商业许可；模型许可与应用源码许可不同，请先阅读仓库 `NOTICE.md`。\n\n## English\n\n**Caiyu Photo Index v0.6.7 (build 14)** improves browsing, background tasks and performance across desktop and mobile. Scanning, similarity analysis, Live Photo inspection/conversion and Android ZIP backup can be paused, resumed or stopped. Interrupted desktop scans keep the last complete index.\n\n- macOS: Apple Silicon, macOS 13+. Open the DMG and drag the app to Applications. On first launch, use right-click → Open if Gatekeeper blocks it.\n- Android: Android 8+. Choose the APK matching your CPU architecture; arm64 is the usual choice. The APK uses a debug signing key and is not for store submission.\n- iOS: unsigned IPA; signing is required before installation.\n\nFace and text recognition run on-device. No account or photo upload is required. Verify your backup before deleting originals.\n\nThe ArcFace `w600k_r50` model used for face recognition is subject to InsightFace's non-commercial terms; see `NOTICE.md` before use.\n",
-          "assets": [
-            {
-              "name": "photo-index-android-arm64-v0.6.7.apk",
-              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.7/photo-index-android-arm64-v0.6.7.apk",
-              "downloads": 2
-            },
-            {
-              "name": "photo-index-android-armeabi-v7a-v0.6.7.apk",
-              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.7/photo-index-android-armeabi-v7a-v0.6.7.apk",
-              "downloads": 1
-            },
-            {
-              "name": "photo-index-android-x86_64-v0.6.7.apk",
-              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.7/photo-index-android-x86_64-v0.6.7.apk",
-              "downloads": 1
-            },
-            {
-              "name": "photo-index-ios-v0.6.7-unsigned.ipa",
-              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.7/photo-index-ios-v0.6.7-unsigned.ipa",
-              "downloads": 2
-            },
-            {
-              "name": "photo-index-macos-v0.6.7.dmg",
-              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.7/photo-index-macos-v0.6.7.dmg",
-              "downloads": 1
-            },
-            {
-              "name": "photo-index-macos-v0.6.7.zip",
-              "url": "https://github.com/cykx-ok/photo-index/releases/download/v0.6.7/photo-index-macos-v0.6.7.zip",
-              "downloads": 3
             }
           ]
         }
@@ -765,7 +765,7 @@
       "icon": "favicon.svg",
       "stars": 0,
       "forks": 0,
-      "language": "JavaScript",
+      "language": "HTML",
       "topics": [
         "blog",
         "chinese",
@@ -778,7 +778,7 @@
         "vanilla-js"
       ],
       "license": "MIT",
-      "updatedAt": "2026-12-16T19:36:47Z",
+      "updatedAt": "2026-12-17T03:54:32Z",
       "postId": 8,
       "releases": []
     }
